@@ -306,6 +306,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "11:45",
+   "to": "12:15",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -517,6 +524,22 @@
    "to": "Hegel",
    "text": "Sir, please, do not start with the philosophy again. I am just trying to find my spectacles in this dust. As for the file, the Directorate has my name on the allotment, so if you are the occupant, I suppose we will have to find a way to make the paper match the person sitting in the chair.",
    "t": "11:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Hegde’s departure leaves the room with a peculiar lightness, the weight of the bureaucratic absurdity momentarily lifted by his pragmatic resignation. He is right that the paper must match the person; the state, in its concrete reality here, is not the abstract ethical idea but a collection of forms that must be filled. I feel a strange kinship with him, for we are both trapped in a system of needs and documents that outstrips our individual wills. The haze outside remains, but the air inside feels less suffocating now that the interlocutor is gone.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§70 Addition"
+    },
+    {
+     "work": "Über die Bhagavad-Gita",
+     "ref": "Erster Artikel"
+    }
+   ],
+   "t": "11:45",
    "place": "home"
   }
  ],
@@ -871,6 +894,66 @@
      "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
     }
    ]
+  },
+  {
+   "t": "11:45",
+   "end": "12:15",
+   "event": "Shri G. Hegde says: “Sir, please, do not start with the philosophy again. I am just trying to find my spectacles in this dust. As for the file, the Directorate has my name on the allotment, so if you are the occupant, I suppose we will have to find a way to make the paper match the person sitting in the chair.” He rubs his temples and adjusts his white kurta, looking tired. Shri G. Hegde has gone.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Hegde’s departure leaves the room with a peculiar lightness, the weight of the bureaucratic absurdity momentarily lifted by his pragmatic resignation. He is right that the paper must match the person; the state, in its concrete reality here, is not the abstract ethical idea but a collection of forms that must be filled. I feel a strange kinship with him, for we are both trapped in a system of needs and documents that outstrips our individual wills. The haze outside remains, but the air inside feels less suffocating now that the interlocutor is gone.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, a brown haze. Air quality index: 334."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§70 Addition",
+     "id": "dyde-right:205"
+    },
+    {
+     "work": "Über die Bhagavad-Gita",
+     "ref": "Erster Artikel",
+     "id": "gita:35"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§70 Addition",
+     "text": "The particular person is really a subordinate, who must devote his life to the service of the ethical fabric; when the state demands his life, he must yield it up. But should the man take his own life? Suicide may at first glance be looked upon as bravery, although it be the poor bravery of tailors and maid-servants."
+    },
+    {
+     "work": "Über die Bhagavad-Gita",
+     "ref": "Erster Artikel",
+     "text": "Wenn nun das Uebrige das Interessantere ist, und, wie Herr von Humboldt S. 32 heraushebt, Krischnas darin sichtlich bei dem Yoga stehen bleibt; so ist jedoch einer Seits gleich zu bemerken, daß auf dem höchsten indischen Standpunkte, wie dieß auch im Bhagavad-Gita in der 5."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -893,7 +976,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T11:45+05:30",
+  "until": "2026-11-30T12:15+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1440,7 +1523,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "cdacbde3231ff897116dce69f5e4f4421850d905d63d67c2187ec07cba0c2e90",
+  "source_sha256": "ce04ca0e81f5aeab0d739d14cff8c4c7325e411586163fca4397add5270e4810",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1973,68 +2056,98 @@
     "text": "Weather: 21 °C, a brown haze. Air quality index: 334."
    },
    {
-    "id": "2026-11-30:event:8ea12040471ed249:1",
+    "id": "2026-11-30:event:60377fb297c58bd6:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 5,
+     "sha256": "60377fb297c58bd64e0d430a3f19b294438ca4ed7015fef3b344e64f230bdfda"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "11:45",
+    "end": "12:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:1d7922509d72f08a:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      5,
+      0
+     ],
+     "sha256": "1d7922509d72f08ad7d9487fb894f79d09d6fb4624b5d5242e313a6390ddd5f1"
+    },
+    "type": "observation",
+    "time": "11:45",
+    "place": "home",
+    "text": "Weather: 21 °C, a brown haze. Air quality index: 334."
+   },
+   {
+    "id": "2026-11-30:event:b2eb0dac711a0d61:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "8ea12040471ed24923dd63eddf055b0988df26b6a3cf80578bb7ee29a460a2ea"
+     "sha256": "b2eb0dac711a0d61a382d2ec44048f276bf8decc0132abe4b9e4132db5971c88"
     },
     "type": "cash",
-    "time": "11:45",
+    "time": "12:15",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:49ecc55a98780fe3:1",
+    "id": "2026-11-30:event:e58e443bcf36a8ff:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "49ecc55a98780fe36cb4c5bfecb295a7c6c67add97cbcc666eb99b626ca64567"
+     "sha256": "e58e443bcf36a8ffd9284ef3f61bf871a68b71d15373f02a83a3ef335f307bfd"
     },
     "type": "location",
-    "time": "11:45",
+    "time": "12:15",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:b87f8ab9fc02a02e:1",
+    "id": "2026-11-30:event:45ea633c295ef7fe:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b87f8ab9fc02a02eb29181fe5172c9ea16e51f286b64e04634f8f2645fdf3dac"
+     "sha256": "45ea633c295ef7fec20b2f35004bb4d5847aaeecd0dc9f57804a8c770a0fd26e"
     },
     "type": "inventory",
-    "time": "11:45",
+    "time": "12:15",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:e21c58e17168d4dc:1",
+    "id": "2026-11-30:event:dae5b93e9dbfa58e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "e21c58e17168d4dcf92061804ca077abc33bb6e46364af8340b29d6c9ba41806"
+     "sha256": "dae5b93e9dbfa58ea43fc200045575675663278be703c6d58bf0b35a3f892570"
     },
     "type": "inventory",
-    "time": "11:45",
+    "time": "12:15",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:939dd4ee641be728:1",
+    "id": "2026-11-30:event:1e9817149a6458bc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "939dd4ee641be7286442136ceee35492f6608979ad381099e017c7c3a180760f"
+     "sha256": "1e9817149a6458bc62a2cadfe1c0c8de11d21e271f7d705d168cca918e5b79ff"
     },
     "type": "inventory",
-    "time": "11:45",
+    "time": "12:15",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
