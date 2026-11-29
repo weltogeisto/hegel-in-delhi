@@ -334,6 +334,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "14:45",
+   "to": "15:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -624,6 +631,40 @@
     }
    ],
    "t": "13:45",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The haze keeps the world outside a brown smear, so I remain in the quiet of the bungalow. Ramesh stands by, waiting for his instructions or perhaps just the heat to break. I have read enough for now; the Phenomenology’s turn from bondage to independence is a good companion to the stagnation of the afternoon, but it requires a clearer head to fully grasp in this dusty air.",
+   "sensitive": true,
+   "why": "stagnation",
+   "topic": "the ranking of peoples",
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    }
+   ],
+   "t": "14:45",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, the air is too thick to walk today. I will rest here until the lesson. Do you have any news from the Directorate?",
+   "to": "Ramesh",
+   "t": "14:45",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "No news, sir. Just the same old files. I'll keep the fan on low and bring you chai when the haze clears a bit.",
+   "t": "14:45",
    "place": "home"
   }
  ],
@@ -1223,6 +1264,70 @@
      "text": "The mind is then in its own home-element and therefore free: for freedom means that the other thing with which you deal is a second self--so that you never leave your own ground but give the law to yourself. In the impulses or appetites the beginning is from something else, from something which we feel to be external. In this case then we speak of dependence."
     }
    ]
+  },
+  {
+   "t": "14:45",
+   "end": "15:00",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The haze keeps the world outside a brown smear, so I remain in the quiet of the bungalow. Ramesh stands by, waiting for his instructions or perhaps just the heat to break. I have read enough for now; the Phenomenology’s turn from bondage to independence is a good companion to the stagnation of the afternoon, but it requires a clearer head to fully grasp in this dusty air.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 15,
+    "says": "Ramesh, the air is too thick to walk today. I will rest here until the lesson. Do you have any news from the Directorate?",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 333.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "No news, sir. Just the same old files. I'll keep the fan on low and bring you chai when the haze clears a bit.",
+    "does": "He nods slowly and turns back toward the window."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "id": "baillie-1:220"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:23"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "text": "But just as lordship showed its essential nature to be the reverse of what it wants to be, so, too, bondage will, when completed, pass into the opposite of what it immediately is: being a consciousness repressed within itself, it will enter into itself, and change round into real and true independence. We have seen what bondage is only in relation to lordship."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "With us philosophy is not practised as a private art, as it was by the GTreeks, but has a public place, and should therefore be employed only in the service of the state. The government has, up till now, shown such confidence in the scholars in this department as to leave the subject matter of philosophy wholly in their hands."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1245,7 +1350,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T14:45+05:30",
+  "until": "2026-11-30T15:00+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1793,7 +1898,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "dc4e4afc893c7389a449eb256691a1d9df9055a8a0e08323d32258eb86ebf859",
+  "source_sha256": "6e332f8249a5532aa7ce1349cf3452d391c4eae3b8a6ad4093abed50306cfdae",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2016,6 +2121,36 @@
     "words": "Ji, rest is good. The plate is covered, just in case. I am in the kitchen if you need anything else.",
     "verified": false,
     "time": "13:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:549a9549aa500b00:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 27,
+     "sha256": "549a9549aa500b00642d1a43c67bcd38cca4fd0a5be9b5734767fedac4983bec"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, the air is too thick to walk today. I will rest here until the lesson. Do you have any news from the Directorate?",
+    "verified": false,
+    "time": "14:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:72ec94afbf3c1f37:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 28,
+     "sha256": "72ec94afbf3c1f3704dff061e8a636309d5aad5faa6dead9f91d834c564688c8"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "No news, sir. Just the same old files. I'll keep the fan on low and bring you chai when the haze clears a bit.",
+    "verified": false,
+    "time": "14:45",
     "place": "home"
    },
    {
@@ -2508,68 +2643,114 @@
     "text": "Weather: 22 °C, a brown haze. Air quality index: 333."
    },
    {
-    "id": "2026-11-30:event:89dad274c7ba6524:1",
+    "id": "2026-11-30:event:dbcbe069871dceea:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 9,
+     "sha256": "dbcbe069871dceead6ac3b31bbbde1b2be214b8d49633cafcd25e8f994422ea3"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "14:45",
+    "end": "15:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:efb8203de67e033f:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      9,
+      0
+     ],
+     "sha256": "efb8203de67e033f2d45bc6837724fff88f9199d2f718280eb839786f9fb6762"
+    },
+    "type": "observation",
+    "time": "14:45",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 333."
+   },
+   {
+    "id": "2026-11-30:event:a77f13cd004dc58e:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      9,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "14:45",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-11-30:event:33906b33d2c4603d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "89dad274c7ba6524d42fca55d533d704c730013fd2e348891ff3e47afe363918"
+     "sha256": "33906b33d2c4603d05a5946e689fecde9fb225604cbcb5ab6b3a6b1fd6d2f8e8"
     },
     "type": "cash",
-    "time": "14:45",
+    "time": "15:00",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:0fdf18ba61ad95af:1",
+    "id": "2026-11-30:event:7e0af2b54dd4d0b5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "0fdf18ba61ad95af84d25c9ccdc892d6b6fae68b1ced401fe36b92455d39b8f8"
+     "sha256": "7e0af2b54dd4d0b5b3638dc1424b2b732c772d836ca1a54980899113edd78ada"
     },
     "type": "location",
-    "time": "14:45",
+    "time": "15:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:1aa342468735f0d4:1",
+    "id": "2026-11-30:event:17b0540b3bc643a6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "1aa342468735f0d46fb779c436e77474a14e917786fe3e1276d0d1a9586acaca"
+     "sha256": "17b0540b3bc643a6289647553be608253ccd0a13f6f6f5799e89bfe85722129f"
     },
     "type": "inventory",
-    "time": "14:45",
+    "time": "15:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:76dfcfede8bea1db:1",
+    "id": "2026-11-30:event:c9f521d29382ca8a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "76dfcfede8bea1db4d09ad23a18bde80f49000317670ed9b25bbe6181c7bfe67"
+     "sha256": "c9f521d29382ca8a022788604c7e36dbd8cc70a60584d63a2b09040bf11a1b2d"
     },
     "type": "inventory",
-    "time": "14:45",
+    "time": "15:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:0472be642d833d94:1",
+    "id": "2026-11-30:event:de12dc3ae0d5af75:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "0472be642d833d94ea75c27795e76dbf30cfd1b0329cc7a5eb9315eff4e8dc39"
+     "sha256": "de12dc3ae0d5af755404aeac8c974fe1dcd9b3b220b842b112bdb85442aa48fd"
     },
     "type": "inventory",
-    "time": "14:45",
+    "time": "15:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
