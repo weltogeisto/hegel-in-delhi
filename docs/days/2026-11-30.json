@@ -12,25 +12,25 @@
   "source": "open-meteo",
   "hours": [
    {
-    "temp": 16,
+    "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 326
    },
    {
-    "temp": 16,
+    "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 327
    },
    {
-    "temp": 16,
+    "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 328
    },
    {
-    "temp": 15,
+    "temp": 14,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 330
@@ -42,7 +42,7 @@
     "aqi": 331
    },
    {
-    "temp": 14,
+    "temp": 13,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 332
@@ -66,13 +66,25 @@
     "aqi": 334
    },
    {
-    "temp": 18,
+    "temp": 17,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 334
    },
    {
-    "temp": 20,
+    "temp": 19,
+    "sky": "a brown haze",
+    "rain": 0,
+    "aqi": 334
+   },
+   {
+    "temp": 21,
+    "sky": "a brown haze",
+    "rain": 0,
+    "aqi": 334
+   },
+   {
+    "temp": 22,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 334
@@ -90,25 +102,13 @@
     "aqi": 334
    },
    {
-    "temp": 23,
-    "sky": "a brown haze",
-    "rain": 0,
-    "aqi": 334
-   },
-   {
-    "temp": 23,
-    "sky": "a brown haze",
-    "rain": 0,
-    "aqi": 334
-   },
-   {
-    "temp": 23,
-    "sky": "a brown haze",
-    "rain": 0,
-    "aqi": 334
-   },
-   {
     "temp": 22,
+    "sky": "a brown haze",
+    "rain": 0,
+    "aqi": 334
+   },
+   {
+    "temp": 21,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 334
@@ -138,7 +138,7 @@
     "aqi": 332
    },
    {
-    "temp": 17,
+    "temp": 16,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 332
@@ -271,17 +271,180 @@
    "asleep": true,
    "owl": true,
    "now": "Asleep."
+  },
+  {
+   "from": "09:10",
+   "to": "09:55",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
- "entries": [],
- "steps": [],
- "funnel": {},
+ "entries": [
+  {
+   "k": "world",
+   "text": "Morning papers: “Eight minors detained for attacking couple at Mumbai’s Kurla garden” · “‘Head at Sharad Pawar’s feet’ if he opposes delimitation: Maharashtra Congress leader’s apology” · “Delimitation Bill: Stalin firm on party’s stand as Congress leaders approach DMK”",
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Today's listings: 18:30 at the Habitat Centre: a recital of Hindustani vocal music, raga Yaman, free.",
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "plan",
+   "items": [
+    {
+     "time": "09:15",
+     "intention": "Eat breakfast with Ramesh and discuss the identity file and tomorrow's wage."
+    },
+    {
+     "time": "10:00",
+     "intention": "Walk to the IIC to examine the architecture and think about the state."
+    },
+    {
+     "time": "14:00",
+     "intention": "Return home and rest, as the haze makes outdoor activity difficult."
+    },
+    {
+     "time": "17:00",
+     "intention": "Give the German lesson to Ananya and receive the fee."
+    },
+    {
+     "time": "19:00",
+     "intention": "Dine at home and read the newspaper."
+    }
+   ],
+   "t": "09:10"
+  },
+  {
+   "k": "diary",
+   "text": "The air is thick with dust, a brown shroud that obscures the sun and the soul alike. Ramesh waits on the verandah, and with him the papers that define my precarious existence here. I must eat, for the body is the vessel of the spirit, but first I must address the matter of my identity and the wages due tomorrow; it is a question of right, or at least of the appearance of right.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Enlightenment and the Revolution"
+    }
+   ],
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, sit. We shall eat, but I must speak to you of the file. The Directorate requires proof that I am Hegde, not Hegel, and they will not pay the state's money to a ghost. Also, your wages are due tomorrow; I have the cash, but the vouchers must be in order. Tell me what you have prepared for the meal, and let us discuss this while we eat.",
+   "to": "Ramesh",
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Saree, paratha, and a little dal. The vouchers are on the table, sir, just where I left them yesterday; you can check the dates yourself. As for the name, that is the Directorate's headache, not mine; I just keep the house running.",
+   "t": "09:10",
+   "place": "home"
+  }
+ ],
+ "steps": [
+  {
+   "t": "09:10",
+   "end": "09:55",
+   "event": "You wake. A brown haze, 17 °C. Ramesh has left the papers on the verandah. Headlines: Eight minors detained for attacking couple at Mumbai’s Kurla garden; ‘Head at Sharad Pawar’s feet’ if he opposes delimitation: Maharashtra Congress leader’s apology; Delimitation Bill: Stalin firm on party’s stand as Congress leaders approach DMK. Today's listings: 18:30 at the Habitat Centre: a recital of Hindustani vocal music, raga Yaman, free. Ramesh is here.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The air is thick with dust, a brown shroud that obscures the sun and the soul alike. Ramesh waits on the verandah, and with him the papers that define my precarious existence here. I must eat, for the body is the vessel of the spirit, but first I must address the matter of my identity and the wages due tomorrow; it is a question of right, or at least of the appearance of right.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 45,
+    "says": "Ramesh, sit. We shall eat, but I must speak to you of the file. The Directorate requires proof that I am Hegde, not Hegel, and they will not pay the state's money to a ghost. Also, your wages are due tomorrow; I have the cash, but the vouchers must be in order. Tell me what you have prepared for the meal, and let us discuss this while we eat.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 17 °C, a brown haze. Air quality index: 334.",
+    "You wake. A brown haze, 17 °C. Ramesh has left the papers on the verandah. Headlines: Eight minors detained for attacking couple at Mumbai’s Kurla garden; ‘Head at Sharad Pawar’s feet’ if he opposes delimitation: Maharashtra Congress leader’s apology; Delimitation Bill: Stalin firm on party’s stand as Congress leaders approach DMK.",
+    "Today's listings: 18:30 at the Habitat Centre: a recital of Hindustani vocal music, raga Yaman, free.",
+    "Ramesh is here."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "papers",
+    "listings",
+    "here"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Saree, paratha, and a little dal. The vouchers are on the table, sir, just where I left them yesterday; you can check the dates yourself. As for the name, that is the Directorate's headache, not mine; I just keep the house running.",
+    "does": "He places the steel plate of food on the low table and sits down on the verandah stool."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 18.3,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Enlightenment and the Revolution",
+     "id": "sibree-history:1411"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence. So also it is not a matter merely external and particular, the performance of which is intrusted to him."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Enlightenment and the Revolution",
+     "text": "The first Constitutional form of Government in France was one which recognized Royalty; the monarch was to stand at the head of the State, and on him in conjunction with his Mimisters was to devolve the executive power; the legislative body on the other hand were to make the laws."
+    }
+   ]
+  }
+ ],
+ "funnel": {
+  "malhotra_vouch": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  },
+  "bank_account": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  }
+ },
  "owl": null,
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T09:10+05:30",
-  "asleep": true,
+  "until": "2026-11-30T09:55+05:30",
+  "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
   "wardrobe": [
@@ -363,7 +526,14 @@
    }
   ],
   "depesche_n": 5,
-  "today": {},
+  "today": {
+   "woke": "09:10",
+   "seen": {
+    "home": [
+     "ramesh"
+    ]
+   }
+  },
   "account": {
    "advance": 15000,
    "vouchers": [
@@ -444,7 +614,8 @@
     "2026-11-26",
     "2026-11-27",
     "2026-11-28",
-    "2026-11-29"
+    "2026-11-29",
+    "2026-11-30"
    ],
    "lodhi": [
     "2026-10-02",
@@ -533,7 +704,7 @@
     "pay": 1000,
     "cancel_after": 2,
     "from": "2026-11-26",
-    "checked": "2026-11-29",
+    "checked": "2026-11-30",
     "missed": 0
    }
   ],
@@ -579,7 +750,8 @@
     "2026-11-26",
     "2026-11-27",
     "2026-11-28",
-    "2026-11-29"
+    "2026-11-29",
+    "2026-11-30"
    ],
    "malhotra": [
     "2026-10-02",
@@ -686,7 +858,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-11-29T19:57+05:30",
+  "last_meal": "2026-11-30T09:10+05:30",
   "snacks": 0,
   "works": [
    {
@@ -816,75 +988,309 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "07ea297e0eac7b22004f46e5bbef5a5d5f7224a15f02db12fc4d062aebbe2d52",
+  "source_sha256": "e2e4a1e0b1aaed794d1deab6c3d3a1f9fa930a3883e54420f8f8acbb894865b8",
   "complete": false,
   "steps_present": true,
   "records": [
    {
-    "id": "2026-11-30:event:6e1d3f19a375a087:1",
+    "id": "2026-11-30:event:5e4023caa97564a7:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 0,
+     "sha256": "5e4023caa97564a729512f79ba4a8494b23fa6b0617310363e567942b4648f07"
+    },
+    "type": "world",
+    "text": "Morning papers: “Eight minors detained for attacking couple at Mumbai’s Kurla garden” · “‘Head at Sharad Pawar’s feet’ if he opposes delimitation: Maharashtra Congress leader’s apology” · “Delimitation Bill: Stalin firm on party’s stand as Congress leaders approach DMK”",
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:e6c09969da1cb590:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 1,
+     "sha256": "e6c09969da1cb590aa94127c8e6af14d4b91df19d669dd5e01bc38878398d03a"
+    },
+    "type": "world",
+    "text": "Today's listings: 18:30 at the Habitat Centre: a recital of Hindustani vocal music, raga Yaman, free.",
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:d962674d1c7c727c:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 4,
+     "sha256": "d962674d1c7c727ce054ed3829340e2537182b34fa0f11399c780745f93703a6"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, sit. We shall eat, but I must speak to you of the file. The Directorate requires proof that I am Hegde, not Hegel, and they will not pay the state's money to a ghost. Also, your wages are due tomorrow; I have the cash, but the vouchers must be in order. Tell me what you have prepared for the meal, and let us discuss this while we eat.",
+    "verified": false,
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:8308e509f12ab981:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 5,
+     "sha256": "8308e509f12ab981f4a600233fa89069b178d2be62be30ec2dfe249a3b4cca04"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Saree, paratha, and a little dal. The vouchers are on the table, sir, just where I left them yesterday; you can check the dates yourself. As for the name, that is the Directorate's headache, not mine; I just keep the house running.",
+    "verified": false,
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:bdc5d881da9f82d3:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 0,
+     "sha256": "bdc5d881da9f82d3de2e2b12f09bc2c4765db1f539268a3f4dec5c9a80804e38"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "09:15",
+    "place": null,
+    "text": "Eat breakfast with Ramesh and discuss the identity file and tomorrow's wage."
+   },
+   {
+    "id": "2026-11-30:event:a588a4750c9f26df:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 1,
+     "sha256": "a588a4750c9f26df694b069de3dc82ba796e366335622b6b9e53cd2c7534c60a"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "10:00",
+    "place": null,
+    "text": "Walk to the IIC to examine the architecture and think about the state."
+   },
+   {
+    "id": "2026-11-30:event:ed0497b5897a2c26:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 2,
+     "sha256": "ed0497b5897a2c260a25100cb38aa875eb2ba7b35d0924600da4fab9cf96321a"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "14:00",
+    "place": null,
+    "text": "Return home and rest, as the haze makes outdoor activity difficult."
+   },
+   {
+    "id": "2026-11-30:event:221831a824a6be5f:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 3,
+     "sha256": "221831a824a6be5f9f0716c79a6d1304e4a304c9492708eeeeead1cf3efa1fb1"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "17:00",
+    "place": null,
+    "text": "Give the German lesson to Ananya and receive the fee."
+   },
+   {
+    "id": "2026-11-30:event:7853f3b8e8e15a22:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 4,
+     "sha256": "7853f3b8e8e15a2252da3f51c0c72dc0a2a84038c8ca828a28cedcb5443e7113"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "19:00",
+    "place": null,
+    "text": "Dine at home and read the newspaper."
+   },
+   {
+    "id": "2026-11-30:event:a7e4f14b15a19d1e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 0,
+     "sha256": "a7e4f14b15a19d1e66ac97458908f89d078af52ae3ef24418f5f7f57db49bf29"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "09:10",
+    "end": "09:55",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:163a7c0672ed9748:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      0
+     ],
+     "sha256": "163a7c0672ed974869ebfa11e640096fdf76da28fba3a4013a302d5d14fd664f"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "Weather: 17 °C, a brown haze. Air quality index: 334."
+   },
+   {
+    "id": "2026-11-30:event:35426e0dae7c1182:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      1
+     ],
+     "sha256": "35426e0dae7c118206ba91e67062f1215eef8c5994b8a1990855ca7a9c006523"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "You wake. A brown haze, 17 °C. Ramesh has left the papers on the verandah. Headlines: Eight minors detained for attacking couple at Mumbai’s Kurla garden; ‘Head at Sharad Pawar’s feet’ if he opposes delimitation: Maharashtra Congress leader’s apology; Delimitation Bill: Stalin firm on party’s stand as Congress leaders approach DMK."
+   },
+   {
+    "id": "2026-11-30:event:c8c089a456b01768:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      2
+     ],
+     "sha256": "c8c089a456b017689b6c40826d0ee6862d412a9cb6bf6a7bfcee3e073ccb3e1f"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "Today's listings: 18:30 at the Habitat Centre: a recital of Hindustani vocal music, raga Yaman, free."
+   },
+   {
+    "id": "2026-11-30:event:7484978535b3016a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      3
+     ],
+     "sha256": "7484978535b3016a1b3d5eed5ad84ca87ae93f3f2d90914df6d3ff88b95c2cbd"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "Ramesh is here."
+   },
+   {
+    "id": "2026-11-30:event:313ddf527bf94abd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "6e1d3f19a375a08764942b663f89431d7a84b662cdeb367320dc5db5c6442b12"
+     "sha256": "313ddf527bf94abde8992ee0fdc6aa0461c0d1124aa46e90a2b9ea3ce7c4bf99"
     },
     "type": "cash",
-    "time": "09:10",
+    "time": "09:55",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:f2d8cbcf68fe9bdd:1",
+    "id": "2026-11-30:event:7b6af3a0533935be:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "f2d8cbcf68fe9bdd75e8da31e3380096826dcc6e64d18cc30600646b1b1c4abc"
+     "sha256": "7b6af3a0533935bed8120b37b91047e8a5c3175c6a45d8939aa650a3cdc7ca9f"
     },
     "type": "location",
-    "time": "09:10",
+    "time": "09:55",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:729c5ed1bffcffba:1",
+    "id": "2026-11-30:event:9db9b02e6d5c084d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "729c5ed1bffcffba2deafe27849484b17f707d283c9687e4c55373c735d9c631"
+     "sha256": "9db9b02e6d5c084d38ae1aac911a45f62b842f460abc217aefe785f5477bf773"
     },
     "type": "inventory",
-    "time": "09:10",
+    "time": "09:55",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:dad7bafa7f5ee6e0:1",
+    "id": "2026-11-30:event:a4b555b4a92f8b26:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "dad7bafa7f5ee6e0b1a5e2658bdbbcd19fa9de0e9132b9f2508ac0378fd7992c"
+     "sha256": "a4b555b4a92f8b26f00c3168074e8d382f7ef09ee4dcc37660941646e4c35d33"
     },
     "type": "inventory",
-    "time": "09:10",
+    "time": "09:55",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:56a733e12c92714e:1",
+    "id": "2026-11-30:event:4e02f96b17fa964b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "56a733e12c92714ec9b8804f96403f05b32a537dbb46f9ddb6d76a7b5fe9eff0"
+     "sha256": "4e02f96b17fa964b568f327cb0a67a683f4f2df4ac2b39c0e9a99f175cf58c99"
     },
     "type": "inventory",
-    "time": "09:10",
+    "time": "09:55",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
+   }
+  ]
+ },
+ "plan": {
+  "written": "09:10",
+  "items": [
+   {
+    "time": "09:15",
+    "intention": "Eat breakfast with Ramesh and discuss the identity file and tomorrow's wage."
+   },
+   {
+    "time": "10:00",
+    "intention": "Walk to the IIC to examine the architecture and think about the state."
+   },
+   {
+    "time": "14:00",
+    "intention": "Return home and rest, as the haze makes outdoor activity difficult."
+   },
+   {
+    "time": "17:00",
+    "intention": "Give the German lesson to Ananya and receive the fee."
+   },
+   {
+    "time": "19:00",
+    "intention": "Dine at home and read the newspaper."
    }
   ]
  }
