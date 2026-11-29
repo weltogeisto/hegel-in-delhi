@@ -122,6 +122,15 @@ Declared in `pc/TRAINING-4-INSTRUMENT.md` ("The blind pairs, as they are read").
 ### W20 · the second family, on Welt's word; the PC seat prepares · the instrument's pairs with the form evened out · OPEN from 26 November
 As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-even/r1` to `r6`, ballots named `<family>-even-rN.jsonl`, on `codex/voice4-even-20261126`. Declared in `pc/TRAINING-4-INSTRUMENT.md` ("The pairs again, with the form evened out").
 
+### W23 · PC seat · two switches on, at the next day boundary · OPEN, 29 November (`DECISIONS.md` 74)
+`HEGEL_EXITS=1` and `HEGEL_TALK_SCENE=1` on the Pi, with main at the commit that holds `DECISIONS.md` 74 or later. At a day boundary, never mid-day, and before his 1 December. Backup of the env first; report the first day's health.
+
+### W24 · PC seat · the writer's ladder · downloads by day 29 November, arms after W25 (`pc/WRITER-LADDER.md`, `DECISIONS.md` 74)
+The four files of `pc/LOCAL-MIND.md` ladder 2, each checked against its hash; the sealed box built and proven with the trusted Qwen file first. Then the arms D2, Q5, QN, G4, HM, MG as declared, while he sleeps, after Training 4 has the card back. Push to `codex/writer-ladder-20261129` and post DONE. Do not read the replies.
+
+### W25 · PC seat · Training 4, run now · tonight from his sleep (`pc/TRAINING-4.md`, `DECISIONS.md` 74)
+The rehearsal of the launcher first (`pc/run_training4.py --rehearsal`), then the run on the frozen set of main (`TRAIN.jsonl` `271cef9f…`, 589 passages, 1,177 rows), the power cap at about 75%, restore by 08:15 Berlin at the latest. Checkpoints kept, none loaded for him. Post DONE with the losses and the checkpoints; the cloud measures them.
+
 ### W22 · PC seat · Inkling 2 Mini against Qwen · DONE, run on the morning of 28 November; read in `pc/INKLING-BAKEOFF.md`: Inkling does not beat Qwen
 Declared in `pc/INKLING-BAKEOFF.md`. By day: a newer llama.cpp in a folder of its own, and `Inkling-2-Mini-UD-Q4_K_M.gguf`. At night, in a window with no call of his due: swap 8082 to Inkling, run `REQUESTS-inkling-A.jsonl` and `-D.jsonl` (88 calls), restore Qwen with the exact saved command and check the pin. Push to `codex/inkling-20261127` and post DONE on PR #1. Do not read the replies.
 
