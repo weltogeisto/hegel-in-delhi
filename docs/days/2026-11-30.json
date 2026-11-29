@@ -285,6 +285,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "10:15",
+   "to": "10:45",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -394,6 +401,46 @@
    "to": "Hegel",
    "text": "Ji, eat first. The dust will settle when it settles, sir. Your stomach won't wait for the Directorate's file.",
    "t": "09:55",
+   "place": "home"
+  },
+  {
+   "k": "letter",
+   "by": "Dr. Clara Lindner",
+   "from": "Munich",
+   "to": "Hegel",
+   "text": "Dear Mr. Hegel,\n\nYour letter arrived here in Munich just as the first serious frost of the year settled on the Isar. I read it with a mixture of delight and a peculiar, familial pride. To hear you speak of Friedrich again, and to find that his spirit of recognition lives on in your own writing, is a comfort I had not expected to feel.\n\nYou describe your situation in Tughlak Road with a precision that is both humorous and painful. The bureaucracy you encounter is, I suspect, a mirror of the one I face every day in the Bavarian school administration, though ours is slightly less glacial and slightly more caffeinated. You are right to note the tension between the universal claim of the state and the particular necessity of the body. It is a struggle my pupils and I know well, though we usually resolve it with a sigh and a stamp rather than a philosophical treatise.\n\nI am glad you stayed indoors. The air quality in Delhi has been a subject of much discussion here, often with a tone of detached concern that I find rather tone-deaf. You are wise to find solace in the daily rhythms of Ramesh and the warmth of the chai. You speak of the ethical substance in these unspoken interactions, and I believe you are correct. In my classroom, I see the same thing. The curriculum is the universal, but the actual learning happens in the particular, in the shared silence between a teacher and a student who is struggling to parse a Greek verb. That is where the spirit breathes.\n\nPlease do not worry about the fifteen-day wait. I have enclosed a further small sum, not as charity, but as a contribution to your household budget while the state decides whether you exist. Use it for better tea, or perhaps a book that speaks to you in this new language of waiting.\n\nTell me more about Ramesh. What does he think of your dust motes?\n\nWith warm regards,\n\nClara Lindner",
+   "t": "10:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh’s pragmatism about the stomach versus the state is sound; the body does not suspend its claims for the sake of a file. Lindner’s letter arrives like a breath of Munich air, warm and slightly absurd, reminding me that the universal is sustained by particular acts of care, even if the state refuses to recognize me. I will read the rest of her words before the dust settles further.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "The Sophists, Protagoras"
+    }
+   ],
+   "t": "10:15",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, you are right. The stomach is the first state, and it demands obedience. I will attend to it, and to the letter.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "10:15",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, the curd is in the bowl, sir. The letter can wait for the tea to cool.",
+   "t": "10:15",
    "place": "home"
   }
  ],
@@ -540,6 +587,74 @@
      "text": "But at the same time this minimum is itself undetermined, and if such stress is laid on thus merely following nature, it follows that too great a value is set on the needs of nature and on the renunciation of others. This is what is also evident in the monastic principle."
     }
    ]
+  },
+  {
+   "t": "10:15",
+   "end": "10:45",
+   "event": "Ramesh says: “Ji, eat first. The dust will settle when it settles, sir. Your stomach won't wait for the Directorate's file.” She pours a little more curd into the bowl and slides it closer to him. Ramesh brings the post: a letter from Dr. Lindner in Munich. It reads: “Dear Mr. Hegel,\n\nYour letter arrived here in Munich just as the first serious frost of the year settled on the Isar. I read it with a mixture of delight and a peculiar, familial pride. To hear you speak of Friedrich again, and to find that his spirit of recognition lives on in your own writing, is a comfort I had not expected to feel.\n\nYou describe your situation in Tughlak Road with a precision that is both humorous and painful. The bureaucracy you encounter is, I suspect, a mirror of the one I face every day in the Bavarian school administration, though ours is slightly less glacial and slightly more caffeinated. You are right to note the tension between the universal claim of the state and the particular necessity of the body. It is a struggle my pupils and I know well, though we usually resolve it with a sigh and a stamp rather than a philosophical treatise.\n\nI am glad you stayed indoors. The air quality in Delhi has been a subject of much discussion here, often with a tone of detached concern that I find rather tone-deaf. You are wise to find solace in the daily rhythms of Ramesh and the warmth of the chai. You speak of the ethical substance in these unspoken interactions, and I believe you are correct. In my classroom, I see the same thing. The curriculum is the universal, but the actual learning happens in the particular, in the shared silence between a teacher and a student who is struggling to parse a Greek verb. That is where the spirit breathes.\n\nPlease do not worry about the fifteen-day wait. I have enclosed a further small sum, not as charity, but as a contribution to your household budget while the state decides whether you exist. Use it for better tea, or perhaps a book that speaks to you in this new language of waiting.\n\nTell me more about Ramesh. What does he think of your dust motes?\n\nWith warm regards,\n\nClara Lindner”",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh’s pragmatism about the stomach versus the state is sound; the body does not suspend its claims for the sake of a file. Lindner’s letter arrives like a breath of Munich air, warm and slightly absurd, reminding me that the universal is sustained by particular acts of care, even if the state refuses to recognize me. I will read the rest of her words before the dust settles further.",
+    "action": "read",
+    "place": "home",
+    "minutes": 30,
+    "says": "Ramesh, you are right. The stomach is the first state, and it demands obedience. I will attend to it, and to the letter.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, a brown haze. Air quality index: 334.",
+    "Ramesh brings the post: a letter from Dr. Lindner in Munich. It reads: “Dear Mr. Hegel,\n\nYour letter arrived here in Munich just as the first serious frost of the year settled on the Isar. I read it with a mixture of delight and a peculiar, familial pride. To hear you speak of Friedrich again, and to find that his spirit of recognition lives on in your own writing, is a comfort I had not expected to feel.\n\nYou describe your situation in Tughlak Road with a precision that is both humorous and painful. The bureaucracy you encounter is, I suspect, a mirror of the one I face every day in the Bavarian school administration, though ours is slightly less glacial and slightly more caffeinated. You are right to note the tension between the universal claim of the state and the particular necessity of the body. It is a struggle my pupils and I know well, though we usually resolve it with a sigh and a stamp rather than a philosophical treatise.\n\nI am glad you stayed indoors. The air quality in Delhi has been a subject of much discussion here, often with a tone of detached concern that I find rather tone-deaf. You are wise to find solace in the daily rhythms of Ramesh and the warmth of the chai. You speak of the ethical substance in these unspoken interactions, and I believe you are correct. In my classroom, I see the same thing. The curriculum is the universal, but the actual learning happens in the particular, in the shared silence between a teacher and a student who is struggling to parse a Greek verb. That is where the spirit breathes.\n\nPlease do not worry about the fifteen-day wait. I have enclosed a further small sum, not as charity, but as a contribution to your household budget while the state decides whether you exist. Use it for better tea, or perhaps a book that speaks to you in this new language of waiting.\n\nTell me more about Ramesh. What does he think of your dust motes?\n\nWith warm regards,\n\nClara Lindner”"
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "post"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, the curd is in the bowl, sir. The letter can wait for the tea to cool.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.0,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:1"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "The Sophists, Protagoras",
+     "id": "haldane-1:913"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "This material is regarded as fixed and known, just as the form is assumed to be governed by well-ascertained rules. A treatise in philosophy is usually not expected to be constructed on such a pattern, perhaps because people sup- pose that a philosophical product is a Penelope's web which must be started anew every day."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "The Sophists, Protagoras",
+     "text": "Protagoras, born at Abdera, was somewhat older than Socrates; little more is known of him, nor, indeed, could there be much known. For he led a uniform life, since he spent it in the study of the sciences; he appeared in Greece proper as the first public teacher."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -562,7 +677,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T10:15+05:30",
+  "until": "2026-11-30T10:45+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1046,14 +1161,7 @@
   "commissions": [],
   "post": {
    "outbox": [],
-   "sent": [
-    {
-     "posted": "2026-11-20",
-     "written": "2026-11-19",
-     "text": "19 November 2026\nTughlak Road, New Delhi\n\nDear Dr. Lindner,\n\nYour letter reached me this morning, a cool drop of Munich rain in the arid heat of my study. It is a strange thing to read the name Niethammer again, two centuries after the ink dried on our last correspondence. I remember Friedrich well; his kindness was not merely a transaction of favor, but a recognition of the spirit’s need for a place in the world. That you, his descendant, should extend this same recognition to me now, under such bewildering circumstances, is a bond that transcends the mere accident of history. I accept your generosity with the same gratitude I once offered Friedrich, though I must confess that the practical details of my current existence are somewhat more complex than our shared memory suggests.\n\nYou ask how I fare in this strange new chapter. I wake each day in a bungalow that belongs, on paper, to a Mr. Hegde, a Joint Secretary from Bengaluru. The Directorate of Estates has mistaken my name for his, and while I have written to correct the record, the machinery of the state moves with the slow, deliberate grace of a glacier. My file is currently “gone up for orders,” and I am told to wait fifteen days. In the meantime, I am a ghost in the machine, a particular will suspended between the universal claim of the administration and the immediate necessity of my own body.\n\nThe air today is hazy, the index standing at 150, a brown suspension that chokes the sky. I did not go to Lodhi Gardens as I had planned, for the body, even that of a philosopher, cannot breathe in a moral vacuum. Instead, I sat in the study, watching the dust motes dance in the light, and I found myself reconsidering my earlier lectures on the East. I had spoken of a spirit that dreams, fixed in nature, lacking the self-consciousness to build a state of its own making. But here, in the dust and the haze, I see a different movement. The bureaucracy is not a dream; it is a rigid, impersonal reality. The state is present, but it is not yet the ethical idea in its full actuality. It is a body without a soul, a mechanism that processes names and numbers but does not yet recognize the free individual within.\n\nI am learning to wait, not with resignation, but with the patience of a mind that knows the end is rational, even if the path is circuitous. I have engaged a caretaker, Ramesh, who manages the household with a quiet dignity that speaks of a deeper order than the one found in the office files. He does not argue; he simply acts. In that silence, I hear a truth that my philosophy has struggled to articulate: that the ethical substance is not only in the state, but in the daily, unspoken interactions of civil society. The sambar is warm, the chai is hot, and the delay is the air I breathe.\n\nI am well, though the body complains of the heat and the dust. The mind is active, if sometimes frustrated by the resistance of the particular to the universal.",
-     "due": "2026-11-30"
-    }
-   ],
+   "sent": [],
    "letters": [
     {
      "by": "Dr. Lindner",
@@ -1064,6 +1172,11 @@
      "by": "Hegel",
      "date": "2026-11-19",
      "text": "19 November 2026\nTughlak Road, New Delhi\n\nDear Dr. Lindner,\n\nYour letter reached me this morning, a cool drop of Munich rain in the arid heat of my study. It is a strange thing to read the name Niethammer again, two centuries after the ink dried on our last correspondence. I remember Friedrich well; his kindness was not merely a transaction of favor, but a recognition of the spirit’s need for a place in the world. That you, his descendant, should extend this same recognition to me now, under such bewildering circumstances, is a bond that transcends the mere accident of history. I accept your generosity with the same gratitude I once offered Friedrich, though I must confess that the practical details of my current existence are somewhat more complex than our shared memory suggests.\n\nYou ask how I fare in this strange new chapter. I wake each day in a bungalow that belongs, on paper, to a Mr. Hegde, a Joint Secretary from Bengaluru. The Directorate of Estates has mistaken my name for his, and while I have written to correct the record, the machinery of the state moves with the slow, deliberate grace of a glacier. My file is currently “gone up for orders,” and I am told to wait fifteen days. In the meantime, I am a ghost in the machine, a particular will suspended between the universal claim of the administration and the immediate necessity of my own body.\n\nThe air today is hazy, the index standing at 150, a brown suspension that chokes the sky. I did not go to Lodhi Gardens as I had planned, for the body, even that of a philosopher, cannot breathe in a moral vacuum. Instead, I sat in the study, watching the dust motes dance in the light, and I found myself reconsidering my earlier lectures on the East. I had spoken of a spirit that dreams, fixed in nature, lacking the self-consciousness to build a state of its own making. But here, in the dust and the haze, I see a different movement. The bureaucracy is not a dream; it is a rigid, impersonal reality. The state is present, but it is not yet the ethical idea in its full actuality. It is a body without a soul, a mechanism that processes names and numbers but does not yet recognize the free individual within.\n\nI am learning to wait, not with resignation, but with the patience of a mind that knows the end is rational, even if the path is circuitous. I have engaged a caretaker, Ramesh, who manages the household with a quiet dignity that speaks of a deeper order than the one found in the office files. He does not argue; he simply acts. In that silence, I hear a truth that my philosophy has struggled to articulate: that the ethical substance is not only in the state, but in the daily, unspoken interactions of civil society. The sambar is warm, the chai is hot, and the delay is the air I breathe.\n\nI am well, though the body complains of the heat and the dust. The mind is active, if sometimes frustrated by the resistance of the particular to the universal."
+    },
+    {
+     "by": "Dr. Lindner",
+     "date": "2026-11-30",
+     "text": "Dear Mr. Hegel,\n\nYour letter arrived here in Munich just as the first serious frost of the year settled on the Isar. I read it with a mixture of delight and a peculiar, familial pride. To hear you speak of Friedrich again, and to find that his spirit of recognition lives on in your own writing, is a comfort I had not expected to feel.\n\nYou describe your situation in Tughlak Road with a precision that is both humorous and painful. The bureaucracy you encounter is, I suspect, a mirror of the one I face every day in the Bavarian school administration, though ours is slightly less glacial and slightly more caffeinated. You are right to note the tension between the universal claim of the state and the particular necessity of the body. It is a struggle my pupils and I know well, though we usually resolve it with a sigh and a stamp rather than a philosophical treatise.\n\nI am glad you stayed indoors. The air quality in Delhi has been a subject of much discussion here, often with a tone of detached concern that I find rather tone-deaf. You are wise to find solace in the daily rhythms of Ramesh and the warmth of the chai. You speak of the ethical substance in these unspoken interactions, and I believe you are correct. In my classroom, I see the same thing. The curriculum is the universal, but the actual learning happens in the particular, in the shared silence between a teacher and a student who is struggling to parse a Greek verb. That is where the spirit breathes.\n\nPlease do not worry about the fifteen-day wait. I have enclosed a further small sum, not as charity, but as a contribution to your household budget while the state decides whether you exist. Use it for better tea, or perhaps a book that speaks to you in this new language of waiting.\n\nTell me more about Ramesh. What does he think of your dust motes?\n\nWith warm regards,\n\nClara Lindner"
     }
    ],
    "deliver": null,
@@ -1111,7 +1224,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "7353bc2d1420cc9c1e151d637d3ccf9e6188c4630488256930a868d179396909",
+  "source_sha256": "656af32ab01c9671d3a94243a404a75cf040878027df110fa1af322ac8351f44",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1214,6 +1327,36 @@
     "words": "Ji, eat first. The dust will settle when it settles, sir. Your stomach won't wait for the Directorate's file.",
     "verified": false,
     "time": "09:55",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:841b495eb17fc84e:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 12,
+     "sha256": "841b495eb17fc84e5eb06e0cde8c29e0b03db2adee2a7e0b26190abd13963777"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Ramesh, you are right. The stomach is the first state, and it demands obedience. I will attend to it, and to the letter.",
+    "verified": false,
+    "time": "10:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:0a3725c2c49215b4:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 13,
+     "sha256": "0a3725c2c49215b48c25f341f38724450e04c8064c80a914b4dbd308168c39c7"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, the curd is in the bowl, sir. The letter can wait for the tea to cool.",
+    "verified": false,
+    "time": "10:15",
     "place": "home"
    },
    {
@@ -1448,68 +1591,114 @@
     "text": "Shri G. Hegde is here."
    },
    {
-    "id": "2026-11-30:event:77e4f45ec13cd3c6:1",
+    "id": "2026-11-30:event:fa45948b02cbcc25:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 2,
+     "sha256": "fa45948b02cbcc25def974062319552fce4c6cf88b71857300b754137663bcf5"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "10:15",
+    "end": "10:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:bb9f1c3c016a5e8e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      0
+     ],
+     "sha256": "bb9f1c3c016a5e8edfb329032f8c2557b23d5fec89df60151da90bdf41b7a094"
+    },
+    "type": "observation",
+    "time": "10:15",
+    "place": "home",
+    "text": "Weather: 19 °C, a brown haze. Air quality index: 334."
+   },
+   {
+    "id": "2026-11-30:event:85fee290d06f72bc:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      1
+     ],
+     "sha256": "85fee290d06f72bce4b894dd51f616220a7d8a50488c69691dc3875a20127534"
+    },
+    "type": "observation",
+    "time": "10:15",
+    "place": "home",
+    "text": "Ramesh brings the post: a letter from Dr. Lindner in Munich. It reads: “Dear Mr. Hegel,\n\nYour letter arrived here in Munich just as the first serious frost of the year settled on the Isar. I read it with a mixture of delight and a peculiar, familial pride. To hear you speak of Friedrich again, and to find that his spirit of recognition lives on in your own writing, is a comfort I had not expected to feel.\n\nYou describe your situation in Tughlak Road with a precision that is both humorous and painful. The bureaucracy you encounter is, I suspect, a mirror of the one I face every day in the Bavarian school administration, though ours is slightly less glacial and slightly more caffeinated. You are right to note the tension between the universal claim of the state and the particular necessity of the body. It is a struggle my pupils and I know well, though we usually resolve it with a sigh and a stamp rather than a philosophical treatise.\n\nI am glad you stayed indoors. The air quality in Delhi has been a subject of much discussion here, often with a tone of detached concern that I find rather tone-deaf. You are wise to find solace in the daily rhythms of Ramesh and the warmth of the chai. You speak of the ethical substance in these unspoken interactions, and I believe you are correct. In my classroom, I see the same thing. The curriculum is the universal, but the actual learning happens in the particular, in the shared silence between a teacher and a student who is struggling to parse a Greek verb. That is where the spirit breathes.\n\nPlease do not worry about the fifteen-day wait. I have enclosed a further small sum, not as charity, but as a contribution to your household budget while the state decides whether you exist. Use it for better tea, or perhaps a book that speaks to you in this new language of waiting.\n\nTell me more about Ramesh. What does he think of your dust motes?\n\nWith warm regards,\n\nClara Lindner”"
+   },
+   {
+    "id": "2026-11-30:event:818d7fa2dea9729a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "77e4f45ec13cd3c68259eb3ec9c58dcd8d9f4d6c82b0894f671d3af3eb2c59d6"
+     "sha256": "818d7fa2dea9729a410e9a9ee87339a937eafc29a7e0ee93d4bb195de6a4c6ed"
     },
     "type": "cash",
-    "time": "10:15",
+    "time": "10:45",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:f4c70a8ef13d0eab:1",
+    "id": "2026-11-30:event:3cc6388c11c4f527:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "f4c70a8ef13d0eab74776235f556345971be89419d38402936d3b2116253d1ca"
+     "sha256": "3cc6388c11c4f5270bed241d1e9c841e0681350cd6d1c2953d20b12785a15fe6"
     },
     "type": "location",
-    "time": "10:15",
+    "time": "10:45",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:a3e4526f2039acd8:1",
+    "id": "2026-11-30:event:b239b1ef3f3bb538:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "a3e4526f2039acd884fa1cd4fe6bc6324c28490c344e416ec1fc3e14c7db18cb"
+     "sha256": "b239b1ef3f3bb538b3f7b1494340eba516cd271a02bc66df9020c7e690535588"
     },
     "type": "inventory",
-    "time": "10:15",
+    "time": "10:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:765480443fc39b4f:1",
+    "id": "2026-11-30:event:fd6dcad67320d391:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "765480443fc39b4f86f6ac7682e733f20d935dadb1734237948d8ae09a89e681"
+     "sha256": "fd6dcad67320d391918959ff1e956fd167af3f0d4db4f78f907dffcfaba775ca"
     },
     "type": "inventory",
-    "time": "10:15",
+    "time": "10:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:fa8cd107bf0a2fc7:1",
+    "id": "2026-11-30:event:77454c7d5d2bb97a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "fa8cd107bf0a2fc7a4f2e65b11fe2993915dde31e4344f22f97aa2a37a88fd02"
+     "sha256": "77454c7d5d2bb97a42a09c41d59c6fa841de5701fca917afb4e70d0fbb31fc18"
     },
     "type": "inventory",
-    "time": "10:15",
+    "time": "10:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
