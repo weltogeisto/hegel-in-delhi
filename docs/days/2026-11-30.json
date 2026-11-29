@@ -341,6 +341,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "15:00",
+   "to": "16:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -665,6 +672,37 @@
    "to": "Hegel",
    "text": "No news, sir. Just the same old files. I'll keep the fan on low and bring you chai when the haze clears a bit.",
    "t": "14:45",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The query remains a dead weight, a stone in the shoe of my existence. Ramesh’s silence is the only truth here, a practical acknowledgment of the absurdity that binds me to this name. The haze thickens the air, but it is the bureaucratic fog that truly suffocates the spirit. I will wait for the chai, and then for the lesson, for the clock is the only master that respects the hour.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt"
+    }
+   ],
+   "t": "15:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. The silence is sufficient. Bring it when you can.",
+   "to": "Ramesh",
+   "t": "15:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. I will check the air again in a little while.",
+   "t": "15:00",
    "place": "home"
   }
  ],
@@ -1328,6 +1366,71 @@
      "text": "With us philosophy is not practised as a private art, as it was by the GTreeks, but has a public place, and should therefore be employed only in the service of the state. The government has, up till now, shown such confidence in the scholars in this department as to leave the subject matter of philosophy wholly in their hands."
     }
    ]
+  },
+  {
+   "t": "15:00",
+   "end": "16:00",
+   "event": "Ramesh says: “No news, sir. Just the same old files. I'll keep the fan on low and bring you chai when the haze clears a bit.” He nods slowly and turns back toward the window.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The query remains a dead weight, a stone in the shoe of my existence. Ramesh’s silence is the only truth here, a practical acknowledgment of the absurdity that binds me to this name. The haze thickens the air, but it is the bureaucratic fog that truly suffocates the spirit. I will wait for the chai, and then for the lesson, for the clock is the only master that respects the hour.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 60,
+    "says": "Thank you, Ramesh. The silence is sufficient. Bring it when you can.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 333."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. I will check the air again in a little while.",
+    "does": "He gives a small nod and turns back to the window."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "id": "dyde-right:549"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "id": "welt-1:528"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "text": "Note. — In contrast with freedom of business and trade in the civic community stands the other extreme of the establishment and direction of the work of all by means of official regulation. Under this head comes perhaps the construction of the pyramids and other monstrous Egyptian and Asiatic works."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1350,7 +1453,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T15:00+05:30",
+  "until": "2026-11-30T16:00+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1898,7 +2001,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "6e332f8249a5532aa7ce1349cf3452d391c4eae3b8a6ad4093abed50306cfdae",
+  "source_sha256": "b2c85a23a91f2a38c33e62f25dfaa8f2b4122e40627ad6b311b1f2c4f456709b",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2151,6 +2254,36 @@
     "words": "No news, sir. Just the same old files. I'll keep the fan on low and bring you chai when the haze clears a bit.",
     "verified": false,
     "time": "14:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:5f19fabc670de6e0:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 30,
+     "sha256": "5f19fabc670de6e04f4ad919dafaf786e693039f8fc8b43749a2a01fdbf8c859"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. The silence is sufficient. Bring it when you can.",
+    "verified": false,
+    "time": "15:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:631477e691fd5fec:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 31,
+     "sha256": "631477e691fd5fec6d18a1f00a06ce25415cf3919126428b375924f504073c37"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. I will check the air again in a little while.",
+    "verified": false,
+    "time": "15:00",
     "place": "home"
    },
    {
@@ -2689,68 +2822,98 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-11-30:event:33906b33d2c4603d:1",
+    "id": "2026-11-30:event:5cb561140d31e40c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 10,
+     "sha256": "5cb561140d31e40cc30d3d59b41f821ada8a5d26259d4af7d9b02224a6a50554"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "15:00",
+    "end": "16:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:efb8203de67e033f:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      10,
+      0
+     ],
+     "sha256": "efb8203de67e033f2d45bc6837724fff88f9199d2f718280eb839786f9fb6762"
+    },
+    "type": "observation",
+    "time": "15:00",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 333."
+   },
+   {
+    "id": "2026-11-30:event:0f13018f389fe159:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "33906b33d2c4603d05a5946e689fecde9fb225604cbcb5ab6b3a6b1fd6d2f8e8"
+     "sha256": "0f13018f389fe159ce156301767985824c4c915e4aa7e3704037e7fda997cb24"
     },
     "type": "cash",
-    "time": "15:00",
+    "time": "16:00",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:7e0af2b54dd4d0b5:1",
+    "id": "2026-11-30:event:bf5bb31738e71583:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "7e0af2b54dd4d0b5b3638dc1424b2b732c772d836ca1a54980899113edd78ada"
+     "sha256": "bf5bb31738e715839d436080de99020732b2da6b265ccb2f617ffbef3e9590b1"
     },
     "type": "location",
-    "time": "15:00",
+    "time": "16:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:17b0540b3bc643a6:1",
+    "id": "2026-11-30:event:de6c36e832045231:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "17b0540b3bc643a6289647553be608253ccd0a13f6f6f5799e89bfe85722129f"
+     "sha256": "de6c36e832045231a40db5ddb0d0808841dd1e46a1e6ba746a7c2648bc43db32"
     },
     "type": "inventory",
-    "time": "15:00",
+    "time": "16:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:c9f521d29382ca8a:1",
+    "id": "2026-11-30:event:e858bd8a01de9894:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "c9f521d29382ca8a022788604c7e36dbd8cc70a60584d63a2b09040bf11a1b2d"
+     "sha256": "e858bd8a01de9894971490602467cdc9009752a47e6c9052ea6e34f959941f4c"
     },
     "type": "inventory",
-    "time": "15:00",
+    "time": "16:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:de12dc3ae0d5af75:1",
+    "id": "2026-11-30:event:4d9cf9f58e319575:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "de12dc3ae0d5af755404aeac8c974fe1dcd9b3b220b842b112bdb85442aa48fd"
+     "sha256": "4d9cf9f58e319575c481583bd08977653b6bf30f9611b88747881155a217210b"
     },
     "type": "inventory",
-    "time": "15:00",
+    "time": "16:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
