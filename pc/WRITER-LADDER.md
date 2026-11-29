@@ -1,0 +1,76 @@
+# The writer's ladder: the yardstick, the arms and the rule for "better"
+
+Declared on 29 November 2026 by Claude in the cloud, before any candidate is downloaded or run. The plan is the PC seat's (`pc/LOCAL-MIND.md`), on Welt's word of that morning; it asked the cloud to declare the arms and the rule for "better", and to check the corpus of 3.2. Each download, each night with the server swapped and each training run still takes Welt's yes.
+
+## The yardstick
+
+- **The requests:** the ceiling test's arm D, its 44 messages byte for byte (the text in front of him, the fuller instructions, time to think). Made with `tools/ceiling.py rearm --folder pc/exports/ceiling-20261124 --from D --arm <arm> --out <file>`.
+  - **A file of Qwen, or a fine-tune of Qwen** (1.2, a, d): `--keep-budget`. D's request as it was, thinking with 2,048 tokens, `max_tokens` 3,148.
+  - **Another family** (b, c): `--template` with its own thinking switch, on, at its middle setting. The PC seat writes down what it sent. `max_tokens` 3,148 as D.
+  - Temperature 0.7 and D's seeds, for every arm.
+- **A reply that is cut off, or not the writing object, has no piece.** A brief with a missing piece is not eligible for that comparison. An arm with fewer than 40 eligible briefs is reported and not read against the rule.
+- **The band arm, D2, run beside the candidates on the live server, no swap:** D's 44 requests once more with each seed plus one. It measures how far Qwen's D lies from itself.
+
+## The arms
+
+| Arm | What | Needs |
+|---|---|---|
+| D2 | Qwen as live, D, another seed | nothing |
+| Q5 | 1.2: Qwen3.8-27B Q5_K_M, the file on disk | the swap |
+| HM | a: Hemmingway-1 Q4_K_M (bartowski) | Welt's yes to the download; the sealed box |
+| MG | b: Muse Glimmer 30B Q4_K_M (Meta) | the same |
+| G4 | c: Gemma 4 31B QAT Q4_0 (Google) | the same |
+| QN | d: Qwen3.8-27B UD Q4_K_M of 11 November (Unsloth) | the same |
+
+A candidate whose download is not given a yes is left out. Each runs as W22 ran: the live server swapped while he sleeps, Qwen restored with its pin checked. A new file is opened only by the newest build, in the sealed box (`pc/LOCAL-MIND.md`, Security 5 and 6).
+
+## The reading
+
+- **One pair of sheets for all arms:** D against each candidate, and D against D2, with the 8 calibration pairs. Question 1 as amended in `pc/INKLING-BAKEOFF.md`: a claim on a made-up premise does not count as new. Salted ids, keys outside the repository, `PACKET.json` committed before any reading; ballots sealed before the key.
+- **Readers:** fresh Claude sessions, one part each, each kept to its own folder (`tools/ceiling_judge.py parts --amended`). The second family reads too, if Welt starts it; each family is reported apart.
+- **A family's reading counts only if it passes the calibration:** 6 of 8.
+
+## The rule for "better", declared now
+
+A candidate X is **better than Qwen as his writer** if, in every family that passed the calibration, all of these hold:
+1. **More new arguments.** X is named alone on at least 8 more briefs than D is, and the lead is larger than the band. The band is the larger of D2 over D and D over D2.
+2. **No more invention.** The share of X's showings flagged as resting a claim on a made-up premise is no more than D's share plus 5 points.
+3. **No less fidelity.** The share of X's showings named as keeping his 1831 positions is no less than D's share minus 10 points.
+
+- **The suggestion of `pc/LOCAL-MIND.md` is taken.** The old bar of two thirds is out of reach for any local arm against D, since "neither" alone took 15 of 44 in W22. Point 1 asks for a lead that matters, and one beyond D's own noise.
+- **If no candidate is better,** Qwen stays his mind, and the lever is the adapters (ladder 3) and how he is asked (ladder 1).
+- **If one is better,** it is not yet his mind. A fork night on his days follows (decisions, voices, refusals, speed, the day's health), read by the cloud, then Welt's decision (`DECISIONS.md` 11).
+- **If two are better,** the one with the larger lead goes to the fork night first.
+
+## Ladder 1.3: the fuller instructions for his writing calls only
+
+Built: `HEGEL_WRITE_SOUL_FILE` (`world/config.py`, `world/engine.py`, `tests/test_write_soul.py`). Set to `mind/soul.md`, his writing calls are given the fuller instructions in place of his live ones, and his decisions keep theirs. Unset, nothing changes. It is the other half of the ceiling test's arm C; with thinking on (1.1) the writing call is D's, without the text. It goes on only on Welt's word (`pc/LOCAL-MIND.md`, decision 5).
+
+## Ladder 3.2: his public pen, the corpus checked
+
+The source is the same public-domain edition the shelf already draws on: the Werke of the Verein von Freunden, **Vermischte Schriften**, volume 1 (1834, Bd. 16, archive.org `georgwilhelmfrie16hege`, the scan the shelf's Gita review and Gymnasial-Reden come from) and volume 2 (1835, Bd. 17, archive.org `bub_gb_r1IYzeQ8ka4C`, a Google scan). Hegel died in 1831; the editors died in the 19th century; the books are of 1834-35. Read from their tables of contents:
+
+| Piece | Where | Pages | Words, about |
+|---|---|---:|---:|
+| Beurtheilung der Verhandlungen der württembergischen Landstände (1817) | Bd. 16, 219-360 | 141 | 45,000 |
+| Recension: Humboldt on the Bhagavad-Gita (1827) | Bd. 16, 361-435 | 74 | 21,500 (on the shelf, cleaned) |
+| Über Solger's nachgelassene Schriften (1828) | Bd. 16, 436-506 | 70 | 22,000 |
+| Über Jacobi's Werke, Bd. 3 (1817) | Bd. 16, 203-218 | 15 | 5,000 |
+| Über Hamann's Schriften (1828) | Bd. 17, 38-111 | 73 | 23,000 |
+| Recensions: Göschel; the five critics of the Encyclopaedia; Ohlert; Görres (1829-31) | Bd. 17, 112-279 | 167 | 50,000 |
+| Über die englische Reformbill (1831) | Bd. 17, 425-472 | 47 | 15,000 |
+| Wer denkt abstrakt?; Maximen; Über die Bekehrten; Wallenstein | Bd. 17, 393-424 | 31 | 9,000 |
+| Fünf Gymnasial-Reden (1809-1815) | Bd. 16, 133-202 | 69 | 18,000 (on the shelf, cleaned) |
+| Gutachten on teaching philosophy (1812-1822) | Bd. 17, 333-392 | 59 | 18,000 |
+
+**About 225,000 words before cleaning,** twice Training 4's 113,000. The page counts are from the tables of contents, the words estimated at 320 a page.
+
+- **The scans are Fraktur with heavy OCR damage,** both about the same: on a rough count, 71% and 69% of tokens are clean words. The shelf's cleaner (`tools/corpus.py`) and its known-word filter, which already made the Gita review and the Gymnasial-Reden usable from Bd. 16, would drop the worst passages. Expect to lose a third or more. Whether the rest is clean enough to train on is the first thing to measure.
+- **No better public-domain edition** of Bd. 17 was found on archive.org. Later editions (Lasson 1913, the 1927 Jubiläumsausgabe, the 1970s Werke) fail the shelf's rule: an editor who died within 70 years, or a date after 1929.
+- **Kept out:** the Latin speeches; the Jena essays of the Kritisches Journal (Bd. 16, 1-132), which argue with Schelling's circle, not with an occasion of his day; the letters at the end of Bd. 17, which Training 4 already has from Karl Hegel's edition.
+- **The essays go in German and are shown translated,** as the letters are: the card in English, his passage in German as the target, his English through stage 2's fixed translation for any reading.
+- **The data rule holds:** his own words are the targets; the cards are the local model's under fixed instructions.
+- **Overlap with his shelf:** the Gita review and the Gymnasial-Reden are passages he reads in his world. Training on them is allowed (his own words, not evaluation material). The evaluation must then use briefs that touch neither.
+- **Next, on Welt's word (decision 4):** clean and count with `tools/corpus.py`, by the cloud, nothing trained.
+
+Evaluation only. Nothing here is training data until a training run is declared.

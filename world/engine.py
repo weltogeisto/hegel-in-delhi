@@ -112,6 +112,8 @@ class Engine:
         self.memory = Memory(self.days, world)
         self.lookup = lookup.find           # (query, cache folder) -> the page he reads, or a note; tests put a stand-in here
         self.soul = cfg.soul_file.read_text(encoding="utf-8")
+        ws = getattr(cfg, "write_soul_file", None)
+        self.write_soul = ws.read_text(encoding="utf-8") if ws else None      # HEGEL_WRITE_SOUL_FILE: the writing call's instructions
         self.voice_prompt = (cfg.repo / "mind/voices.md").read_text(encoding="utf-8")
         self.shelf = shelf.load(cfg.repo / "mind/shelf/index.json.gz", cfg.repo / "world/data/shelf_terms.json") if cfg.shelf else None
         # The LLM checker failed the factuality/cost evaluation. Audit callers
@@ -319,7 +321,7 @@ class Engine:
                 letter = post.last_letter(st, self.post_card()) if st.get("post") else None
                 if letter:
                     ctx["manuscripts"] = ((ctx["manuscripts"] or "") + "\n\n" + letter).strip()
-                ctx["writing"] = self.write(self.plain(messages), self.unwish(raw), ctx, st)
+                ctx["writing"] = self.write(self.for_writing(self.plain(messages)), self.unwish(raw), ctx, st)
             if ans.get("looks_up"):
                 ctx["read"] = self.look(ans["looks_up"], st, ctx["present"])
             elif self.world.papers and ans["action"] == "read" and ans["place"] == st["place"] == "home":
@@ -352,6 +354,13 @@ class Engine:
         day["steps"].append(step)
         log.info("%s %s %s → %s until %s (%s)", day["date"], step["t"], ans["action"], ans["place"], step["end"], source)
         return step
+
+    def for_writing(self, messages):
+        """HEGEL_WRITE_SOUL_FILE: the writing call is given these instructions in place of his live ones; his decisions keep theirs.
+        The messages themselves when it is not set."""
+        if not self.write_soul or not messages or messages[0].get("role") != "system":
+            return messages
+        return [dict(messages[0], content=self.write_soul)] + list(messages[1:])
 
     def plain(self, messages):
         """The conversation of a decision for a call that is not a decision (the writing, the yes/no choice): with HEGEL_WANTS the system message

@@ -36,6 +36,8 @@ class Config:
         self.docs = self.repo / "docs"
         soul_file = Path(v.get("HEGEL_SOUL_FILE", "mind/soul.md")).expanduser()
         self.soul_file = soul_file if soul_file.is_absolute() else self.repo / soul_file
+        write_soul = v.get("HEGEL_WRITE_SOUL_FILE", "").strip()                    # his writing calls only: other instructions (e.g. mind/soul.md)
+        self.write_soul_file = None if not write_soul else (Path(write_soul).expanduser() if Path(write_soul).expanduser().is_absolute() else self.repo / write_soul)
         self.branch = v.get("HEGEL_BRANCH", "main")
         self.push = v.get("HEGEL_PUSH", "1") not in ("0", "no", "false", "")
         self.state = Path(v.get("HEGEL_STATE", Path.home() / ".local/state/hegel")).expanduser()
