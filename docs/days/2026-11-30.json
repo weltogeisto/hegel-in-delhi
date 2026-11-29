@@ -369,6 +369,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "18:15",
+   "to": "18:30",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -799,6 +806,22 @@
     }
    ],
    "t": "17:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The evening light is thinning, and the air remains thick with that brown particulate matter that makes the outside world feel like a distant, smudged painting. I am settled here, and the next significant event is dinner in fifteen minutes. I will use this time to organize my thoughts on the identity file, which still looms over me like a cloud that refuses to break.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    }
+   ],
+   "t": "18:15",
    "place": "home"
   }
  ],
@@ -1713,6 +1736,65 @@
      "text": "In Crotona he settled down, and lived in independence, neither as a statesman, warrior, nor political law-giver to the people, so far as external life was concerned, but as a public teacher, with the provision that his teaching should not be taken up with mere conviction, but should also regulate the whole moral life of the individual."
     }
    ]
+  },
+  {
+   "t": "18:15",
+   "end": "18:30",
+   "event": "Nothing in particular happens. The evening goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The evening light is thinning, and the air remains thick with that brown particulate matter that makes the outside world feel like a distant, smudged painting. I am settled here, and the next significant event is dinner in fifteen minutes. I will use this time to organize my thoughts on the identity file, which still looms over me like a cloud that refuses to break.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 15,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, a brown haze. Air quality index: 331.",
+    "Nothing in particular happens. The evening goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 4.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:25"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "Hence it would not be necessary to bring it under public control, if the state did not require deeper teaching and insight, and expect science to satisfy the need. Yet this shallowness, notwithstanding its seeming innocence, does bear upon social life, right and duty generally, advancing principles which are the very essence of superficiality."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1735,7 +1817,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T18:15+05:30",
+  "until": "2026-11-30T18:30+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -2284,7 +2366,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "dfb225e9bf7f101ee21b2c9e03c4320b1071ab1b893054508741cb8e5b8009f3",
+  "source_sha256": "3c943f64cfab90101879446649cb665400accdc5496f6a05a850b4bc691aa3be",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3297,68 +3379,114 @@
     "text": "Weather: 20 °C, a brown haze. Air quality index: 332."
    },
    {
-    "id": "2026-11-30:event:e1b79d2f892712d3:1",
+    "id": "2026-11-30:event:b00c1648b22cdf89:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 14,
+     "sha256": "b00c1648b22cdf89fba570d13f4a05f9b8deb8dece08b201bf14dede03d0d3f1"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "18:15",
+    "end": "18:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:b2702d8f5c37e2b5:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      14,
+      0
+     ],
+     "sha256": "b2702d8f5c37e2b5255765e346a9ef0aa06240216f720c3b9b6979138bec4d5f"
+    },
+    "type": "observation",
+    "time": "18:15",
+    "place": "home",
+    "text": "Weather: 20 °C, a brown haze. Air quality index: 331."
+   },
+   {
+    "id": "2026-11-30:event:f0883d583a8f0cb4:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      14,
+      1
+     ],
+     "sha256": "f0883d583a8f0cb4f513e9e7918f61a4da92f5f5c5ffd125af87394140064d60"
+    },
+    "type": "observation",
+    "time": "18:15",
+    "place": "home",
+    "text": "Nothing in particular happens. The evening goes on."
+   },
+   {
+    "id": "2026-11-30:event:2a310095fe9e66bd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "e1b79d2f892712d3d2cbac8e333e4605594c9f8c5204ce0ecf4c4f5351639bd8"
+     "sha256": "2a310095fe9e66bd22d9ebaf49d69779eb07690a0c0a77935402468825d2ab87"
     },
     "type": "cash",
-    "time": "18:15",
+    "time": "18:30",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:693e49780800b902:1",
+    "id": "2026-11-30:event:55e86b71147e4613:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "693e49780800b902bb66637b8610652390b9dcd4bba17e3d67aa7b1812930fd1"
+     "sha256": "55e86b71147e46134979eb07347987a4cce4e1a1d9622b9c562be6d90583b172"
     },
     "type": "location",
-    "time": "18:15",
+    "time": "18:30",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:7090166cbb46807d:1",
+    "id": "2026-11-30:event:0dfe7739c6395627:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "7090166cbb46807da8604178fb19421d440efe99491555447e9ba975d56bd7ab"
+     "sha256": "0dfe7739c6395627de7d606e7d9a178eedc2d6617f8bc2786938a46add4f5fcb"
     },
     "type": "inventory",
-    "time": "18:15",
+    "time": "18:30",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:3569ab4dde43ab12:1",
+    "id": "2026-11-30:event:15b04caf9b06d97e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "3569ab4dde43ab120f38f3b6abe71c5c571facd4ffd909576cd1fdec23b5b5ec"
+     "sha256": "15b04caf9b06d97e6046b74f5d121d63583f401bddbf5d97cfb25a510436cb43"
     },
     "type": "inventory",
-    "time": "18:15",
+    "time": "18:30",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:3e61b3febd27b718:1",
+    "id": "2026-11-30:event:26f7c5c9313cdff8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "3e61b3febd27b7187795a0879c5dd1b06eb904bff4bd2eaddde6ace87cf1ae4c"
+     "sha256": "26f7c5c9313cdff84c6e77d84c05101effceebf7230b512d560baa08caaae9f8"
     },
     "type": "inventory",
-    "time": "18:15",
+    "time": "18:30",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
