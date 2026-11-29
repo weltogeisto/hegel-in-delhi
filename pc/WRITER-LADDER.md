@@ -73,4 +73,39 @@ The source is the same public-domain edition the shelf already draws on: the Wer
 - **Overlap with his shelf:** the Gita review and the Gymnasial-Reden are passages he reads in his world. Training on them is allowed (his own words, not evaluation material). The evaluation must then use briefs that touch neither.
 - **Next, on Welt's word (decision 4):** clean and count with `tools/corpus.py`, by the cloud, nothing trained.
 
+### Cleaned and counted, 29 November (decision 74)
+
+Both volumes were read afresh with Tesseract and UB Mannheim's Fraktur model (`tools/ocr.py`); archive.org's own text was not used. `tools/corpus.py` cleaned each piece. Taken out:
+
+- the headings, the running heads and the sheet signatures ("Vermischte Schriften. 21");
+- the Google watermark;
+- his footnotes;
+- the addresses and closings of the official letters;
+- the editor's notes.
+
+Then each passage was judged as one of his books is: spoiled words mended, and the passage dropped if damaged or naming something after 1831. Counts are in `mind/essays/COUNTS.json`. Make them again with `python3 tools/corpus.py --essays`.
+
+| Piece | id | Words cleaned | Kept | Passages dropped |
+|---|---|---:|---:|---:|
+| Beurtheilung der Verhandlungen der württembergischen Landstände (1817) | `wuerttemberg` | 38,714 | 38,409 | 5 of 406 |
+| Über Solger's nachgelassene Schriften (1828) | `solger` | 20,522 | 20,482 | 2 of 209 |
+| Über Jacobi's Werke, Bd. 3 (1817) | `jacobi` | 9,863 | 9,863 | 0 of 97 |
+| Über Hamann's Schriften (1828) | `hamann` | 20,804 | 20,568 | 4 of 210 |
+| Über Göschel's Aphorismen (1829) | `goeschel` | 11,144 | 11,144 | 0 of 112 |
+| Recension: the critics of the Encyclopaedia (1829) | `kritiker` | 23,157 | 23,020 | 2 of 231 |
+| Über Ohlert's Idealrealismus (1831) | `ohlert` | 5,740 | 5,715 | 1 of 57 |
+| Über Görres (1831) | `goerres` | 7,962 | 7,962 | 0 of 84 |
+| Gutachten: to Niethammer 1812, to Raumer 1816, to the Ministry 1823, on a critical journal | `gutachten` | 15,071 | 15,071 | 0 of 156 |
+| Maximen; Wer denkt abstrakt?; Lessing; Wallenstein; Die Bekehrten | `aufsaetze` | 8,363 | 8,220 | 1 of 79 |
+| Über die englische Reformbill (1831) | `reformbill` | 12,780 | 12,603 | 2 of 139 |
+| **Held for 3.2** | | **174,120** | **173,057** | **17 of 1,780** |
+| Humboldt on the Bhagavad-Gita; the Gymnasial-Reden (on his shelf already) | `gita`, `reden` | 39,673 | | |
+
+**About 212,700 words in all,** close to the 225,000 estimated and almost twice Training 4's 113,000.
+
+- **The fresh reading is far cleaner than feared.** About 1% of passages fell to the known-word filter, not the third expected. Most of the estimate's damage was in archive.org's text, not the scans. A sample read by eye is clean German, with spellings of 1835 ("seyn", "Theil").
+- **Where they live:** the eleven pieces are in `mind/essays/`, marked `held="3.2"` in `tools/corpus.py`. They are not in the index he reads from, and not in `kept_works()`, so no training corpus takes them (tests in `tests/test_shelf.py` and `tests/test_train_data.py`). Moving them takes a decision.
+- **One correction to the table above:** the Jacobi review of 1817 (Bd. 3) is in Bd. 17, pp. 3-37, not in Bd. 16. Bd. 16, pp. 203-218, holds a different, earlier piece: the 1813 review of Jacobi's Werke, Bd. 1, with a Christian-religious frame unlike his. Its authorship is in doubt, and it is left out.
+- **Also left out:** the preface to Hinrichs' philosophy of religion (1822, Bd. 17, pp. 280-306), which the plan did not name; it is a candidate if wanted. The Bamberg newspaper is not in this edition.
+
 Evaluation only. Nothing here is training data until a training run is declared.
