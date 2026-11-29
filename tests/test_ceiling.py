@@ -96,6 +96,12 @@ class CeilingTest(unittest.TestCase):
             self.assertNotIn("reasoning_budget_tokens", r["params"])
             self.assertEqual(r["params"]["template_kwargs"], {"reasoning_effort": "medium"})
             self.assertEqual(r["params"]["max_tokens"], src[b]["params"]["max_tokens"])
+        kept = ceiling.cmd_rearm(self.f, "D", "Q5", {}, out, keep_budget=True)
+        for r in (json.loads(l) for l in out.read_text().splitlines()):
+            b = r["id"].split("|", 1)[1]
+            self.assertEqual(r["params"], src[b]["params"])                                    # another Qwen file: D's request as it was
+            self.assertEqual(r["messages"], src[b]["messages"])
+        self.assertEqual(kept["requests"], len(src))
 
     def requests(self):
         self.texts()
