@@ -320,6 +320,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "13:00",
+   "to": "13:45",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -563,6 +570,37 @@
     }
    ],
    "t": "12:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The haze has rendered the outdoors a void, so I remain within these walls, where the only movement is the settling of dust and the turning of pages. Ramesh has laid out the meal with his usual quiet efficiency; I must eat to sustain the body that is forced to remain a spectator to its own displacement. The file remains a knot I have not yet untied, but appetite is a universal that demands immediate satisfaction.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§198"
+    }
+   ],
+   "t": "13:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, thank you. The food is sufficient. I shall take a short rest before the afternoon deepens.",
+   "to": "Ramesh",
+   "t": "13:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, rest is good. The plate is covered, just in case. I am in the kitchen if you need anything else.",
+   "t": "13:00",
    "place": "home"
   }
  ],
@@ -1036,6 +1074,72 @@
      "text": "Nicht der Unterschied, welcher sich als bestimmtes Ding, oder als Bewußtsein eines bestimmten natürlichen Daseins, als ein Gefühl, oder als Begierde und Zweck für dieselbe, ob er durch das eigene oder durch ein fremdes Bewußtsein gesetzt sei, hat mehr Wesenheit, sondern allein der Unterschied, der ein gedachter, oder unmittelbar nicht von Mir unterschieden ist."
     }
    ]
+  },
+  {
+   "t": "13:00",
+   "end": "13:45",
+   "event": "Ramesh has laid out lunch: kadhi, rice and aloo gobhi.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The haze has rendered the outdoors a void, so I remain within these walls, where the only movement is the settling of dust and the turning of pages. Ramesh has laid out the meal with his usual quiet efficiency; I must eat to sustain the body that is forced to remain a spectator to its own displacement. The file remains a knot I have not yet untied, but appetite is a universal that demands immediate satisfaction.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 45,
+    "says": "Ramesh, thank you. The food is sufficient. I shall take a short rest before the afternoon deepens.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 333.",
+    "Ramesh has laid out lunch: kadhi, rice and aloo gobhi."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "meal"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, rest is good. The plate is covered, just in case. I am in the kitchen if you need anything else.",
+    "does": "He nods once and turns to leave the room."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.5,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§198",
+     "id": "wallace-logic:882"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence. So also it is not a matter merely external and particular, the performance of which is intrusted to him."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§198",
+     "text": "Like the solar system, so for example in the practical sphere the state is a system of three syllogisms. (1) The Individual or person, through his particularity or physical or mental needs (which when carried out to their full development give civil society), is coupled with the universal, i.e. with society, law, right, government."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1058,7 +1162,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T13:00+05:30",
+  "until": "2026-11-30T13:45+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1150,7 +1254,8 @@
     ]
    },
    "breakfast": true,
-   "bad_air": true
+   "bad_air": true,
+   "lunch": true
   },
   "account": {
    "advance": 15000,
@@ -1477,7 +1582,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-11-30T09:55+05:30",
+  "last_meal": "2026-11-30T13:00+05:30",
   "snacks": 0,
   "works": [
    {
@@ -1605,7 +1710,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "b1f9f86cd49eb7b32932e7c2a07492d7c1e5afe4764eac14aa58021838f7b933",
+  "source_sha256": "00bbf6ef46eb8156f6977b6d08b8b93b491dbe7d4bf82e5e83af84d834c1380d",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1798,6 +1903,36 @@
     "words": "Sir, please, do not start with the philosophy again. I am just trying to find my spectacles in this dust. As for the file, the Directorate has my name on the allotment, so if you are the occupant, I suppose we will have to find a way to make the paper match the person sitting in the chair.",
     "verified": false,
     "time": "11:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:09f48334dae61990:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 23,
+     "sha256": "09f48334dae61990ddc989842f1d778ce291248d7160a1f167c20374a96dc80e"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, thank you. The food is sufficient. I shall take a short rest before the afternoon deepens.",
+    "verified": false,
+    "time": "13:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:9fd6a0255a56967e:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 24,
+     "sha256": "9fd6a0255a56967e3408e9b90ea397121114f45a9fe51df78cd36ca04e73989c"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, rest is good. The plate is covered, just in case. I am in the kitchen if you need anything else.",
+    "verified": false,
+    "time": "13:00",
     "place": "home"
    },
    {
@@ -2214,68 +2349,114 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-11-30:event:5ef33a23b89f0247:1",
+    "id": "2026-11-30:event:d354163c357cc702:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 7,
+     "sha256": "d354163c357cc7026323a2fd170293316d79ff8b8016a3488d9d7788f9f6d21e"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "13:00",
+    "end": "13:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:efb8203de67e033f:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      0
+     ],
+     "sha256": "efb8203de67e033f2d45bc6837724fff88f9199d2f718280eb839786f9fb6762"
+    },
+    "type": "observation",
+    "time": "13:00",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 333."
+   },
+   {
+    "id": "2026-11-30:event:d002759fe984568f:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      1
+     ],
+     "sha256": "d002759fe984568f2a9688ff3f8619ebb1c5ac0ca37d481eadb6e9cbd45677ea"
+    },
+    "type": "observation",
+    "time": "13:00",
+    "place": "home",
+    "text": "Ramesh has laid out lunch: kadhi, rice and aloo gobhi."
+   },
+   {
+    "id": "2026-11-30:event:e8a10ffc7e774a29:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "5ef33a23b89f0247bf53408b93617b4319f11b19862cb4c5704be24fc90f3bc0"
+     "sha256": "e8a10ffc7e774a29ded5ac1da37cc8e0c2a1974ac8672d3312a098e1fc5125aa"
     },
     "type": "cash",
-    "time": "13:00",
+    "time": "13:45",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:769730f3af119746:1",
+    "id": "2026-11-30:event:c38e81ee50eab2cf:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "769730f3af119746c936f6ac8f9ac7dce795ff6432b50150d067a03d2e26a367"
+     "sha256": "c38e81ee50eab2cf82df8995d60e724603bc661bfdf494a544871b1170693886"
     },
     "type": "location",
-    "time": "13:00",
+    "time": "13:45",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:2a6447c811458ee0:1",
+    "id": "2026-11-30:event:eb7705d33fb78b91:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "2a6447c811458ee08d05d856c816ade03ad4172d8e08bb630a1104d6dc34491c"
+     "sha256": "eb7705d33fb78b914978724f2cadcac965d5d6f331c00927456b9c612558f568"
     },
     "type": "inventory",
-    "time": "13:00",
+    "time": "13:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:f366d365901fa545:1",
+    "id": "2026-11-30:event:7f31b2ae0cabf643:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "f366d365901fa5455757d229c01213d18e7e41b08a4e4ccec0a7b487de9e1cd7"
+     "sha256": "7f31b2ae0cabf64380142c022a0b9933c7ef01fabf82b9a9a0ca17b20f3e2bd3"
     },
     "type": "inventory",
-    "time": "13:00",
+    "time": "13:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:fc6d6a4ecd69bbc8:1",
+    "id": "2026-11-30:event:fc9cf15d69fef569:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "fc6d6a4ecd69bbc877e675c3aeefcc667bc0c27f5574a0a911e5a9a4f7630d45"
+     "sha256": "fc9cf15d69fef569b3fb157eb3c94818b3c09e0c161ba4a487102aa4c6eaebdf"
     },
     "type": "inventory",
-    "time": "13:00",
+    "time": "13:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
