@@ -292,6 +292,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "10:45",
+   "to": "11:15",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -441,6 +448,37 @@
    "to": "Hegel",
    "text": "Ji, the curd is in the bowl, sir. The letter can wait for the tea to cool.",
    "t": "10:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The household refuses the meal, enforcing the rhythm of the bungalow. I am bound by the system of needs even here. Ramesh's pragmatism is correct; the body waits. Hegde stands in the doorway, a living contradiction to my file. I must address the identity query now, while the tea cools and the hunger remains a suspended claim.",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Elements of the Greek Spirit"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, China"
+    }
+   ],
+   "t": "10:45",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, please leave us. Hegde, you may remain. We must discuss this file. You are Shri G. Hegde, or so the Directorate believes. I am not. The query stands unanswered because I cannot provide the proof of identity you require. I am a philosopher from Berlin, though that may be as absurd as the allotment itself.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "10:45",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, if the file needs privacy, I will wait in the kitchen. Just call when the tea is ready.",
+   "t": "10:45",
    "place": "home"
   }
  ],
@@ -655,6 +693,80 @@
      "text": "Protagoras, born at Abdera, was somewhat older than Socrates; little more is known of him, nor, indeed, could there be much known. For he led a uniform life, since he spent it in the study of the sciences; he appeared in Greece proper as the first public teacher."
     }
    ]
+  },
+  {
+   "t": "10:45",
+   "end": "11:15",
+   "event": "Ramesh says: “Ji, the curd is in the bowl, sir. The letter can wait for the tea to cool.”",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The household refuses the meal, enforcing the rhythm of the bungalow. I am bound by the system of needs even here. Ramesh's pragmatism is correct; the body waits. Hegde stands in the doorway, a living contradiction to my file. I must address the identity query now, while the tea cools and the hunger remains a suspended claim.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 30,
+    "says": "Ramesh, please leave us. Hegde, you may remain. We must discuss this file. You are Shri G. Hegde, or so the Directorate believes. I am not. The query stands unanswered because I cannot provide the proof of identity you require. I am a philosopher from Berlin, though that may be as absurd as the allotment itself.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, a brown haze. Air quality index: 334."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, if the file needs privacy, I will wait in the kitchen. Just call when the tea is ready.",
+    "does": "He bows his head slightly, turns, and walks out of the room without looking back."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 6,
+    "latency_s": 29.1,
+    "draws": {
+     "n": 4,
+     "refused": 4,
+     "echo": 0,
+     "picked": 0
+    },
+    "refused": [
+     [
+      "No household meal is available now; the next service is lunch from 13:00. Choose an available activity; a request for food is not a completed meal."
+     ],
+     [
+      "No household meal is available now; the next service is lunch from 13:00. Choose an available activity; a request for food is not a completed meal."
+     ]
+    ]
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Elements of the Greek Spirit",
+     "id": "sibree-history:744"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, China",
+     "id": "sibree-history:376"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Elements of the Greek Spirit",
+     "text": "The oldest Oracle was at Dodona (in the district of the modern Janiiia). Herodotus says that the first priestesses of the temple there, were from Egypt; yet this temple is stated to be an ancient Greek one. The rustling of the leaves of the sacred oaks was the form of prognostication there. Bowls of metal were also suspended in the grove."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, China",
+     "text": "WITH the Empire of China History has to begin, for it is the oldest, as far as history gives us any information; and its principle has such substantiality, that for the empire in question it is at once the oldest and the newest."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -677,7 +789,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T10:45+05:30",
+  "until": "2026-11-30T11:15+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1224,7 +1336,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "656af32ab01c9671d3a94243a404a75cf040878027df110fa1af322ac8351f44",
+  "source_sha256": "d5bc8b6361230619f928a3794d11c65bcc81e78d55bbbac0e543631ff3ea0214",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1357,6 +1469,36 @@
     "words": "Ji, the curd is in the bowl, sir. The letter can wait for the tea to cool.",
     "verified": false,
     "time": "10:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:87595cbbdd86c0c2:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 15,
+     "sha256": "87595cbbdd86c0c22a0c2d6475831d2fcacef505615c1567d7c01f709e492331"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Ramesh, please leave us. Hegde, you may remain. We must discuss this file. You are Shri G. Hegde, or so the Directorate believes. I am not. The query stands unanswered because I cannot provide the proof of identity you require. I am a philosopher from Berlin, though that may be as absurd as the allotment itself.",
+    "verified": false,
+    "time": "10:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:03e8a1c442074eb7:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 16,
+     "sha256": "03e8a1c442074eb7fb6c7f22a93146e38a0050ac33989a14e85f95d5b1a9f168"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, if the file needs privacy, I will wait in the kitchen. Just call when the tea is ready.",
+    "verified": false,
+    "time": "10:45",
     "place": "home"
    },
    {
@@ -1637,68 +1779,98 @@
     "text": "Ramesh brings the post: a letter from Dr. Lindner in Munich. It reads: “Dear Mr. Hegel,\n\nYour letter arrived here in Munich just as the first serious frost of the year settled on the Isar. I read it with a mixture of delight and a peculiar, familial pride. To hear you speak of Friedrich again, and to find that his spirit of recognition lives on in your own writing, is a comfort I had not expected to feel.\n\nYou describe your situation in Tughlak Road with a precision that is both humorous and painful. The bureaucracy you encounter is, I suspect, a mirror of the one I face every day in the Bavarian school administration, though ours is slightly less glacial and slightly more caffeinated. You are right to note the tension between the universal claim of the state and the particular necessity of the body. It is a struggle my pupils and I know well, though we usually resolve it with a sigh and a stamp rather than a philosophical treatise.\n\nI am glad you stayed indoors. The air quality in Delhi has been a subject of much discussion here, often with a tone of detached concern that I find rather tone-deaf. You are wise to find solace in the daily rhythms of Ramesh and the warmth of the chai. You speak of the ethical substance in these unspoken interactions, and I believe you are correct. In my classroom, I see the same thing. The curriculum is the universal, but the actual learning happens in the particular, in the shared silence between a teacher and a student who is struggling to parse a Greek verb. That is where the spirit breathes.\n\nPlease do not worry about the fifteen-day wait. I have enclosed a further small sum, not as charity, but as a contribution to your household budget while the state decides whether you exist. Use it for better tea, or perhaps a book that speaks to you in this new language of waiting.\n\nTell me more about Ramesh. What does he think of your dust motes?\n\nWith warm regards,\n\nClara Lindner”"
    },
    {
-    "id": "2026-11-30:event:818d7fa2dea9729a:1",
+    "id": "2026-11-30:event:fe829026b680eb70:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 3,
+     "sha256": "fe829026b680eb70b5d950fbe2c57d0df4c4b28061248c4af01bc70ae6d7e045"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "10:45",
+    "end": "11:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:bb9f1c3c016a5e8e:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      3,
+      0
+     ],
+     "sha256": "bb9f1c3c016a5e8edfb329032f8c2557b23d5fec89df60151da90bdf41b7a094"
+    },
+    "type": "observation",
+    "time": "10:45",
+    "place": "home",
+    "text": "Weather: 19 °C, a brown haze. Air quality index: 334."
+   },
+   {
+    "id": "2026-11-30:event:0b954bc91e950da6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "818d7fa2dea9729a410e9a9ee87339a937eafc29a7e0ee93d4bb195de6a4c6ed"
+     "sha256": "0b954bc91e950da60640e5bdc4248fc3fea04c0bccbbb01f377a9208f4cd7c20"
     },
     "type": "cash",
-    "time": "10:45",
+    "time": "11:15",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:3cc6388c11c4f527:1",
+    "id": "2026-11-30:event:0c9b76379be45e82:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "3cc6388c11c4f5270bed241d1e9c841e0681350cd6d1c2953d20b12785a15fe6"
+     "sha256": "0c9b76379be45e822e491c16ffca561c45c9a97a76c0637f971aca6320546078"
     },
     "type": "location",
-    "time": "10:45",
+    "time": "11:15",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:b239b1ef3f3bb538:1",
+    "id": "2026-11-30:event:1168992a03557815:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b239b1ef3f3bb538b3f7b1494340eba516cd271a02bc66df9020c7e690535588"
+     "sha256": "1168992a03557815e448fa6ed9dc1bc56d28b6b76edc41284c1086c0601b926e"
     },
     "type": "inventory",
-    "time": "10:45",
+    "time": "11:15",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:fd6dcad67320d391:1",
+    "id": "2026-11-30:event:faa0abd22fde903b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "fd6dcad67320d391918959ff1e956fd167af3f0d4db4f78f907dffcfaba775ca"
+     "sha256": "faa0abd22fde903be6e630e9774f452a2d6e2d2413b34c4ec69ffe3e15624104"
     },
     "type": "inventory",
-    "time": "10:45",
+    "time": "11:15",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:77454c7d5d2bb97a:1",
+    "id": "2026-11-30:event:dd91e0d62f85c042:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "77454c7d5d2bb97a42a09c41d59c6fa841de5701fca917afb4e70d0fbb31fc18"
+     "sha256": "dd91e0d62f85c042d1aecfd5a539ceef1b5e3da77baf52520b509fc3b453e34b"
     },
     "type": "inventory",
-    "time": "10:45",
+    "time": "11:15",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
