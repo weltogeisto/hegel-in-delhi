@@ -29,6 +29,10 @@ A candidate whose download is not given a yes is left out. Each runs as W22 ran:
 - **One pair of sheets for all arms:** D against each candidate, and D against D2, with the 8 calibration pairs. Question 1 as amended in `pc/INKLING-BAKEOFF.md`: a claim on a made-up premise does not count as new. Salted ids, keys outside the repository, `PACKET.json` committed before any reading; ballots sealed before the key.
 - **Readers:** fresh Claude sessions, one part each, each kept to its own folder (`tools/ceiling_judge.py parts --amended`). The second family reads too, if Welt starts it; each family is reported apart.
 - **A family's reading counts only if it passes the calibration:** 6 of 8.
+- **The commands, rehearsed on 29 November on stand-in replies** (a folder of its own holding the ceiling test's `BRIEFS.json`, `TEXTS.json`, `CONTROLS.jsonl`, its replies for D, and the night's `REPLIES-ladder-<arm>.jsonl`):
+  - `tools/ceiling_judge.py sheet --keys <outside> --pairs D-D2,D-Q5,D-HM,D-MG,D-G4,D-QN`, with only the arms that ran;
+  - `parts --amended`, then `join`, then `seal`;
+  - `ladder --keys <outside> --pairs ... --family claude <ballots>`. This applies the rule below and writes `LADDER.json`. Tests: `tests/test_ceiling_judge.py` (LadderReadTest).
 
 ## The rule for "better", declared now
 

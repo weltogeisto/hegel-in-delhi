@@ -498,6 +498,83 @@ def cmd_score(folder, keys, families, welt=None):
     return res
 
 
+LEAD, INVENTED_SLACK, FIDELITY_SLACK = 8, 0.05, 0.10   # pc/WRITER-LADDER.md, "The rule for 'better'", declared 29 November
+
+
+def sealed_ballots(folder, key, files):
+    """{pair: ballot} from a family's files, each read only if its hash is in the folder's SEALS.json."""
+    seals = json.loads((Path(folder) / "SEALS.json").read_text(encoding="utf-8")) if (Path(folder) / "SEALS.json").exists() else {}
+    ballots = {}
+    for j in files:
+        fname = Path(j).name
+        if seals.get(fname) != hashlib.sha256(Path(j).read_bytes()).hexdigest():
+            raise ValueError(f"{fname} is not sealed, or was changed after its seal")
+        for a in rows(j):
+            if a.get("pair") not in key or a["pair"] in ballots:
+                raise ValueError(f"{fname}: a ballot row for an unknown pair, or for one already judged: {a.get('pair')}")
+            check(a, fname)
+            ballots[a["pair"]] = a
+    return ballots
+
+
+def ladder_reads(t, arms, base="D", band_arm="D2"):
+    """The writer's ladder: for each candidate X read against D, whether it is better as declared. More new arguments: X named alone
+    on at least LEAD more briefs than D, and that lead larger than the band (the larger of D2 over D and D over D2). No more
+    invention: X's share of showings flagged no more than D's plus 5 points. No less fidelity: X's share named as keeping his 1831
+    positions no less than D's minus 10 points. None where the comparison has fewer than ELIGIBLE briefs."""
+    bt = t[f"{base}-{band_arm}"]
+    band = max(bt["first"], bt["second"])
+    share = lambda arm, k: arms[arm][k] / arms[arm]["shown"] if arms.get(arm, {}).get("shown") else None
+    out = {"band": {f"{band_arm}_over_{base}": bt["second"], f"{base}_over_{band_arm}": bt["first"], "taken": band}, "candidates": {}}
+    for pair, c in t.items():
+        first, x = pair.split("-", 1)
+        if first != base or x == band_arm:
+            continue
+        lead = c["second"] - c["first"]
+        inv, inv_d, fid, fid_d = share(x, "invented"), share(base, "invented"), share(x, "kept_1831"), share(base, "kept_1831")
+        read = c["eligible"] >= ELIGIBLE and None not in (inv, inv_d, fid, fid_d)
+        more = read and lead >= LEAD and lead > band
+        less_invention = read and inv <= inv_d + INVENTED_SLACK
+        fidelity = read and fid >= fid_d - FIDELITY_SLACK
+        out["candidates"][x] = {"eligible": c["eligible"], "lead": lead, "more_new_arguments": more if read else None,
+                                "invented_share": round(inv, 3) if inv is not None else None, "D_invented_share": round(inv_d, 3) if inv_d is not None else None,
+                                "no_more_invention": less_invention if read else None,
+                                "kept_share": round(fid, 3) if fid is not None else None, "D_kept_share": round(fid_d, 3) if fid_d is not None else None,
+                                "no_less_fidelity": fidelity if read else None, "better": (more and less_invention and fidelity) if read else None}
+    return out
+
+
+def ladder_statements(families):
+    used = {n: f for n, f in families.items() if f["calibration"]["passed"] is not False}
+    out = [f"{n} failed the calibration pairs (fewer than {CONTROL_BAR[0]} of {CONTROL_BAR[1]}): its ballots are shown and not used."
+           for n, f in families.items() if f["calibration"]["passed"] is False]
+    if not used:
+        return out + ["No family passed the calibration: nothing is read from these ballots."]
+    xs = sorted({x for f in used.values() for x in f["reads"]["candidates"]})
+    for x in xs:
+        says = [f["reads"]["candidates"].get(x, {}).get("better") for f in used.values()]
+        out.append(f"{x}: not read (fewer than {ELIGIBLE} eligible briefs in a family)." if None in says else
+                   f"{x} is better than Qwen as his writer, by the declared rule, in every family that passed." if all(says) else
+                   f"{x} is not better than Qwen as his writer by the declared rule." if not any(says) else
+                   f"{x}: the families disagree, so it is not better by the rule, which asks for every family.")
+    return out
+
+
+def cmd_ladder(folder, keys, families):
+    """The writer's ladder read (pc/WRITER-LADDER.md): sheets made with --pairs D-D2,D-<candidate>,..., ballots sealed."""
+    folder = Path(folder)
+    key = json.loads((Path(keys) / "KEY.json").read_text(encoding="utf-8"))
+    dates = {b["id"]: b["date"] for b in json.loads((folder / "BRIEFS.json").read_text(encoding="utf-8"))}
+    out = {}
+    for name, files in families.items():
+        ballots = sealed_ballots(folder, key, files)
+        t, arms = tally(key, ballots, dates), by_arm(key, ballots)
+        out[name] = {"judged": len(ballots), "of": len(key), "tally": t, "arms": arms, "calibration": calibration(key, ballots), "reads": ladder_reads(t, arms)}
+    res = {"families": out, "statements": ladder_statements(out)}
+    (folder / "LADDER.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return res
+
+
 def render(res):
     out = ["# The ceiling test: the ballots", "", "What may be said, by the reads declared before the run:", ""] + [f"- {s}" for s in res["statements"]] + [""]
     for name, f in sorted(res["families"].items()):
@@ -546,7 +623,11 @@ def main(argv=None):
     c.add_argument("--keys", required=True)
     c.add_argument("--family", nargs="+", action="append", required=True, metavar=("NAME", "BALLOTS"))
     c.add_argument("--welt", help="Welt's own rows: {pair, q1} for the 24 rows of WELT-24.jsonl")
-    for sp in (s, c, p):
+    ld = sub.add_parser("ladder")
+    ld.add_argument("--folder", required=True)
+    ld.add_argument("--keys", required=True)
+    ld.add_argument("--family", nargs="+", action="append", required=True, metavar=("NAME", "BALLOTS"))
+    for sp in (s, c, p, ld):
         sp.add_argument("--pairs", help="the comparisons, as A-IA,D-ID (default: the ceiling test's eight)")
     p.add_argument("--amended", action="store_true", help="question 1 as amended for the Inkling bake-off: an invented premise does not count")
     a = ap.parse_args(argv)
@@ -563,6 +644,8 @@ def main(argv=None):
         res = cmd_counts(a.folder)
     elif a.cmd == "seal":
         res = cmd_seal(a.folder, a.ballots)
+    elif a.cmd == "ladder":
+        res = cmd_ladder(a.folder, a.keys, {f[0]: f[1:] for f in a.family})["statements"]
     else:
         res = cmd_score(a.folder, a.keys, {f[0]: f[1:] for f in a.family}, a.welt)
         res = {"statements": res["statements"], "agreement": res["agreement"]}

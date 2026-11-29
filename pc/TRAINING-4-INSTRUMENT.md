@@ -112,6 +112,11 @@ Welt, 29 November: "do it now", and "use the night as well" (`DECISIONS.md` 74).
 - **The letters:** `tools/voice4.py adapter-requests --scales 0.5,1.0` makes `REQUESTS-adapter.jsonl`, 86 completions. Each of the 43 development cards is put in Training 4's own prompt format (`works.letter4_prompt`, the heading "Hegel an seine Frau, <date line>"). Each runs at adapter scale 0.5 and 1.0, on the final checkpoint, temperature 0.7, seed 1831, at most 700 tokens. Arms `T4@0.5` and `T4@1`.
 - **Their English:** `tools/voice4.py translate-adapter` makes `REQUESTS-translate-adapter.jsonl`, run on plain Qwen like the other arms' translations.
 - **The reading, in the morning, by the cloud:** blind pairs of each arm against his real passages, with the form evened out as declared above. The bar is the one of `pc/TRAINING-4.md`: the readers' accuracy at least 15 points lower than P0 to P2's (100%), with the 95% interval clear. Facts: invented particulars a letter no more than 0.25 above the best plain arm's (P1, 2.14). The smaller scale that meets both is the one carried forward. A failure is reported and the adapter stays off.
+- **The commands, rehearsed on 29 November on stand-in replies:**
+  - `tools/voice4.py sheet --arm T4@0.5 --even` and `--mirror --even`, the same for `T4@1`, with keys outside the repository in a folder of their own;
+  - `packet --even --arms T4@0.5,T4@1`: four reader folders;
+  - `particulars`: it now counts every translated arm;
+  - after sealing, `pairs-score`.
 - **The other checkpoints** (every 50 steps) wait; they are converted only if the final one fails narrowly.
 
 Evaluation only. No card, letter, translation or judgment of this night is ever training data. The cards for the training letters are made later, by the same instructions, in a run of their own.

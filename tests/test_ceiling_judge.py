@@ -288,3 +288,44 @@ class JudgeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LadderReadTest(unittest.TestCase):
+    """The writer's ladder rule, as declared in pc/WRITER-LADDER.md on 29 November."""
+
+    @staticmethod
+    def pair(eligible, first, second):
+        return {"eligible": eligible, "first": first, "second": second, "both": 0, "neither": eligible - first - second,
+                "reversal": 0, "mixed": 0, "bar": None, "second_share_95": None}
+
+    def setUp(self):
+        self.arms = {"D": {"shown": 100, "invented": 20, "kept_1831": 60}, "X": {"shown": 44, "invented": 11, "kept_1831": 23},
+                     "Y": {"shown": 44, "invented": 12, "kept_1831": 23}, "Z": {"shown": 44, "invented": 8, "kept_1831": 20}}
+
+    def test_a_lead_of_eight_beyond_the_band_with_invention_and_fidelity_held_is_better(self):
+        t = {"D-D2": self.pair(44, 3, 5), "D-X": self.pair(44, 2, 10), "D-Y": self.pair(44, 2, 12), "D-Z": self.pair(44, 1, 11)}
+        got = cj.ladder_reads(t, self.arms)
+        self.assertEqual(got["band"]["taken"], 5)
+        self.assertTrue(got["candidates"]["X"]["better"])                   # lead 8 > band 5; 25% <= 20% + 5; 52% >= 60% - 10
+        self.assertFalse(got["candidates"]["Y"]["no_more_invention"])       # 27% > 25%
+        self.assertFalse(got["candidates"]["Y"]["better"])
+        self.assertFalse(got["candidates"]["Z"]["no_less_fidelity"])        # 45% < 50%
+        self.assertNotIn("D2", got["candidates"])
+
+    def test_the_lead_must_be_eight_and_beyond_the_band(self):
+        t = {"D-D2": self.pair(44, 2, 9), "D-X": self.pair(44, 0, 8)}
+        self.assertFalse(cj.ladder_reads(t, self.arms)["candidates"]["X"]["more_new_arguments"])   # 8, but the band is 9
+        t = {"D-D2": self.pair(44, 0, 0), "D-X": self.pair(44, 3, 10)}
+        self.assertFalse(cj.ladder_reads(t, self.arms)["candidates"]["X"]["more_new_arguments"])   # a lead of 7
+
+    def test_too_few_eligible_briefs_is_not_read_and_every_passing_family_must_agree(self):
+        t = {"D-D2": self.pair(44, 0, 0), "D-X": self.pair(39, 0, 20)}
+        self.assertIsNone(cj.ladder_reads(t, self.arms)["candidates"]["X"]["better"])
+        good = {"D-D2": self.pair(44, 0, 0), "D-X": self.pair(44, 0, 12)}
+        bad = {"D-D2": self.pair(44, 0, 0), "D-X": self.pair(44, 0, 2)}
+        fam = lambda t, passed: {"calibration": {"passed": passed}, "reads": cj.ladder_reads(t, self.arms)}
+        self.assertIn("X is better", cj.ladder_statements({"a": fam(good, True), "b": fam(good, True)})[0])
+        self.assertIn("disagree", cj.ladder_statements({"a": fam(good, True), "b": fam(bad, True)})[0])
+        said = cj.ladder_statements({"a": fam(good, True), "b": fam(bad, False)})
+        self.assertIn("failed the calibration", said[0])
+        self.assertIn("X is better", said[1])                               # a family that failed is not used

@@ -566,12 +566,12 @@ print("ALL OK" if not errs else "\\n".join(errs))
 '''
 
 
-def cmd_packet(folder, keys, out, even=False):
-    """Each of the six sheets as a folder that is all one reader session gets: the pairs as text, the instructions, a form check.
+def cmd_packet(folder, keys, out, even=False, arms=ARMS):
+    """Each sheet of `arms` (both ways round) as a folder that is all one reader session gets: the pairs as text, the instructions, a form check.
     The folders are named r1 to r6 by the salt's draw; which sheet each is stays with the keys. A session reads one folder only:
     the real passage of a card is on every sheet."""
     folder, keys, out = Path(folder), Path(keys), Path(out)
-    names = [sheet_name(arm, m, even) for arm in ARMS for m in (False, True)]
+    names = [sheet_name(arm, m, even) for arm in arms for m in (False, True)]
     random.Random(f"{salt_of(keys)}|packet").shuffle(names)
     labels = {f"r{i + 1}": n for i, n in enumerate(names)}
     (keys / "PACKET-KEY.json").write_text(json.dumps(labels, indent=1, sort_keys=True) + "\n", encoding="utf-8")
@@ -612,7 +612,7 @@ def cmd_pairs_score(folder, keys, families):
                 said_x += a["real"] == "X"
                 n_said += 1
         res = {}
-        for arm in ARMS:
+        for arm in sorted({a for a, _ in got}):
             by_card = [m for (a, _), m in got.items() if a == arm]
             marks = [x for m in by_card for x in m]
             two = [m for m in by_card if len(m) == 2]
@@ -645,7 +645,7 @@ def cmd_particulars(folder):
     folder = Path(folder)
     real, made = english(folder)
     out, table = [], {}
-    for side, texts in [("real", real)] + [(arm, made[arm]) for arm in ARMS]:
+    for side, texts in [("real", real)] + [(arm, made[arm]) for arm in made if made[arm]]:       # the plain arms, and the adapter's once translated
         counts = []
         for c in rows(folder / "CARDS.jsonl"):
             if c["id"] not in texts:
@@ -808,6 +808,7 @@ def main(argv=None):
     k.add_argument("--keys", required=True)
     k.add_argument("--out", required=True)
     k.add_argument("--even", action="store_true")
+    k.add_argument("--arms", default=",".join(ARMS), help="the arms whose sheets go in the packet, e.g. T4@0.5,T4@1")
     ps = sub.add_parser("pairs-score")
     ps.add_argument("--folder", required=True)
     ps.add_argument("--keys", required=True)
@@ -815,7 +816,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     res = (cmd_adapter_requests(a.folder, [float(x) for x in a.scales.split(",")]) if a.cmd == "adapter-requests"
            else cmd_translate(a.folder, "REPLIES-adapter.jsonl", "REQUESTS-translate-adapter.jsonl") if a.cmd == "translate-adapter"
-           else cmd_packet(a.folder, a.keys, a.out, a.even) if a.cmd == "packet"
+           else cmd_packet(a.folder, a.keys, a.out, a.even, tuple(a.arms.split(","))) if a.cmd == "packet"
            else cmd_pairs_score(a.folder, a.keys, {f[0]: f[1:] for f in a.family}) if a.cmd == "pairs-score"
            else cmd_passages(a.out) if a.cmd == "passages" else cmd_cards(a.folder) if a.cmd == "cards"
            else cmd_check(a.folder, a.round) if a.cmd == "check" else cmd_merge(a.folder, a.round) if a.cmd == "merge"
