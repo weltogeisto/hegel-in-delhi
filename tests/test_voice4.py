@@ -242,6 +242,27 @@ class AdapterRequestsTest(unittest.TestCase):
             (f / "REPLIES-adapter.jsonl").write_text(json.dumps({"id": "letter|T4@1|p1", "reply": "Wir kamen an."}) + "\n")
             self.assertEqual(v.cmd_translate(f, "REPLIES-adapter.jsonl", "REQUESTS-translate-adapter.jsonl")["rows"], 1)
 
+    def test_the_adapter_arms_are_counted_and_packed_like_the_plain_ones(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            f, keys = Path(td), Path(td) / "keys"
+            cards = [{"id": f"p{i}", "card": "- He saw the Prater.", "dated": "Wien 4. Oct. 24.", "journey": "Vienna 1824", "words": 120} for i in range(3)]
+            (f / "CARDS.jsonl").write_text("".join(json.dumps(c) + "\n" for c in cards))
+            (f / "REPLIES-arms.jsonl").write_text("".join(json.dumps({"id": f"real|{c['id']}", "reply": "I saw the Prater today. The weather was fine."}) + "\n" for c in cards))
+            (f / "REPLIES-translate-adapter.jsonl").write_text("".join(
+                json.dumps({"id": f"letter|{arm}|{c['id']}", "reply": "I saw the Prater with Mr. Bauer at 3 o'clock."}) + "\n"
+                for arm in ("T4@0.5", "T4@1") for c in cards))
+            table = v.cmd_particulars(f)
+            self.assertEqual(set(table), {"real", "T4@0.5", "T4@1"})          # no plain arm was translated in this folder
+            self.assertGreater(table["T4@1"]["per_letter"], table["real"]["per_letter"])
+            for arm in ("T4@0.5", "T4@1"):
+                for m in (False, True):
+                    v.cmd_sheet(f, arm, keys, m, True)
+            got = v.cmd_packet(f, keys, f / "packet", True, ("T4@0.5", "T4@1"))
+            self.assertEqual(sorted(got), ["r1", "r2", "r3", "r4"])
+            self.assertEqual(sorted(json.loads((keys / "PACKET-KEY.json").read_text()).values()),
+                             ["T4@0.5-even", "T4@0.5-mirror-even", "T4@1-even", "T4@1-mirror-even"])
+
 
 class EvenFormTest(unittest.TestCase):
     def test_a_letter_loses_its_frame_and_keeps_what_it_says(self):
