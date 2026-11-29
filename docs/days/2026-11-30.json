@@ -397,6 +397,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "19:00",
+   "to": "19:15",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -936,6 +943,37 @@
    "to": "Hegel",
    "text": "Ji. I will check the table settings now.",
    "t": "18:55",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh is busy with the table, and Hegde is still here, a living error in my living room. I cannot dine until the dust settles, but I can speak. The state’s paperwork has become a personal comedy: I am the tenant, the tenant is the missing man, and the missing man is in the chair. I must address this before the food arrives, for a philosopher cannot eat in the presence of a clerical ghost.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Scepticism, The Later Tropes"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241"
+    }
+   ],
+   "t": "19:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Shri Hegde, before Ramesh brings the food, we must speak plainly. You are not Shri G. Hegde. I am Georg Wilhelm Friedrich Hegel. The Directorate has confused us. How do we proceed with this absurdity before dinner?",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "19:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Sir, I have been reading enough files to know that 'Hegel' is a surname, not a first name. I will not entertain this joke before I eat. Ramesh, please, bring the food.",
+   "t": "19:00",
    "place": "home"
   }
  ],
@@ -2103,6 +2141,72 @@
      "text": "The procuring and maintaining of power and wealth turn, in part, merely on needs and wants, and are a matter that has to do with desire; in part, they become in their higher aspect something which is merely of mediate significance."
     }
    ]
+  },
+  {
+   "t": "19:00",
+   "end": "19:15",
+   "event": "Ramesh says: “Ji. I will check the table settings now.” He turns back toward the dining room to check the table settings.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh is busy with the table, and Hegde is still here, a living error in my living room. I cannot dine until the dust settles, but I can speak. The state’s paperwork has become a personal comedy: I am the tenant, the tenant is the missing man, and the missing man is in the chair. I must address this before the food arrives, for a philosopher cannot eat in the presence of a clerical ghost.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Shri Hegde, before Ramesh brings the food, we must speak plainly. You are not Shri G. Hegde. I am Georg Wilhelm Friedrich Hegel. The Directorate has confused us. How do we proceed with this absurdity before dinner?",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, a brown haze. Air quality index: 331."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Sir, I have been reading enough files to know that 'Hegel' is a surname, not a first name. I will not entertain this joke before I eat. Ramesh, please, bring the food.",
+    "does": "He gestures impatiently toward the dining room door without turning around."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Scepticism, The Later Tropes",
+     "id": "haldane-2:935"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241",
+     "id": "dyde-right:558"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Scepticism, The Later Tropes",
+     "text": "In the second place this universal power that expresses that “I am at home with myself,” has likewise the significance of the Being, which, as objective reality, has a permanence for consciousness, and does not merely, as with the Sceptics, disappear; for reason in it alone knows how to possess and to find itself."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241",
+     "text": "Amongst the poor the public power takes the place of the family in regard to their immediate need, dislike of work, bad disposition, and other vices, which spring out of poverty and the sense of wrong. § 242."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2125,7 +2229,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T19:00+05:30",
+  "until": "2026-11-30T19:15+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -2674,7 +2778,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "29a511bce2b0d4658e0361b0bb8d5a4f8a868a6811166a068c8f6d1fe1ea381e",
+  "source_sha256": "529bfc71a3f91ca62fd325f0faf4a4a6b16f5c51409bc5fc8a5fcdcfa3fe6e83",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3103,6 +3207,36 @@
     "words": "Ji. I will check the table settings now.",
     "verified": false,
     "time": "18:55",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:d549b3de32e1beeb:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 50,
+     "sha256": "d549b3de32e1beebb7b5c07f56980d7492f0100db364187344c26037932a24e1"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Shri Hegde, before Ramesh brings the food, we must speak plainly. You are not Shri G. Hegde. I am Georg Wilhelm Friedrich Hegel. The Directorate has confused us. How do we proceed with this absurdity before dinner?",
+    "verified": false,
+    "time": "19:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:e6892217a1cce8f2:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 51,
+     "sha256": "e6892217a1cce8f2d163fd61f632d0e1c61c14716f07cf2682a454c27af8cbb2"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Sir, I have been reading enough files to know that 'Hegel' is a surname, not a first name. I will not entertain this joke before I eat. Ramesh, please, bring the food.",
+    "verified": false,
+    "time": "19:00",
     "place": "home"
    },
    {
@@ -3929,68 +4063,98 @@
     "text": "Weather: 20 °C, a brown haze. Air quality index: 331."
    },
    {
-    "id": "2026-11-30:event:640db005a989f445:1",
+    "id": "2026-11-30:event:d26bfcf1a3527b22:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 18,
+     "sha256": "d26bfcf1a3527b221e766e44c01af02453b411bd5d2d4c1f67465c7f909d5546"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "19:00",
+    "end": "19:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:3d329df9a32273d6:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      18,
+      0
+     ],
+     "sha256": "3d329df9a32273d6739b0ede80f9cf419f20186b9859e1bb0859e2b7cfdda8aa"
+    },
+    "type": "observation",
+    "time": "19:00",
+    "place": "home",
+    "text": "Weather: 19 °C, a brown haze. Air quality index: 331."
+   },
+   {
+    "id": "2026-11-30:event:ffae14948a550a7b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "640db005a989f4455a1f2cc80056ab9981caf5295c4639a43c1e0595cc15ac9b"
+     "sha256": "ffae14948a550a7b9a7e23fce8088de3c739792063b563af10fd071750e1f9aa"
     },
     "type": "cash",
-    "time": "19:00",
+    "time": "19:15",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:5b0162e9f2ebc536:1",
+    "id": "2026-11-30:event:e0d5839e52c55111:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "5b0162e9f2ebc536b840ce76c7e190039254b81b1d4f1718da4939b338d891e7"
+     "sha256": "e0d5839e52c551110c4f3f04b0b9a96a64d13ff21ea08aede7860d8449e76c6b"
     },
     "type": "location",
-    "time": "19:00",
+    "time": "19:15",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:f607e0f735e182c3:1",
+    "id": "2026-11-30:event:f0ce9181b57573ab:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "f607e0f735e182c365423f655eff53eeeb90cf4490cb181353e9948e9c2b2324"
+     "sha256": "f0ce9181b57573ab6ff4c8b43361bfc5829cf95a36fc8b6dd8ad6b6d7ef752d2"
     },
     "type": "inventory",
-    "time": "19:00",
+    "time": "19:15",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:7e963e6a64c0058e:1",
+    "id": "2026-11-30:event:8724caf6648154ed:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "7e963e6a64c0058ea9d5e087f38fbcfbe40df0104992b27fcfef71105b0ca5ce"
+     "sha256": "8724caf6648154ed41262599dd0e37d2eb26e0795334defb55fab89358b3b09b"
     },
     "type": "inventory",
-    "time": "19:00",
+    "time": "19:15",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:b27e99f11921a807:1",
+    "id": "2026-11-30:event:facf15f737625aab:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "b27e99f11921a807cd7985274fef58be242aaf7ac34ccf4959c79c5803f93d1a"
+     "sha256": "facf15f737625aabd396415cd6a09503fb0d762af4c6462927d0a79cf390e009"
     },
     "type": "inventory",
-    "time": "19:00",
+    "time": "19:15",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
