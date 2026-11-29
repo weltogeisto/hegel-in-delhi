@@ -221,6 +221,14 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
 
 73. **Inkling 2 Mini is tried against Qwen on the ceiling test's messages** (Welt, 26 November, about 22:10 Berlin, in the cloud session: "nee, ist qwen wirklich so lobotomiert? sollten wir inkling mini ausprobieren" and then "ja" to the cloud's plan). Not a cloud model as his writer: Welt said no to that. The PC seat installs a newer llama.cpp beside the live one and downloads Inkling 2 Mini (Q4_K_M, about 16.6 GB); on the night of Friday 27 November the live server is swapped for about an hour, then restored with the exact saved command and checked. Declared in `pc/INKLING-BAKEOFF.md`.
 
+74. **Welt's answers of 29 November, by the cloud's decision page** (about 11:15 Berlin, in the cloud session):
+    - **The paid-work packet goes on, with the offers early, as in night 3:** the Review's second asking and the course no longer wait for the dues line (the gate stays in the code, unused). Night 4's read was not clean; Welt takes the packet as night 3 showed it. Switched on at the next day boundary, before his 1 December.
+    - **The talk scene goes on** (`pc/TALK-SCENE.md`, its rehearsal clean).
+    - **The essay corpus (ladder 3.2) is prepared:** cleaned and counted by the cloud, nothing trained.
+    - **All four candidate files may be downloaded and tested** in the sealed box (`pc/WRITER-LADDER.md`): Qwen's new file, Gemma 4 31B, Hemmingway-1 and Muse Glimmer 30B.
+    - **Training 4 runs now:** "do it now". The first slot that does not cut a day of his is tonight, from his sleep.
+    - **The fuller writing instructions** (`HEGEL_WRITE_SOUL_FILE`) stay off until the ladder is read.
+
 ## Ideas, not yet decided
 
 - **A notebook of the age** (built, off: decision 56). The owl keeps a short running summary (about 1,000–1,500 characters) of what he has come to understand about this century: machines, institutions, events, people, and how his view of each has shifted. It enters his prompt every day, so what he learned weeks ago stays in front of him. It records only what he met and thought; it never steers him. Reason: today his prompt remembers only the last moments and the owl's gist of three nights, so older discoveries are allowed by the 1831 gate but fade from view.

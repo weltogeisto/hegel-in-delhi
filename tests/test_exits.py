@@ -289,20 +289,17 @@ class EssayAgain(unittest.TestCase):
 
 
 class AfterDues(unittest.TestCase):
-    def test_the_review_and_the_course_wait_until_he_has_been_told_he_is_short(self):
-        for told_ in (False, True):
-            st = fresh(settled=LATER)
-            st["beats"] += ["iic_talk", "iic_talk_day"]
-            st.setdefault("fired_on", {})["iic_talk_day"] = "2026-10-20"
-            if told_:
-                st["dues_said"] = "2026-11-24"
-            with There(iic=["officer"]):
-                beat = look(ON, at_dt(NOV(26), 11 * 60), st, "iic")[1].get("beat")
-            self.assertEqual(bool(beat) and beat["id"] == "exits_course", told_)
+    """when.after_dues stays in the code (an offer may still wait for the dues line); since Welt's word of 29 November the Review's
+    second asking and the course do not use it, and come early, as in night 3."""
+    def test_the_condition_reads_whether_the_dues_line_was_said(self):
+        st = fresh(settled=LATER)
+        self.assertFalse(ON.exit_ok("after_dues", True, at_dt(NOV(26), 11 * 60), st))
+        st["dues_said"] = "2026-11-25"
+        self.assertTrue(ON.exit_ok("after_dues", True, at_dt(NOV(26), 11 * 60), st))
+
+    def test_the_review_and_the_course_do_not_wait_for_it(self):
         st = EssayAgain().declined()
         st.pop("dues_said", None)
-        self.assertNotEqual(at(ON, at_dt(NOV(26), 11 * 60), st, "home", ["ramesh"])[0], "exits_essay_again")
-        st["dues_said"] = "2026-11-25"
         self.assertEqual(at(ON, at_dt(NOV(26), 11 * 60), st, "home", ["ramesh"])[0], "exits_essay_again")
 
 

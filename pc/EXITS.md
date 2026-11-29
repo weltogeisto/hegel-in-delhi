@@ -68,6 +68,10 @@ The first future of the night of 24 November lived the packet for fourteen days 
 
 In every future of two nights the Review's second asking and the course came on his first or second day, before he was ever short, so he never met the problem before its answers. Welt's word of 24 November was that he sees it as a problem first, and the world then offers ways out. Now both wait until the dues line has been said at waking (`when.after_dues`). The envelope and the column follow a piece of his and keep their own conditions. What the household does when money is short is unchanged.
 
+## 14. The offers early again (29 November, `DECISIONS.md` 74)
+
+Night 4 showed that when the Review and the course waited for the dues line, he mostly declined them. Welt chose night 3's form: they come early again. `when.after_dues` stays in the code and in a test, and no offer uses it.
+
 ## Words for Welt's reading
 
 Offers (prompt, then what is shown on the page, then the question put to him, then the answers):
