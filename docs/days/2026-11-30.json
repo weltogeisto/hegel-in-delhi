@@ -299,6 +299,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "11:15",
+   "to": "11:45",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -479,6 +486,37 @@
    "to": "Hegel",
    "text": "Ji, if the file needs privacy, I will wait in the kitchen. Just call when the tea is ready.",
    "t": "10:45",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh withdraws with the discretion of a man who understands that the master's business is the master's burden, not his own. He leaves me alone with Hegde and the file. The air in the room feels heavier now, the silence of the kitchen a distinct absence. I must address the elephant in the room: the man who is legally me, and I, who am legally him.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition"
+    }
+   ],
+   "t": "11:15",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Shri Hegde, please. Ramesh is a good man, but this matter requires our direct attention. You are the allottee; I am the occupant. We must reconcile these two facts before the Directorate reconciles them with their own records.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "11:15",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Sir, please, do not start with the philosophy again. I am just trying to find my spectacles in this dust. As for the file, the Directorate has my name on the allotment, so if you are the occupant, I suppose we will have to find a way to make the paper match the person sitting in the chair.",
+   "t": "11:15",
    "place": "home"
   }
  ],
@@ -767,6 +805,72 @@
      "text": "WITH the Empire of China History has to begin, for it is the oldest, as far as history gives us any information; and its principle has such substantiality, that for the empire in question it is at once the oldest and the newest."
     }
    ]
+  },
+  {
+   "t": "11:15",
+   "end": "11:45",
+   "event": "Ramesh says: “Ji, if the file needs privacy, I will wait in the kitchen. Just call when the tea is ready.” He bows his head slightly, turns, and walks out of the room without looking back.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh withdraws with the discretion of a man who understands that the master's business is the master's burden, not his own. He leaves me alone with Hegde and the file. The air in the room feels heavier now, the silence of the kitchen a distinct absence. I must address the elephant in the room: the man who is legally me, and I, who am legally him.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 30,
+    "says": "Shri Hegde, please. Ramesh is a good man, but this matter requires our direct attention. You are the allottee; I am the occupant. We must reconcile these two facts before the Directorate reconciles them with their own records.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, a brown haze. Air quality index: 334."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Sir, please, do not start with the philosophy again. I am just trying to find my spectacles in this dust. As for the file, the Directorate has my name on the allotment, so if you are the occupant, I suppose we will have to find a way to make the paper match the person sitting in the chair.",
+    "does": "He rubs his temples and adjusts his white kurta, looking tired."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "id": "dyde-right:396"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "id": "dyde-right:763"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -789,7 +893,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T11:15+05:30",
+  "until": "2026-11-30T11:45+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1336,7 +1440,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "d5bc8b6361230619f928a3794d11c65bcc81e78d55bbbac0e543631ff3ea0214",
+  "source_sha256": "cdacbde3231ff897116dce69f5e4f4421850d905d63d67c2187ec07cba0c2e90",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1499,6 +1603,36 @@
     "words": "Ji, if the file needs privacy, I will wait in the kitchen. Just call when the tea is ready.",
     "verified": false,
     "time": "10:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:a86846467c9b1ed2:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 18,
+     "sha256": "a86846467c9b1ed208a349a15807c830099f952932b18c114faace38648393b2"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Shri Hegde, please. Ramesh is a good man, but this matter requires our direct attention. You are the allottee; I am the occupant. We must reconcile these two facts before the Directorate reconciles them with their own records.",
+    "verified": false,
+    "time": "11:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:f3c1c40568f44f73:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 19,
+     "sha256": "f3c1c40568f44f736a90f939f384d06a3f872333b958a3f6f75403c6f9871557"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Sir, please, do not start with the philosophy again. I am just trying to find my spectacles in this dust. As for the file, the Directorate has my name on the allotment, so if you are the occupant, I suppose we will have to find a way to make the paper match the person sitting in the chair.",
+    "verified": false,
+    "time": "11:15",
     "place": "home"
    },
    {
@@ -1809,68 +1943,98 @@
     "text": "Weather: 19 °C, a brown haze. Air quality index: 334."
    },
    {
-    "id": "2026-11-30:event:0b954bc91e950da6:1",
+    "id": "2026-11-30:event:c87a33df04f400be:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 4,
+     "sha256": "c87a33df04f400be5b6502b5511199f67eebc18a269bd47de092692522d2ed20"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "11:15",
+    "end": "11:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:1d7922509d72f08a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      4,
+      0
+     ],
+     "sha256": "1d7922509d72f08ad7d9487fb894f79d09d6fb4624b5d5242e313a6390ddd5f1"
+    },
+    "type": "observation",
+    "time": "11:15",
+    "place": "home",
+    "text": "Weather: 21 °C, a brown haze. Air quality index: 334."
+   },
+   {
+    "id": "2026-11-30:event:8ea12040471ed249:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "0b954bc91e950da60640e5bdc4248fc3fea04c0bccbbb01f377a9208f4cd7c20"
+     "sha256": "8ea12040471ed24923dd63eddf055b0988df26b6a3cf80578bb7ee29a460a2ea"
     },
     "type": "cash",
-    "time": "11:15",
+    "time": "11:45",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:0c9b76379be45e82:1",
+    "id": "2026-11-30:event:49ecc55a98780fe3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "0c9b76379be45e822e491c16ffca561c45c9a97a76c0637f971aca6320546078"
+     "sha256": "49ecc55a98780fe36cb4c5bfecb295a7c6c67add97cbcc666eb99b626ca64567"
     },
     "type": "location",
-    "time": "11:15",
+    "time": "11:45",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:1168992a03557815:1",
+    "id": "2026-11-30:event:b87f8ab9fc02a02e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "1168992a03557815e448fa6ed9dc1bc56d28b6b76edc41284c1086c0601b926e"
+     "sha256": "b87f8ab9fc02a02eb29181fe5172c9ea16e51f286b64e04634f8f2645fdf3dac"
     },
     "type": "inventory",
-    "time": "11:15",
+    "time": "11:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:faa0abd22fde903b:1",
+    "id": "2026-11-30:event:e21c58e17168d4dc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "faa0abd22fde903be6e630e9774f452a2d6e2d2413b34c4ec69ffe3e15624104"
+     "sha256": "e21c58e17168d4dcf92061804ca077abc33bb6e46364af8340b29d6c9ba41806"
     },
     "type": "inventory",
-    "time": "11:15",
+    "time": "11:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:dd91e0d62f85c042:1",
+    "id": "2026-11-30:event:939dd4ee641be728:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "dd91e0d62f85c042d1aecfd5a539ceef1b5e3da77baf52520b509fc3b453e34b"
+     "sha256": "939dd4ee641be7286442136ceee35492f6608979ad381099e017c7c3a180760f"
     },
     "type": "inventory",
-    "time": "11:15",
+    "time": "11:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
