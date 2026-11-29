@@ -15,22 +15,16 @@
     "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 326
-   },
-   {
-    "temp": 15,
-    "sky": "a brown haze",
-    "rain": 0,
-    "aqi": 327
-   },
-   {
-    "temp": 15,
-    "sky": "a brown haze",
-    "rain": 0,
     "aqi": 328
    },
    {
-    "temp": 14,
+    "temp": 15,
+    "sky": "a brown haze",
+    "rain": 0,
+    "aqi": 329
+   },
+   {
+    "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 330
@@ -42,7 +36,7 @@
     "aqi": 331
    },
    {
-    "temp": 13,
+    "temp": 14,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 332
@@ -57,19 +51,25 @@
     "temp": 13,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 333
+    "aqi": 332
+   },
+   {
+    "temp": 13,
+    "sky": "a brown haze",
+    "rain": 0,
+    "aqi": 332
    },
    {
     "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 334
+    "aqi": 332
    },
    {
     "temp": 17,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 334
+    "aqi": 333
    },
    {
     "temp": 19,
@@ -93,67 +93,67 @@
     "temp": 22,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 334
+    "aqi": 333
    },
    {
     "temp": 22,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 334
+    "aqi": 333
    },
    {
     "temp": 22,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 334
+    "aqi": 333
    },
    {
     "temp": 21,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 334
+    "aqi": 332
    },
    {
     "temp": 20,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 333
+    "aqi": 332
    },
    {
     "temp": 19,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 333
+    "aqi": 331
    },
    {
     "temp": 18,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 332
+    "aqi": 331
    },
    {
     "temp": 17,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 332
+    "aqi": 330
    },
    {
     "temp": 16,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 332
+    "aqi": 330
    },
    {
     "temp": 16,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 331
+    "aqi": 330
    },
    {
     "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 331
+    "aqi": 330
    }
   ]
  },
@@ -310,6 +310,13 @@
   {
    "from": "11:45",
    "to": "12:15",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
+  },
+  {
+   "from": "12:15",
+   "to": "13:00",
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
@@ -540,6 +547,22 @@
     }
    ],
    "t": "11:45",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The haze outside is a brown shroud, thick with particulate matter that makes the very act of breathing feel like a violation of the body's integrity. The air is not merely opaque; it is a tangible weight that seals the room in, a concrete manifestation of the civil society's failure to govern its own concrete life. I must remain indoors; the ethical life here seems suspended in this brown suspension, just as my identity is suspended in the Directorate's files.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289"
+    },
+    {
+     "work": "Phänomenologie des Geistes",
+     "ref": "Stoizismus, Skeptizismus und das unglückliche…"
+    }
+   ],
+   "t": "12:15",
    "place": "home"
   }
  ],
@@ -954,6 +977,65 @@
      "text": "Wenn nun das Uebrige das Interessantere ist, und, wie Herr von Humboldt S. 32 heraushebt, Krischnas darin sichtlich bei dem Yoga stehen bleibt; so ist jedoch einer Seits gleich zu bemerken, daß auf dem höchsten indischen Standpunkte, wie dieß auch im Bhagavad-Gita in der 5."
     }
    ]
+  },
+  {
+   "t": "12:15",
+   "end": "13:00",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The haze outside is a brown shroud, thick with particulate matter that makes the very act of breathing feel like a violation of the body's integrity. The air is not merely opaque; it is a tangible weight that seals the room in, a concrete manifestation of the civil society's failure to govern its own concrete life. I must remain indoors; the ethical life here seems suspended in this brown suspension, just as my identity is suspended in the Directorate's files.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 45,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 334.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289",
+     "id": "dyde-right:740"
+    },
+    {
+     "work": "Phänomenologie des Geistes",
+     "ref": "Stoizismus, Skeptizismus und das unglückliche…",
+     "id": "phaen:385"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289",
+     "text": "The lower concrete civil life must be governed from below in a concrete way. And yet the work must be divided into its abstract branches, specially officered by middlemen, whose activity in connection with those below them must from the lowest to the highest executive offices take the form of a continuous concrete oversight."
+    },
+    {
+     "work": "Phänomenologie des Geistes",
+     "ref": "Stoizismus, Skeptizismus und das unglückliche…",
+     "text": "Nicht der Unterschied, welcher sich als bestimmtes Ding, oder als Bewußtsein eines bestimmten natürlichen Daseins, als ein Gefühl, oder als Begierde und Zweck für dieselbe, ob er durch das eigene oder durch ein fremdes Bewußtsein gesetzt sei, hat mehr Wesenheit, sondern allein der Unterschied, der ein gedachter, oder unmittelbar nicht von Mir unterschieden ist."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -976,7 +1058,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T12:15+05:30",
+  "until": "2026-11-30T13:00+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1523,7 +1605,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "ce04ca0e81f5aeab0d739d14cff8c4c7325e411586163fca4397add5270e4810",
+  "source_sha256": "b1f9f86cd49eb7b32932e7c2a07492d7c1e5afe4764eac14aa58021838f7b933",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2086,68 +2168,114 @@
     "text": "Weather: 21 °C, a brown haze. Air quality index: 334."
    },
    {
-    "id": "2026-11-30:event:b2eb0dac711a0d61:1",
+    "id": "2026-11-30:event:e8230c8acd6a4a76:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 6,
+     "sha256": "e8230c8acd6a4a76743845b89ff7a821f59a181f544de9a302342f1a3bd9de9f"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "12:15",
+    "end": "13:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:d70f3eda8cd76e49:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      0
+     ],
+     "sha256": "d70f3eda8cd76e49b84392d740a50377ff1f117d4287e72acb85817f5205c929"
+    },
+    "type": "observation",
+    "time": "12:15",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 334."
+   },
+   {
+    "id": "2026-11-30:event:a77f13cd004dc58e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "12:15",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-11-30:event:5ef33a23b89f0247:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "b2eb0dac711a0d61a382d2ec44048f276bf8decc0132abe4b9e4132db5971c88"
+     "sha256": "5ef33a23b89f0247bf53408b93617b4319f11b19862cb4c5704be24fc90f3bc0"
     },
     "type": "cash",
-    "time": "12:15",
+    "time": "13:00",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:e58e443bcf36a8ff:1",
+    "id": "2026-11-30:event:769730f3af119746:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "e58e443bcf36a8ffd9284ef3f61bf871a68b71d15373f02a83a3ef335f307bfd"
+     "sha256": "769730f3af119746c936f6ac8f9ac7dce795ff6432b50150d067a03d2e26a367"
     },
     "type": "location",
-    "time": "12:15",
+    "time": "13:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:45ea633c295ef7fe:1",
+    "id": "2026-11-30:event:2a6447c811458ee0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "45ea633c295ef7fec20b2f35004bb4d5847aaeecd0dc9f57804a8c770a0fd26e"
+     "sha256": "2a6447c811458ee08d05d856c816ade03ad4172d8e08bb630a1104d6dc34491c"
     },
     "type": "inventory",
-    "time": "12:15",
+    "time": "13:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:dae5b93e9dbfa58e:1",
+    "id": "2026-11-30:event:f366d365901fa545:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "dae5b93e9dbfa58ea43fc200045575675663278be703c6d58bf0b35a3f892570"
+     "sha256": "f366d365901fa5455757d229c01213d18e7e41b08a4e4ccec0a7b487de9e1cd7"
     },
     "type": "inventory",
-    "time": "12:15",
+    "time": "13:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:1e9817149a6458bc:1",
+    "id": "2026-11-30:event:fc6d6a4ecd69bbc8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "1e9817149a6458bc62a2cadfe1c0c8de11d21e271f7d705d168cca918e5b79ff"
+     "sha256": "fc6d6a4ecd69bbc877e675c3aeefcc667bc0c27f5574a0a911e5a9a4f7630d45"
     },
     "type": "inventory",
-    "time": "12:15",
+    "time": "13:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
