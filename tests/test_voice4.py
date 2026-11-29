@@ -219,6 +219,30 @@ class NightTest(unittest.TestCase):
         self.assertEqual(table["P0"]["with_any"], 4)
 
 
+class AdapterRequestsTest(unittest.TestCase):
+    def test_each_card_in_the_training_format_at_each_scale(self):
+        import tempfile
+        from world import works
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td)
+            ps = [{"id": "p1", "journey": "Vienna 1824", "dated": "Wien 4. Oct. 24.", "words": 120, "text": "x"},
+                  {"id": "p2", "journey": "Vienna 1824", "dated": "Wien 4. Oct. 24.", "words": 120, "text": "y"},
+                  {"id": "p3", "journey": "Vienna 1824", "dated": "Wien 5. Oct. 24", "words": 120, "text": "z"}]
+            (f / "PASSAGES.jsonl").write_text("".join(json.dumps(p) + "\n" for p in ps))
+            (f / "CARDS.jsonl").write_text("".join(json.dumps({"id": p["id"], "card": "- a line\n- another line", "dated": p["dated"],
+                                                                "journey": p["journey"], "words": 120}) + "\n" for p in ps))
+            got = v.cmd_adapter_requests(f, [0.5, 1.0])
+            self.assertEqual(got["rows"], 6)
+            rows = {r["id"]: r for r in v.rows(f / "REQUESTS-adapter.jsonl")}
+            self.assertEqual(rows["letter|T4@0.5|p1"]["prompt"], works.letter4_prompt("Hegel an seine Frau, Wien 4. Oct. 24", ["- a line", "- another line"]))
+            self.assertIn("[The letter goes on.]", rows["letter|T4@1|p2"]["prompt"])             # the second passage under one date line
+            self.assertNotIn("[The letter goes on.]", rows["letter|T4@1|p3"]["prompt"])
+            self.assertEqual(rows["letter|T4@0.5|p3"]["params"]["lora"], [{"id": 0, "scale": 0.5}])
+            self.assertEqual(rows["letter|T4@0.5|p1"]["prompt"], rows["letter|T4@1|p1"]["prompt"])  # the scale is all that differs
+            (f / "REPLIES-adapter.jsonl").write_text(json.dumps({"id": "letter|T4@1|p1", "reply": "Wir kamen an."}) + "\n")
+            self.assertEqual(v.cmd_translate(f, "REPLIES-adapter.jsonl", "REQUESTS-translate-adapter.jsonl")["rows"], 1)
+
+
 class EvenFormTest(unittest.TestCase):
     def test_a_letter_loses_its_frame_and_keeps_what_it_says(self):
         letter = "Prague, Tuesday evening, September 14.\n\nMy dear Marie,\n\nI arrived at eleven. The gallery was closed.\n\nTomorrow I go on to Vienna.\n\nYour faithful G. W. F. Hegel"

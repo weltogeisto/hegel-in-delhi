@@ -430,11 +430,40 @@ def cmd_arms(folder, souls=None):
     return put(folder / "REQUESTS-arms.jsonl", reqs)
 
 
-def cmd_translate(folder):
+def cmd_translate(folder, replies="REPLIES-arms.jsonl", out="REQUESTS-translate.jsonl"):
     folder = Path(folder)
-    reqs = [translation("english|" + r["id"].split("|", 1)[1], r["reply"]) for r in rows(folder / "REPLIES-arms.jsonl")
+    reqs = [translation("english|" + r["id"].split("|", 1)[1], r["reply"]) for r in rows(folder / replies)
             if r["id"].startswith("letter|")]
-    return put(folder / "REQUESTS-translate.jsonl", reqs)
+    return put(folder / out, reqs)
+
+
+ADAPTER_TOKENS = 700                    # a passage is 80 to 350 words; German runs about 1.6 tokens a word
+
+
+def cmd_adapter_requests(folder, scales, out="REQUESTS-adapter.jsonl"):
+    """Training 4's adapter, measured as it was trained: for each development card, the plain completion prompt of
+    works.letter4_prompt (the heading "Hegel an seine Frau, <date line>", the card's lines, [The letter goes on.] when an earlier
+    passage under the same date line came before), at each adapter scale. Served by a trial server with the adapter loaded, on
+    /completion with {"lora": [{"id": 0, "scale": s}]}. The arms are named T4@<scale>; nothing else differs between them."""
+    from world import works
+    folder = Path(folder)
+    passages = {p["id"]: p for p in rows(folder / "PASSAGES.jsonl")}
+    order = [p["id"] for p in rows(folder / "PASSAGES.jsonl")]
+    seen_dates, goes_on = set(), {}
+    for pid in order:
+        d = (passages[pid]["journey"], passages[pid]["dated"])
+        goes_on[pid] = d in seen_dates
+        seen_dates.add(d)
+    reqs = []
+    for c in rows(folder / "CARDS.jsonl"):
+        p = passages[c["id"]]
+        head = f"Hegel an seine Frau, {p['dated'].rstrip('.')}"
+        prompt = works.letter4_prompt(head, c["card"].split("\n"), goes_on=goes_on[c["id"]])
+        for s in scales:
+            reqs.append({"id": f"letter|T4@{s:g}|{c['id']}", "prompt": prompt,
+                         "params": {"seed": SEED, "temperature": 0.7, "n_predict": ADAPTER_TOKENS, "lora": [{"id": 0, "scale": s}],
+                                    "cache_prompt": False}})
+    return put(folder / out, reqs)
 
 
 def english(folder):
@@ -442,9 +471,11 @@ def english(folder):
     folder = Path(folder)
     real = {r["id"].split("|", 1)[1]: r["reply"] for r in rows(folder / "REPLIES-arms.jsonl") if r["id"].startswith("real|")}
     made = {arm: {} for arm in ARMS}
-    for r in rows(folder / "REPLIES-translate.jsonl"):
-        _, arm, cid = r["id"].split("|")
-        made[arm][cid] = r["reply"]
+    for name in ("REPLIES-translate.jsonl", "REPLIES-translate-adapter.jsonl"):
+        if (folder / name).exists():
+            for r in rows(folder / name):
+                _, arm, cid = r["id"].split("|")
+                made.setdefault(arm, {})[cid] = r["reply"]
     return real, made
 
 
@@ -757,13 +788,18 @@ def main(argv=None):
     sub.add_parser("passages").add_argument("--out", required=True)
     for name in ("cards", "arms", "translate", "particulars", "classify", "judge", "judge-score"):
         sub.add_parser(name).add_argument("--folder", required=True)
+    ar = sub.add_parser("adapter-requests")
+    ar.add_argument("--folder", required=True)
+    ar.add_argument("--scales", default="0.5,1.0")
+    ta = sub.add_parser("translate-adapter")
+    ta.add_argument("--folder", required=True)
     for name in ("check", "merge"):
         p = sub.add_parser(name)
         p.add_argument("--folder", required=True)
         p.add_argument("--round", type=int, required=True, choices=(1, 2))
     s = sub.add_parser("sheet")
     s.add_argument("--folder", required=True)
-    s.add_argument("--arm", required=True, choices=ARMS)
+    s.add_argument("--arm", required=True, help="P0, P1, P2, or an adapter arm such as T4@0.5")
     s.add_argument("--keyout", required=True)
     s.add_argument("--mirror", action="store_true")
     s.add_argument("--even", action="store_true")
@@ -777,7 +813,9 @@ def main(argv=None):
     ps.add_argument("--keys", required=True)
     ps.add_argument("--family", nargs="+", action="append", required=True, metavar=("NAME", "BALLOTS"))
     a = ap.parse_args(argv)
-    res = (cmd_packet(a.folder, a.keys, a.out, a.even) if a.cmd == "packet"
+    res = (cmd_adapter_requests(a.folder, [float(x) for x in a.scales.split(",")]) if a.cmd == "adapter-requests"
+           else cmd_translate(a.folder, "REPLIES-adapter.jsonl", "REQUESTS-translate-adapter.jsonl") if a.cmd == "translate-adapter"
+           else cmd_packet(a.folder, a.keys, a.out, a.even) if a.cmd == "packet"
            else cmd_pairs_score(a.folder, a.keys, {f[0]: f[1:] for f in a.family}) if a.cmd == "pairs-score"
            else cmd_passages(a.out) if a.cmd == "passages" else cmd_cards(a.folder) if a.cmd == "cards"
            else cmd_check(a.folder, a.round) if a.cmd == "check" else cmd_merge(a.folder, a.round) if a.cmd == "merge"
