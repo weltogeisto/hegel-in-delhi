@@ -327,6 +327,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "13:45",
+   "to": "14:45",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -601,6 +608,22 @@
    "to": "Hegel",
    "text": "Ji, rest is good. The plate is covered, just in case. I am in the kitchen if you need anything else.",
    "t": "13:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh has cleared the air, leaving me to the brown silence of the room. The file regarding my identity hangs in the haze like the particulate matter outside, unresolved and suffocating. I cannot walk in this soup, so I must sit and wait for the afternoon to pass, or perhaps return to the Logic to see how the concept moves when the world refuses to move with it.",
+   "shelf": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§533"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§24"
+    }
+   ],
+   "t": "13:45",
    "place": "home"
   }
  ],
@@ -1140,6 +1163,66 @@
      "text": "Like the solar system, so for example in the practical sphere the state is a system of three syllogisms. (1) The Individual or person, through his particularity or physical or mental needs (which when carried out to their full development give civil society), is coupled with the universal, i.e. with society, law, right, government."
     }
    ]
+  },
+  {
+   "t": "13:45",
+   "end": "14:45",
+   "event": "Ramesh says: “Ji, rest is good. The plate is covered, just in case. I am in the kitchen if you need anything else.” He nods once and turns to leave the room.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh has cleared the air, leaving me to the brown silence of the room. The file regarding my identity hangs in the haze like the particulate matter outside, unresolved and suffocating. I cannot walk in this soup, so I must sit and wait for the afternoon to pass, or perhaps return to the Logic to see how the concept moves when the world refuses to move with it.",
+    "action": "read",
+    "place": "home",
+    "minutes": 60,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 333."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 8.9,
+    "draws": {
+     "n": 2,
+     "refused": 0,
+     "echo": 1,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§533",
+     "id": "wallace-mind:288"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§24",
+     "id": "wallace-logic:115"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§533",
+     "text": "In civil society the sole end is to satisfy want—and that, because it is man’s want, in a uniform general way, so as to secure this satisfaction. But the machinery of social necessity leaves in many ways a casualness about this satisfaction. This is due to the variability of the wants themselves, in which opinion and subjective good-pleasure play a great part."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§24",
+     "text": "The mind is then in its own home-element and therefore free: for freedom means that the other thing with which you deal is a second self--so that you never leave your own ground but give the law to yourself. In the impulses or appetites the beginning is from something else, from something which we feel to be external. In this case then we speak of dependence."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1162,7 +1245,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T13:45+05:30",
+  "until": "2026-11-30T14:45+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1710,7 +1793,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "00bbf6ef46eb8156f6977b6d08b8b93b491dbe7d4bf82e5e83af84d834c1380d",
+  "source_sha256": "dc4e4afc893c7389a449eb256691a1d9df9055a8a0e08323d32258eb86ebf859",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2395,68 +2478,98 @@
     "text": "Ramesh has laid out lunch: kadhi, rice and aloo gobhi."
    },
    {
-    "id": "2026-11-30:event:e8a10ffc7e774a29:1",
+    "id": "2026-11-30:event:37141453c3e7f3e5:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 8,
+     "sha256": "37141453c3e7f3e59f33c921bea17a46ce1266bc61d88786bb5d4e6ac02d2a76"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "13:45",
+    "end": "14:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:efb8203de67e033f:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      8,
+      0
+     ],
+     "sha256": "efb8203de67e033f2d45bc6837724fff88f9199d2f718280eb839786f9fb6762"
+    },
+    "type": "observation",
+    "time": "13:45",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 333."
+   },
+   {
+    "id": "2026-11-30:event:89dad274c7ba6524:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "e8a10ffc7e774a29ded5ac1da37cc8e0c2a1974ac8672d3312a098e1fc5125aa"
+     "sha256": "89dad274c7ba6524d42fca55d533d704c730013fd2e348891ff3e47afe363918"
     },
     "type": "cash",
-    "time": "13:45",
+    "time": "14:45",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:c38e81ee50eab2cf:1",
+    "id": "2026-11-30:event:0fdf18ba61ad95af:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "c38e81ee50eab2cf82df8995d60e724603bc661bfdf494a544871b1170693886"
+     "sha256": "0fdf18ba61ad95af84d25c9ccdc892d6b6fae68b1ced401fe36b92455d39b8f8"
     },
     "type": "location",
-    "time": "13:45",
+    "time": "14:45",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:eb7705d33fb78b91:1",
+    "id": "2026-11-30:event:1aa342468735f0d4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "eb7705d33fb78b914978724f2cadcac965d5d6f331c00927456b9c612558f568"
+     "sha256": "1aa342468735f0d46fb779c436e77474a14e917786fe3e1276d0d1a9586acaca"
     },
     "type": "inventory",
-    "time": "13:45",
+    "time": "14:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:7f31b2ae0cabf643:1",
+    "id": "2026-11-30:event:76dfcfede8bea1db:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "7f31b2ae0cabf64380142c022a0b9933c7ef01fabf82b9a9a0ca17b20f3e2bd3"
+     "sha256": "76dfcfede8bea1db4d09ad23a18bde80f49000317670ed9b25bbe6181c7bfe67"
     },
     "type": "inventory",
-    "time": "13:45",
+    "time": "14:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:fc9cf15d69fef569:1",
+    "id": "2026-11-30:event:0472be642d833d94:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "fc9cf15d69fef569b3fb157eb3c94818b3c09e0c161ba4a487102aa4c6eaebdf"
+     "sha256": "0472be642d833d94ea75c27795e76dbf30cfd1b0329cc7a5eb9315eff4e8dc39"
     },
     "type": "inventory",
-    "time": "13:45",
+    "time": "14:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
