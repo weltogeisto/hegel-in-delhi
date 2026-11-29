@@ -35,6 +35,7 @@ sys.path.insert(0, str(REPO))
 from world import shelf  # noqa: E402
 
 CACHE, SHELF = HERE / ".cache/corpus", REPO / "mind/shelf"
+ESSAYS = REPO / "mind/essays"          # ladder 3.2's pieces: cleaned and counted, on neither his shelf nor a training corpus until a run is declared
 UA = "hegel-in-delhi-corpus/1.0 (+https://github.com/weltogeisto/hegel-in-delhi)"
 DELAY = 1.5                                         # seconds between requests
 GUTENBERG = "https://www.gutenberg.org/cache/epub/{n}/pg{n}.txt"
@@ -426,12 +427,13 @@ def scan(i, model):
 WORKS = []
 
 
-def work(id, work, lang, title, who, year, edition, source, why, spec, ref="head", skip=None, author="Hegel", shelf=True):
+def work(id, work, lang, title, who, year, edition, source, why, spec, ref="head", skip=None, author="Hegel", shelf=True, held=None):
     """One text on the shelf. `work` is the short title shown with a passage ('Philosophy of Right'); ref 'sec' cites by §
     ('§189'), 'head' by the heading it stands under; `skip` says what of the book was left out. A text by someone else about him (a life)
-    has its `author` and shelf=False: it is cleaned and goes into the training corpus, but never into the index he reads from."""
+    has its `author` and shelf=False: it is cleaned and goes into the training corpus, but never into the index he reads from. A `held` work
+    (his essays for ladder 3.2) is cleaned into mind/essays and counted, and goes into neither until a decision moves it."""
     WORKS.append(dict(id=id, work=work, lang=lang, title=title, who=who, year=year, edition=edition, source=source, why=why,
-                      spec={**source["base"], **spec}, ref=ref, skip=skip, author=author, shelf=shelf))
+                      spec={**source["base"], **spec}, ref=ref, skip=skip, author=author, shelf=shelf and not held, held=held))
 
 
 def pd_en(who, y):
@@ -615,6 +617,30 @@ work("gita", "Über die Bhagavad-Gita", "de",
           footnotes=r"^(\*+\)|\d{1,2}\))", drop=[r"^@@ "], heads=[(1, r"^Nachdem im vorstehenden Artikel die gelehrte", "Zweiter Artikel", "keep")],
           known=0.70, letters=0.72),           # Sanskrit names and his references (Bhag. VII, 3) are no OCR damage: a clean scan, judged more loosely
      skip="the rest of the volume (his other reviews and early essays), his footnotes, and the two passages that are quotations in Latin and French")
+BD16 = ("Hegel d. 1831; Förster (1791-1868), who edited the volume, died more than 70 years ago; published 1834: public domain everywhere. "
+        "archive.org's own text of the scan is Fraktur read as roman type; this is a fresh reading with Tesseract and UB Mannheim's Fraktur model (tools/ocr.py)")
+def signatures(raw):
+    """The sheet signature at the foot of every sixteenth page ('Vermischte Schriften. 21'), taken out before the lines join, as it falls
+    inside a sentence."""
+    return re.sub(r"(?m)^\s*Vermischte Schriften\.[^\n]{0,8}\n", "", raw)
+
+
+ESSAY = dict(footnotes=r"^(\*+\)|\d{1,2}\))", drop=[r"^@@ "], pre=signatures, known=0.70, letters=0.72)   # his footnotes left out; '@@ ' is a running head tools/ocr.py took for a chapter; judged as the Gita review of the same scan
+
+
+work("wuerttemberg", "Landstände", "de", "Beurtheilung der im Druck erschienenen Verhandlungen in der Versammlung der Landstände des "
+     "Königreichs Würtemberg im Jahre 1815 und 1816 (Heidelbergische Jahrbücher der Literatur, 1817)",
+     "ed. Friedrich Förster (Werke, Bd. 16: Vermischte Schriften I)", "1834 (written 1817)", "Berlin: Duncker und Humblot, pp. 219-360",
+     scan("georgwilhelmfrie16hege", "frak2021"), BD16,
+     dict(ESSAY, start=r"^Das vor drittehalb Jahren begonnene Geschäft", end=r"^3\. Re\S+ von: .Ueber die unter dem", first="Landstände"),
+     skip="the rest of the volume, and his footnotes", held="3.2")
+work("solger", "Über Solger", "de", "Ueber Solger's nachgelassene Schriften und Briefwechsel (Jahrbücher für wissenschaftliche Kritik, 1828)",
+     "ed. Friedrich Förster (Werke, Bd. 16: Vermischte Schriften I)", "1834 (written 1828)", "Berlin: Duncker und Humblot, pp. 436-506",
+     scan("georgwilhelmfrie16hege", "frak2021"), BD16,
+     dict(ESSAY, start=r"^B.i Schriften von so reichem und mannigfaltigem", end=r"^Gedruckt bei den Gebr", first="Über Solger"),
+     skip="the rest of the volume, and his footnotes", held="3.2")
+
+
 def first_word(raw):
     """The first word of the first address, "Durch", read as "Durcx"."""
     return raw.replace("Durcx allergn", "Durch allergn")
@@ -912,7 +938,7 @@ LEFT_OUT = [
 
 # ── the shelf on disk ───────────────────────────────────────────────
 def path_of(w):
-    return SHELF / f"{w['id']}.txt.gz"
+    return (ESSAYS if w.get("held") else SHELF) / f"{w['id']}.txt.gz"
 
 
 def read_work(w):
@@ -921,7 +947,7 @@ def read_work(w):
 
 
 def write_work(w, text):
-    SHELF.mkdir(parents=True, exist_ok=True)
+    path_of(w).parent.mkdir(parents=True, exist_ok=True)
     with gzip.GzipFile(path_of(w), "wb", compresslevel=9, mtime=0) as f:
         f.write(text.encode("utf-8"))
 
@@ -1051,8 +1077,13 @@ def kept_works():
     tools/train_data.py reads the same passages for the training corpus, so a damaged one is out of both."""
     from world.world import wordlist
     later = wordlist("after_1831.txt", "s?")
-    texts = {w["id"]: read_work(w) for w in WORKS if path_of(w).exists()}
+    texts = {w["id"]: read_work(w) for w in WORKS if path_of(w).exists() and not w.get("held")}
     split = {w["id"]: shelf.split_passages(texts[w["id"]], w["ref"]) for w in WORKS if w["id"] in texts}
+    return judge(split, later)
+
+
+def judge(split, later, held=()):
+    """kept_works' judgment of the split works, and of `held` ones ({id: passages}) by the vocabulary of his shelf, as one of his books is."""
     def counts(ids):
         vocab, good = {lang: Counter() for lang in ("en", "de")}, {lang: Counter() for lang in ("en", "de")}
         for w in WORKS:
@@ -1065,10 +1096,11 @@ def kept_works():
     # His books are judged by their own words only, so that a life added for training leaves the shelf as it was; a life is judged by all.
     on_shelf, everything = counts({w["id"] for w in WORKS if w["shelf"] and w["id"] in split}), counts(set(split))
     works = []
+    split = {**split, **dict(held)}
     for w in WORKS:
         if w["id"] not in split:
             continue
-        vocab, good = on_shelf if w["shelf"] else everything
+        vocab, good = on_shelf if w["shelf"] or w.get("held") else everything
         kept, noise, anachronism, mended = [], 0, 0, 0
         for ref, p in split[w["id"]]:
             p, n = mend(p, good[w["lang"]])
@@ -1085,6 +1117,30 @@ def kept_works():
         works.append({"id": w["id"], "work": w["work"], "lang": w["lang"], "dropped": {"damaged": noise, "later": anachronism}, "mended": mended, "passages": kept,
                       "shelf": w["shelf"], "author": w["author"]})
     return works
+
+
+def essays():
+    """Ladder 3.2's held essays, judged as his books are (split, mended, dropped where damaged or later than 1831), and their words counted;
+    written to mind/essays/COUNTS.json. Nothing here reaches his shelf or a training corpus."""
+    from world.world import wordlist
+    held = [w for w in WORKS if w.get("held") and path_of(w).exists()]
+    texts = {w["id"]: read_work(w) for w in WORKS if path_of(w).exists() and not w.get("held")}
+    split = {w["id"]: shelf.split_passages(texts[w["id"]], w["ref"]) for w in WORKS if w["id"] in texts}
+    raw = {w["id"]: shelf.split_passages(read_work(w), w["ref"]) for w in held}
+    judged = {w["id"]: w for w in judge(split, wordlist("after_1831.txt", "s?"), raw.items())}
+    words = lambda ps: sum(len(p.split()) for _, p in ps)
+    rows = [{"id": w["id"], "title": w["title"], "edition": w["edition"], "passages": len(raw[w["id"]]), "kept": len(judged[w["id"]]["passages"]),
+             "dropped": judged[w["id"]]["dropped"], "mended": judged[w["id"]]["mended"], "words_cleaned": words(raw[w["id"]]),
+             "words_kept": words(judged[w["id"]]["passages"])} for w in held]
+    out = {"note": "Ladder 3.2's essays (pc/WRITER-LADDER.md): cleaned and counted, nothing trained. Words are counted after cleaning (headings, "
+                   "running heads and his footnotes gone) and after the known-word filter of his shelf.", "works": rows,
+           "total": {k: sum(r[k] for r in rows) for k in ("passages", "kept", "words_cleaned", "words_kept")}}
+    ESSAYS.mkdir(parents=True, exist_ok=True)
+    (ESSAYS / "COUNTS.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for r in rows:
+        print(f"{r['id']:15} {r['kept']:4}/{r['passages']:4} passages kept, {r['words_kept']:6} of {r['words_cleaned']:6} words; damaged {r['dropped']['damaged']}, later {r['dropped']['later']}")
+    print(f"total: {out['total']['words_kept']} of {out['total']['words_cleaned']} words kept")
+    return out
 
 
 def build():
@@ -1114,7 +1170,7 @@ def manifest():
     lives = {w["id"]: w for w in kept_works() if not w["shelf"]}
     rows, life_rows, chars, gz = [], [], 0, 0
     for w in WORKS:
-        if not path_of(w).exists():
+        if not path_of(w).exists() or w.get("held"):          # ladder 3.2's essays are counted in mind/essays/COUNTS.json, not here
             continue
         size, text = path_of(w).stat().st_size, read_work(w)
         if not w["shelf"]:
@@ -1191,7 +1247,10 @@ def main():
     p.add_argument("--manifest", action="store_true")
     p.add_argument("--all", action="store_true")
     p.add_argument("--probe", action="store_true")
+    p.add_argument("--essays", action="store_true", help="count ladder 3.2's held essays into mind/essays/COUNTS.json")
     a = p.parse_args()
+    if a.essays:
+        return essays()
     if a.list or not (a.fetch or a.clean or a.index or a.manifest or a.all or a.probe):
         return cmd_list()
     if a.fetch or a.all:

@@ -183,7 +183,10 @@ class RealCorpusTest(TmpCase):
         self.assertTrue(any("Grundlinien der Philosophie des Rechts" in h for h in heads))
         self.assertTrue(any("tr. S. W. Dyde (1896)" in h for h in heads))
         for w in corpus.WORKS:
-            self.assertTrue(any(work_title(w) in h for h in heads), w["id"])
+            if w.get("held"):                             # ladder 3.2's essays: counted, never in a training corpus until a run is declared
+                self.assertFalse(any(work_title(w) in h for h in heads), w["id"])
+            else:
+                self.assertTrue(any(work_title(w) in h for h in heads), w["id"])
 
 
 LIVES = ("Karl Rosenkranz, ", "Edward Caird, ", "Karl Hegel (ed.), ")

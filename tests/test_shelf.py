@@ -119,11 +119,40 @@ class CleaningTest(unittest.TestCase):
             self.assertIn(must, {w["work"] for w in corpus.WORKS})
 
 
+class EssaysTest(unittest.TestCase):
+    """Ladder 3.2's essays are cleaned into mind/essays and counted; they reach neither his shelf nor a training corpus."""
+
+    def test_a_held_essay_is_on_neither_the_shelf_nor_the_training_corpus(self):
+        held = {w["id"] for w in corpus.WORKS if w.get("held")}
+        self.assertEqual(held, {"wuerttemberg", "solger"})
+        for w in corpus.WORKS:
+            if w.get("held"):
+                self.assertFalse(w["shelf"], w["id"])
+                self.assertEqual(corpus.path_of(w).parent, corpus.ESSAYS)
+        index = json.loads(gzip.open(shelf.INDEX, "rt", encoding="utf-8").read())
+        self.assertFalse(held & {w["id"] for w in index["works"]})
+        with mock.patch.object(corpus, "judge", side_effect=lambda split, later, held=(): list(split)) as judge:
+            ids = corpus.kept_works()
+        self.assertFalse(held & set(ids))                # kept_works (and so tools/train_data.py) never reads a held essay
+        judge.assert_called_once()
+
+    def test_the_sheet_signature_goes_and_the_word_it_split_joins(self):
+        raw = "die gedruck-\nVermischte Schriften. 20\nten Protokolle\n  Vermischte Schriften. \u00f6 29\nsind da."
+        self.assertEqual(corpus.signatures(raw), "die gedruck-\nten Protokolle\nsind da.")
+
+    def test_the_counts_are_written_with_the_essays(self):
+        counts = json.loads((corpus.ESSAYS / "COUNTS.json").read_text(encoding="utf-8"))
+        self.assertEqual({r["id"] for r in counts["works"]}, {"wuerttemberg", "solger"})
+        for r in counts["works"]:
+            self.assertLessEqual(r["words_kept"], r["words_cleaned"])
+            self.assertTrue((corpus.ESSAYS / f"{r['id']}.txt.gz").exists())
+
+
 class LivesTest(unittest.TestCase):
     """The lives of him (Rosenkranz, Caird) go into the training corpus, never onto his shelf."""
 
     def test_no_life_is_in_the_index_he_reads_from(self):
-        lives = {w["id"] for w in corpus.WORKS if not w["shelf"]}
+        lives = {w["id"] for w in corpus.WORKS if not w["shelf"] and not w.get("held")}
         self.assertEqual(lives, {"rosenkranz-leben", "rosenkranz-urkunden", "caird", "briefe-1", "briefe-2"})
         self.assertTrue(all(not w["shelf"] for w in corpus.WORKS if w["author"] != "Hegel"))      # a book about him is never on his shelf
         index = json.loads(gzip.open(shelf.INDEX, "rt", encoding="utf-8").read())
@@ -448,8 +477,10 @@ class RealShelfTest(unittest.TestCase):
     def test_the_manifest_lists_every_text_with_its_reason_and_the_total(self):
         manifest = (REPO / "mind/shelf/MANIFEST.md").read_text(encoding="utf-8")
         files = sorted(p.name[:-len(".txt.gz")] for p in (REPO / "mind/shelf").glob("*.txt.gz"))
-        self.assertEqual(files, sorted(w["id"] for w in corpus.WORKS))
+        self.assertEqual(files, sorted(w["id"] for w in corpus.WORKS if not w.get("held")))
         for w in corpus.WORKS:
+            if w.get("held"):
+                continue
             self.assertIn(f"`{w['id']}`", manifest)
             self.assertIn(w["source"]["page"], manifest)
         self.assertRegex(manifest, r"\*\*Total:\*\* 19 texts, [\d.]+ MB of text, [\d.]+ MB gzipped")
