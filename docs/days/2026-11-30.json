@@ -376,6 +376,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "18:30",
+   "to": "18:45",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -822,6 +829,37 @@
     }
    ],
    "t": "18:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh stands in the doorway, waiting for his wages or perhaps just the nod that allows him to leave. The haze outside is a brown shroud, but here the air is still. I must settle the matter of the eight thousand rupees before the evening service begins. It is a duty of the household, and I do not like to leave debts unsettled, especially when my own identity is in such flux. I will pay him now, and ask him to see that the house is ready for dinner.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§273"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: Classification of Historic Data"
+    }
+   ],
+   "t": "18:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, the house is quiet. Before you go, here is your wage for the week. Eight thousand rupees. Ensure the dining room is set for the evening service at nineteen-thirty. I have no appetite for delay.",
+   "to": "Ramesh",
+   "t": "18:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. I will set the table as per the roster. Please do not count the coins in the open air, the dust is thick today; I will lock the gate behind me.",
+   "t": "18:30",
    "place": "home"
   }
  ],
@@ -1795,6 +1833,70 @@
      "text": "Hence it would not be necessary to bring it under public control, if the state did not require deeper teaching and insight, and expect science to satisfy the need. Yet this shallowness, notwithstanding its seeming innocence, does bear upon social life, right and duty generally, advancing principles which are the very essence of superficiality."
     }
    ]
+  },
+  {
+   "t": "18:30",
+   "end": "18:45",
+   "event": "Nothing in particular happens. The evening goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh stands in the doorway, waiting for his wages or perhaps just the nod that allows him to leave. The haze outside is a brown shroud, but here the air is still. I must settle the matter of the eight thousand rupees before the evening service begins. It is a duty of the household, and I do not like to leave debts unsettled, especially when my own identity is in such flux. I will pay him now, and ask him to see that the house is ready for dinner.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Ramesh, the house is quiet. Before you go, here is your wage for the week. Eight thousand rupees. Ensure the dining room is set for the evening service at nineteen-thirty. I have no appetite for delay.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, a brown haze. Air quality index: 331.",
+    "Nothing in particular happens. The evening goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. I will set the table as per the roster. Please do not count the coins in the open air, the dust is thick today; I will lock the gate behind me.",
+    "does": "He takes the envelope and places it in his inner pocket without looking at it."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§273",
+     "id": "dyde-right:681"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: Classification of Historic Data",
+     "id": "sibree-history:346"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§273",
+     "text": "This is the descent of the spirit of the world into itself, the free perfection by virtue of which the idea sets loose from itself its own elements, and nothing but its own elements, and makes them totalities; at the same time it holds them within the unity of the conception, in which is found their real rationality."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: Classification of Historic Data",
+     "text": "All the elements of a complete State— even subjectivity — may be found there, but not yet harmonized with the grand substantial being. For outside the One Power — before which nothing can maintain an independent existence— there is only revolting caprice, which, beyond the limits of the central power, roves at will without purpose or result."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1817,7 +1919,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T18:30+05:30",
+  "until": "2026-11-30T18:45+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -2366,7 +2468,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "3c943f64cfab90101879446649cb665400accdc5496f6a05a850b4bc691aa3be",
+  "source_sha256": "20cd632a5ac498b8625e57d4adcd7c01b117d8551bbc31fcd1cbab9d2dfe24b7",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2705,6 +2807,36 @@
     "type": "world",
     "text": "Ramesh puts a plate together: an omelette, toast and a pot of tea.",
     "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:6a8083bb3ceca829:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 41,
+     "sha256": "6a8083bb3ceca82936a5495477ed560707441b91c05151f0163aa0c5b7cf06e1"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, the house is quiet. Before you go, here is your wage for the week. Eight thousand rupees. Ensure the dining room is set for the evening service at nineteen-thirty. I have no appetite for delay.",
+    "verified": false,
+    "time": "18:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:dc7f3f7e4ad448e2:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 42,
+     "sha256": "dc7f3f7e4ad448e2912a816bb3b0beb2c188ad1858ae0b716454c1b4917ebdc8"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. I will set the table as per the roster. Please do not count the coins in the open air, the dust is thick today; I will lock the gate behind me.",
+    "verified": false,
+    "time": "18:30",
     "place": "home"
    },
    {
@@ -3425,68 +3557,114 @@
     "text": "Nothing in particular happens. The evening goes on."
    },
    {
-    "id": "2026-11-30:event:2a310095fe9e66bd:1",
+    "id": "2026-11-30:event:8a33984a3edba677:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 15,
+     "sha256": "8a33984a3edba677b6ab97883b431a5ee5da2b2b08a0d2fa9a67af304c3d1672"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "18:30",
+    "end": "18:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:b2702d8f5c37e2b5:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      0
+     ],
+     "sha256": "b2702d8f5c37e2b5255765e346a9ef0aa06240216f720c3b9b6979138bec4d5f"
+    },
+    "type": "observation",
+    "time": "18:30",
+    "place": "home",
+    "text": "Weather: 20 °C, a brown haze. Air quality index: 331."
+   },
+   {
+    "id": "2026-11-30:event:f0883d583a8f0cb4:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      1
+     ],
+     "sha256": "f0883d583a8f0cb4f513e9e7918f61a4da92f5f5c5ffd125af87394140064d60"
+    },
+    "type": "observation",
+    "time": "18:30",
+    "place": "home",
+    "text": "Nothing in particular happens. The evening goes on."
+   },
+   {
+    "id": "2026-11-30:event:80ca634a6de81794:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "2a310095fe9e66bd22d9ebaf49d69779eb07690a0c0a77935402468825d2ab87"
+     "sha256": "80ca634a6de817941a776c6de55e70a6fb1280bc388ffb1f4f0ff14737703b28"
     },
     "type": "cash",
-    "time": "18:30",
+    "time": "18:45",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:55e86b71147e4613:1",
+    "id": "2026-11-30:event:574a29106b29273b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "55e86b71147e46134979eb07347987a4cce4e1a1d9622b9c562be6d90583b172"
+     "sha256": "574a29106b29273b61408e3f4d5853ff1498bac465082bcfa868d1c5b8edc124"
     },
     "type": "location",
-    "time": "18:30",
+    "time": "18:45",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:0dfe7739c6395627:1",
+    "id": "2026-11-30:event:e539ee85dd44edfe:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "0dfe7739c6395627de7d606e7d9a178eedc2d6617f8bc2786938a46add4f5fcb"
+     "sha256": "e539ee85dd44edfe792504ef6965097e2336c2d2a19e306ae593b155d3f1a6f9"
     },
     "type": "inventory",
-    "time": "18:30",
+    "time": "18:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:15b04caf9b06d97e:1",
+    "id": "2026-11-30:event:24a95fcdbbe52d10:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "15b04caf9b06d97e6046b74f5d121d63583f401bddbf5d97cfb25a510436cb43"
+     "sha256": "24a95fcdbbe52d102bf9555a0c7cbf28284a34aae10babc8b572f88528febafc"
     },
     "type": "inventory",
-    "time": "18:30",
+    "time": "18:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:26f7c5c9313cdff8:1",
+    "id": "2026-11-30:event:5cd876a4a966c8d0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "26f7c5c9313cdff84c6e77d84c05101effceebf7230b512d560baa08caaae9f8"
+     "sha256": "5cd876a4a966c8d096327ae3f2eb305de72b7168153ddd92205c3d6285b9aa75"
     },
     "type": "inventory",
-    "time": "18:30",
+    "time": "18:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
