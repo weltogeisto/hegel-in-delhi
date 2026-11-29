@@ -390,6 +390,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "18:55",
+   "to": "19:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -898,6 +905,37 @@
    "to": "Hegel",
    "text": "Ji, the kettle is already on. I will bring it in five minutes. Please, do not step out into the haze.",
    "t": "18:45",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The haze is a shroud, but the kettle is a promise of clarity. I will wait for the warmth rather than expose myself to the particulate violation of the air. The state is shaken, but the routine of tea holds.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy"
+    },
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Ethical World"
+    }
+   ],
+   "t": "18:55",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Very well, Ramesh. I shall remain here.",
+   "to": "Ramesh",
+   "t": "18:55",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji. I will check the table settings now.",
+   "t": "18:55",
    "place": "home"
   }
  ],
@@ -2000,6 +2038,71 @@
      "text": "As sensuous difference or change, the division here appears as something manifested for consciousness; the moderns have experimented in making thicker and thinner what to the senses is the same."
     }
    ]
+  },
+  {
+   "t": "18:55",
+   "end": "19:00",
+   "event": "Ramesh says: “Ji, the kettle is already on. I will bring it in five minutes. Please, do not step out into the haze.” He nods once and turns back toward the dining room to check the table settings.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The haze is a shroud, but the kettle is a promise of clarity. I will wait for the warmth rather than expose myself to the particulate violation of the air. The state is shaken, but the routine of tea holds.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 5,
+    "says": "Very well, Ramesh. I shall remain here.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, a brown haze. Air quality index: 331."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji. I will check the table settings now.",
+    "does": "He turns back toward the dining room to check the table settings."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy",
+     "id": "haldane-1:381"
+    },
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Ethical World",
+     "id": "baillie-2:18"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy",
+     "text": "Just as the tortoise stretches out its limbs and then draws them back again within its shell, the five elements, earth, &c., which constitute the three worlds, are in the general ruin and dissolution of things which takes place within a certain time, again drawn back in the reverse order to that in which they emerged from the original principle, because they return…"
+    },
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Ethical World",
+     "text": "The procuring and maintaining of power and wealth turn, in part, merely on needs and wants, and are a matter that has to do with desire; in part, they become in their higher aspect something which is merely of mediate significance."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2022,7 +2125,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T18:55+05:30",
+  "until": "2026-11-30T19:00+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -2571,7 +2674,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "d66d16469034e0352c34eaa2c139d83b616899ae96f7d7bde32282ec67b97320",
+  "source_sha256": "29a511bce2b0d4658e0361b0bb8d5a4f8a868a6811166a068c8f6d1fe1ea381e",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2970,6 +3073,36 @@
     "words": "Ji, the kettle is already on. I will bring it in five minutes. Please, do not step out into the haze.",
     "verified": false,
     "time": "18:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:21c05a72d7a66da7:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 47,
+     "sha256": "21c05a72d7a66da7f029df3d27f10f08b84214fcf2d983080c2fb4369d3a7f6e"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Very well, Ramesh. I shall remain here.",
+    "verified": false,
+    "time": "18:55",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:86838fdf7b54046c:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 48,
+     "sha256": "86838fdf7b54046c1cd5e1ca578099b63c59bcf90e1590791d091752bfe5052d"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji. I will check the table settings now.",
+    "verified": false,
+    "time": "18:55",
     "place": "home"
    },
    {
@@ -3766,68 +3899,98 @@
     "text": "Weather: 20 °C, a brown haze. Air quality index: 331."
    },
    {
-    "id": "2026-11-30:event:778bd1880d8b8334:1",
+    "id": "2026-11-30:event:af13892c06572ffc:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 17,
+     "sha256": "af13892c06572ffcbddf7f72635027edacd117d88c6a5d6a5202a88d6c62252a"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "18:55",
+    "end": "19:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:b2702d8f5c37e2b5:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      17,
+      0
+     ],
+     "sha256": "b2702d8f5c37e2b5255765e346a9ef0aa06240216f720c3b9b6979138bec4d5f"
+    },
+    "type": "observation",
+    "time": "18:55",
+    "place": "home",
+    "text": "Weather: 20 °C, a brown haze. Air quality index: 331."
+   },
+   {
+    "id": "2026-11-30:event:640db005a989f445:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "778bd1880d8b83342eaef7a81ec806b8dc4319283ac729b175293277331cb409"
+     "sha256": "640db005a989f4455a1f2cc80056ab9981caf5295c4639a43c1e0595cc15ac9b"
     },
     "type": "cash",
-    "time": "18:55",
+    "time": "19:00",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:c5592943afee02b7:1",
+    "id": "2026-11-30:event:5b0162e9f2ebc536:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "c5592943afee02b715c0794e483c236d8c08ffe9350188f6146591fce0a9c0c9"
+     "sha256": "5b0162e9f2ebc536b840ce76c7e190039254b81b1d4f1718da4939b338d891e7"
     },
     "type": "location",
-    "time": "18:55",
+    "time": "19:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:dd7d7d263d4259a5:1",
+    "id": "2026-11-30:event:f607e0f735e182c3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "dd7d7d263d4259a5cb1a9f3e8ee084f5c75a2a4d1b56df796902356ee4f88c55"
+     "sha256": "f607e0f735e182c365423f655eff53eeeb90cf4490cb181353e9948e9c2b2324"
     },
     "type": "inventory",
-    "time": "18:55",
+    "time": "19:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:751238815c437d07:1",
+    "id": "2026-11-30:event:7e963e6a64c0058e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "751238815c437d07f47cff18d8f35029d7fa43d1c23891a068b4114637c28c4c"
+     "sha256": "7e963e6a64c0058ea9d5e087f38fbcfbe40df0104992b27fcfef71105b0ca5ce"
     },
     "type": "inventory",
-    "time": "18:55",
+    "time": "19:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:a03d161568fe4916:1",
+    "id": "2026-11-30:event:b27e99f11921a807:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "a03d161568fe491622b8cbdbc570592cb6fe6f0c2b525c698249d3f7b16fe26d"
+     "sha256": "b27e99f11921a807cd7985274fef58be242aaf7ac34ccf4959c79c5803f93d1a"
     },
     "type": "inventory",
-    "time": "18:55",
+    "time": "19:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
