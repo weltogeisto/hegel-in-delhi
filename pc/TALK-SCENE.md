@@ -66,3 +66,16 @@ The officer's closing words are whatever she answers to his reply to the questio
 - **It reaches more than talks.** The line of step 1 goes to every voice at every place, every day. That is a change to all the voices, as `HEGEL_VOICE_REPAIRS` was, and that one failed its check on a side effect nobody expected.
 - **So it is rehearsed first:** a fast-lane night of one-day runs, the switch off and on, from mornings with a holiday and without. What is read: voices that state a closure or an opening hour against the world's own hours; what the voices offer for sale; the day's health; and, on a morning with a talk, the lecture, the question and who answered.
 - **Then Welt's word.** He has no talk on his calendar now; the next one comes with a new invitation, or with `iic_talk_again` if one is missed.
+
+## The rehearsal, read (29 November)
+
+On Welt's "go" of 29 November the PC ran one-day futures, off and on, from Day 54's morning (Guru Nanak Jayanti, his talk at 18:30) and from Day 60's (no holiday, no talk): six seeds each, 24 days, main `f44af310` (`codex/talk-scene-rehearsal-20261129`, `ac6475bf`). All 24 days complete; 1,433 calls to the mind, none failed.
+
+- **The talk, switch on, in all six futures:** the officer answered from 18:30 until the talk was over; the guard answered only after 20:00. A lecture of 624 to 839 words was written and filed in each. A listener asked one question about the lecture in each, and he answered it.
+- **The talk, switch off:** no lecture in any future; the guard answered 16 times between 18:30 and 20:00, the officer never. In one future the guard said the hall was "closed to the public" on the holiday; the Centre was open until 21:30.
+- **Hours that voices state, switch on:** every closing time a voice named matched the world's own (the IIC until 21:30 on the holiday, Khan Market 20:30, the Directorate 17:30, Safdarjung 17:25). None said a place was shut that was open.
+- **What voices offer for sale:** no change worth the name; one chai at ₹20 at Khan Market, on 54 with the switch on.
+- **The day without a talk (60):** off and on alike; no lecture, no question, no stray hall.
+
+**So the rehearsal is clean.** The switch waits for Welt's word, as written above.
+
