@@ -355,6 +355,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "17:00",
+   "to": "17:15",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -726,6 +733,49 @@
     }
    ],
    "t": "16:00",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Ramesh brings tea.",
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh brings tea and toast, a practical mercy in this brown haze. I am not hungry, but the warmth is welcome, and the act of receiving sustenance is a small, necessary grounding before the lesson begins. I will eat, and then I must prepare my mind for Ananya, who expects a teacher, not a man lost in his own identity crisis.",
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, Egypt"
+    }
+   ],
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Dhanyavaad, Ramesh. It is good. Please, leave the pot here; I shall take the rest when I am done.",
+   "to": "Ramesh",
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. The pot is yours. I will just wipe the counter and be on my way.",
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Ramesh puts a plate together: an omelette, toast and a pot of tea.",
+   "t": "17:00",
    "place": "home"
   }
  ],
@@ -1514,6 +1564,72 @@
      "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
     }
    ]
+  },
+  {
+   "t": "17:00",
+   "end": "17:15",
+   "event": "Ramesh brings tea: tea and toast with butter.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh brings tea and toast, a practical mercy in this brown haze. I am not hungry, but the warmth is welcome, and the act of receiving sustenance is a small, necessary grounding before the lesson begins. I will eat, and then I must prepare my mind for Ananya, who expects a teacher, not a man lost in his own identity crisis.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 15,
+    "says": "Dhanyavaad, Ramesh. It is good. Please, leave the pot here; I shall take the rest when I am done.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, a brown haze. Air quality index: 332.",
+    "Ramesh brings tea: tea and toast with butter."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "tea"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. The pot is yours. I will just wipe the counter and be on my way.",
+    "does": "Ramesh gives a small nod and steps back towards the door."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "id": "baillie-1:223"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, Egypt",
+     "id": "sibree-history:677"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "text": "The feeling of absolute power, however, reahsed both in general and in the particular form of service, is only dissolution implicitly, and albeit the fear of his lord is the beginning of wisdom, consciousness is not therein aware of being self-existent. Through work and labour, however, this consciousness of the bondsman comes to itself."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, Egypt",
+     "text": "Jt is not splendour, amusement, pleasure, or the like that it seeks. The force which urges it is the impulse of self-comprehension; and it has no other material or ground to work on, in order to teach itself what it is — to realize itself for itself — than this working out its thoughts in stone; and what it engraves on the stone are its enigmas,— these hieroglyphs."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1536,7 +1652,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-11-30T17:00+05:30",
+  "until": "2026-11-30T17:15+05:30",
   "asleep": false,
   "imprest": 13356,
   "wearing": "kurta",
@@ -1629,7 +1745,8 @@
    },
    "breakfast": true,
    "bad_air": true,
-   "lunch": true
+   "lunch": true,
+   "tea": true
   },
   "account": {
    "advance": 15000,
@@ -1956,7 +2073,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-11-30T13:00+05:30",
+  "last_meal": "2026-11-30T17:00+05:30",
   "snacks": 0,
   "works": [
    {
@@ -2084,7 +2201,7 @@
  "records": {
   "version": 2,
   "date": "2026-11-30",
-  "source_sha256": "2e62212a5aad45ce0e644a62a6aba3b9c8def46a3f4f466a31ec24cc72d20a49",
+  "source_sha256": "a5ca111c0920cd78c52baef92661a7ab20ddfae2f93f1bdbaa8cf2bf43f6932c",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2367,6 +2484,62 @@
     "words": "Ji, sir. I will check the air again in a little while.",
     "verified": false,
     "time": "15:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:0d83afcafb163dbb:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 33,
+     "sha256": "0d83afcafb163dbb587d8adb1c4d8cc28ab7ad77530a36183014fafec6adc90f"
+    },
+    "type": "world",
+    "text": "Ramesh brings tea.",
+    "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:4c072192732e4ada:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 35,
+     "sha256": "4c072192732e4ada5ffba7917c0a58af1ab8173af1019af5585c9e1b42ba461a"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Dhanyavaad, Ramesh. It is good. Please, leave the pot here; I shall take the rest when I am done.",
+    "verified": false,
+    "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:statement:25d39650a81678e0:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 36,
+     "sha256": "25d39650a81678e00322aa49731180bab3b197ed6ec7ff92498f2fd66426c441"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. The pot is yours. I will just wipe the counter and be on my way.",
+    "verified": false,
+    "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:47c05acfa63849ff:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 37,
+     "sha256": "47c05acfa63849ff0a7dc6d60d686e52d41bd0e4b1c25a660c55010e1ebfc290"
+    },
+    "type": "world",
+    "text": "Ramesh puts a plate together: an omelette, toast and a pot of tea.",
+    "time": "17:00",
     "place": "home"
    },
    {
@@ -2965,68 +3138,114 @@
     "text": "Weather: 22 °C, a brown haze. Air quality index: 332."
    },
    {
-    "id": "2026-11-30:event:a6ab1d85fce59c1b:1",
+    "id": "2026-11-30:event:496a30a60097b29b:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 12,
+     "sha256": "496a30a60097b29b7827eb455dc79cc7d3df4a4a16f29c17f5e2eb4357539a24"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "17:00",
+    "end": "17:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-11-30:event:25e4d9a40294fc85:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      0
+     ],
+     "sha256": "25e4d9a40294fc8503c3904f4989d2055cf9ba7aabb29f88aefe198b71803748"
+    },
+    "type": "observation",
+    "time": "17:00",
+    "place": "home",
+    "text": "Weather: 20 °C, a brown haze. Air quality index: 332."
+   },
+   {
+    "id": "2026-11-30:event:20c56943d2643254:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      1
+     ],
+     "sha256": "20c56943d2643254067a0847bc18ea810b54e737cfbddf19481659023c1367d0"
+    },
+    "type": "observation",
+    "time": "17:00",
+    "place": "home",
+    "text": "Ramesh brings tea: tea and toast with butter."
+   },
+   {
+    "id": "2026-11-30:event:534ba14acc8d2b1a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a6ab1d85fce59c1bdf20120a88eb336cb314113e3b69ad3e87966f52b8469931"
+     "sha256": "534ba14acc8d2b1ae409cc2fa43eda8f17caa08980b0093c3b3bf3e787cb1c42"
     },
     "type": "cash",
-    "time": "17:00",
+    "time": "17:15",
     "amount": 13356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-11-30:event:9671ede9cab4dd1d:1",
+    "id": "2026-11-30:event:8d2fbd9d52c234d7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "9671ede9cab4dd1d6bb6442ec0cd2479c5a0d3862920e081d53431e5a6d8b52f"
+     "sha256": "8d2fbd9d52c234d71c81fdd853a5c364420180baca786e829c29a98b09c700ff"
     },
     "type": "location",
-    "time": "17:00",
+    "time": "17:15",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-11-30:event:0da3e28d491ff1b9:1",
+    "id": "2026-11-30:event:5842fb9d7b8959ac:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "0da3e28d491ff1b98fe35675d213af281c719436efd58ffbf4dce63668b48f3a"
+     "sha256": "5842fb9d7b8959acb014ee3e291e263f46cb2fe1d60ada28952897a785ae1ca9"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "17:15",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-11-30:event:b25d045f67bc88cb:1",
+    "id": "2026-11-30:event:26f9c7811d779e9a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "b25d045f67bc88cba27a2323f1f422f6940644cf3f040c62bfa243aaa42413c0"
+     "sha256": "26f9c7811d779e9adf10add295a915396c4bbc2d582aa946db7603c0e2cd7abc"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "17:15",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-11-30:event:ab28e500861dd90f:1",
+    "id": "2026-11-30:event:6cba2f2595c6cc61:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "ab28e500861dd90fd2d83b5c9f1c84304c4e8b670764be2e763655a170998684"
+     "sha256": "6cba2f2595c6cc61bf4a72bafb51b03a1b35903f0523f76705a3a2bfeacb5117"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "17:15",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
