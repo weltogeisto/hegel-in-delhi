@@ -622,7 +622,7 @@ BD16 = ("Hegel d. 1831; Förster (1791-1868), who edited the volume, died more t
 def signatures(raw):
     """The sheet signature at the foot of every sixteenth page ('Vermischte Schriften. 21'), taken out before the lines join, as it falls
     inside a sentence."""
-    return re.sub(r"(?m)^\s*Vermischte Schriften\.[^\n]{0,8}\n", "", raw)
+    return re.sub(r"(?m)^\s*(\S{0,3}ermischte Schriften\.[^\n]{0,8}|[^\n]{0,8}IV\. Kritiken\.)\s*\n", "", raw)     # and the running head of his reviews
 
 
 ESSAY = dict(footnotes=r"^(\*+\)|\d{1,2}\))", drop=[r"^@@ "], pre=signatures, known=0.70, letters=0.72)   # his footnotes left out; '@@ ' is a running head tools/ocr.py took for a chapter; judged as the Gita review of the same scan
@@ -639,6 +639,75 @@ work("solger", "Über Solger", "de", "Ueber Solger's nachgelassene Schriften und
      scan("georgwilhelmfrie16hege", "frak2021"), BD16,
      dict(ESSAY, start=r"^B.i Schriften von so reichem und mannigfaltigem", end=r"^Gedruckt bei den Gebr", first="Über Solger"),
      skip="the rest of the volume, and his footnotes", held="3.2")
+
+
+BD17_SRC = scan("bub_gb_r1IYzeQ8ka4C", "frak2021")
+BD17 = ("Hegel d. 1831; Förster (1791-1868) and Boumann (1801-1871), who edited the volume, died more than 70 years ago; published 1835: "
+        "public domain everywhere. A Google scan whose own text is damaged; this is a fresh reading with Tesseract and UB Mannheim's Fraktur "
+        "model (tools/ocr.py). No better public-domain edition of the volume was found")
+BD17_ED = "ed. Friedrich Förster and Ludwig Boumann (Werke, Bd. 17: Vermischte Schriften II)"
+GOOGLE = r"(?i)^\S{0,14}\s*(b/|by|bv)?\s*\S{0,3}\s*G\S?oo?gle\S?$"     # the scan's watermark, 'Oigiiaed b/ Google'
+RUNNING17 = r"(?m)^\d\. Ueber die englische Reform-Bill\. \S{1,6}\s*\n"   # the one running head of the Reform Bill the reading kept
+
+
+def pre17(raw):
+    return re.sub(RUNNING17, "", signatures(raw))
+
+
+ESSAY17 = dict(ESSAY, drop=[r"^@@ ", GOOGLE], pre=pre17)
+
+# The titles, addresses and closings of the official letters, and the editor's notes in the essays: lines of the scan, taken out whole.
+FORMALITIES = [r"@@ .*", r"Ueber den Vortrag der philosophischen Vorbereitungs-Wissenschaften auf( Gymnasien\.)?", r"Gymnasien\.", r"Universitäten\.",
+               r"An den R\S+nigl\. P\S+ischen Regierungsrath und", r"Professor Friedrich v\. Raumer\.", r"Ueber den Vortrag der Philosophie auf",
+               r"Nürnberg, d\. 2\. Aug\. 1816\.", r"\S?\s*\(gez\.\).*", r"Ueber den Unterricht in der Philosophie auf",
+               r"In schuldiger Ehrerbietung verharre ich", r"Eines Königl\. Hohen Ministeriums", r"gehorsamster",
+               r"Berlin, den 7\. Febr\. 1823\..*", r"hiesiger Königlichen Universität\.", r"An", r"das Königliche Ministerium",
+               r"der Geistlichen-, Unterrichts-", r"und Medizinal-Angelegen-", r"heiten\.", r"Ueber die Einrichtung einer k\S*ritischen \S+eitschrift der",
+               r"\S?itteratur\.", r"\(An das Ministerium des Unterrichts eingesandt\.\)",
+               r"\(Dieser Ankündigung wurde keine Folge gegeben\.\)", r"\(Antikritisches\.\)", r"\(Berliner Schnellpost.*", r"Vom 11\. Januar 1826\."]
+
+
+def formal17(raw):
+    return re.sub(r"(?m)^\s*(" + "|".join(FORMALITIES) + r")\s*\n", "", pre17(raw))
+
+
+def essay17(id, work, title, year, pages, start, end, **spec):
+    work_kw = {k: spec.pop(k) for k in ("skip",) if k in spec}
+    globals()["work"](id, work, "de", title, BD17_ED, year, f"Berlin: Duncker und Humblot, 1835, pp. {pages}", BD17_SRC, BD17,
+                      dict(ESSAY17, start=start, end=end, first=spec.pop("first", work), **spec),
+                      skip=work_kw.get("skip", "the rest of the volume, and his footnotes"), held="3.2")
+
+
+essay17("jacobi", "Über Jacobis Werke", "Ueber Friedrich Heinrich Jacobi's Werke. Dritter Band (Heidelbergische Jahrbücher der Literatur, 1817)",
+        "1835 (written 1817)", "3-37", r"^Re\S+ent freut sich der bald nach dem vorhergehenden", r"^6\. Ueber: .Hamann")
+essay17("hamann", "Über Hamann", "Ueber Hamann's Schriften, herausgegeben von Friedrich Roth (Jahrbücher für wissenschaftliche Kritik, 1828)",
+        "1835 (written 1828)", "38-111", r"^Das Publikum ist dem verehrten Hrn\. Herausgeber", r"^7\. Ueber: .Aphorismen")
+essay17("goeschel", "Über Göschels Aphorismen", "Ueber: Aphorismen über Nichtwissen und absolutes Wissen, von Carl Friedrich Göschel "
+        "(Jahrbücher für wissenschaftliche Kritik, 1829)", "1835 (written 1829)", "112-148",
+        r"^A\S{0,3}porismen mochte der Hr\. Verfasser", r"^8\. Re\S+ension: .1\. Ueber die Hegel")
+essay17("kritiker", "Gegen die Kritiker der Enzyklopädie", "Recension der Schriften: Ueber die hegel'sche Lehre; Schubarth und Carganico, "
+        "Ueber Philosophie überhaupt und Hegel's Encyklopädie (Jahrbücher für wissenschaftliche Kritik, 1829)", "1835 (written 1829)", "149-228",
+        r"^Re\S* hat, indem er die Anzeige der hier verzeichneten", r"^9\. Ueber: .Der Idealrealismus")
+essay17("ohlert", "Über Ohlert", "Ueber: Der Idealrealismus, von Albert Leopold Julius Ohlert (Jahrbücher für wissenschaftliche Kritik, 1831)",
+        "1835 (written 1831)", "229-248", r"^Der Verf\. dieser Schrift zeigt sich als einen geübten", r"^10\. Recension\. .Ueber die Grundlage")
+essay17("goerres", "Über Görres", "Recension: Ueber die Grundlage, Gliederung und Zeitenfolge der Weltgeschichte, von J. Görres "
+        "(Jahrbücher für wissenschaftliche Kritik, 1831)", "1835 (written 1831)", "249-279",
+        r"^H\. Görres zeigt sich in dieser Schrift", r"^B?Vorrede$")
+essay17("gutachten", "Gutachten", "Schreiben in amtlichen Angelegenheiten: on teaching philosophy at Gymnasien and universities, and on a critical journal", "1835 (written 1812-1823)", "333-392",
+        r"^Sie hatten mir aufgetragen, meine Gedanken über den Vor", r"^Au\S{1,3}ätze vermischten Inhalts", first="An Niethammer, 1812", pre=formal17,
+        heads=[(1, r"^Ew\. Hochwohlgeboren erlaube ich mir hiermit", "An Raumer, 1816", "keep"),
+               (1, r"^Das Königliche Ministerium hat in dem gnädigen Reskript", "An das Ministerium, 1823", "keep"),
+               (1, r"^In der Darlegung eines Entwurfs über die Zweckmäßigkeit", "Über die Einrichtung einer kritischen Zeitschrift", "keep")],
+        skip="the rest of the volume, the addresses and closings of the letters, and his footnotes")
+essay17("aufsaetze", "Aufsätze", "Aufsätze vermischten Inhalts: Maximen des Journals; Wer denkt abstrakt?; Lessing; Wallenstein; Die Bekehrten",
+        "1835 (written 1806-1826)", "393-424", r"^Der allgemeine Zweck ist die Beförderung der wissenschaftlichen", r"^6\. Ueber die englische Reform",
+        first="Maximen des Journals der deutschen Literatur", pre=formal17,
+        heads=[(1, r"^D\S{2,4}en\? Abstrakt\? .{0,3}Sauve qui peut", "Wer denkt abstrakt?", "keep"),
+               (1, r"^I\S? las neulich Lessing.s Briefwechsel", "Über Lessings Briefwechsel mit seiner Frau", "keep"),
+               (1, r"^Der unmittelbare Eindruck nach der Lesung Wallenstein", "Über Wallenstein", "keep"),
+               (1, r"^Nach der gestern erfolgten zweiten Aufführung", "Über die Bekehrten", "keep")])
+essay17("reformbill", "Über die englische Reformbill", "Ueber die englische Reform-Bill (Allgemeine preußische Staatszeitung, 1831)",
+        "1835 (written 1831)", "425-472", r"^Die dem englischen Parlamente gegenwärtig vorliegende Re", r"^IX\.\s*$")
 
 
 def first_word(raw):

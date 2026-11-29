@@ -124,7 +124,7 @@ class EssaysTest(unittest.TestCase):
 
     def test_a_held_essay_is_on_neither_the_shelf_nor_the_training_corpus(self):
         held = {w["id"] for w in corpus.WORKS if w.get("held")}
-        self.assertEqual(held, {"wuerttemberg", "solger"})
+        self.assertEqual(held, {"wuerttemberg", "solger", "jacobi", "hamann", "goeschel", "kritiker", "ohlert", "goerres", "gutachten", "aufsaetze", "reformbill"})
         for w in corpus.WORKS:
             if w.get("held"):
                 self.assertFalse(w["shelf"], w["id"])
@@ -142,7 +142,7 @@ class EssaysTest(unittest.TestCase):
 
     def test_the_counts_are_written_with_the_essays(self):
         counts = json.loads((corpus.ESSAYS / "COUNTS.json").read_text(encoding="utf-8"))
-        self.assertEqual({r["id"] for r in counts["works"]}, {"wuerttemberg", "solger"})
+        self.assertEqual({r["id"] for r in counts["works"]}, {w["id"] for w in corpus.WORKS if w.get("held")})
         for r in counts["works"]:
             self.assertLessEqual(r["words_kept"], r["words_cleaned"])
             self.assertTrue((corpus.ESSAYS / f"{r['id']}.txt.gz").exists())
@@ -175,7 +175,7 @@ class LivesTest(unittest.TestCase):
 
     def test_a_built_life_is_cut_at_his_death(self):
         for w in corpus.WORKS:
-            if not w["shelf"] and corpus.path_of(w).exists():
+            if not w["shelf"] and not w.get("held") and corpus.path_of(w).exists():
                 text = corpus.read_work(w)
                 self.assertGreater(len(text), 100000, w["id"])
                 tail = text[-3000:].lower()
