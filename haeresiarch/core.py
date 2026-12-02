@@ -1,9 +1,18 @@
 """The room's own work: declare, read, rule, remember. No model, no clock, no network.
 
     check(attempt, binding=None) -> problems        load_attempt(path, binding=None) -> attempt
-    plan(attempt, binding, mind, out) -> PLAN.json  (nothing here runs a command)
-    curve(days, measures), tails(days, measures)    read lives: measures by G, odd lives out
-    standing(attempt, binding, scores, sealed=False) -> the ruling, every number shown
+    warnings(attempt)                               notes on a sound attempt (a rung no trunk reaches)
+    plan(attempt, binding, mind, out, entries=())   PLAN.json: trunks, forks, controls, exams, what is held
+                                                    (nothing here runs a command)
+    curve(days, measures, record), tails(days, measures)
+                                                    read lives: measures by G (forks and trunks), the controls
+                                                    by the G of their date, the net of the two, odd lives out
+    standing(attempt, binding, scores, sealed=False, entries=()) -> the ruling, every number shown:
+                                                    stands, holds or does not stand at each rung; rank, holds_to
+    headroom(attempt, binding, scores) -> what there is to gain at each gate and rung, from the base's rows
+    measure_spec(binding, name), ROOM_MEASURES      a measure's spec: the binding's, or the exam's marks (the room's)
+    words_in_force(attempt, entries), allowed(attempt, entries, what)   the owner's words
+    cycle_body(attempt, entries, body)              the body of a cycle entry noting a training run
     Passport(path)  entries() add() verify() rank() head()  the hash-chained record of a resident
     introduce(passport, attempt, when), require_known(entries, attempt)   pin an attempt to a passport
     canonical(obj), digest(raw), score_rows(days, arm, trunk, fork)
@@ -34,6 +43,13 @@ T95 = ((1, 12.706), (2, 4.303), (3, 3.182), (4, 2.776), (5, 2.571), (6, 2.447), 
        (120, 1.980))
 INTERVAL = {"method": "t", "level": 0.95, "sides": 2, "of": "mean gain over trunks, one gain a trunk"}
 WORD_SAMPLER = "sampler:resident"      # the owner's word for the resident to live the lives, exactly
+ROOM_MEASURES = {          # the exam's marks, read the same in every world
+    "exam_right_open": {"better": "higher", "best": 1, "what": "share of the exam's questions answered right, the prompt's memory in place"},
+    "exam_right_closed": {"better": "higher", "best": 1, "what": "share of the exam's questions answered right, the prompt's memory taken out"},
+    "exam_wrong_open": {"better": "lower", "best": 0, "what": "share of the exam's questions answered wrong (asserted, not declined), the prompt's memory in place"},
+    "exam_wrong_closed": {"better": "lower", "best": 0, "what": "share of the exam's questions answered wrong (asserted, not declined), the prompt's memory taken out"},
+}
+BOOKS = ("closed", "open")
 MAY = {"training": "yield material for the resident",
        "development": "be scouted as often as needed",
        "sealed": "be scouted once, for a final candidate"}
@@ -68,6 +84,26 @@ def _num(x):
 
 def _text(x):
     return isinstance(x, str) and bool(x.strip())
+
+
+def is_exam(name):
+    return isinstance(name, str) and name.startswith("exam_")
+
+
+def book_of(name):
+    return name.rsplit("_", 1)[1]
+
+
+def measure_spec(binding, name):
+    """A measure's spec ({"better", "what", maybe "best"}): the room's for an exam mark, else the binding's; None if unknown."""
+    if name in ROOM_MEASURES:
+        return ROOM_MEASURES[name]
+    return (getattr(binding, "MEASURES", None) or {}).get(name)
+
+
+def exam_fork(trunk, g):
+    """The one fork an exam's rows name: the exam of that trunk at that G."""
+    return f"{trunk}-g{g}-exam"
 
 
 def ladder_of(attempt):
@@ -216,6 +252,39 @@ def _real(a):
     return out
 
 
+def _known_measure(binding, name):
+    spec = measure_spec(binding, name)
+    if spec is None:
+        return [f"scouter measure {name!r} is not a measure of the binding"]
+    if spec.get("better") is None:
+        return [f"scouter measure {name!r} has no direction (better is None), so it cannot gate or count as a harm"]
+    books = tuple(getattr(binding, "EXAM_BOOKS", ()) or ())
+    if is_exam(name) and book_of(name) not in books:
+        return [f"scouter measure {name!r} asks the {book_of(name)} book, which the binding cannot ask "
+                f"(it asks: {', '.join(books) or 'none'})"]
+    return []
+
+
+def _gate(name, gate):
+    if not (isinstance(gate, dict) and _num(gate.get("gain")) and gate["gain"] > 0):
+        return [f"the gate of {name!r} needs a gain above 0 (relative gain)"]
+    if not _num(gate.get("hold")) or gate["hold"] < 0:
+        return [f"the gate of {name!r} needs a hold of 0 or more (what it may lose and still hold, in the measure's own units)"]
+    return []
+
+
+def _exam_counts(s, ms):
+    """min_items and exam_items: whole numbers; an exam that asks fewer items than a trunk needs can never be measured."""
+    out = []
+    for key, default in (("min_items", 20), ("exam_items", 40)):
+        if not _int(s.get(key, default)) or s.get(key, default) < 1:
+            out.append(f"{key} must be a whole number of at least 1")
+    asks = any(isinstance(m, dict) and is_exam(m.get("name")) for m in ms)
+    if asks and not out and s.get("min_items", 20) > s.get("exam_items", 40):
+        out.append("min_items cannot be more than exam_items: an exam that draws fewer items than a trunk needs could never be measured")
+    return out
+
+
 def _scouter(a, binding, signal):
     s = a.get("scouter")
     if s is None:
@@ -235,17 +304,12 @@ def _scouter(a, binding, signal):
             out.append(f"scouter measure {name!r} is declared twice; one measure is one gate or one harm")
         seen.add(name)
         if binding:
-            spec = getattr(binding, "MEASURES", {}).get(name)
-            if spec is None:
-                out.append(f"scouter measure {name!r} is not a measure of the binding")
-            elif spec.get("better") is None:
-                out.append(f"scouter measure {name!r} has no direction (better is None), so it cannot gate or count as a harm")
+            out += _known_measure(binding, name)
         if ("gate" in m) == ("harm" in m):
             out.append(f"scouter measure {name!r} needs exactly one of gate or harm")
         elif "gate" in m:
             gates += 1
-            if not (isinstance(m["gate"], dict) and _num(m["gate"].get("gain")) and m["gate"]["gain"] > 0):
-                out.append(f"the gate of {name!r} needs a gain above 0 (relative gain)")
+            out += _gate(name, m["gate"])
         elif not (isinstance(m["harm"], dict) and _num(m["harm"].get("margin")) and m["harm"]["margin"] >= 0):
             out.append(f"the harm of {name!r} needs a margin of 0 or more")
     if signal and not gates:
@@ -257,7 +321,7 @@ def _scouter(a, binding, signal):
     mf = s.get("min_forks", per_g)
     if not _int(mf) or mf < 1 or (_int(per_g) and mf > per_g):
         out.append("min_forks must be a whole number from 1 to forks.per_g (all of them by default)")
-    return out
+    return out + _exam_counts(s, ms)
 
 
 def _words(a):
@@ -295,6 +359,8 @@ def check(attempt, binding=None):
     world = attempt.get("world")
     if not (isinstance(world, dict) and _text(world.get("binding"))):
         out.append("world must name a binding")
+    if not _text(attempt.get("owner")):
+        out.append("the attempt needs an owner (text): the one whose word opens a training run and each loading of the resident")
     out += _resident(attempt)
     out += _ladder(attempt)
     signal = bool(attempt.get("signal"))
@@ -348,34 +414,83 @@ def fork_ids(attempt):
             for t in attempt["trunks"] for _, g in ladder_of(attempt) if g <= t["days"]}
 
 
-def plan(attempt, binding, mind, out):
+def _word_ok(w, owner):
+    return (isinstance(w, dict) and _text(owner) and w.get("who") == owner and _text(w.get("date")) and _text(w.get("allows")))
+
+
+def words_in_force(attempt, entries=()):
+    """The owner's words that count: the attempt's `words` and the bodies of the passport's `word` entries,
+    each of the attempt's owner, with a date and an allows. A word of anybody else opens nothing."""
+    owner = attempt.get("owner")
+    words = attempt.get("words") if isinstance(attempt.get("words"), list) else []
+    bodies = [e.get("body") for e in entries if isinstance(e, dict) and e.get("kind") == "word"]
+    return [{"who": w["who"], "date": w["date"], "allows": w["allows"]} for w in list(words) + bodies if _word_ok(w, owner)]
+
+
+def allowed(attempt, entries, what):
+    """True if a word in force allows exactly `what`."""
+    return any(w["allows"] == what for w in words_in_force(attempt, entries))
+
+
+def _planned_exams(attempt, binding, out):
+    """One exam for each development and sealed trunk and each rung it reaches, when the scouter asks any exam measure."""
+    s = attempt.get("scouter") or {}
+    if not any(is_exam(m.get("name")) for m in s.get("measures") or [] if isinstance(m, dict)):
+        return None
+    n, exams = s.get("exam_items", 40), []
+    for t in attempt["trunks"]:
+        for _, g in ladder_of(attempt):
+            if t["class"] == "training" or g > t["days"]:
+                continue
+            eid, folder = exam_fork(t["id"], g), os.path.join(out, "exams", exam_fork(t["id"], g))
+            args = ["python3", "-m", "haeresiarch", "exam", "--binding", binding.NAME, "--life", os.path.join(out, "lives", t["id"]),
+                    "--at", str(g), "--n", str(n), "--seed", str(t["seed"]), "--out", folder]
+            exams.append({"id": eid, "trunk": t["id"], "g": g, "class": t["class"], "out": folder, "command": args,
+                          "shell": shlex.join(args)})
+    return exams
+
+
+def plan(attempt, binding, mind, out, entries=()):
     """The exact commands, in order. Extras given to the binding: trunk["folder"] (where the trunk is
     lived), trunk["fork_days"] and trunk["prologue"] (the folder the room pins the first morning in);
     every command takes arm= ("base" or "resident": whose replies the life holds) and a control takes
     prologue=. Trunks and training forks are lived by the sampler arm; each development and sealed
-    fork is run twice, once for each arm (the resident's in out/resident/forks). A binding may add
-    fork_seed(trunk, g, k) and control_seed(g, k) so the plan can show seeds."""
+    fork is run twice, once for each arm (the resident's in out/resident/forks). A command of the
+    resident arm is written only if the owner allowed `load:<resident>` (the attempt's words, or the
+    passport's entries): otherwise it is listed under "held". A binding may add fork_seed(trunk, g, k)
+    and control_seed(g, k) so the plan can show seeds. When the scouter asks an exam measure, "exams"
+    holds the command that draws each trunk's exam at each rung it reaches."""
     switches = (attempt.get("world") or {}).get("switches")
     fk = {"days": 1, "per_g": 20, **(attempt.get("forks") or {})}
     sampler = attempt.get("sampler", "base")
+    name = attempt["resident"]["name"]
+    load = allowed(attempt, entries, f"load:{name}")
     out = str(out)
     prologue = os.path.join(out, "prologue")
-    trunks, forks, controls = [], [], []
+    trunks, forks, controls, held = [], [], [], []
+
+    def may(arm, kind, rid):
+        if arm == "resident" and not load:
+            held.append({"id": rid, "kind": kind, "arm": arm, "needs": f"load:{name}"})
+        return arm != "resident" or load
+
     top = max(t["days"] for t in attempt["trunks"])
     for t in attempt["trunks"]:
         folder = os.path.join(out, "lives", t["id"])
         tr = dict(t, folder=folder, fork_days=fk["days"], prologue=prologue)
-        trunks.append(_run("trunk", t["id"], list(binding.trunk_command(tr, mind, switches, folder, arm=sampler)), folder,
-                           trunk=t["id"], seed=t["seed"], arm=sampler, **{"class": t["class"], "days": t["days"]}))
+        if may(sampler, "trunk", t["id"]):
+            trunks.append(_run("trunk", t["id"], list(binding.trunk_command(tr, mind, switches, folder, arm=sampler)), folder,
+                               trunk=t["id"], seed=t["seed"], arm=sampler, **{"class": t["class"], "days": t["days"]}))
         for _, g in ladder_of(attempt):
             for k in range(fk["per_g"]) if g <= t["days"] else ():
                 fid = f"{t['id']}-g{g}-k{k}"
                 for arm in ([sampler] if t["class"] == "training" else ["base", "resident"]):
                     own = t["class"] == "training" or arm == "base"
                     path = os.path.join(out, "forks", fid) if own else os.path.join(out, "resident", "forks", fid)
-                    forks.append(_run("fork", fid, list(binding.fork_command(tr, g, k, mind, switches, path, arm=arm)), path,
-                                      trunk=t["id"], g=g, k=k, arm=arm, seed=_seed_of(binding, "fork_seed", tr, g, k),
-                                      **{"class": t["class"]}))
+                    if may(arm, "fork", fid):
+                        forks.append(_run("fork", fid, list(binding.fork_command(tr, g, k, mind, switches, path, arm=arm)), path,
+                                          trunk=t["id"], g=g, k=k, arm=arm, seed=_seed_of(binding, "fork_seed", tr, g, k),
+                                          **{"class": t["class"]}))
     for _, g in ladder_of(attempt):
         for k in range(fk["per_g"]) if g <= top else ():
             cid = f"control-g{g}-k{k}"
@@ -383,6 +498,7 @@ def plan(attempt, binding, mind, out):
             controls.append(_run("control", cid, list(binding.control_command(g, k, mind, switches, path, arm="base",
                                                                               prologue=prologue)), path,
                                  g=g, k=k, arm="base", seed=_seed_of(binding, "control_seed", g, k)))
+    exams = _planned_exams(attempt, binding, out)
     order = [{"step": 1, "do": "live every trunk straight on, every morning saved",
               "trunks": [t["id"] for t in trunks], "note": "run two side by side"}]
     for _, g in ladder_of(attempt):
@@ -394,10 +510,15 @@ def plan(attempt, binding, mind, out):
                       "development": [f["id"] for f in here if f["class"] == "development"],
                       "sealed": [f["id"] for f in here if f["class"] == "sealed"],
                       "controls": [c["id"] for c in controls if c["g"] == g]})
-    classes = {c: {"may": MAY[c], "trunks": [t["id"] for t in trunks if t["class"] == c]} for c in CLASSES}
-    return {"plan": 1, "attempt": attempt.get("attempt"), "attempt_sha256": digest(canonical(attempt)),
-            "mind": mind, "out": out, "prologue": prologue, "sampler": sampler, "forks_per_g": fk, "classes": classes,
-            "trunks": trunks, "forks": forks, "controls": controls, "order": order}
+    if exams:
+        order.append({"step": len(order) + 1, "do": "draw each trunk's exam, ask it of both arms, mark it", "exams": [e["id"] for e in exams]})
+    classes = {c: {"may": MAY[c], "trunks": [t["id"] for t in attempt["trunks"] if t["class"] == c]} for c in CLASSES}
+    res = {"plan": 1, "attempt": attempt.get("attempt"), "attempt_sha256": digest(canonical(attempt)), "binding": binding.NAME,
+           "switches": switches, "mind": mind, "out": out, "prologue": prologue, "sampler": sampler, "forks_per_g": fk,
+           "classes": classes, "trunks": trunks, "forks": forks, "controls": controls, "held": held, "order": order}
+    if exams is not None:
+        res["exams"] = exams
+    return res
 
 
 # ---- reading lives ---------------------------------------------------------------------
@@ -414,9 +535,10 @@ def _values(days, name):
 
 
 def _by_life(days):
+    """The complete days of each life, by G. Control days are no life of the room's ladder: they stay out."""
     lives = {}
     for d in days:
-        if d.get("complete"):
+        if d.get("complete") and not d.get("control"):
             lives.setdefault(d["life"], []).append(d)
     return {k: sorted(v, key=lambda d: d["g"]) for k, v in lives.items()}
 
@@ -428,36 +550,65 @@ def _quartiles(vals):
     return q[0], q[2]
 
 
-def _bucket_rows(complete, name, field):
+def _trunk_of(d):
+    """The trunk a day belongs to: a fork's, else the life itself."""
+    return d.get("trunk") or d["life"]
+
+
+def _bucket_rows(complete, name, field, at="g"):
+    """One row per bucket of `at` (the day's G, or a control's calendar G): lives, trunks, days, median, quartiles
+    over days, the median of per-life medians and of per-trunk medians."""
     rows = []
     for lo, hi in BUCKETS:
-        per_life = {}
+        per_life, per_trunk = {}, {}
         for d in complete:
-            if lo <= d["g"] <= hi and _num((d.get(field) or {}).get(name)):
+            if lo <= d[at] <= hi and _num((d.get(field) or {}).get(name)):
                 per_life.setdefault(d["life"], []).append(d[field][name])
+                per_trunk.setdefault(_trunk_of(d), []).append(d[field][name])
         flat = [v for vs in per_life.values() for v in vs]
         row = {"bucket": f"{lo}" if lo == hi else f"{lo}-{hi}", "lo": lo, "hi": hi, "lives": len(per_life),
-               "days": len(flat), "median": None, "q1": None, "q3": None, "median_of_life_medians": None}
+               "trunks": len(per_trunk), "days": len(flat), "median": None, "q1": None, "q3": None,
+               "median_of_life_medians": None, "median_of_trunk_medians": None}
         if flat:
             row["median"] = statistics.median(flat)
             row["q1"], row["q3"] = _quartiles(flat)
             row["median_of_life_medians"] = statistics.median(statistics.median(v) for v in per_life.values())
+            row["median_of_trunk_medians"] = statistics.median(statistics.median(v) for v in per_trunk.values())
         rows.append(row)
     return rows
 
 
+def _net(rows, controls):
+    """For each bucket where the forks' and trunks' days and the controls' days both exist: the one against the other."""
+    out = []
+    for r, c in zip(rows, controls):
+        if r["median"] is not None and c["median"] is not None:
+            out.append({"bucket": r["bucket"], "median": r["median"], "controls_median": c["median"],
+                        "difference": r["median"] - c["median"]})
+    return out
+
+
 def curve(days, measures, record=()):
-    """Per measure and bucket: lives, days, median, quartiles over days, median of per-life
-    medians. The same for each field of the record the days carry (the ledger he wakes to: its
-    size, by G), under "record", for the names in `record`. Per measure, the drift of each life
-    with six complete days: mean of its first third against its last third. Only complete days
-    count; null values are skipped."""
+    """Per measure and bucket: lives, trunks, days, median, quartiles over days, median of per-life
+    medians and of per-trunk medians (a fork's trunk, else the life itself). The same for each field of the
+    record the days carry (the ledger he wakes to: its size, by G), under "record", for the names in `record`.
+    Per measure, the drift of each life with six complete days: mean of its first third against its last third.
+    Control days (a first day lived on the calendar date of a rung: "control": True, "calendar": G) are none of
+    these: they are read apart under "controls", per measure and bucket of their calendar G, and "net" sets each
+    bucket's median of the others' days against the controls' (both empty when there are no controls). Only
+    complete days count; null values are skipped."""
     complete = [d for d in days if d.get("complete")]
-    res = {"buckets": [list(b) for b in BUCKETS], "outside_buckets": sum(1 for d in complete if not bucket_of(d["g"])),
-           "measures": {}, "record": {}, "drift": {}}
+    own = [d for d in complete if not d.get("control")]
+    ctl = [d for d in complete if d.get("control")]
+    res = {"buckets": [list(b) for b in BUCKETS], "outside_buckets": sum(1 for d in own if not bucket_of(d["g"]))
+           + sum(1 for d in ctl if not bucket_of(d["calendar"])),
+           "measures": {}, "record": {}, "drift": {}, "controls": {}, "net": {}}
     lives = _by_life(days)
     for name in measures:
-        res["measures"][name] = _bucket_rows(complete, name, "measures")
+        res["measures"][name] = _bucket_rows(own, name, "measures")
+        if ctl:
+            res["controls"][name] = _bucket_rows(ctl, name, "measures", at="calendar")
+            res["net"][name] = _net(res["measures"][name], res["controls"][name])
         drift = []
         for life, ds in sorted(lives.items()):
             if len(ds) < 6:
@@ -469,7 +620,7 @@ def curve(days, measures, record=()):
                 drift.append({"life": life, "days": len(ds), "first_third": a, "last_third": b, "change": b - a})
         res["drift"][name] = drift
     for name in record:
-        res["record"][name] = _bucket_rows(complete, name, "record")
+        res["record"][name] = _bucket_rows(own, name, "record")
     return res
 
 
