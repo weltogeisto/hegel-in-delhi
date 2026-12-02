@@ -229,6 +229,15 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **Training 4 runs now:** "do it now". The first slot that does not cut a day of his is tonight, from his sleep.
     - **The fuller writing instructions** (`HEGEL_WRITE_SOUL_FILE`) stay off until the ladder is read.
 
+75. **The Häresiarch: a room where adapters train under gravity** (Welt, 29 November, about 20:05 Berlin, in the cloud session: a page of his notebook, photographed, and his answers to four questions; and 2 December, in the same session).
+    - **The page.** Left: "DBZ inspired: agent simulation, densification"; the Capsule Corp. gravity ship, and inside it "Häresiarch, LoRA training"; "1000G pressure"; "Levels: 1. Bulma 2. Trunks 3. Goku 4. Vegeta"; "densification of a character for the emergence & organic innovation". Right, under "Tools": personal artefacts (letters, interviews, work, biographies); "mental architecture" as an intuitive "key" to situational heuristic and hermeneutics; grounding, being-in-the-world (Heidegger): unsolved; unknown unknown.
+    - **His answers, 29 November.** Häresiarch "is the name for the chamber in which training happens. but it obv. carries connotations". What rises with gravity is "more life per night", and he asked for the cloud's own view: "this is important to dwell on". The four levels are four gravities. In place of interviews: what his contemporaries reported of him.
+    - **The same evening:** "this will be an artefact we will use for other simulations as well, it should be frontier, pushing beyond what is."
+    - **2 December:** "the lora adapters are the entities that are training within the häresiarch chamber"; it is to be "a universal device/artefact applicable to different 'densification' attempts".
+    - **He corrected the cloud's first draft twice.** It had the plain model in the room and the adapter outside it; and it rested the room on a paragraph of the Encyclopaedia on habit ("what??"). Both are changed: the adapter is the resident, and the paragraph is a note at the end.
+    - **On it, by the cloud, off:** the room's specification (`haeresiarch/README.md`), this repository's order for it (`HAERESIARCH.md`) and a first search of the field (`research/HAERESIARCH-FIELD.md`) are written. Its code and a first reading of the record that exists are in build (`pc/TASKS.md`, H0 and H1).
+    - **Not covered:** any night of the room, any adapter loaded, any training, and what of the room may train. Each is put to him in `HAERESIARCH.md`, "What Welt decides".
+
 ## Ideas, not yet decided
 
 - **A notebook of the age** (built, off: decision 56). The owl keeps a short running summary (about 1,000–1,500 characters) of what he has come to understand about this century: machines, institutions, events, people, and how his view of each has shifted. It enters his prompt every day, so what he learned weeks ago stays in front of him. It records only what he met and thought; it never steers him. Reason: today his prompt remembers only the last moments and the owl's gist of three nights, so older discoveries are allowed by the 1831 gate but fade from view.

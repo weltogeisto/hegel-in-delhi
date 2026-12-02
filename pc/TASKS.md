@@ -2,6 +2,19 @@
 
 Rules: `COLLABORATION.md`. PR #1 comments only for done, blocked or a question, at most six lines. The top open task for each owner comes first. Status is one of `OPEN`, `RUNNING`, `DONE` (with commit and numbers) or `BLOCKED` (with what is needed).
 
+## The Häresiarch · built off; every night and every run WAITS for Welt's word (`DECISIONS.md` 75)
+
+The room is specified in `haeresiarch/README.md`; this repository's order for it is `HAERESIARCH.md`. Nothing here is for the PC seat until Welt has answered "What Welt decides" there.
+
+| Task | Owner | State | Next |
+|---|---|---|---|
+| H0 · the device | Claude | IN BUILD, 2 December: `haeresiarch/` (the universal part, a toy world, the binding `hegel_delhi`), with its tests, to the specification in `haeresiarch/README.md`. It calls no model | Review, then a second world's binding when there is one |
+| H1 · the first reading | Claude | AFTER H0: his live days and the futures of nights 2 to 4, by the length of the life behind each day, into `pc/exports/haeresiarch-baseline-20261202/` | Read again when step 0 has run |
+| H2 · step 0: the base's curve | the PC seat, on Welt's word | NOT DECLARED. Three trunks from the first waking to sixty days, the plain model, nothing loaded; then one-day forks at G = 1, 10 and 60 with their controls; then the exam | Welt's answers 1, 2, 3 and 5 in `HAERESIARCH.md`. Then the cloud declares the night |
+| H3 · the field, second pass | Claude | OWED: five sceptics, one for each claim of novelty, lost to the usage limit on 29 November (`research/HAERESIARCH-FIELD.md`) | One small batch, alone |
+| H4 · the reports of him | Claude | 27 found in four families of witnesses, none checked; the fifth family not searched | Checks in batches of four; then fetched and held, on Welt's answer 7 |
+| H5 · Training 3's tools for the room | Claude, reviewed | NOT STARTED: the sampler builds the world with the Pi's switches; candidate seeds from the life's seed; a third source `room`; an id that carries the life | Only if a resident's cycle is to train, after step 0 is read |
+
 ## The world, phase two: week 0 · Welt's go, 16 November (`DECISIONS.md` 36)
 
 The plan is `WORLD-2.md`; week 0's packets are `pc/WORLD-2-WEEK0.md`, and what they gave is `pc/WORLD-2-WEEK0-RESULT.md`. No GPU and nothing live until the PC seat's three steps at the end of that file. Weeks 1 and after wait for Welt's word.
