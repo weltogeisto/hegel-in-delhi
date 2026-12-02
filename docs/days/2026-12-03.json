@@ -332,6 +332,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "16:53",
+   "to": "17:08",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -607,6 +614,37 @@
    "to": "Hegel",
    "text": "No, sir, I can't sit. The pakoras are still hot and I need to check the water tank before it cools down. You finish your tea, I'll be at the gate.",
    "t": "16:38",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The water tank is a practical necessity, but the gate is the boundary of my domain. I should not be left alone with the silence of the house while the sun sets on the haze. I have a lesson to prepare and a mind that needs air, even if it is only the thin, dusty air of Delhi. I will walk to the gate to see him go, and then perhaps take a short walk to clear my head before the evening.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: the Geographical Basis of History"
+    }
+   ],
+   "t": "16:53",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Be careful with the tray, Ramesh. The heat makes the oil dangerous.",
+   "to": "Ramesh",
+   "t": "16:53",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes, sir, I am careful. The oil is hot, not the tray.",
+   "t": "16:53",
    "place": "home"
   }
  ],
@@ -1194,6 +1232,74 @@
      "text": "WITH the Empire of China History has to begin, for it is the oldest, as far as history gives us any information; and its principle has such substantiality, that for the empire in question it is at once the oldest and the newest."
     }
    ]
+  },
+  {
+   "t": "16:53",
+   "end": "17:08",
+   "event": "Ramesh says: “No, sir, I can't sit. The pakoras are still hot and I need to check the water tank before it cools down. You finish your tea, I'll be at the gate.” Ramesh gives a short nod and turns away, holding the tray steady as he walks towards the gate.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The water tank is a practical necessity, but the gate is the boundary of my domain. I should not be left alone with the silence of the house while the sun sets on the haze. I have a lesson to prepare and a mind that needs air, even if it is only the thin, dusty air of Delhi. I will walk to the gate to see him go, and then perhaps take a short walk to clear my head before the evening.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 15,
+    "says": "Be careful with the tray, Ramesh. The heat makes the oil dangerous.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, a brown haze. Air quality index: 347."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes, sir, I am careful. The oil is hot, not the tray.",
+    "does": "Ramesh keeps his eyes on the ground as he walks, holding the tray with a firm, practiced grip."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    },
+    "warnings": [
+     "walks to where he already is; treated as stay"
+    ]
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:748"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: the Geographical Basis of History",
+     "id": "sibree-history:288"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Security for the state and its subjects against misuse of power by the authorities and their officers is found directly iu their responsibility arising out of their nature as a hierarchy. But it is also found in the legitimate societies and corporations. They hold in check the inflow of subjective wilfulness into the power of the officers."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: the Geographical Basis of History",
+     "text": "Only when, as in Europe, the direct increase of agriculturists is checked, •will the inhabitants, instead of pressing outwards to occupy the fields, press inwards upon each other, — pursuing town occupations, and trading with their fellow citizens; and so form a compact system of civil society, and require an organized state."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1216,7 +1322,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T16:53+05:30",
+  "until": "2026-12-03T17:08+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1774,7 +1880,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "57873d726692c3ec65f55603768f0a59cbf04f55c4023b76527dee1a827e22f6",
+  "source_sha256": "f0527caa69504fd847a573d5c48b4cc4757f1230376eb144458cacb0bdbf2bbd",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2007,6 +2113,36 @@
     "words": "No, sir, I can't sit. The pakoras are still hot and I need to check the water tank before it cools down. You finish your tea, I'll be at the gate.",
     "verified": false,
     "time": "16:38",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:20742604285bcb4a:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 25,
+     "sha256": "20742604285bcb4a9a005ae9c9710f57391294cbf9b44cdbce9bf2cd7f6ca459"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Be careful with the tray, Ramesh. The heat makes the oil dangerous.",
+    "verified": false,
+    "time": "16:53",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:88776056cd4d65d0:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 26,
+     "sha256": "88776056cd4d65d089e60e154f0ed617ed1cc3334d9ad576333bad2a528c4bf1"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes, sir, I am careful. The oil is hot, not the tray.",
+    "verified": false,
+    "time": "16:53",
     "place": "home"
    },
    {
@@ -2408,68 +2544,98 @@
     "text": "Ramesh brings tea: tea and a plate of pakoras."
    },
    {
-    "id": "2026-12-03:event:0b5149f52ff8fa86:1",
+    "id": "2026-12-03:event:6762af6c5fe98412:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 10,
+     "sha256": "6762af6c5fe98412df1dbd504793b28318e35b74d3e32354183ff95f18c49b02"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "16:53",
+    "end": "17:08",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:e9c820d9f6bfccc8:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      10,
+      0
+     ],
+     "sha256": "e9c820d9f6bfccc8be34d1f8b6738073fe4d17f0bd758ea6966385d936ad1ff1"
+    },
+    "type": "observation",
+    "time": "16:53",
+    "place": "home",
+    "text": "Weather: 21 °C, a brown haze. Air quality index: 347."
+   },
+   {
+    "id": "2026-12-03:event:2a78549f7f2bbda8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "0b5149f52ff8fa86eb2e60d09b214ec2bb6c7865396806a3d2ba4f2e06d9863b"
+     "sha256": "2a78549f7f2bbda8186c0a43e83adcc75eecbbba7059fb59a0983418742a871a"
     },
     "type": "cash",
-    "time": "16:53",
+    "time": "17:08",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:39cacf71c7b9419c:1",
+    "id": "2026-12-03:event:95edf82057f66512:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "39cacf71c7b9419c817943c3f86c73b44d7e1238f25dc679d79853bfcc888dab"
+     "sha256": "95edf82057f665127963e524194a1835a94f05b8f9f643fc370db11f38eac19a"
     },
     "type": "location",
-    "time": "16:53",
+    "time": "17:08",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:50af39aeb5513c1c:1",
+    "id": "2026-12-03:event:f489f46282f45858:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "50af39aeb5513c1cfc15a012ce775cb19d327309c918eeaa5a17a179ba5d275f"
+     "sha256": "f489f46282f45858c1f71fd42b2864f3dbf2820ff6e4605305248e8250c0c8ef"
     },
     "type": "inventory",
-    "time": "16:53",
+    "time": "17:08",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:9d4c804460fe8cbb:1",
+    "id": "2026-12-03:event:04f86dfa3946290c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "9d4c804460fe8cbb9f8241d93c132e4f70a4f2e1e05043bd61ca50acb4dcca3e"
+     "sha256": "04f86dfa3946290c04a8490b568ae3b7e634a43bb1fa4bc7b6d13d6c9c180025"
     },
     "type": "inventory",
-    "time": "16:53",
+    "time": "17:08",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:159063ec6fc95d26:1",
+    "id": "2026-12-03:event:a2704130f6505834:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "159063ec6fc95d262ae458ee07dc9fb4a525412ce3c8135b76833ff7763aa46b"
+     "sha256": "a2704130f65058341bd11b880bc34b20c613f117de85805153884c7fd3c5c89f"
     },
     "type": "inventory",
-    "time": "16:53",
+    "time": "17:08",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
