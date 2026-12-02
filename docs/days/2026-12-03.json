@@ -353,6 +353,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "17:38",
+   "to": "17:48",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -706,6 +713,37 @@
     }
    ],
    "t": "17:23",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The haze thickens as the light fails, a brown blanket that swallows the day before it has truly gone. Ramesh stands by, waiting for a command or a dismissal, his presence a small anchor in the quiet house. I am still here, still Hegel, not Hegde, and the file remains an open wound in the administrative order. I need to move, if only to feel the air against my face before it turns cold, even if it is only the stagnant air of the veranda.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates"
+    }
+   ],
+   "t": "17:38",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, the veranda. Is it swept? I wish to sit for a moment before the dark comes in. The air is too heavy inside.",
+   "to": "Ramesh",
+   "t": "17:38",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes, sir, the broom is by the door. I can clear the table in a minute if you like to sit out.",
+   "t": "17:38",
    "place": "home"
   }
  ],
@@ -1486,6 +1524,70 @@
      "text": "Their first united undertaking was the erection of a tower in which a bell was suspended: the ringing of the bell was a signal for a general rendezvous, and the object of the union thus appointed was the formation of a kind of militia."
     }
    ]
+  },
+  {
+   "t": "17:38",
+   "end": "17:48",
+   "event": "Nothing in particular happens. The evening goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The haze thickens as the light fails, a brown blanket that swallows the day before it has truly gone. Ramesh stands by, waiting for a command or a dismissal, his presence a small anchor in the quiet house. I am still here, still Hegel, not Hegde, and the file remains an open wound in the administrative order. I need to move, if only to feel the air against my face before it turns cold, even if it is only the stagnant air of the veranda.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Ramesh, the veranda. Is it swept? I wish to sit for a moment before the dark comes in. The air is too heavy inside.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, a brown haze. Air quality index: 345.",
+    "Nothing in particular happens. The evening goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes, sir, the broom is by the door. I can clear the table in a minute if you like to sit out.",
+    "does": "He nods and gestures towards the veranda with his chin."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.6,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "id": "haldane-1:519"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "id": "haldane-1:1091"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "text": "To this outward personality there was added great eloquence and profound perception; not only did he undertake to impart this to his individual friends, but he proceeded to bring a general influence to bear on public culture, both in regard to understanding and to the whole manner of life and morals."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "text": "This miserable freedom of thinking and believing what men will, is not permitted, nor any such retreat behind personal consciousness of duty. If this consciousness is no mere hypocrisy, in order that what the individual does should be recognized as duty, it must be recognized as such by all."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1508,7 +1610,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T17:38+05:30",
+  "until": "2026-12-03T17:48+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2066,7 +2168,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "77c667eb7e19e396ddb1b69de89e76ab57284ecc25c12a48ff5c9e0f196c771a",
+  "source_sha256": "491fd19202309b98857b03f84f07c65ff7386934958092ed22630ba5377b1fbf",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2359,6 +2461,36 @@
     "words": "Sir, I will check the tank first. If you want the second cup, just ring the bell.",
     "verified": false,
     "time": "17:08",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:6b9865150c7f0bc8:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 32,
+     "sha256": "6b9865150c7f0bc81eef0aa05c21303d8094afe48e9a2c0a8db6d1ae873c0114"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, the veranda. Is it swept? I wish to sit for a moment before the dark comes in. The air is too heavy inside.",
+    "verified": false,
+    "time": "17:38",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:f4029cdbe93e594d:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 33,
+     "sha256": "f4029cdbe93e594d739e8a5f7dfbb898f954b8327688c4356cee5678afcda1be"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes, sir, the broom is by the door. I can clear the table in a minute if you like to sit out.",
+    "verified": false,
+    "time": "17:38",
     "place": "home"
    },
    {
@@ -2850,68 +2982,114 @@
     "text": "Weather: 19 °C, a brown haze. Air quality index: 345."
    },
    {
-    "id": "2026-12-03:event:b98266f7f1b9d03d:1",
+    "id": "2026-12-03:event:d7ec104a3bdea299:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 13,
+     "sha256": "d7ec104a3bdea2999be977d70c46eff18d725fc0eb9c11f786b439fa739a6b10"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "17:38",
+    "end": "17:48",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:9cb000404d437188:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      13,
+      0
+     ],
+     "sha256": "9cb000404d43718817baa59deab4dbb6549e42b6574c004592bd7e742077fe2a"
+    },
+    "type": "observation",
+    "time": "17:38",
+    "place": "home",
+    "text": "Weather: 19 °C, a brown haze. Air quality index: 345."
+   },
+   {
+    "id": "2026-12-03:event:f0883d583a8f0cb4:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      13,
+      1
+     ],
+     "sha256": "f0883d583a8f0cb4f513e9e7918f61a4da92f5f5c5ffd125af87394140064d60"
+    },
+    "type": "observation",
+    "time": "17:38",
+    "place": "home",
+    "text": "Nothing in particular happens. The evening goes on."
+   },
+   {
+    "id": "2026-12-03:event:d343a4086ecdde6a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "b98266f7f1b9d03def1da1a5a67974588db9d9588e5925116af5c22fb79082c2"
+     "sha256": "d343a4086ecdde6aa0562b42108a47ed988458546bd5d5f76c3e9380dc02f80f"
     },
     "type": "cash",
-    "time": "17:38",
+    "time": "17:48",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:a340d9c76e0ffcab:1",
+    "id": "2026-12-03:event:9f8351e2d1dd2807:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "a340d9c76e0ffcab35c79ef0a6df785c2d32ba76a0cdb253aee655230b6954e8"
+     "sha256": "9f8351e2d1dd280767cb570a35fbc6e2899830b9a3d127b1a5de0acacee1e166"
     },
     "type": "location",
-    "time": "17:38",
+    "time": "17:48",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:7a9d676f857b596a:1",
+    "id": "2026-12-03:event:2ae7d6f71e9c1ced:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "7a9d676f857b596a074a49a6f500ae95723419e9bf51cd2b0dbf0231417d811e"
+     "sha256": "2ae7d6f71e9c1ced949ecaa7488142cbfe3d5959e07efa99caf48a57f7733569"
     },
     "type": "inventory",
-    "time": "17:38",
+    "time": "17:48",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:8313bbc185c265f3:1",
+    "id": "2026-12-03:event:f7c912c6aa669cc9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "8313bbc185c265f3150c93a588fd2942090d3bb7c4c36403d163f36e26cb61fc"
+     "sha256": "f7c912c6aa669cc98148fde2d1d8aa73cf52dc59852e919e421900db73d53fb3"
     },
     "type": "inventory",
-    "time": "17:38",
+    "time": "17:48",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:3fa4b0d030320a94:1",
+    "id": "2026-12-03:event:e44cbec268409389:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "3fa4b0d030320a94270289185affe14e16de5451999c15196485df665bd10179"
+     "sha256": "e44cbec268409389d4f5aaf690c2bc55761249d1cf1c0d29e9c75eb03bd9aa3d"
     },
     "type": "inventory",
-    "time": "17:38",
+    "time": "17:48",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
