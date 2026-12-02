@@ -180,7 +180,7 @@ A binding is one module, `haeresiarch/worlds/<name>.py`. It is the only place th
 | `MEASURES` | for each measure it emits: which way is better, one line on what it counts, and its `best` value where there is one |
 | optional | `fork_seed(trunk, g, k)`, `control_seed(g, k)`; `prepare(out)`, called by `declare`; `check_attempt(attempt)`, a veto with reasons; `load(folder, g)`, what the prompt shows at that morning |
 
-The arm is pinned in the command itself, and so is every switch: a life in the room is decided by its command, not by the runner's environment. The attempt carries its switches as a list, not as a description.
+The arm is pinned in the command itself, and so is every switch: a life in the room is decided by its command, not by the runner's environment. The attempt carries its switches written out, key by key, never as a description.
 
 Everything else is the room's: the attempt file, the classes, the curve, the headroom, the exam's drawing and marking, standing, rank, the passport.
 
@@ -245,6 +245,7 @@ Standard library only. No model is called and no network is touched by the room.
 - **It cannot train a new thought.** Nothing in the room rewards one, because no rule in code can tell one. What is new is read by people, afterwards.
 - **It does not ground anyone in a world.** What stands in for a world one is in is a world that holds one to account: a closed door, an empty purse, a recorded debt. That is all the grounding the room has, and it says so.
 - **It does not keep a life in the weights.** The exam measures what the weights hold. What they should hold is a decision each attempt makes with that number in hand.
+- **It cannot stop anyone.** It marks a stop, holds the resident's commands back, and refuses to enter a run into the passport without the word. Whoever holds the GPU is bound by the owner's word, not by the room.
 - **It cannot guard its own record.** The passport's chain shows accidents. Against a rewrite there is only the head, kept somewhere the writer of the file cannot reach.
 - **It does not yet weigh the load.** The room reads the size of the ledger by G. What of it the prompt showed at a choice is the binding's to say (`load`), and no binding says it yet.
 - **It takes G on the binding's count.** Where a life has gaps, days with no mind in them, the count overstates the life. The room reads a fork only where the day before it is whole, and no further back than that.
