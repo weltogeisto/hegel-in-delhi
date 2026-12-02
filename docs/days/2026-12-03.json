@@ -409,6 +409,15 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "21:00",
+   "to": "24:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "Asleep.",
+   "asleep": true,
+   "owl": true
   }
  ],
  "entries": [
@@ -2267,6 +2276,34 @@
      "text": "With us philosophy is not practised as a private art, as it was by the GTreeks, but has a public place, and should therefore be employed only in the service of the state. The government has, up till now, shown such confidence in the scholars in this department as to leave the subject matter of philosophy wholly in their hands."
     }
    ]
+  },
+  {
+   "t": "21:00",
+   "end": "24:00",
+   "event": "Ramesh says: “Yes, sir. The tea is on the stove if you need it again.” Ramesh has gone.",
+   "present": [],
+   "decision": {
+    "thought": null,
+    "action": "sleep",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "revision": null,
+    "buys": []
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 17 °C, a brown haze. Air quality index: 342."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "bedtime",
+    "attempts": 0,
+    "latency_s": 0.0
+   }
   }
  ],
  "funnel": {
@@ -2289,8 +2326,8 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T21:00+05:30",
-  "asleep": false,
+  "until": "2026-12-04T00:00+05:30",
+  "asleep": true,
   "imprest": 5356,
   "wearing": "kurta",
   "wardrobe": [
@@ -2848,7 +2885,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "d1b17d346e6761f7d82d177f32ecabe0958518741dbb7ab0084eb66d7a99653e",
+  "source_sha256": "35ee52b886590a521218bd9889056d0b863ccf5dac4d8798b5c38a30aebaf0ce",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4128,68 +4165,98 @@
     "text": "Weather: 17 °C, a brown haze. Air quality index: 343."
    },
    {
-    "id": "2026-12-03:event:646a06304774aba1:1",
+    "id": "2026-12-03:event:6a7dbea9b4ed6890:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 21,
+     "sha256": "6a7dbea9b4ed689024bb032309702a9ace7276060f493110725ad807fb2271d0"
+    },
+    "type": "action",
+    "action": "sleep",
+    "time": "21:00",
+    "end": "24:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:b512476a4cce928b:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      21,
+      0
+     ],
+     "sha256": "b512476a4cce928b75ef1413f09f61f574e7be62348131a1867a9b2380926125"
+    },
+    "type": "observation",
+    "time": "21:00",
+    "place": "home",
+    "text": "Weather: 17 °C, a brown haze. Air quality index: 342."
+   },
+   {
+    "id": "2026-12-03:event:17d71ac0ef6163d8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "646a06304774aba171ac6c94a27f8eb9d0151cf277f1142dbb0e4dafef8a085b"
+     "sha256": "17d71ac0ef6163d8bbb9ca6d89f79674e59ee46656463908d80cd5f011305760"
     },
     "type": "cash",
-    "time": "21:00",
+    "time": "00:00",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:c61b7b726121dde2:1",
+    "id": "2026-12-03:event:0f227563a7f88557:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "c61b7b726121dde2492bce06c17ff169da553b5f1b11bf512fe6e25a2169a975"
+     "sha256": "0f227563a7f885574e637b975a2616939683a02fcc9e101b94659e7497d7a18a"
     },
     "type": "location",
-    "time": "21:00",
+    "time": "00:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:64035cf6f1f5d56e:1",
+    "id": "2026-12-03:event:1a44983b8f58b681:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "64035cf6f1f5d56e6c0c5303767490b5758b38748e33ca9c7a52a9aba78f1f6f"
+     "sha256": "1a44983b8f58b681e2fd05c71ea655f82d1cff10629abcb6ebe430418d992163"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:b3e241f9af549ac0:1",
+    "id": "2026-12-03:event:72f33c2b08801487:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "b3e241f9af549ac0dc41df698304fa8aef216b9939e982dabc2911195b5b0c4c"
+     "sha256": "72f33c2b088014872cfcf33d74073781cc3075cd150562f18857e71a49d7dab2"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:6472ef2d3bcd7759:1",
+    "id": "2026-12-03:event:3bf26da4d31b6e74:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "6472ef2d3bcd77596b54fab18d644129cf37de8cdf187f2b45dc55e26cec17be"
+     "sha256": "3bf26da4d31b6e74bc480b93241ad7a4a52374b37f7a9ac0862d5e2452dd9365"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
