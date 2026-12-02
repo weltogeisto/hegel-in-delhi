@@ -339,6 +339,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "17:08",
+   "to": "17:23",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -645,6 +652,37 @@
    "to": "Hegel",
    "text": "Yes, sir, I am careful. The oil is hot, not the tray.",
    "t": "16:53",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The tray is hot, but the air is heavier; the haze outside makes the light seem to die before it reaches the ground. Ramesh’s caution is a small act of order in a world that has mistaken me for another, and I accept it with the gravity it deserves. I will not move until the meal is served; to leave now would be to deny the necessity of the present.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "First Division, Descartes"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Greek World, The Peloponnesian War"
+    }
+   ],
+   "t": "17:08",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. Please, take your time. The heat of the oil is a thing to be respected.",
+   "to": "Ramesh",
+   "t": "17:08",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Sir, I will check the tank first. If you want the second cup, just ring the bell.",
+   "t": "17:08",
    "place": "home"
   }
  ],
@@ -1300,6 +1338,71 @@
      "text": "Only when, as in Europe, the direct increase of agriculturists is checked, •will the inhabitants, instead of pressing outwards to occupy the fields, press inwards upon each other, — pursuing town occupations, and trading with their fellow citizens; and so form a compact system of civil society, and require an organized state."
     }
    ]
+  },
+  {
+   "t": "17:08",
+   "end": "17:23",
+   "event": "Ramesh says: “Yes, sir, I am careful. The oil is hot, not the tray.” Ramesh keeps his eyes on the ground as he walks, holding the tray with a firm, practiced grip.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The tray is hot, but the air is heavier; the haze outside makes the light seem to die before it reaches the ground. Ramesh’s caution is a small act of order in a world that has mistaken me for another, and I accept it with the gravity it deserves. I will not move until the meal is served; to leave now would be to deny the necessity of the present.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 15,
+    "says": "Thank you, Ramesh. Please, take your time. The heat of the oil is a thing to be respected.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, a brown haze. Air quality index: 345."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Sir, I will check the tank first. If you want the second cup, just ring the bell.",
+    "does": "He nods once and turns toward the gate, balancing the tray with practiced ease."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 12.6,
+    "draws": {
+     "n": 2,
+     "refused": 0,
+     "echo": 1,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "First Division, Descartes",
+     "id": "haldane-3:554"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Greek World, The Peloponnesian War",
+     "id": "sibree-history:835"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "First Division, Descartes",
+     "text": "For if I say ‘I see,’ or ‘I walk out,’ and ‘therefore I am,’ and understand by this the seeing and walking which is accomplished by the body, the conclusion is not absolutely certain, because, as often happens in a dream, I may imagine that I can see or walk even if I do not open my eyes nor move from my place, and I might also possibly do so supposing I had no body."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Greek World, The Peloponnesian War",
+     "text": "Xenophon says: \" Who does not stand in need of Athens? Is she not indispensable to all lands that are rich in corn and herds, in oil and wine — to all who wish to traffic either in money or in mind? — to craftsmen, sophists, philosophers, poets, and all who desire what is worth seeing or hearing in sacred and public matters?\""
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1322,7 +1425,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T17:08+05:30",
+  "until": "2026-12-03T17:23+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1880,7 +1983,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "f0527caa69504fd847a573d5c48b4cc4757f1230376eb144458cacb0bdbf2bbd",
+  "source_sha256": "a5b5eb7de3efa44c62978fcfdc587674dc10ebf5897c6b2c1c46099a21375e1b",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2143,6 +2246,36 @@
     "words": "Yes, sir, I am careful. The oil is hot, not the tray.",
     "verified": false,
     "time": "16:53",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:ad9380a0c904fdf5:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 28,
+     "sha256": "ad9380a0c904fdf5b1431c6b86afc65cb765af0de67e921cba600de3f2ee1581"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. Please, take your time. The heat of the oil is a thing to be respected.",
+    "verified": false,
+    "time": "17:08",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:c7374b2f8764b015:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 29,
+     "sha256": "c7374b2f8764b01537a792bdeba9711ed74a75438b19da202355c8b291c5275c"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Sir, I will check the tank first. If you want the second cup, just ring the bell.",
+    "verified": false,
+    "time": "17:08",
     "place": "home"
    },
    {
@@ -2574,68 +2707,98 @@
     "text": "Weather: 21 °C, a brown haze. Air quality index: 347."
    },
    {
-    "id": "2026-12-03:event:2a78549f7f2bbda8:1",
+    "id": "2026-12-03:event:c27393d6b6a5a775:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 11,
+     "sha256": "c27393d6b6a5a775ca4998d81341eaede075bcb4946b96f05ad144296ca32fbe"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "17:08",
+    "end": "17:23",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:9cb000404d437188:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      11,
+      0
+     ],
+     "sha256": "9cb000404d43718817baa59deab4dbb6549e42b6574c004592bd7e742077fe2a"
+    },
+    "type": "observation",
+    "time": "17:08",
+    "place": "home",
+    "text": "Weather: 19 °C, a brown haze. Air quality index: 345."
+   },
+   {
+    "id": "2026-12-03:event:1b7da496b0b0a618:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "2a78549f7f2bbda8186c0a43e83adcc75eecbbba7059fb59a0983418742a871a"
+     "sha256": "1b7da496b0b0a618cc4c10f14a89d56fd07c50bf95d899ac15d0dca99e12cbb0"
     },
     "type": "cash",
-    "time": "17:08",
+    "time": "17:23",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:95edf82057f66512:1",
+    "id": "2026-12-03:event:de014a2a65fa0ec9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "95edf82057f665127963e524194a1835a94f05b8f9f643fc370db11f38eac19a"
+     "sha256": "de014a2a65fa0ec969d1f0d7edd2cf4167e815dc0cc3cb6ccc5b415aa165e52e"
     },
     "type": "location",
-    "time": "17:08",
+    "time": "17:23",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:f489f46282f45858:1",
+    "id": "2026-12-03:event:fe9f9cee90b4044e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "f489f46282f45858c1f71fd42b2864f3dbf2820ff6e4605305248e8250c0c8ef"
+     "sha256": "fe9f9cee90b4044ee51caf4549fa4cf2d2531a4ab80a26e9e486bcfd6f9948a1"
     },
     "type": "inventory",
-    "time": "17:08",
+    "time": "17:23",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:04f86dfa3946290c:1",
+    "id": "2026-12-03:event:6a729812b4c91ab9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "04f86dfa3946290c04a8490b568ae3b7e634a43bb1fa4bc7b6d13d6c9c180025"
+     "sha256": "6a729812b4c91ab934de3d1680f8ee057b9a705c104d5f8ffd55749b86e9e4fc"
     },
     "type": "inventory",
-    "time": "17:08",
+    "time": "17:23",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:a2704130f6505834:1",
+    "id": "2026-12-03:event:9d07b7992ca63fab:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "a2704130f65058341bd11b880bc34b20c613f117de85805153884c7fd3c5c89f"
+     "sha256": "9d07b7992ca63fab90df09a7110737fbe506c93e8bb37de42f10d841cb1473b4"
     },
     "type": "inventory",
-    "time": "17:08",
+    "time": "17:23",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
