@@ -304,6 +304,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "15:33",
+   "to": "16:03",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -466,6 +473,22 @@
    "to": "Hegel",
    "text": "Yes, sir. I will have the veranda swept before sunset.",
    "t": "15:23",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh departs with the deference of a servant who knows his place, leaving me alone with the silence. The air quality is a suffocating blanket, and the gate is locked; I am trapped in this bungalow by my own error. I shall take a moment to rest, for the body must yield to the heat before the mind can move.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241"
+    }
+   ],
+   "t": "15:33",
    "place": "home"
   }
  ],
@@ -795,6 +818,66 @@
      "text": "The spiritual and intellectual side, morality and the state, he represented on the other hand purely in accordance with Kantian principles: thus in his “Transcendental Idealism,” although it was written from a Fichtian point of view, he goes no further than Kant did in his “Philosophy of Rights” and his work “On Eternal Peace.”"
     }
    ]
+  },
+  {
+   "t": "15:33",
+   "end": "16:03",
+   "event": "Ramesh says: “Yes, sir. I will have the veranda swept before sunset.” Ramesh gives a small nod and turns to leave the room.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh departs with the deference of a servant who knows his place, leaving me alone with the silence. The air quality is a suffocating blanket, and the gate is locked; I am trapped in this bungalow by my own error. I shall take a moment to rest, for the body must yield to the heat before the mind can move.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 348."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "id": "haldane-3:507"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241",
+     "id": "dyde-right:558"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "text": "In the Quæstionibus theosophicis Boehme makes particular use of the form of Yes and No for the separator, for this opposition. He says: “The reader must know that in Yes and No all things consist, whether divine, devilish, earthly, or what they may be called. The One as the Yes is pure power and life, and it is the truth of God or God Himself."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241",
+     "text": "Here, amidst all general arrangements, morality finds ample room to work. But since the assistance is in its own nature and in its effects casual, the effort of society shall be to discover a general remedy for penury and to do without random help."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -817,7 +900,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T15:33+05:30",
+  "until": "2026-12-03T16:03+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1373,7 +1456,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "20c87371f515703631dadabf88713ebed90c3d6bf36e4998a2f2010f9896bef5",
+  "source_sha256": "ba8e285a9ddab4291430b57047dd26e436fcc509527999e88bd692f17fc42c9f",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1764,68 +1847,98 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-03:event:33036ea5cb8788d9:1",
+    "id": "2026-12-03:event:551f183a9b15e649:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 6,
+     "sha256": "551f183a9b15e649db406b3e2e26a3bf58d1357156d8217445ef6e260fcaa7e9"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "15:33",
+    "end": "16:03",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:254ce7f3d60f2278:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      0
+     ],
+     "sha256": "254ce7f3d60f22783c8b19710129406a50661d0c9ffe43e7cbe6bb6f0737c0d2"
+    },
+    "type": "observation",
+    "time": "15:33",
+    "place": "home",
+    "text": "Weather: 22 °C, overcast. Air quality index: 348."
+   },
+   {
+    "id": "2026-12-03:event:a9a99e18c1cd195c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "33036ea5cb8788d9dd4dff2fec5e9623184e670384fdf6763ae214b209d071df"
+     "sha256": "a9a99e18c1cd195c069ecb4dd2f2ee2f36ef674fe4bef1a245a0957ba0905010"
     },
     "type": "cash",
-    "time": "15:33",
+    "time": "16:03",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:5e68f15e92512cbe:1",
+    "id": "2026-12-03:event:9b060c7e78a232a3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "5e68f15e92512cbe12a41eab805e54b9fe3d50e1a59b465a0585368f7e720114"
+     "sha256": "9b060c7e78a232a3ca9ec836cb397189cdbbea99a15f63f83ff6f22407682bcd"
     },
     "type": "location",
-    "time": "15:33",
+    "time": "16:03",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:c4ac4cb8ab41dc71:1",
+    "id": "2026-12-03:event:b2468a1c2d31bdd1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "c4ac4cb8ab41dc71045e866924d48757c7a481a687a206f3c70e99db3087d09b"
+     "sha256": "b2468a1c2d31bdd15780d064dd17ba697b3fecb630556733a1c8be82f56e8e9c"
     },
     "type": "inventory",
-    "time": "15:33",
+    "time": "16:03",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:e06124534350c4a8:1",
+    "id": "2026-12-03:event:eb6de3238c268ab9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "e06124534350c4a84b8895232c85a4c37053f781bd443df3e7093c23eb3f1006"
+     "sha256": "eb6de3238c268ab9d0fa9f407a68d7e0cdf771240e4698450e056e705863eed4"
     },
     "type": "inventory",
-    "time": "15:33",
+    "time": "16:03",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:d626c458d719f6d4:1",
+    "id": "2026-12-03:event:fcb4ffa4644d8483:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "d626c458d719f6d4d798565a3af27695b79a4a60a41477fe9ef3aeb6a69a93ac"
+     "sha256": "fcb4ffa4644d8483bff1508c577f9561a90f90badd0b6b344b2eb75150130e2d"
     },
     "type": "inventory",
-    "time": "15:33",
+    "time": "16:03",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
