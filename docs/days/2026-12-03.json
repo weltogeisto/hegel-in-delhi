@@ -311,6 +311,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "16:03",
+   "to": "16:18",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -489,6 +496,37 @@
     }
    ],
    "t": "15:33",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The air is thick with dust, a brown haze that settles on the white cotton of my kurta like a fine powder. Ramesh stands by, his eyes downcast, waiting for the next command or the dismissal that will allow him to return to his duties. I have rested my limbs, but the mind remains active, turning over the absurdity of my situation: a philosopher of the state, stranded in a country I once lectured on as standing outside the movement of history, now dependent on the goodwill of a caretaker and the confusion of a bureaucratic error.",
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness"
+    },
+    {
+     "work": "Phänomenologie des Geistes",
+     "ref": "Stoizismus, Skeptizismus und das unglückliche…"
+    }
+   ],
+   "t": "16:03",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, the dust is settling, but my mind is not. Before you attend to the evening, I need you to fetch my notebook and pen from the study. I must put down these thoughts before the day is done. Also, ensure the tea is ready; the heat has made me thirsty, and the silence is becoming too loud.",
+   "to": "Ramesh",
+   "t": "16:03",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Right away, sir. The notebook is on the left shelf, and I’ll have the chai on in five minutes. The silence usually settles once the sun drops behind the haze.",
+   "t": "16:03",
    "place": "home"
   }
  ],
@@ -878,6 +916,70 @@
      "text": "Here, amidst all general arrangements, morality finds ample room to work. But since the assistance is in its own nature and in its effects casual, the effort of society shall be to discover a general remedy for penury and to do without random help."
     }
    ]
+  },
+  {
+   "t": "16:03",
+   "end": "16:18",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The air is thick with dust, a brown haze that settles on the white cotton of my kurta like a fine powder. Ramesh stands by, his eyes downcast, waiting for the next command or the dismissal that will allow him to return to his duties. I have rested my limbs, but the mind remains active, turning over the absurdity of my situation: a philosopher of the state, stranded in a country I once lectured on as standing outside the movement of history, now dependent on the goodwill of a caretaker and the confusion of a bureaucratic error.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Ramesh, the dust is settling, but my mind is not. Before you attend to the evening, I need you to fetch my notebook and pen from the study. I must put down these thoughts before the day is done. Also, ensure the tea is ready; the heat has made me thirsty, and the silence is becoming too loud.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, a brown haze. Air quality index: 347.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Right away, sir. The notebook is on the left shelf, and I’ll have the chai on in five minutes. The silence usually settles once the sun drops behind the haze.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "id": "baillie-1:223"
+    },
+    {
+     "work": "Phänomenologie des Geistes",
+     "ref": "Stoizismus, Skeptizismus und das unglückliche…",
+     "id": "phaen:385"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "text": "Through work and labour, however, this consciousness of the bondsman comes to itself. In the moment which corresponds to desire in the case of the master's consciousness, the aspect of the non-essential relation to the thing seemed to fall to the lot of the servant, since the thing there retained its independence."
+    },
+    {
+     "work": "Phänomenologie des Geistes",
+     "ref": "Stoizismus, Skeptizismus und das unglückliche…",
+     "text": "Nicht der Unterschied, welcher sich als bestimmtes Ding, oder als Bewußtsein eines bestimmten natürlichen Daseins, als ein Gefühl, oder als Begierde und Zweck für dieselbe, ob er durch das eigene oder durch ein fremdes Bewußtsein gesetzt sei, hat mehr Wesenheit, sondern allein der Unterschied, der ein gedachter, oder unmittelbar nicht von Mir unterschieden ist."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -900,7 +1002,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T16:03+05:30",
+  "until": "2026-12-03T16:18+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1456,7 +1558,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "ba8e285a9ddab4291430b57047dd26e436fcc509527999e88bd692f17fc42c9f",
+  "source_sha256": "b9a29977d718755d3ff7088ccdad5f495d8bc79136c489f03ea89a29a2a6d21f",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1598,6 +1700,36 @@
     "words": "Yes, sir. I will have the veranda swept before sunset.",
     "verified": false,
     "time": "15:23",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:0e4f70a5f0fbee00:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 16,
+     "sha256": "0e4f70a5f0fbee00d449248a0df2090987e40ade6cc1e73097da2baf89a6c97e"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, the dust is settling, but my mind is not. Before you attend to the evening, I need you to fetch my notebook and pen from the study. I must put down these thoughts before the day is done. Also, ensure the tea is ready; the heat has made me thirsty, and the silence is becoming too loud.",
+    "verified": false,
+    "time": "16:03",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:3d21119d54b926d5:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 17,
+     "sha256": "3d21119d54b926d5ae32b3743d629332af90436d27ddef8d361eccc863034353"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Right away, sir. The notebook is on the left shelf, and I’ll have the chai on in five minutes. The silence usually settles once the sun drops behind the haze.",
+    "verified": false,
+    "time": "16:03",
     "place": "home"
    },
    {
@@ -1877,68 +2009,114 @@
     "text": "Weather: 22 °C, overcast. Air quality index: 348."
    },
    {
-    "id": "2026-12-03:event:a9a99e18c1cd195c:1",
+    "id": "2026-12-03:event:7922deb77df96306:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 7,
+     "sha256": "7922deb77df96306657795692cdc70a4ba7f2aa20e237ab9de8d3773e0062338"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "16:03",
+    "end": "16:18",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:e9c820d9f6bfccc8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      0
+     ],
+     "sha256": "e9c820d9f6bfccc8be34d1f8b6738073fe4d17f0bd758ea6966385d936ad1ff1"
+    },
+    "type": "observation",
+    "time": "16:03",
+    "place": "home",
+    "text": "Weather: 21 °C, a brown haze. Air quality index: 347."
+   },
+   {
+    "id": "2026-12-03:event:a77f13cd004dc58e:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "16:03",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-12-03:event:1b761feda84b6e41:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a9a99e18c1cd195c069ecb4dd2f2ee2f36ef674fe4bef1a245a0957ba0905010"
+     "sha256": "1b761feda84b6e415e256d018c0ba9e4a03d37d168aade9d4cc19b32ca6b1909"
     },
     "type": "cash",
-    "time": "16:03",
+    "time": "16:18",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:9b060c7e78a232a3:1",
+    "id": "2026-12-03:event:5343f23b9fe6413a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "9b060c7e78a232a3ca9ec836cb397189cdbbea99a15f63f83ff6f22407682bcd"
+     "sha256": "5343f23b9fe6413a77a1490917ebff861e93d980e715308f8f103d6e380d478c"
     },
     "type": "location",
-    "time": "16:03",
+    "time": "16:18",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:b2468a1c2d31bdd1:1",
+    "id": "2026-12-03:event:0eb84c51a7f7ada6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b2468a1c2d31bdd15780d064dd17ba697b3fecb630556733a1c8be82f56e8e9c"
+     "sha256": "0eb84c51a7f7ada657ed17203fcc51b32e8605bd3e37f9c9c6ba303054d9ce26"
     },
     "type": "inventory",
-    "time": "16:03",
+    "time": "16:18",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:eb6de3238c268ab9:1",
+    "id": "2026-12-03:event:c3f69f9e4b1792ae:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "eb6de3238c268ab9d0fa9f407a68d7e0cdf771240e4698450e056e705863eed4"
+     "sha256": "c3f69f9e4b1792aee4cf581faa9c49c77145f0a31a12606cd180774aa92ea95f"
     },
     "type": "inventory",
-    "time": "16:03",
+    "time": "16:18",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:fcb4ffa4644d8483:1",
+    "id": "2026-12-03:event:a196668912394379:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "fcb4ffa4644d8483bff1508c577f9561a90f90badd0b6b344b2eb75150130e2d"
+     "sha256": "a1966689123943793688de287a2f7181297a379adb7fd7eb2cbd5d458ec81805"
     },
     "type": "inventory",
-    "time": "16:03",
+    "time": "16:18",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
