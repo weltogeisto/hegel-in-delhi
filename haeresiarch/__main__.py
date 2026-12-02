@@ -16,11 +16,12 @@
 
 declare writes PLAN.json (and PLAN.md): the trunks, forks, controls and exams as exact commands, and the commands of
 the resident arm held for want of the owner's word; with --passport it asks the passport first and writes nothing if it
-refuses. weigh reads lives (curve, controls, net, by rung, tails). score reads the forks the plan drew into score rows,
+refuses; an attempt the passport knows but its latest cycle did not begin with enters again as a new cycle (words noted
+from then on are of that cycle: the owner's words last one cycle, a train word one run). weigh reads lives (curve, controls, net, by rung, tails). score reads the forks the plan drew into score rows,
 one file for each arm, after checking the plan against itself (a fork's class and folder are the plan's own). headroom
-reads the base's rows alone. exam records the trunk whose life it asks about; mark with --arm, --trunk and --book also
+reads the base's rows alone (its HEADROOM.json marks a cell "stops" only for no headroom). exam records the trunk whose life it asks about; mark with --arm, --trunk and --book also
 writes the exam's marks as score rows, of that trunk only. scout refuses a sealed scouting that measured no rung. note
-adds the owner's word, or a training run, to the passport. passport prints the last sealed ruling's density if there is one.
+adds the owner's word, or a training run (one train word each), to the passport. passport prints the last sealed ruling's density if there is one.
 
 JSON is written for programs and Markdown tables for people. Every command exits non-zero with
 a plain sentence on bad input. The passport's chain cannot tell a cut tail or a rewrite from any line
@@ -165,7 +166,9 @@ def cmd_declare(a):
     attempt, binding = bound_attempt(a.attempt)
     entries = passport_entries(a.passport) if a.passport else []
     if a.passport:
-        core.introduction(core.Passport(a.passport), attempt)       # the passport may refuse: then nothing is written
+        # the passport may refuse: then nothing is written. An attempt about to begin a cycle has no words of that cycle yet.
+        if core.introduction(core.Passport(a.passport), attempt):
+            entries = []
     p = core.plan(attempt, binding, a.mind, a.out, entries)
     prepare = getattr(binding, "prepare", None)
     if prepare:
@@ -178,7 +181,7 @@ def cmd_declare(a):
     if a.passport:
         kind = core.introduce(core.Passport(a.passport), attempt, a.when)
         print(f"The passport {'was born with' if kind == 'birth' else 'was given' if kind else 'already knows'} "
-              f"this attempt ({p['attempt_sha256'][:12]}). Head {core.Passport(a.passport).head()}.")
+              f"this attempt{' (a new cycle)' if kind == 'cycle' else ''} ({p['attempt_sha256'][:12]}). Head {core.Passport(a.passport).head()}.")
 
 
 def _lives_in(binding, folder, extra):
@@ -397,7 +400,10 @@ def headroom_md(h):
              "unpaired. Pairing both arms on the same morning can only narrow it, by an amount the base alone cannot say. "
              "It rests on as many degrees of freedom as there are trunks less one: with few trunks it is itself uncertain.\n")
     notes = sorted({c["noise_note"] for u in h["rungs"] for c in u["cells"] if c.get("noise_note")})
-    return text + "".join(f"\nNoise unknown: {n}.\n" for n in notes)
+    text += "".join(f"\nNoise unknown: {n}.\n" for n in notes)
+    return text + ("\n`no headroom` ends a cycle.\n"
+                   "`below unpaired noise` is a caution and not a stop: pairing both arms on one morning and one seed "
+                   "can only narrow the noise.\n")
 
 
 def read_scores(paths):

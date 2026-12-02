@@ -13,14 +13,19 @@
                                                     A row is given once; an arm that leaves out items of a fork
                                                     (or of an exam) is not paired on the rest; resident rows need
                                                     the owner's word load:<resident>
-    headroom(attempt, binding, scores) -> what there is to gain at each gate and rung, from the base's rows;
+    headroom(attempt, binding, scores) -> what there is to gain at each gate and rung, from the base's rows (a cell
+                                                    carries "stops": true only for "no headroom");
                                                     noise (scaled to the full forks) and noise_split (the raw half-width)
     measure_spec(binding, name), ROOM_MEASURES      a measure's spec: the binding's, or the exam's marks (the room's)
-    words_in_force(attempt, entries), allowed(attempt, entries, what)   the owner's words
-    cycle_body(attempt, entries, body)              the body of a cycle entry noting a training run
+    words_in_force(attempt, entries), allowed(attempt, entries, what)   the owner's words: the attempt's own, and the
+                                                    passport's `word` entries of the cycle of this attempt only (the
+                                                    stretch from the entry that brought it in to the next that
+                                                    brought in another), see cycle_span
+    cycle_body(attempt, entries, body)              the body of a cycle entry noting a training run (one word, one run)
     Passport(path)  entries() add() verify() ruling() rank() head()  the hash-chained record of a resident (ruling() and
                                                     rank() report the last sealed ruling if there is one)
     introduction(passport, attempt) -> "birth" | "cycle" | None, or a RulingError, writing nothing
+                                                    ("cycle" also for a known attempt that is not the latest brought in)
     introduce(passport, attempt, when), require_known(entries, attempt)   pin an attempt to a passport (the birth
                                                     records the owner; a new owner needs the birth owner's word owner:<name>)
     canonical(obj), digest(raw), score_rows(days, arm, trunk, fork)
@@ -328,6 +333,9 @@ def _scouter(a, binding, signal):
             out.append(f"the harm of {name!r} needs a margin of 0 or more")
     if signal and not gates:
         out.append("a signal needs at least one gate among the scouter's measures")
+    if gates and not any(isinstance(m, dict) and "harm" in m for m in ms):
+        out.append("the scouter declares a gate and no harm: rule 7, every gain is read beside its harms "
+                   "(declare at least one harm, with a margin)")
     ml = s.get("min_lives", 3)
     if not _int(ml) or ml < 2:
         out.append("min_lives must be a whole number of at least 2")
@@ -432,12 +440,36 @@ def _word_ok(w, owner):
     return (isinstance(w, dict) and _text(owner) and w.get("who") == owner and _text(w.get("date")) and _text(w.get("allows")))
 
 
+def _brings_in(e):
+    """True for an entry that brings an attempt into the passport: the birth, or the cycle that `declare` writes
+    (it carries `trunks`; a cycle that notes a training run never does)."""
+    return (isinstance(e, dict) and isinstance(e.get("body"), dict) and e.get("kind") in ("birth", "cycle")
+            and (e["kind"] == "birth" or "trunks" in e["body"]) and _text(e["body"].get("attempt_sha256")))
+
+
+def cycle_span(entries, sha):
+    """(start, end) indexes of the cycle of the attempt with this sha256: the latest entry that brought it in, and the next
+    that brought in another (len(entries) if none). None if the passport was never given this attempt."""
+    entries = list(entries)
+    ins = [i for i, e in enumerate(entries) if _brings_in(e)]
+    mine = [i for i in ins if entries[i]["body"]["attempt_sha256"] == sha]
+    if not mine:
+        return None
+    start = mine[-1]
+    return start, next((i for i in ins if i > start), len(entries))
+
+
 def words_in_force(attempt, entries=()):
-    """The owner's words that count: the attempt's `words` and the bodies of the passport's `word` entries,
-    each of the attempt's owner, with a date and an allows. A word of anybody else opens nothing."""
+    """The owner's words that count: the attempt's own `words`, and the bodies of the passport's `word` entries that lie in
+    the cycle of this attempt (after the entry that brought it in, before the next that brought in another), each of the
+    attempt's owner, with a date and an allows. A word of anybody else opens nothing. A passport not given this
+    attempt adds nothing."""
     owner = attempt.get("owner")
     words = attempt.get("words") if isinstance(attempt.get("words"), list) else []
-    bodies = [e.get("body") for e in entries if isinstance(e, dict) and e.get("kind") == "word"]
+    entries = [e for e in entries if isinstance(e, dict)]
+    span = cycle_span(entries, digest(canonical(attempt)))
+    inside = entries[span[0] + 1:span[1]] if span else []
+    bodies = [e.get("body") for e in inside if e.get("kind") == "word"]
     return [{"who": w["who"], "date": w["date"], "allows": w["allows"]} for w in list(words) + bodies if _word_ok(w, owner)]
 
 
@@ -1021,7 +1053,7 @@ def _headroom_cell(spec, spec_of, g, rows, scouter, attempt):
     elif res["noise"] is None:
         res["status"] = "noise unknown"
     elif res["bar_units"] <= res["noise"]:          # a gain at the bar then has an interval from zero: it cannot stand
-        res["status"] = "below noise"
+        res["status"] = "below unpaired noise"
     else:
         res["status"] = "headroom"
     return res
@@ -1032,13 +1064,16 @@ def headroom(attempt, binding, scores):
     declared gain in the measure's units, the noise of this design (the base's even forks against its odd, scaled to
     the full count of forks: "noise_split" is the raw half-width; pairing can only narrow it), and what a resident at
     the measure's best value would gain. Development trunks only; resident rows are validated and then ignored.
-    Status: not measured, no headroom, noise unknown, below noise, headroom."""
+    Status: not measured, no headroom, noise unknown, below unpaired noise, headroom;
+    "stops" is true on a cell whose status is no headroom (it ends a cycle), false otherwise."""
     scouter, specs = _sound(attempt, binding)
     table, rows = _read_rows(attempt, scores, "development")
     rungs = []
     for name, g in ladder_of(attempt):
         cells = [_headroom_cell(m, measure_spec(binding, m["name"]), g, table.get((g, m["name"]), {"base": {}})["base"], scouter, attempt)
                  for m in specs if "gate" in m]
+        for c in cells:
+            c["stops"] = c["status"] == "no headroom"
         rungs.append({"rank": name, "g": g, "cells": cells})
     return {"attempt_sha256": digest(canonical(attempt)), "classes_used": "development", "rows": rows,
             "interval": dict(INTERVAL, of="odd-against-even gain of each trunk's base forks, one gain a trunk"), "rungs": rungs}
@@ -1186,7 +1221,7 @@ def _cycle_problems(body):
 
 def cycle_body(attempt, entries, body):
     """The body of a cycle entry that notes a training run, or a RulingError in a sentence: the attempt must be one
-    the passport knows, the body whole, and the owner's word `train:<resident>` in force."""
+    the passport knows, the body whole, and one owner's word `train:<resident>` in force for each run (a second run needs a second word)."""
     if not entries:
         raise RulingError("the passport holds no entries: declare the attempt into it first")
     require_known(entries, attempt)
@@ -1200,6 +1235,13 @@ def cycle_body(attempt, entries, body):
     run = body["run"]["id"]
     if any(((e.get("body") or {}).get("run") or {}).get("id") == run for e in entries if e.get("kind") == "cycle"):
         raise RulingError(f"the training run {run!r} is in the passport already: a run is entered once")
+    sha = digest(canonical(attempt))
+    runs = len([e for e in entries if e.get("kind") == "cycle" and (e.get("body") or {}).get("trained") is True
+                and (e.get("body") or {}).get("attempt_sha256") == sha])
+    words = len([w for w in words_in_force(attempt, entries) if w["allows"] == f"train:{name}"])
+    if runs >= words:
+        raise RulingError(f"a training run needs a word of its own: {runs} run(s) of this attempt are in the passport and "
+                          f"{words} word(s) 'train:{name}' are in force for it; a second run needs a second word")
     return {**body, "attempt_sha256": digest(canonical(attempt)), "trained": True}
 
 
@@ -1225,7 +1267,8 @@ def _owner_problem(es, attempt):
 
 def introduction(passport, attempt):
     """What giving the passport this attempt would do, writing nothing: "birth" if it has none, "cycle" for a new
-    attempt, None if it knows the attempt; a RulingError if it would refuse. A trunk's id and seed never change class
+    attempt (also for a known one that the latest cycle did not begin with, so that words noted from then on lie in its
+    cycle), None if it is the one the latest cycle began with; a RulingError if it would refuse. A trunk's id and seed never change class
     from one cycle to the next, and a new owner needs the birth owner's word."""
     es = passport.entries()
     if not es:
@@ -1235,8 +1278,11 @@ def introduction(passport, attempt):
     birth, r = es[0]["body"], attempt["resident"]
     if birth.get("resident") != r["name"] or birth.get("resident_sha256") != resident_sha256(attempt):
         raise RulingError("the resident of this attempt is not the one the passport was born for")
-    if digest(canonical(attempt)) in known_attempts(es):
-        return None
+    sha = digest(canonical(attempt))
+    if sha in known_attempts(es):
+        latest = [e for e in es if _brings_in(e)][-1]
+        if latest["body"]["attempt_sha256"] == sha:
+            return None
     for t in trunk_record(attempt):
         for k in _known_trunks(es):
             if (k["id"] == t["id"] or k["seed"] == t["seed"]) and k != t:
@@ -1250,8 +1296,8 @@ def introduction(passport, attempt):
 
 
 def introduce(passport, attempt, when):
-    """Give the passport an attempt: the birth if it has none, else a cycle entry (nothing if the passport
-    knows the attempt), after the same refusals as introduction(). Both entries record the owner."""
+    """Give the passport an attempt: the birth if it has none, else a cycle entry (nothing if the passport's
+    latest cycle began with this attempt), after the same refusals as introduction(). Both entries record the owner."""
     kind = introduction(passport, attempt)
     sha, rec, r = digest(canonical(attempt)), trunk_record(attempt), attempt["resident"]
     if kind == "birth":

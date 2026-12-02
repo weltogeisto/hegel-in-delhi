@@ -99,6 +99,23 @@ class CheckTest(unittest.TestCase):
                          scouter={"measures": []})
         self.assertEqual(core.check(a, TOY), [])
 
+    def test_a_gate_needs_a_harm_beside_it_rule_7(self):
+        gate = {"name": "slips", "gate": {"gain": 0.3, "hold": 1.0}}
+        alone = make_attempt(scouter={"measures": [gate], "min_lives": 3})
+        problems = core.check(alone, TOY)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("rule 7", problems[0])
+        self.assertIn("every gain is read beside its harms", problems[0])
+        self.assertTrue(any("rule 7" in p for p in core.check(make_attempt(signal=[], scouter={"measures": [gate]}), TOY)))
+        beside = make_attempt(scouter={"measures": [gate, {"name": "spread", "harm": {"margin": 0.05}}], "min_lives": 3})
+        self.assertEqual(core.check(beside, TOY), [])
+        harm_only = make_attempt(signal=[], scouter={"measures": [{"name": "spread", "harm": {"margin": 0.05}}]})
+        self.assertEqual(core.check(harm_only, TOY), [])
+        with tempfile.TemporaryDirectory() as d:
+            p = run("check", put(d, "A.json", alone), ok=False)
+            self.assertEqual(p.returncode, 1)
+            self.assertIn("rule 7", p.stderr)
+
     def test_each_refusal(self):
         def seed_of(i, v):
             return lambda a: a["trunks"][i].update(seed=v)
@@ -565,7 +582,8 @@ class StandingTest(unittest.TestCase):
 
     def test_higher_is_better_and_zero_base(self):
         a = make_attempt()
-        a["scouter"]["measures"] = [{"name": "spread", "gate": {"gain": 0.1, "hold": 0.0}}]
+        a["scouter"]["measures"] = [{"name": "spread", "gate": {"gain": 0.1, "hold": 0.0}},
+                                  {"name": "slips", "harm": {"margin": 0.05}}]
         a["scouter"]["min_forks"] = 1
         s = [row(arm, t, 1, "spread", v) for t, (b, r) in zip(DEV, ((0.5, 0.7), (0.5, 0.75), (0.5, 0.7)))
              for arm, v in (("base", b), ("resident", r))]
@@ -1498,6 +1516,15 @@ def attempt_with(words=(), **over):
     return make_attempt(words=list(words), **over)
 
 
+def brings(a, kind="birth"):
+    """A passport entry that brings the attempt in, as the room writes it (only what the readers look at)."""
+    return {"kind": kind, "body": {"attempt_sha256": core.digest(core.canonical(a)), "trunks": core.trunk_record(a)}}
+
+
+def said(allows="load:r1", who="the owner", date="2026-12-02"):
+    return {"kind": "word", "body": {"who": who, "date": date, "allows": allows}}
+
+
 class OwnersWordTest(unittest.TestCase):
     def test_an_attempt_needs_an_owner(self):
         for owner in (None, "", " ", 5):
@@ -1505,11 +1532,12 @@ class OwnersWordTest(unittest.TestCase):
         self.assertTrue(any("needs an owner" in p for p in core.check({k: v for k, v in make_attempt().items() if k != "owner"}, TOY)))
 
     def test_words_in_force_are_the_owners_with_a_date_and_an_allows(self):
-        entries = [{"kind": "word", "body": {"who": "the owner", "date": "d", "allows": "train:r1"}},
+        a = attempt_with([WORD, dict(LOAD, who="a passer-by"), dict(LOAD, allows="")])
+        entries = [brings(a),
+                   {"kind": "word", "body": {"who": "the owner", "date": "d", "allows": "train:r1"}},
                    {"kind": "word", "body": {"who": "a passer-by", "date": "d", "allows": "load:r1"}},
                    {"kind": "word", "body": {"who": "the owner", "date": "", "allows": "load:r1"}},
                    {"kind": "scouting", "body": {"who": "the owner", "date": "d", "allows": "load:r1"}}]
-        a = attempt_with([WORD, dict(LOAD, who="a passer-by"), dict(LOAD, allows="")])
         force = core.words_in_force(a, entries)
         self.assertEqual(sorted(w["allows"] for w in force), ["sampler:resident", "train:r1"])
         self.assertEqual(core.words_in_force(a), [WORD])
@@ -1537,10 +1565,41 @@ class OwnersWordTest(unittest.TestCase):
 
     def test_the_word_may_be_only_in_the_passport(self):
         a = short(attempt_with())
-        entry = {"kind": "word", "body": {"who": "the owner", "date": "2026-12-02", "allows": "load:r1"}}
-        self.assertEqual(core.plan(a, TOY, "m", "/o", [entry])["held"], [])
-        self.assertTrue(core.plan(a, TOY, "m", "/o", [dict(entry, body=dict(entry["body"], allows="load:r2"))])["held"])
-        self.assertTrue(core.plan(a, TOY, "m", "/o", [dict(entry, body=dict(entry["body"], who="a passer-by"))])["held"])
+        entry = said()
+        self.assertEqual(core.plan(a, TOY, "m", "/o", [brings(a), entry])["held"], [])
+        self.assertTrue(core.plan(a, TOY, "m", "/o", [brings(a), said("load:r2")])["held"])
+        self.assertTrue(core.plan(a, TOY, "m", "/o", [brings(a), said(who="a passer-by")])["held"])
+
+    def test_a_word_has_the_scope_of_one_cycle_of_the_passport(self):
+        a, b = short(attempt_with()), short(attempt_with(attempt="the next"))
+        self.assertNotEqual(core.digest(core.canonical(a)), core.digest(core.canonical(b)))
+        held = lambda x, es: bool(core.plan(x, TOY, "m", "/o", es)["held"])
+        es = [brings(a), said(), brings(b, "cycle")]
+        self.assertFalse(held(a, es[:2]))
+        self.assertTrue(held(b, es))                                    # a load word noted in one cycle opens nothing in the next
+        self.assertTrue(held(a, es) is False)                           # ...and still lies in the cycle of its own attempt
+        self.assertFalse(held(b, es + [said()]))                        # until it is noted again
+        self.assertTrue(held(a, es + [said()]) is False)                # the latest cycle is b's: that word is not a's...
+        self.assertEqual(core.words_in_force(a, es + [said("train:r1")]), [{"who": "the owner", "date": "2026-12-02", "allows": "load:r1"}])
+
+    def test_a_word_noted_before_the_attempt_entered_opens_nothing_for_it(self):
+        a, b = short(attempt_with()), short(attempt_with(attempt="the next"))
+        es = [brings(a), said(), brings(b, "cycle")]
+        self.assertEqual(core.words_in_force(b, es), [])
+        self.assertEqual(core.words_in_force(b, [said(), brings(b)]), [])            # even the very first entry cannot be before it
+        self.assertEqual(core.words_in_force(b, [said()]), [])                       # a passport not given the attempt adds nothing
+        own = attempt_with([LOAD], attempt="the next")
+        self.assertEqual([w["allows"] for w in core.words_in_force(own, es)], ["load:r1"])      # its own words always count
+
+    def test_an_attempt_entered_again_has_a_cycle_of_its_own(self):
+        a, b = short(attempt_with()), short(attempt_with(attempt="the next"))
+        es = [brings(a), said(), brings(b, "cycle"), brings(a, "cycle")]
+        self.assertEqual(core.cycle_span(es, core.digest(core.canonical(a))), (3, 4))
+        self.assertEqual(core.words_in_force(a, es), [])                             # the old word stays in the old stretch
+        self.assertEqual(len(core.words_in_force(a, es + [said()])), 1)
+        self.assertEqual(core.words_in_force(b, es + [said()]), [])                  # it is a's, not b's, now
+        trained = {"kind": "cycle", "body": {"attempt_sha256": core.digest(core.canonical(a)), "trained": True}}
+        self.assertEqual(len(core.words_in_force(a, [brings(a), said(), trained, said("train:r1")])), 2)   # a training note does not open a cycle
 
     def test_a_word_of_somebody_who_is_not_the_owner_opens_nothing(self):
         a = short(attempt_with([dict(LOAD, who="a passer-by")]))
@@ -1705,8 +1764,54 @@ class CycleNoteTest(unittest.TestCase):
         self.note()
         again = self.note(ok=False)
         self.assertIn("'run-1' is in the passport already", again.stderr)
+        self.assertEqual(self.note(cycle_body(run={"id": "run-2"}), ok=False).returncode, 1)       # one word, one run
+        self.word()
         self.assertEqual(self.note(cycle_body(run={"id": "run-2"})).returncode, 0)
-        self.assertEqual([e["kind"] for e in Passport(self.passport).entries()], ["birth", "word", "cycle", "cycle"])
+        self.assertEqual([e["kind"] for e in Passport(self.passport).entries()], ["birth", "word", "cycle", "word", "cycle"])
+
+    def test_one_train_word_covers_one_run_and_a_second_run_needs_a_second_word(self):
+        self.word()
+        self.note()
+        p = self.note(cycle_body(run={"id": "run-2"}), ok=False)
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("a second run needs a second word", p.stderr)
+        self.word()
+        self.assertEqual(self.note(cycle_body(run={"id": "run-2"})).returncode, 0)
+        self.assertIn("a second run needs a second word", self.note(cycle_body(run={"id": "run-3"}), ok=False).stderr)
+
+    def test_a_train_word_of_an_earlier_cycle_does_not_cover_a_run_of_the_next(self):
+        self.word()
+        self.note()
+        again = make_attempt()
+        again["scouter"]["measures"][0]["gate"]["gain"] = 0.01
+        att = put(self.d, "N.json", again)
+        run("declare", att, "--mind", "m", "--out", self.d, "--passport", self.passport)          # a new cycle
+        self.assertIn("'train:r1'", self.note(attempt=att, ok=False).stderr)
+        self.word()
+        self.assertEqual(self.note(cycle_body(run={"id": "run-2"}), attempt=att).returncode, 0)
+
+    def test_declaring_a_known_earlier_attempt_again_writes_its_own_new_cycle(self):
+        first = put(self.d, "F.json", make_attempt(words=[]))
+        other = make_attempt(words=[])
+        other["scouter"]["measures"][0]["gate"]["gain"] = 0.01
+        att2 = put(self.d, "N.json", other)
+        run("declare", first, "--mind", "m", "--out", self.d, "--passport", self.passport)
+        self.word(allows="load:r1")
+        run("declare", att2, "--mind", "m", "--out", self.d, "--passport", self.passport)
+        n = len(Passport(self.passport).entries())
+        said_ = run("declare", first, "--mind", "m", "--out", self.d, "--passport", self.passport).stdout
+        es = Passport(self.passport).entries()
+        self.assertEqual((len(es), es[-1]["kind"], "trunks" in es[-1]["body"]), (n + 1, "cycle", True))
+        self.assertIn("new cycle", said_)
+        run("declare", first, "--mind", "m", "--out", self.d, "--passport", self.passport)     # now the latest: nothing is written
+        self.assertEqual(len(Passport(self.passport).entries()), n + 1)
+        with open(os.path.join(self.d, "PLAN.json")) as f:
+            plan = json.load(f)
+        self.assertTrue(plan["held"])                                  # the word of the first cycle does not open this one
+        self.word(allows="load:r1")
+        run("declare", first, "--mind", "m", "--out", self.d, "--passport", self.passport)
+        with open(os.path.join(self.d, "PLAN.json")) as f:
+            self.assertEqual(json.load(f)["held"], [])
 
 class ScoutWordsTest(unittest.TestCase):
     def test_the_ruling_and_ruling_json_carry_the_owner_and_the_words_in_force(self):
@@ -1758,13 +1863,14 @@ class HeadroomTest(unittest.TestCase):
         self.assertEqual((c["status"], c["perfect_relative"]), ("no headroom", 1.0))
         self.assertEqual(self.cell(headroom_rows([(1.0, 1.0)] * 3), gated(gain=1.0))["status"], "headroom")      # a perfect one just meets it
         spread = make_attempt()
-        spread["scouter"]["measures"] = [{"name": "spread", "gate": {"gain": 0.1, "hold": 0}}]
+        spread["scouter"]["measures"] = [{"name": "spread", "gate": {"gain": 0.1, "hold": 0}},
+                                         {"name": "slips", "harm": {"margin": 0.05}}]
         c = self.cell(headroom_rows([(0.5, 0.5)] * 3, measure="spread"), spread)                                  # no best: nothing to say of a perfect one
         self.assertEqual((c["status"], c["perfect_gain"], c["perfect_relative"], "best" in c), ("headroom", None, None, False))
 
     def test_below_noise_when_the_bar_is_smaller_than_the_base_set_against_itself(self):
         c = self.cell(headroom_rows([(10.0, 20.0), (20.0, 10.0), (14.0, 14.0)]))
-        self.assertEqual(c["status"], "below noise")
+        self.assertEqual(c["status"], "below unpaired noise")
         self.assertLess(c["bar_units"], c["noise"])
         self.assertAlmostEqual(c["base_mean"], 14.666666666666666)
 
@@ -1928,7 +2034,8 @@ class HeadroomNoiseTest(unittest.TestCase):
         import statistics
         rng = random.Random(seed)
         a = make_attempt(ladder=[{"rank": "bulma", "g": 1}], forks={"days": 1, "per_g": n}, signal=[])
-        a["scouter"]["measures"] = [{"name": "slips", "gate": {"gain": 0.3, "hold": 1.0}}]
+        a["scouter"]["measures"] = [{"name": "slips", "gate": {"gain": 0.3, "hold": 1.0}},
+                                  {"name": "spread", "harm": {"margin": 0.05}}]
         noise, wide = [], []
         for _ in range(runs):
             rows = []
@@ -1953,7 +2060,7 @@ class HeadroomNoiseTest(unittest.TestCase):
         rows = headroom_rows([(10.0, 10.0)] * 3)
         cell = lambda gain: core.headroom(gated(gain=gain), TOY, rows)["rungs"][0]["cells"][0]
         with mock.patch.object(core, "_noise", return_value=(1.0, 1.0, None)):
-            self.assertEqual((cell(0.1)["bar_units"], cell(0.1)["status"]), (1.0, "below noise"))
+            self.assertEqual((cell(0.1)["bar_units"], cell(0.1)["status"]), (1.0, "below unpaired noise"))
             self.assertEqual(cell(0.11)["status"], "headroom")
         lo, hi = core._interval([1.0, 1.0, 1.0001])                       # a gain just at the half-width has an interval from zero
         self.assertLessEqual(lo, 1.0)
@@ -1977,6 +2084,22 @@ class HeadroomNoiseTest(unittest.TestCase):
                 md = f.read()
             self.assertIn("| noise split | noise df |", md)
             self.assertIn("Pairing both arms on the same morning can only narrow it", md)
+            self.assertEqual(md.rstrip().splitlines()[-2:],
+                             ["`no headroom` ends a cycle.",
+                              "`below unpaired noise` is a caution and not a stop: pairing both arms on one morning and one seed "
+                              "can only narrow the noise."])
+            with open(os.path.join(d, "HEADROOM.json")) as f:
+                cells = [c for u in json.load(f)["rungs"] for c in u["cells"]]
+            self.assertTrue(cells and all(c["stops"] is False for c in cells))
+
+    def test_stops_is_true_only_for_no_headroom(self):
+        cells = lambda rows, a=None: core.headroom(a or make_attempt(), TOY, rows)["rungs"][0]["cells"]
+        self.assertEqual([(c["status"], c["stops"]) for c in cells(headroom_rows([(0.0, 0.0)] * 3))], [("no headroom", True)])
+        self.assertEqual([(c["status"], c["stops"]) for c in cells(headroom_rows([(10.0, 10.2), (11.0, 10.8), (12.0, 12.4)]))],
+                         [("headroom", False)])
+        self.assertEqual([(c["status"], c["stops"]) for c in cells([])], [("not measured", False)])
+        self.assertEqual([(c["status"], c["stops"]) for c in cells(headroom_rows([(10.0, 20.0), (20.0, 10.0), (14.0, 14.0)]))],
+                         [("below unpaired noise", False)])
 
 
 class RoomWritesNothingWhenThePassportRefusesTest(unittest.TestCase):
