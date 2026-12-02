@@ -276,6 +276,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Writing at home."
+  },
+  {
+   "from": "13:53",
+   "to": "14:23",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -329,6 +336,37 @@
    "words": 495,
    "mode": "chat",
    "t": "12:53",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The haze outside is thick, a brown veil over the city, but here the food is simple and honest. Ramesh has done his duty, and I am too hungry to continue the philosophical dissection of my own identity. I will eat, for the body must be sustained before the spirit can argue.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Der Fortschritt des Selbstbewußtseins"
+    }
+   ],
+   "t": "13:53",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, this is good. Sit, if you have not eaten. The food is fine.",
+   "to": "Ramesh",
+   "t": "13:53",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Nahi, sir, I have already had my lunch. You eat while it is still hot.",
+   "t": "13:53",
    "place": "home"
   }
  ],
@@ -403,6 +441,72 @@
      "text": "Somit entsteht im Pöbel das Böse, daß er die Ehre nicht hat, seine Subsistenz durch seine Arbeit zu finden, und doch, seine Subsistenz zu finden, als sein Recht anspricht. Gegen die Natur kann kein Mensch ein Recht behaupten; aber im Zustande der Gesellschaft gewinnt der Mangel sogleich die Form eines Unrechts, was dieser oder jener Klasse angetan wird."
     }
    ]
+  },
+  {
+   "t": "13:53",
+   "end": "14:23",
+   "event": "Ramesh has laid out lunch: chhole, rotis and onions in lemon.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The haze outside is thick, a brown veil over the city, but here the food is simple and honest. Ramesh has done his duty, and I am too hungry to continue the philosophical dissection of my own identity. I will eat, for the body must be sustained before the spirit can argue.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "Ramesh, this is good. Sit, if you have not eaten. The food is fine.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 350.",
+    "Ramesh has laid out lunch: chhole, rotis and onions in lemon."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "meal"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Nahi, sir, I have already had my lunch. You eat while it is still hot.",
+    "does": "He steps back slightly, keeping his hands behind his back."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.3,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:23"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Der Fortschritt des Selbstbewußtseins",
+     "id": "welt-4:313"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "With us philosophy is not practised as a private art, as it was by the GTreeks, but has a public place, and should therefore be employed only in the service of the state. The government has, up till now, shown such confidence in the scholars in this department as to leave the subject matter of philosophy wholly in their hands."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Der Fortschritt des Selbstbewußtseins",
+     "text": "Denn die Roheit, die Begierde, das Unrecht sind das Böse; der Mensch, als in ihm gefangen, ist der Sittlichkeit und Religiosität unfähig, und dieses gewalttätige Wollen eben ist es, wovon die Zucht ihn befreit hat."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -425,7 +529,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T13:53+05:30",
+  "until": "2026-12-03T14:23+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -515,7 +619,8 @@
     "home": [
      "ramesh"
     ]
-   }
+   },
+   "lunch": true
   },
   "account": {
    "advance": 15000,
@@ -844,7 +949,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-11-30T17:00+05:30",
+  "last_meal": "2026-12-03T13:53+05:30",
   "snacks": 0,
   "works": [
    {
@@ -980,7 +1085,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "370c73daeeca5c361e6e2d3b59ccc115035010083b2d18f9df9f21a6fbf77f30",
+  "source_sha256": "43bca4a6858647c7f8162435d3ed288c8db9de3296a3b5d49f03a1d64cc60888",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1032,6 +1137,36 @@
     "status": "draft",
     "sitting": 3,
     "time": "12:53",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:238bbf07fae38234:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 5,
+     "sha256": "238bbf07fae382342b9d41bc6e3d16b147ea592087f86119725df51c5e029ee6"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, this is good. Sit, if you have not eaten. The food is fine.",
+    "verified": false,
+    "time": "13:53",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:48b7191c1af150f6:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 6,
+     "sha256": "48b7191c1af150f6b64f4a89d36394b7d6fbf484d01db34235f83dac22a9dfe9"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Nahi, sir, I have already had my lunch. You eat while it is still hot.",
+    "verified": false,
+    "time": "13:53",
     "place": "home"
    },
    {
@@ -1129,68 +1264,114 @@
     "text": "Ramesh is here."
    },
    {
-    "id": "2026-12-03:event:f4c8958e1c613e67:1",
+    "id": "2026-12-03:event:0710568216f5a419:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 2,
+     "sha256": "0710568216f5a419fe7c1a278a31cfa0f70846f81ba5d6a4317fc88848944905"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "13:53",
+    "end": "14:23",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:76fb522c373cb6dd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      0
+     ],
+     "sha256": "76fb522c373cb6dd1ba32890859a825d1defc303db738f9df8a4781e2fcb46db"
+    },
+    "type": "observation",
+    "time": "13:53",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 350."
+   },
+   {
+    "id": "2026-12-03:event:b198d9aaf353665a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      1
+     ],
+     "sha256": "b198d9aaf353665ad8bbfed0e8dc924b8a982dc062ad20c30da596282dd3fae6"
+    },
+    "type": "observation",
+    "time": "13:53",
+    "place": "home",
+    "text": "Ramesh has laid out lunch: chhole, rotis and onions in lemon."
+   },
+   {
+    "id": "2026-12-03:event:9d5852bfcea178a0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "f4c8958e1c613e6779c1ea98c41bb61cb57182042bad0757a09b2fdd8ca9787b"
+     "sha256": "9d5852bfcea178a089c318de6e280a440fd2321aab5678ce01848c4a23dbab1f"
     },
     "type": "cash",
-    "time": "13:53",
+    "time": "14:23",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:d60cb145dea21bb8:1",
+    "id": "2026-12-03:event:9111e6c834803186:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "d60cb145dea21bb8fd61d3c3fb74302d2a491e009d87333f205ef9f4d057d427"
+     "sha256": "9111e6c8348031869ab8508df74ccb871820f9846dd4af1c9b484b6545f9070a"
     },
     "type": "location",
-    "time": "13:53",
+    "time": "14:23",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:d4a621a1191275ed:1",
+    "id": "2026-12-03:event:c36965e6008f72f8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d4a621a1191275ed038cc11d7d27105a836faa25792d225abac0817897b267e7"
+     "sha256": "c36965e6008f72f87275923e69d2423ce64377b1449416faed04e12f92a75e92"
     },
     "type": "inventory",
-    "time": "13:53",
+    "time": "14:23",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:50b0bb08cdfff986:1",
+    "id": "2026-12-03:event:2056c7404fc2f9e5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "50b0bb08cdfff986a931f5870d309ad3c59c5bc518fe37ce92e8f4baf284d7f3"
+     "sha256": "2056c7404fc2f9e593b12b8d3453fb8c339e80059413551bc4bc6cf0bffe553b"
     },
     "type": "inventory",
-    "time": "13:53",
+    "time": "14:23",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:783241ba5acb9a27:1",
+    "id": "2026-12-03:event:0182124d14787e46:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "783241ba5acb9a271cc6d49ecda9ddc60e8b9ebf27fb15cb08ae6921edec93b0"
+     "sha256": "0182124d14787e46ea06571e0d05faff657af7cc17b1b2b5f444268bd347b872"
     },
     "type": "inventory",
-    "time": "13:53",
+    "time": "14:23",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
