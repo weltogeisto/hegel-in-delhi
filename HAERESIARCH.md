@@ -155,20 +155,24 @@ Each step opens when the one before has been read and Welt gives his word.
 - **The fast lane's nights, his live record and every fork made for a test stay evaluation only.** That is how the room reads the closing rule of `WORLD-3.md`.
 - **The plain model lives every life that yields material.** A resident that learns from its own lives is the on-policy loop the standing rules forbid (`pc/TRAINING-4.md`: no adapter is ever trained from another adapter's output). The device can run it; here it is off, and only Welt's word by name turns it on.
 
-## What the field has, and what is open
+## What the field has, and what is left to the room
 
-A search on 29 November found 86 papers of 2023 to 2026 from six sides, 22 of them read in full and 64 from their abstracts (`research/HAERESIARCH-FIELD.md`). Five sceptics were to look for the precedent of each claim below. They were lost to the usage limit, so every "open" here means "not found by the first search", and no more.
+Two passes. On 29 November six searchers found 86 papers of 2023 to 2026. On 2 December five sceptics each tried to refute one claim that the room is new, and a second reader opened every work a sceptic cited: 40 works, each real, each under the title given (`research/HAERESIARCH-FIELD.md`).
 
-- **Crowded: experience into an adapter.** At least eight methods of 2026 compile an agent's sessions into LoRA weights (ENGRAM 2611.09472, LifeMem 2608.19621, CLAM 2611.20759, RPMem 2609.23466 and others). The one pre-registered comparison found that weights added nothing once retrieval was attached (2610.30478). The common finding: weights carry tendencies, retrieval carries facts.
-- **Crowded: a character trained from its own answers.** Self-made chosen and rejected pairs with a small LoRA hold a persona under pressure better than a prompt does.
-- **Crowded: memory scored by code.** Several 2026 benchmarks emit ground truth first and match answers by code, for assistants and games.
-- **Open: gravity as a variable.** No study found varies the length of the life behind the training or test situations at equal data. Horizon is studied for task agents with a final reward, never for a character.
-- **Open: an engine that owns every fact, for months.** The longest published lives use a model as the world and a model as the judge, and no person has rated them.
-- **Open: an exam from the ledger for the same resident whose weights were trained on that life.**
-- **Open: the real life as the exam.** No study found trains on a historical person's writings to a date and tests on what they did after. Nearby results say to expect weak prediction of the individual, a gain in style larger than in belief, and leakage from what the base already knows of Hegel's life, which must be measured first.
-- **Open: pairs labelled by a simulator's own rules, for conduct.**
+**No claim stood as it was worded.** Every part of the room has been done somewhere. What the two passes did not find is the parts together.
 
-So the room's claim to be new is narrow and plain: gravity set as a variable, in a world whose every fact is owned by code, with a rank scored by code and a real life kept back as the last exam. Moving experience into weights is not new, and the room does not rest on it.
+- **Done: experience into an adapter.** At least eight methods of 2026 compile an agent's sessions into LoRA weights (ENGRAM 2611.09472, LifeMem 2608.19621, CLAM 2611.20759, RPMem 2609.23466 and others). The one pre-registered comparison found that weights added nothing once retrieval was attached (2610.30478). The common finding: weights carry tendencies, retrieval carries facts.
+- **Done: history length as a controlled variable.** One study cuts a saved dialogue of a hundred rounds at ten depths and asks the same questions at each (2512.12775). Another sweeps how much of its past an agent sees, and sets a LoRA against its base at every depth (2605.08060). **Left to the room:** depth counted as the days of one lived life that an engine checks; forks that live on from saved mornings; a control on the same date; a rank from the deepest line at which the adapter still beats its base.
+- **Done: a world owned by code, for a year.** One agent has run a business for 365 simulated days in a deterministic economy (2608.30730), and another a vending machine for months (2502.15840). **Left:** a person's life in such a world, with its places, hours, debts, appointments and meetings in a typed ledger.
+- **Done: the open book and the closed, and questions made by code.** The two books were set side by side for document adapters (2610.31017). Questions drawn by code from an engine's state were put to an agent about its own play (2601.16690). **Left:** both on one adapter, about a life it lived, from the simulator's own ledger.
+- **Done: a hold-out on the same person's later answers.** For prompted personas of survey respondents (2605.10659). For a single writer it has been proposed in a paragraph and not run (2609.15468). **Left:** to run it on one documented historical life, with an adapter trained on that life's writings.
+- **Done: pairs labelled by a rule, with no judge.** Two papers of October 2026 train on a model's own samples sorted by a deterministic check (2610.19372, 2610.19376). The labelling method is published. **Left:** an engine's own facts as the rule, a persona's conduct as the subject, and a measure of what such training does to the sameness of days, which neither paper reports.
+
+**So the claim is a combination, and it is narrower than the first search made it look.** Gravity set by forks from one lived, code-checked life. A rank from the deepest line an adapter holds. A real life kept back as the last exam. That is the room's own ground, as far as two searches reach, and a search is not a proof.
+
+**Two of the precedents are warnings.** In the dialogue study, a persona's hold weakened as the history grew and its answers drifted toward those of no persona at all. In the other, a longer memory lowered cooperation in 18 of 28 settings. Both say that weight tells. Neither measured a life. Step 0 asks the same of his.
+
+**Two are instruments to borrow.** The same fixed questions asked at every depth. And a control that keeps the prompt's length and swaps its content: a stricter cousin of the unloaded fork in point 8 below.
 
 ## What speaks against the room
 
@@ -176,7 +180,7 @@ So the room's claim to be new is narrow and plain: gravity set as a variable, in
 - **The filter does the decisions adapter's work with no training:** in its own test, repeats fell from 16.5% of thoughts to 6.6% at 1.27 calls a decision (`pc/T49-ARM-D-RESULT-20261114.md`).
 - **The limit is mostly the writer.** A stronger model, given his very messages, was named alone as arguing something new on 38 of 44 briefs, and his best arm alone on none (one family of readers, which failed its calibration; shown, not declared: `pc/CEILING-TEST-RESULT.md`). A rank changes what he does without effort. It does not change what the base can reach.
 - **The room may train him still.** What an adapter removes from a day, the refusal and the second try, may be what he was active against. So each resident is read for sameness as well as for speed.
-- **Nothing published shows that a longer simulated life deepens one character.** The room's step 0 is the first test of that here, and it may show nothing.
+- **Nothing published shows that a longer simulated life deepens one character.** The nearest results point the other way: with more history behind it, a persona held less well. The room's step 0 is the first test of that here, and it may show nothing, or a fall.
 - **The record so far shows no weight, only a world thinning.** The one drift in 181 days is money running out and a story ending. Whether sixty days of his own record press on a choice at all is not yet seen.
 - **The world thins before the third rank.** Its dated story runs to 21 November. A resident that stands at a hundred days here stands on fifty thin ones.
 
