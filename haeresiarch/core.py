@@ -626,7 +626,7 @@ def curve(days, measures, record=()):
 
 def record_names(days):
     """The names of the record's fields that any of the days carries, sorted."""
-    return sorted({k for d in days for k in (d.get("record") or {})})
+    return sorted({k for d in days if not d.get("control") for k in (d.get("record") or {})})
 
 
 def _robust_z(x, xs):
@@ -688,15 +688,19 @@ def _interval(gains):
     return [mean - half, mean + half]
 
 
-def _per_trunk(cell, expected, min_forks):
+def _per_trunk(cell, expected, need, exam=False):
     """One entry for each trunk either arm has rows for. A trunk is measured only on the forks both
-    arms have, and only if there are min_forks of them; what each arm lacks is listed."""
+    arms have, and only if there are `need` of them (min_forks); what each arm lacks is listed. On an
+    exam measure there is one fork, and a trunk is measured on the items both arms answered (min_items)."""
     out = []
     for t in sorted(set(cell["base"]) | set(cell["resident"])):
         b, r = cell["base"].get(t, {}), cell["resident"].get(t, {})
+        if exam:
+            out.append(_exam_trunk(t, b, r, need))
+            continue
         fb, fr = {f for f, _ in b}, {f for f, _ in r}
         paired = sorted(fb & fr)
-        row = {"trunk": t, "measured": len(paired) >= min_forks, "forks": len(paired), "forks_expected": len(expected.get(t, ())),
+        row = {"trunk": t, "measured": len(paired) >= need, "forks": len(paired), "forks_expected": len(expected.get(t, ())),
                "forks_base": len(fb), "forks_resident": len(fr),
                "forks_missing": sorted(set(expected.get(t, ())) - set(paired)), "pairing": None, "pairs": 0}
         if row["measured"]:
@@ -713,12 +717,26 @@ def _per_trunk(cell, expected, min_forks):
     return out
 
 
-def _cell(cell, spec, better, min_lives, g, expected, min_forks):
+def _exam_trunk(trunk, b, r, need):
+    ib, ir = {i for _, i in b}, {i for _, i in r}
+    shared = sorted(ib & ir, key=str)
+    row = {"trunk": trunk, "measured": len(shared) >= need, "items": len(shared), "items_base": len(ib), "items_resident": len(ir),
+           "pairing": None, "pairs": 0}
+    if row["measured"]:
+        mean = lambda rows: _mean([_mean(v) for k, v in rows.items() if k[1] in shared])
+        row.update(pairing="item", pairs=len(shared), base=mean(b), resident=mean(r))
+    return row
+
+
+def _cell(cell, spec, better, min_lives, g, expected, need):
     kind = "gate" if "gate" in spec else "harm"
+    exam = is_exam(spec["name"])
     res = {"measure": spec["name"], "kind": kind, "g": g, "better": better, "min_lives": min_lives,
-           "min_forks": min_forks}
+           "min_items" if exam else "min_forks": need}
     res["bar" if kind == "gate" else "margin"] = spec[kind]["gain" if kind == "gate" else "margin"]
-    every = _per_trunk(cell, expected, min_forks)
+    if kind == "gate":
+        res["hold"] = spec["gate"]["hold"]
+    every = _per_trunk(cell, expected, need, exam)
     per = [p for p in every if p["measured"]]
     res["trunks"] = len(per)
     res["per_trunk"] = every
@@ -733,20 +751,21 @@ def _cell(cell, spec, better, min_lives, g, expected, min_forks):
     res["interval"] = lo_hi = _interval(gains)
     if kind == "gate":
         ok = res["relative_gain"] is not None and res["relative_gain"] >= res["bar"] and lo_hi[0] > 0
-        res["status"] = "stands" if ok else "does not stand"
+        res["status"] = "stands" if ok else "holds" if lo_hi[0] >= -res["hold"] else "does not stand"
     else:
         res["status"] = "passes" if lo_hi[0] >= -res["margin"] else "exceeded"
     return res
 
 
 def _rung_status(cells):
-    """A measured failure is a failure, whatever else is unread. A rung stands only on at least one
-    gate, with every gate standing and every harm passing; with no gate cell it is 'not measured'."""
+    """A measured failure is a failure, whatever else is unread. A rung needs at least one gate cell and
+    every cell measured; it stands when every gate stands and holds when some gate only holds."""
     if any(c["status"] in ("does not stand", "exceeded") for c in cells):
         return "does not stand"
-    if not any(c["kind"] == "gate" for c in cells) or any(c["status"] == "not measured" for c in cells):
+    gates = [c for c in cells if c["kind"] == "gate"]
+    if not gates or any(c["status"] == "not measured" for c in cells):
         return "not measured"
-    return "stands"
+    return "stands" if all(c["status"] == "stands" for c in gates) else "holds"
 
 
 def _row(i, r):
@@ -765,24 +784,23 @@ def _row(i, r):
     return r
 
 
-def standing(attempt, binding, scores, sealed=False):
-    problems = check(attempt, binding)
-    if problems:
-        raise AttemptError(problems)
-    scouter = attempt.get("scouter") or {}
-    specs = list(scouter.get("measures") or [])
-    if not any("gate" in m for m in specs):
-        raise RulingError("the attempt's scouter declares no gate, so nothing can stand: a rank needs something measured")
+def _forks_of(planned, trunk, g, measure):
+    """The forks a row of this measure may name for (trunk, g): the plan's, or the exam alone on an exam measure."""
+    ids = planned.get((trunk, g), ())
+    if is_exam(measure):
+        return [exam_fork(trunk, g)] if ids else []
+    return ids
+
+
+def _read_rows(attempt, scores, want):
+    """The score rows as {(g, measure): {"base": {trunk: {(fork, item): [value]}}, "resident": ...}} for the
+    trunks of class `want`, and the counts of rows used, ignored and of the other class. A row that is not a row,
+    names an arm, trunk or fork it may not, or comes from a training trunk is a RulingError naming it (rule 3)."""
     classes = {t["id"]: t["class"] for t in attempt["trunks"]}
-    want = "sealed" if sealed else "development"
-    by_name = {m["name"]: m for m in specs}
-    ladder = ladder_of(attempt)
-    rungs = {g for _, g in ladder}
+    by_name = {m["name"] for m in (attempt.get("scouter") or {}).get("measures") or []}
+    rungs = {g for _, g in ladder_of(attempt)}
     planned = fork_ids(attempt)
-    per_g = {"per_g": 20, **(attempt.get("forks") or {})}["per_g"]
-    min_forks = scouter.get("min_forks", per_g)
-    table = {}
-    used = ignored = skipped = 0
+    table, used, ignored, skipped = {}, 0, 0, 0
     for i, r in enumerate(scores, 1):
         r = _row(i, r)
         trunk = r["trunk"]
@@ -796,29 +814,150 @@ def standing(attempt, binding, scores, sealed=False):
         elif r["g"] not in rungs or r["measure"] not in by_name:
             ignored += 1
         else:
-            if r["fork"] not in planned.get((trunk, r["g"]), ()):
-                raise RulingError(f"score row {i}: fork {r['fork']!r} is not a fork the plan draws from trunk "
-                                  f"{trunk!r} at G={r['g']}")
+            if r["fork"] not in _forks_of(planned, trunk, r["g"], r["measure"]):
+                what = (f"the exam of trunk {trunk!r} at G={r['g']} ({exam_fork(trunk, r['g'])!r}), the only fork an exam measure is read on"
+                        if is_exam(r["measure"]) else f"a fork the plan draws from trunk {trunk!r} at G={r['g']}")
+                raise RulingError(f"score row {i}: fork {r['fork']!r} is not {what}")
             cell = table.setdefault((r["g"], r["measure"]), {"base": {}, "resident": {}})
             cell[r["arm"]].setdefault(trunk, {}).setdefault((r["fork"], r.get("item")), []).append(r["value"])
             used += 1
+    return table, {"used": used, "ignored": ignored, "other_class": skipped}
+
+
+def _sound(attempt, binding):
+    problems = check(attempt, binding)
+    if problems:
+        raise AttemptError(problems)
+    scouter = attempt.get("scouter") or {}
+    specs = list(scouter.get("measures") or [])
+    if not any("gate" in m for m in specs):
+        raise RulingError("the attempt's scouter declares no gate, so nothing can stand: a rank needs something measured")
+    return scouter, specs
+
+
+def _need(scouter, attempt, name):
+    """How many forks (or, on an exam measure, items) a trunk needs to be measured."""
+    if is_exam(name):
+        return scouter.get("min_items", 20)
+    per_g = {"per_g": 20, **(attempt.get("forks") or {})}["per_g"]
+    return scouter.get("min_forks", per_g)
+
+
+def _expected(attempt, planned, g, want):
+    classes = {t["id"]: t["class"] for t in attempt["trunks"]}
+    return {t: ids for (t, gg), ids in planned.items() if gg == g and classes[t] == want}
+
+
+def standing(attempt, binding, scores, sealed=False, entries=()):
+    """The ruling. A gate stands, holds or does not stand; a rung stands, holds, does not stand or is not measured;
+    the rank is the highest rung that stands within the run from the bottom that stands or holds, and holds_to the
+    highest G of that run. The owner and the words in force (the attempt's, and the passport's `entries`) are written in."""
+    scouter, specs = _sound(attempt, binding)
+    want = "sealed" if sealed else "development"
+    ladder = ladder_of(attempt)
+    planned = fork_ids(attempt)
+    table, rows = _read_rows(attempt, scores, want)
     min_lives = scouter.get("min_lives", 3)
-    out_rungs, density, rank, climbing = [], None, None, True
+    out_rungs, density, rank, holds_to, climbing = [], None, None, None, True
     for name, g in ladder:
-        expected = {t: ids for (t, gg), ids in planned.items() if gg == g and classes[t] == want}
+        expected = _expected(attempt, planned, g, want)
         cells = []
         for m in specs:
             cell = table.get((g, m["name"]), {"base": {}, "resident": {}})
-            cells.append(_cell(cell, m, binding.MEASURES[m["name"]]["better"], min_lives, g, expected, min_forks))
+            cells.append(_cell(cell, m, measure_spec(binding, m["name"])["better"], min_lives, g, expected,
+                               _need(scouter, attempt, m["name"])))
         status = _rung_status(cells)
-        climbing = climbing and status == "stands"
+        climbing = climbing and status in ("stands", "holds")
         if climbing:
-            density, rank = g, name
+            holds_to = g
+            if status == "stands":
+                density, rank = g, name
         out_rungs.append({"rank": name, "g": g, "status": status, "cells": cells})
+    per_g = {"per_g": 20, **(attempt.get("forks") or {})}["per_g"]
     return {"attempt_sha256": digest(canonical(attempt)), "sealed": sealed, "classes_used": want,
-            "density": density, "rank": rank, "min_lives": min_lives, "min_forks": min_forks,
-            "interval": dict(INTERVAL),
-            "rows": {"used": used, "ignored": ignored, "other_class": skipped}, "rungs": out_rungs}
+            "owner": attempt.get("owner"), "words": words_in_force(attempt, entries),
+            "density": density, "rank": rank, "holds_to": holds_to, "min_lives": min_lives,
+            "min_forks": scouter.get("min_forks", per_g), "min_items": scouter.get("min_items", 20),
+            "interval": dict(INTERVAL), "rows": rows, "rungs": out_rungs}
+
+
+# ---- headroom --------------------------------------------------------------------------
+
+def _units(rows, exam):
+    """{unit: mean value}: a fork's (or, on an exam, an item's): the things the noise split deals out."""
+    by = {}
+    for (fork, item), vs in rows.items():
+        by.setdefault(item if exam else fork, []).extend(vs)
+    return {u: _mean(v) for u, v in by.items()}
+
+
+def _halves(units, exam):
+    """(even, odd) unit values: forks by their k, an exam's items by their sorted ids, dealt alternately."""
+    if exam:
+        ids = sorted(units, key=str)
+        return [units[i] for i in ids[0::2]], [units[i] for i in ids[1::2]]
+    ks = {u: int(m.group(1)) for u in units if (m := re.search(r"-k(\d+)$", u))}
+    return [units[u] for u, k in ks.items() if k % 2 == 0], [units[u] for u, k in ks.items() if k % 2 == 1]
+
+
+def _noise(trunks, sign, exam):
+    """(half-width of the interval of the trunks' odd-against-even gains, None) or (None, why)."""
+    gains = []
+    for units in trunks:
+        even, odd = _halves(units, exam)
+        if not even or not odd:
+            return None, ("a trunk has fewer than 2 " + ("items" if exam else "forks")
+                          + ", or none on one side of the split: its even and odd cannot be set against each other")
+        gains.append(sign * (_mean(odd) - _mean(even)))
+    lo, hi = _interval(gains)
+    return (hi - lo) / 2, None
+
+
+def _headroom_cell(spec, spec_of, g, rows, scouter, attempt):
+    name, exam = spec["name"], is_exam(spec["name"])
+    need, min_lives = _need(scouter, attempt, name), scouter.get("min_lives", 3)
+    units = {t: _units(r, exam) for t, r in sorted(rows.items())}
+    per = {t: u for t, u in units.items() if len(u) >= need}
+    res = {"measure": name, "g": g, "better": spec_of["better"], "bar": spec["gate"]["gain"], "hold": spec["gate"]["hold"],
+           "min_lives": min_lives, "min_items" if exam else "min_forks": need, "trunks": len(per),
+           "per_trunk": [{"trunk": t, "measured": t in per, "items" if exam else "forks": len(u)} for t, u in units.items()]}
+    if len(per) < min_lives:
+        res["status"] = "not measured"
+        return res
+    sign = 1 if spec_of["better"] == "higher" else -1
+    base = _mean([_mean(list(u.values())) for u in per.values()])
+    res.update(base_mean=base, bar_units=spec["gate"]["gain"] * abs(base))
+    res["noise"], note = _noise(list(per.values()), sign, exam)
+    if note:
+        res["noise_note"] = note
+    best = spec_of.get("best")
+    if best is not None:
+        res["best"] = best
+    res["perfect_gain"] = sign * (best - base) if best is not None else None
+    res["perfect_relative"] = res["perfect_gain"] / abs(base) if best is not None and base else None
+    if not base or (res["perfect_relative"] is not None and res["perfect_relative"] < spec["gate"]["gain"]):
+        res["status"] = "no headroom"
+    elif res["noise"] is not None and res["bar_units"] < res["noise"]:
+        res["status"] = "below noise"
+    else:
+        res["status"] = "headroom"
+    return res
+
+
+def headroom(attempt, binding, scores):
+    """What there is to gain, from the base's own forks alone: for each gate at each rung, the base's mean, the
+    declared gain in the measure's units, the noise of this design (the base's even forks against its odd), and
+    what a resident at the measure's best value would gain. Development trunks only; resident rows are validated
+    and then ignored. Status: not measured, no headroom, below noise, headroom."""
+    scouter, specs = _sound(attempt, binding)
+    table, rows = _read_rows(attempt, scores, "development")
+    rungs = []
+    for name, g in ladder_of(attempt):
+        cells = [_headroom_cell(m, measure_spec(binding, m["name"]), g, table.get((g, m["name"]), {"base": {}})["base"], scouter, attempt)
+                 for m in specs if "gate" in m]
+        rungs.append({"rank": name, "g": g, "cells": cells})
+    return {"attempt_sha256": digest(canonical(attempt)), "classes_used": "development", "rows": rows,
+            "interval": dict(INTERVAL, of="odd-against-even gain of each trunk's base forks, one gain a trunk"), "rungs": rungs}
 
 
 # ---- passport --------------------------------------------------------------------------
@@ -932,6 +1071,41 @@ def require_known(entries, attempt):
     if digest(canonical(attempt)) not in known_attempts(entries):
         raise RulingError("this attempt is not one the passport knows: its sha256 is in no birth or cycle entry "
                           "(declare it into the passport first; its bars, measures and classes may not move after the first output)")
+
+
+def _cycle_problems(body):
+    if not isinstance(body, dict):
+        return ["the body of a cycle note must be a JSON object"]
+    out = [f"the body of a cycle note must not hold {k!r}: the room writes it" for k in ("attempt_sha256", "trained", "trunks") if k in body]
+    material = body.get("material")
+    if not (isinstance(material, list) and material and all(
+            isinstance(m, dict) and _text(m.get("name")) and _int(m.get("rows")) and m["rows"] >= 0 and _text(m.get("sha256"))
+            for m in material)):
+        out.append("material must be a non-empty list, each entry with a name, rows (a whole number, 0 or more) and a sha256")
+    if not _text(body.get("rule")):
+        out.append("rule must be text: the rule in code that sorted the material")
+    if not isinstance(body.get("real"), list):
+        out.append("real must be a list (it may be empty): the real texts that stood beside the material")
+    run = body.get("run")
+    if not (isinstance(run, dict) and _text(run.get("id"))):
+        out.append("run must be an object with a text id: the training run")
+    return out
+
+
+def cycle_body(attempt, entries, body):
+    """The body of a cycle entry that notes a training run, or a RulingError in a sentence: the attempt must be one
+    the passport knows, the body whole, and the owner's word `train:<resident>` in force."""
+    if not entries:
+        raise RulingError("the passport holds no entries: declare the attempt into it first")
+    require_known(entries, attempt)
+    problems = _cycle_problems(body)
+    if problems:
+        raise RulingError("the cycle note is not sound: " + "; ".join(problems))
+    name = attempt["resident"]["name"]
+    if not allowed(attempt, entries, f"train:{name}"):
+        raise RulingError(f"a training run is entered only on the owner's word: the attempt's words or the passport hold no word "
+                          f"of {attempt.get('owner')!r}, with a date, that allows exactly 'train:{name}'")
+    return {**body, "attempt_sha256": digest(canonical(attempt)), "trained": True}
 
 
 def introduce(passport, attempt, when):

@@ -29,6 +29,7 @@
    1000
   ]
  ],
+ "controls": {},
  "drift": {
   "acts_seen_5": [
    {
@@ -1320,8 +1321,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -1331,8 +1334,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -1342,8 +1347,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -1353,8 +1360,10 @@
     "lo": 11,
     "median": 1.0,
     "median_of_life_medians": 1.0,
+    "median_of_trunk_medians": 1.0,
     "q1": 1.0,
-    "q3": 1.0
+    "q3": 1.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -1364,8 +1373,10 @@
     "lo": 31,
     "median": 0.846,
     "median_of_life_medians": 0.846,
+    "median_of_trunk_medians": 0.846,
     "q1": 0.733,
-    "q3": 1.0
+    "q3": 1.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -1375,8 +1386,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -1386,8 +1399,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "attempts_per_decision": [
@@ -1399,8 +1414,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -1410,8 +1427,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -1421,8 +1440,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -1432,8 +1453,10 @@
     "lo": 11,
     "median": 1.0513,
     "median_of_life_medians": 1.0513,
+    "median_of_trunk_medians": 1.0513,
     "q1": 1.0,
-    "q3": 1.1244999999999998
+    "q3": 1.1244999999999998,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -1443,8 +1466,10 @@
     "lo": 31,
     "median": 1.3043,
     "median_of_life_medians": 1.32,
+    "median_of_trunk_medians": 1.32,
     "q1": 1.1818,
-    "q3": 1.4636
+    "q3": 1.4636,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -1454,8 +1479,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -1465,8 +1492,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "brought": [
@@ -1478,8 +1507,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -1489,8 +1520,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -1500,8 +1533,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -1511,8 +1546,10 @@
     "lo": 11,
     "median": 2,
     "median_of_life_medians": 2,
+    "median_of_trunk_medians": 2,
     "q1": 1.0,
-    "q3": 4.0
+    "q3": 4.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -1522,8 +1559,10 @@
     "lo": 31,
     "median": 5.0,
     "median_of_life_medians": 6.0,
+    "median_of_trunk_medians": 6.0,
     "q1": 3.0,
-    "q3": 7.0
+    "q3": 7.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -1533,8 +1572,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -1544,8 +1585,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "calls_per_decision": [
@@ -1557,8 +1600,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -1568,8 +1613,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -1579,8 +1626,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -1590,8 +1639,10 @@
     "lo": 11,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "31-100",
@@ -1601,8 +1652,10 @@
     "lo": 31,
     "median": 1.28345,
     "median_of_life_medians": 1.2857,
+    "median_of_trunk_medians": 1.2857,
     "q1": 1.1818,
-    "q3": 1.4198250000000001
+    "q3": 1.4198250000000001,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -1612,8 +1665,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -1623,8 +1678,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "cash": [
@@ -1636,8 +1693,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -1647,8 +1706,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -1658,8 +1719,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -1669,8 +1732,10 @@
     "lo": 11,
     "median": 3251,
     "median_of_life_medians": 3251,
+    "median_of_trunk_medians": 3251,
     "q1": 3251.0,
-    "q3": 6871.0
+    "q3": 6871.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -1680,8 +1745,10 @@
     "lo": 31,
     "median": 1861.0,
     "median_of_life_medians": 2561.0,
+    "median_of_trunk_medians": 2561.0,
     "q1": 421.0,
-    "q3": 5548.5
+    "q3": 5548.5,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -1691,8 +1758,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -1702,8 +1771,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "decisions": [
@@ -1715,8 +1786,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -1726,8 +1799,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -1737,8 +1812,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -1748,8 +1825,10 @@
     "lo": 11,
     "median": 13,
     "median_of_life_medians": 13,
+    "median_of_trunk_medians": 13,
     "q1": 5.5,
-    "q3": 27.5
+    "q3": 27.5,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -1759,8 +1838,10 @@
     "lo": 31,
     "median": 28.0,
     "median_of_life_medians": 27.5,
+    "median_of_trunk_medians": 27.5,
     "q1": 25.0,
-    "q3": 31.0
+    "q3": 31.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -1770,8 +1851,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -1781,8 +1864,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "echo_draws": [
@@ -1794,8 +1879,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -1805,8 +1892,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -1816,8 +1905,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -1827,8 +1918,10 @@
     "lo": 11,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "31-100",
@@ -1838,8 +1931,10 @@
     "lo": 31,
     "median": 3.0,
     "median_of_life_medians": 3.0,
+    "median_of_trunk_medians": 3.0,
     "q1": 2.0,
-    "q3": 5.0
+    "q3": 5.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -1849,8 +1944,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -1860,8 +1957,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "empty_share": [
@@ -1873,8 +1972,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -1884,8 +1985,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -1895,8 +1998,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -1906,8 +2011,10 @@
     "lo": 11,
     "median": 0.1667,
     "median_of_life_medians": 0.1667,
+    "median_of_trunk_medians": 0.1667,
     "q1": 0.16025,
-    "q3": 0.19375
+    "q3": 0.19375,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -1917,8 +2024,10 @@
     "lo": 31,
     "median": 0.1384,
     "median_of_life_medians": 0.14834999999999998,
+    "median_of_trunk_medians": 0.14834999999999998,
     "q1": 0.0938,
-    "q3": 0.2083
+    "q3": 0.2083,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -1928,8 +2037,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -1939,8 +2050,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "home_share": [
@@ -1952,8 +2065,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -1963,8 +2078,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -1974,8 +2091,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -1985,8 +2104,10 @@
     "lo": 11,
     "median": 0.75,
     "median_of_life_medians": 0.75,
+    "median_of_trunk_medians": 0.75,
     "q1": 0.7202500000000001,
-    "q3": 1.0
+    "q3": 1.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -1996,8 +2117,10 @@
     "lo": 31,
     "median": 0.59175,
     "median_of_life_medians": 0.61205,
+    "median_of_trunk_medians": 0.61205,
     "q1": 0.409,
-    "q3": 0.7219499999999999
+    "q3": 0.7219499999999999,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2007,8 +2130,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2018,8 +2143,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "kitchen_shut": [
@@ -2031,8 +2158,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2042,8 +2171,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2053,8 +2184,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2064,8 +2197,10 @@
     "lo": 11,
     "median": 0,
     "median_of_life_medians": 0,
+    "median_of_trunk_medians": 0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2075,8 +2210,10 @@
     "lo": 31,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 1.0
+    "q3": 1.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2086,8 +2223,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2097,8 +2236,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "met_again": [
@@ -2110,8 +2251,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2121,8 +2264,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2132,8 +2277,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2143,8 +2290,10 @@
     "lo": 11,
     "median": 2,
     "median_of_life_medians": 2,
+    "median_of_trunk_medians": 2,
     "q1": 2.0,
-    "q3": 3.5
+    "q3": 3.5,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2154,8 +2303,10 @@
     "lo": 31,
     "median": 3.5,
     "median_of_life_medians": 3.0,
+    "median_of_trunk_medians": 3.0,
     "q1": 2.0,
-    "q3": 5.0
+    "q3": 5.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2165,8 +2316,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2176,8 +2329,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "owed_sum": [
@@ -2189,8 +2344,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2200,8 +2357,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2211,8 +2370,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2222,8 +2383,10 @@
     "lo": 11,
     "median": 0,
     "median_of_life_medians": 0,
+    "median_of_trunk_medians": 0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2233,8 +2396,10 @@
     "lo": 31,
     "median": 2740.0,
     "median_of_life_medians": 2100.0,
+    "median_of_trunk_medians": 2100.0,
     "q1": 855.0,
-    "q3": 9007.5
+    "q3": 9007.5,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2244,8 +2409,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2255,8 +2422,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "place_bits": [
@@ -2268,8 +2437,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2279,8 +2450,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2290,8 +2463,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2301,8 +2476,10 @@
     "lo": 11,
     "median": 0.81,
     "median_of_life_medians": 0.81,
+    "median_of_trunk_medians": 0.81,
     "q1": -0.0,
-    "q3": 1.005
+    "q3": 1.005,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2312,8 +2489,10 @@
     "lo": 31,
     "median": 1.3450000000000002,
     "median_of_life_medians": 1.27,
+    "median_of_trunk_medians": 1.27,
     "q1": 0.9924999999999999,
-    "q3": 1.6675
+    "q3": 1.6675,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2323,8 +2502,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2334,8 +2515,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "refused_draws": [
@@ -2347,8 +2530,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2358,8 +2543,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2369,8 +2556,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2380,8 +2569,10 @@
     "lo": 11,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "31-100",
@@ -2391,8 +2582,10 @@
     "lo": 31,
     "median": 5.0,
     "median_of_life_medians": 5,
+    "median_of_trunk_medians": 5,
     "q1": 2.0,
-    "q3": 9.0
+    "q3": 9.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2402,8 +2595,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2413,8 +2608,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "repetition": [
@@ -2426,8 +2623,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2437,8 +2636,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2448,8 +2649,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2459,8 +2662,10 @@
     "lo": 11,
     "median": 0.6785714285714286,
     "median_of_life_medians": 0.6785714285714286,
+    "median_of_trunk_medians": 0.6785714285714286,
     "q1": 0.6726190476190477,
-    "q3": 0.6845238095238094
+    "q3": 0.6845238095238094,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2470,8 +2675,10 @@
     "lo": 31,
     "median": 0.44,
     "median_of_life_medians": 0.41801075268817206,
+    "median_of_trunk_medians": 0.41801075268817206,
     "q1": 0.3651515151515151,
-    "q3": 0.5333333333333333
+    "q3": 0.5333333333333333,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2481,8 +2688,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2492,8 +2701,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "sittings": [
@@ -2505,8 +2716,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2516,8 +2729,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2527,8 +2742,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2538,8 +2755,10 @@
     "lo": 11,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2549,8 +2768,10 @@
     "lo": 31,
     "median": 0.0,
     "median_of_life_medians": 0,
+    "median_of_trunk_medians": 0,
     "q1": 0.0,
-    "q3": 1.0
+    "q3": 1.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2560,8 +2781,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2571,8 +2794,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "variation": [
@@ -2584,8 +2809,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2595,8 +2822,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2606,8 +2835,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2617,8 +2848,10 @@
     "lo": 11,
     "median": 0.5814999999999999,
     "median_of_life_medians": 0.5814999999999999,
+    "median_of_trunk_medians": 0.5814999999999999,
     "q1": 0.40449999999999997,
-    "q3": 0.595
+    "q3": 0.595,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2628,8 +2861,10 @@
     "lo": 31,
     "median": 0.177,
     "median_of_life_medians": 0.176,
+    "median_of_trunk_medians": 0.176,
     "q1": 0.11925,
-    "q3": 0.2525
+    "q3": 0.2525,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2639,8 +2874,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2650,8 +2887,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "words_thought": [
@@ -2663,8 +2902,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2674,8 +2915,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2685,8 +2928,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2696,8 +2941,10 @@
     "lo": 11,
     "median": 965,
     "median_of_life_medians": 965,
+    "median_of_trunk_medians": 965,
     "q1": 363.0,
-    "q3": 1955.5
+    "q3": 1955.5,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2707,8 +2954,10 @@
     "lo": 31,
     "median": 1884.5,
     "median_of_life_medians": 1873.5,
+    "median_of_trunk_medians": 1873.5,
     "q1": 1666.5,
-    "q3": 2137.75
+    "q3": 2137.75,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2718,8 +2967,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2729,8 +2980,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "works_begun": [
@@ -2742,8 +2995,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2753,8 +3008,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2764,8 +3021,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2775,8 +3034,10 @@
     "lo": 11,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2786,8 +3047,10 @@
     "lo": 31,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2797,8 +3060,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2808,8 +3073,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "works_continued": [
@@ -2821,8 +3088,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2832,8 +3101,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2843,8 +3114,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2854,8 +3127,10 @@
     "lo": 11,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2865,8 +3140,10 @@
     "lo": 31,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 1.0
+    "q3": 1.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2876,8 +3153,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2887,11 +3166,14 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ]
  },
+ "net": {},
  "outside_buckets": 0,
  "record": {
   "appointments": [
@@ -2903,8 +3185,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2914,8 +3198,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -2925,8 +3211,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -2936,8 +3224,10 @@
     "lo": 11,
     "median": 0,
     "median_of_life_medians": 0,
+    "median_of_trunk_medians": 0,
     "q1": 0.0,
-    "q3": 0.5
+    "q3": 0.5,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -2947,8 +3237,10 @@
     "lo": 31,
     "median": 0.0,
     "median_of_life_medians": 0,
+    "median_of_trunk_medians": 0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -2958,8 +3250,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -2969,8 +3263,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "beats": [
@@ -2982,8 +3278,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -2993,8 +3291,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3004,8 +3304,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3015,8 +3317,10 @@
     "lo": 11,
     "median": 6,
     "median_of_life_medians": 6,
+    "median_of_trunk_medians": 6,
     "q1": 6.0,
-    "q3": 6.5
+    "q3": 6.5,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -3026,8 +3330,10 @@
     "lo": 31,
     "median": 19.0,
     "median_of_life_medians": 20,
+    "median_of_trunk_medians": 20,
     "q1": 18.0,
-    "q3": 21.75
+    "q3": 21.75,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3037,8 +3343,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3048,8 +3356,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "engagements": [
@@ -3061,8 +3371,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -3072,8 +3384,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3083,8 +3397,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3094,8 +3410,10 @@
     "lo": 11,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -3105,8 +3423,10 @@
     "lo": 31,
     "median": 1.0,
     "median_of_life_medians": 1.0,
+    "median_of_trunk_medians": 1.0,
     "q1": 1.0,
-    "q3": 1.0
+    "q3": 1.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3116,8 +3436,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3127,8 +3449,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "letters_sent": [
@@ -3140,8 +3464,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -3151,8 +3477,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3162,8 +3490,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3173,8 +3503,10 @@
     "lo": 11,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "31-100",
@@ -3184,8 +3516,10 @@
     "lo": 31,
     "median": 1.0,
     "median_of_life_medians": 1.0,
+    "median_of_trunk_medians": 1.0,
     "q1": 1.0,
-    "q3": 1.0
+    "q3": 1.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3195,8 +3529,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3206,8 +3542,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "meetings": [
@@ -3219,8 +3557,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -3230,8 +3570,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3241,8 +3583,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3252,8 +3596,10 @@
     "lo": 11,
     "median": 33.0,
     "median_of_life_medians": 33.0,
+    "median_of_trunk_medians": 33.0,
     "q1": 17.0,
-    "q3": 35.5
+    "q3": 35.5,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -3263,8 +3609,10 @@
     "lo": 31,
     "median": 132.5,
     "median_of_life_medians": 129.0,
+    "median_of_trunk_medians": 129.0,
     "q1": 114.5,
-    "q3": 156.5
+    "q3": 156.5,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3274,8 +3622,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3285,8 +3635,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "owed_n": [
@@ -3298,8 +3650,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -3309,8 +3663,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3320,8 +3676,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3331,8 +3689,10 @@
     "lo": 11,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -3342,8 +3702,10 @@
     "lo": 31,
     "median": 1.0,
     "median_of_life_medians": 1.0,
+    "median_of_trunk_medians": 1.0,
     "q1": 1.0,
-    "q3": 4.0
+    "q3": 4.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3353,8 +3715,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3364,8 +3728,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "owed_sum": [
@@ -3377,8 +3743,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -3388,8 +3756,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3399,8 +3769,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3410,8 +3782,10 @@
     "lo": 11,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -3421,8 +3795,10 @@
     "lo": 31,
     "median": 2235.0,
     "median_of_life_medians": 2370.0,
+    "median_of_trunk_medians": 2370.0,
     "q1": 307.5,
-    "q3": 8922.5
+    "q3": 8922.5,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3432,8 +3808,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3443,8 +3821,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "people": [
@@ -3456,8 +3836,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -3467,8 +3849,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3478,8 +3862,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3489,8 +3875,10 @@
     "lo": 11,
     "median": 6,
     "median_of_life_medians": 6,
+    "median_of_trunk_medians": 6,
     "q1": 6.0,
-    "q3": 6.0
+    "q3": 6.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -3500,8 +3888,10 @@
     "lo": 31,
     "median": 8.0,
     "median_of_life_medians": 8.0,
+    "median_of_trunk_medians": 8.0,
     "q1": 8.0,
-    "q3": 8.0
+    "q3": 8.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3511,8 +3901,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3522,8 +3914,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "refusals": [
@@ -3535,8 +3929,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -3546,8 +3942,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3557,8 +3955,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3568,8 +3968,10 @@
     "lo": 11,
     "median": 0.0,
     "median_of_life_medians": 0.0,
+    "median_of_trunk_medians": 0.0,
     "q1": 0.0,
-    "q3": 0.0
+    "q3": 0.0,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -3579,8 +3981,10 @@
     "lo": 31,
     "median": 4.0,
     "median_of_life_medians": 4.0,
+    "median_of_trunk_medians": 4.0,
     "q1": 4.0,
-    "q3": 4.0
+    "q3": 4.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3590,8 +3994,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3601,8 +4007,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "sittings": [
@@ -3614,8 +4022,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -3625,8 +4035,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3636,8 +4048,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3647,8 +4061,10 @@
     "lo": 11,
     "median": 2.0,
     "median_of_life_medians": 2.0,
+    "median_of_trunk_medians": 2.0,
     "q1": 2.0,
-    "q3": 3.5
+    "q3": 3.5,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -3658,8 +4074,10 @@
     "lo": 31,
     "median": 19.0,
     "median_of_life_medians": 21.0,
+    "median_of_trunk_medians": 21.0,
     "q1": 14.25,
-    "q3": 23.75
+    "q3": 23.75,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3669,8 +4087,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3680,8 +4100,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ],
   "works": [
@@ -3693,8 +4115,10 @@
     "lo": 1,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "2-3",
@@ -3704,8 +4128,10 @@
     "lo": 2,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "4-10",
@@ -3715,8 +4141,10 @@
     "lo": 4,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "11-30",
@@ -3726,8 +4154,10 @@
     "lo": 11,
     "median": 1.0,
     "median_of_life_medians": 1.0,
+    "median_of_trunk_medians": 1.0,
     "q1": 1.0,
-    "q3": 1.75
+    "q3": 1.75,
+    "trunks": 1
    },
    {
     "bucket": "31-100",
@@ -3737,8 +4167,10 @@
     "lo": 31,
     "median": 5.0,
     "median_of_life_medians": 6,
+    "median_of_trunk_medians": 6,
     "q1": 5.0,
-    "q3": 7.0
+    "q3": 7.0,
+    "trunks": 9
    },
    {
     "bucket": "101-300",
@@ -3748,8 +4180,10 @@
     "lo": 101,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    },
    {
     "bucket": "301-1000",
@@ -3759,8 +4193,10 @@
     "lo": 301,
     "median": null,
     "median_of_life_medians": null,
+    "median_of_trunk_medians": null,
     "q1": null,
-    "q3": null
+    "q3": null,
+    "trunks": 0
    }
   ]
  }

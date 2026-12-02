@@ -8,12 +8,14 @@ The room is specified in `haeresiarch/README.md`; this repository's order for it
 
 | Task | Owner | State | Next |
 |---|---|---|---|
-| H0 · the device | Claude | IN BUILD, 2 December: `haeresiarch/` (the universal part, a toy world, the binding `hegel_delhi`), with its tests, to the specification in `haeresiarch/README.md`. It calls no model | Review, then a second world's binding when there is one |
-| H1 · the first reading | Claude | AFTER H0: his live days and the futures of nights 2 to 4, by the length of the life behind each day, into `pc/exports/haeresiarch-baseline-20261202/` | Read again when step 0 has run |
-| H2 · step 0: the base's curve | the PC seat, on Welt's word | NOT DECLARED. Three trunks from the first waking to sixty days, the plain model, nothing loaded; then one-day forks at G = 1, 10 and 60 with their controls; then the exam | Welt's answers 1, 2, 3 and 5 in `HAERESIARCH.md`. Then the cloud declares the night |
+| H0 · the device | Claude | BUILT, 2 December: `haeresiarch/` (the universal part, a toy world, the binding `hegel_delhi`) with its tests, to the specification in `haeresiarch/README.md`. Attacked by reviewers, round by round; every real finding is now a test. It calls no model | A second world's binding when there is one |
+| H1 · the first reading | Claude | DONE, 2 December: `pc/exports/haeresiarch-baseline-20261202/`, read in `HAERESIARCH.md`, "What the record already says". His live days and the futures of nights 2 to 4 lie between G = 11 and 90, so no rung of the ladder is read yet | Read again when step 0 has run |
+| H2 · step 0: the base's curve | the PC seat, on Welt's word | NOT DECLARED. Three development trunks from the first waking to sixty days, the plain model, nothing loaded; then one-day forks at G = 1, 10 and 60 with their controls; the closed-book exam; `headroom` | Welt's answers 1, 2, 3 and 5 in `HAERESIARCH.md`. Then the cloud writes the attempt file and declares the night |
 | H3 · the field, second pass | Claude | OWED: five sceptics, one for each claim of novelty, lost to the usage limit on 29 November (`research/HAERESIARCH-FIELD.md`) | One small batch, alone |
 | H4 · the reports of him | Claude | 27 found in four families of witnesses, none checked; the fifth family not searched | Checks in batches of four; then fetched and held, on Welt's answer 7 |
-| H5 · Training 3's tools for the room | Claude, reviewed | NOT STARTED: the sampler builds the world with the Pi's switches; candidate seeds from the life's seed; a third source `room`; an id that carries the life | Only if a resident's cycle is to train, after step 0 is read |
+| H5 · Training 3's tools for the room | Claude, reviewed | NOT STARTED: the sampler builds the world with the attempt's switches; candidate seeds from the life's seed; a third source `room`; an id that carries the life | Only if a resident's cycle is to train, after step 0 is read |
+| H6 · the open book | Claude, reviewed | NOT STARTED: the exam asked with his morning's prompt in place. It needs that prompt rebuilt from a room life's state; `tools/decision_situations.py` does it for a recorded decision and refuses the room's dates | After step 0 is allowed |
+| H7 · the unloaded fork | Claude, reviewed | NOT STARTED: one switch in the engine, off in his world, that withholds his memory from the prompt, so that a fork with and without it differs in the load alone | Welt's answer 8 in `HAERESIARCH.md` |
 
 ## The world, phase two: week 0 · Welt's go, 16 November (`DECISIONS.md` 36)
 

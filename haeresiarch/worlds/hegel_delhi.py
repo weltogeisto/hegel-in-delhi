@@ -13,7 +13,8 @@ Gravity. G counts the days of the life: his first waking, 3 October 2026, is G =
 prologue of 2 October, docs/days/2026-10-02.json, is n = 1 and G = 0 and is never a row). A trunk lives from
 the first waking over the repository's own prologue. A fork at G starts at the trunk's morning of that day
 (--docs the trunk's folder, --date first waking + G - 1). A control at G is that same calendar date lived as a
-first day, started again from the prologue (so a control's G is 1, whatever its date).
+first day, started again from the prologue (so a control's G is 1, whatever its date; its days carry "control": True
+and "calendar": the G of its date, from its folder's name, and a fork's days carry "trunk": the trunk's id, from its).
 
 The prologue is pinned. `declare` copies the 2 October day and an index naming only it into DIR/prologue (prepare()),
 and a trunk and a control start from that folder (--docs), never from whatever docs/days holds in the checkout: on a
@@ -36,9 +37,11 @@ No file outside haeresiarch/ uses a seed in 7001 to 7999, and none uses one in 1
 ones HELD_SOURCES lists (one outcome-memory smoke used 1270154432, which is G = 1544 of trunk 7270 at k = 32). A
 derived seed that is held is refused: fork_seed and control_seed raise, and check_attempt names the fork.
 
-Switches. The room passes a dict of HEGEL_ keys (each becomes `--set KEY=VALUE`), or the words "as the public
-world runs ..." for PUBLIC_SWITCHES, or a list of "KEY=VALUE" strings. It adds none of its own and refuses
-the keys the engine pins (HEGEL_PUSH, HEGEL_STATE, HEGEL_PAUSE_AWAY) and HEGEL_SEED, which is the room's.
+Switches. The attempt carries them as a dict of HEGEL_ keys (each becomes `--set KEY=VALUE`) or a list of
+"KEY=VALUE" strings, never as a description: a text (such as "as the public world runs ...") is refused, and
+PUBLIC_SWITCHES is the dict to copy for the public world's. The room adds none of its own and refuses the keys
+the engine pins (HEGEL_PUSH, HEGEL_STATE, HEGEL_PAUSE_AWAY) and HEGEL_SEED, which is the room's. check_attempt
+reads the switches as _pairs does, so a bad one is refused at `check`, not at `declare`.
 
 Reading a life. A life folder holds days/????-??-??.json or the day files themselves; anything else reads as
 [] and never raises. A fork's folder also holds copies of the trunk's earlier days; those are history, not rows
@@ -68,6 +71,8 @@ PROLOGUE = "2026-10-02"
 PINNED = ("HEGEL_PUSH", "HEGEL_STATE", "HEGEL_PAUSE_AWAY", "HEGEL_SEED", "HEGEL_ENV",
           "HEGEL_DECISION_ADAPTER_SCALE", "HEGEL_VOICE_ADAPTER_SCALE", "HEGEL_WRITE_ADAPTER_SCALE")
 MINDS = health.MINDS            # the sources of a decision a mind took: "mind" and the stand-in "stub"
+
+EXAM_BOOKS = ("closed",)        # the open book (the prompt's memory in place) is not built: see exam_requests
 
 # The public world's switches as of 2 December 2026: night 4's "off" arm (RUN.json "switches") with
 # HEGEL_EXITS=1 and HEGEL_TALK_SCENE=1 (DECISIONS.md 74).
@@ -135,18 +140,18 @@ QUESTIONS = {
 
 MEASURES = {
     "decisions": {"better": None, "what": "decisions of the day that a mind took (steps with a decision, source mind or stub)"},
-    "refused_draws": {"better": "lower", "what": "of the drawn replies at his decisions, how many the world refused (sum of mind.draws.refused)"},
-    "echo_draws": {"better": "lower", "what": "of the drawn replies, how many only echoed his last words (sum of mind.draws.echo)"},
-    "calls_per_decision": {"better": "lower", "what": "replies drawn a decision (mean of mind.draws.n)"},
-    "attempts_per_decision": {"better": "lower", "what": "attempts a decision before one was accepted (mean of mind.attempts)"},
+    "refused_draws": {"better": "lower", "best": 0, "what": "of the drawn replies at his decisions, how many the world refused (sum of mind.draws.refused)"},
+    "echo_draws": {"better": "lower", "best": 0, "what": "of the drawn replies, how many only echoed his last words (sum of mind.draws.echo)"},
+    "calls_per_decision": {"better": "lower", "best": 1, "what": "replies drawn a decision (mean of mind.draws.n)"},
+    "attempts_per_decision": {"better": "lower", "best": 1, "what": "attempts a decision before one was accepted (mean of mind.attempts)"},
     "brought": {"better": "higher", "what": "moments the world opened with something he did not start (world.health)"},
-    "empty_share": {"better": "lower", "what": "share of moments that opened with nothing in particular (world.health)"},
+    "empty_share": {"better": "lower", "best": 0, "what": "share of moments that opened with nothing in particular (world.health)"},
     "home_share": {"better": None, "what": "share of moments spent at home (reported only)"},
     "place_bits": {"better": "higher", "what": "entropy in bits of the places he was in (world.health)"},
     "variation": {"better": "higher", "what": "how far the day's minutes by act lie from the day before, Jensen-Shannon in bits (world.health)"},
-    "acts_seen_5": {"better": "lower", "what": "share of the day's act-at-place pairs that the five days before already had (world.health)"},
-    "repetition": {"better": "lower", "what": "share of his thoughts reusing a four-word phrase from an earlier thought that day (world.report)"},
-    "kitchen_shut": {"better": "lower", "what": "1 when the engine shut the kitchen to him at home that day (state.today no_meals), else 0; "
+    "acts_seen_5": {"better": "lower", "best": 0, "what": "share of the day's act-at-place pairs that the five days before already had (world.health)"},
+    "repetition": {"better": "lower", "best": 0, "what": "share of his thoughts reusing a four-word phrase from an earlier thought that day (world.report)"},
+    "kitchen_shut": {"better": "lower", "best": 0, "what": "1 when the engine shut the kitchen to him at home that day (state.today no_meals), else 0; "
                      "not whether he ate"},
     "cash": {"better": None, "what": "rupees in his purse at the end of the day (reported only)"},
     "owed_sum": {"better": None, "what": "rupees he owes at the end of the day (reported only)"},
@@ -189,7 +194,12 @@ def control_seed(g, k):
 
 
 def check_attempt(attempt):
-    """The room's check() asks this of an attempt that is otherwise sound: every fork it would plan has a seed."""
+    """The room's check() asks this of an attempt that is otherwise sound: its switches are a dict or list of
+    HEGEL_KEY=VALUE, and every fork it would plan has a seed."""
+    try:
+        _pairs((attempt.get("world") or {}).get("switches"))
+    except ValueError as e:
+        return [f"world.switches: {e}"]
     out, per_g = [], (attempt.get("forks") or {}).get("per_g", 20)
     rungs = [r["g"] for r in attempt.get("ladder") or []] or [1, 10, 100, 1000]
     if per_g > 100:
@@ -217,9 +227,10 @@ def _pairs(switches):
     if switches in (None, "", {}, []):
         return []
     if isinstance(switches, str):
-        if not switches.startswith("as the public world runs"):
-            raise ValueError(f"switches {switches!r} is not a dict, a list of KEY=VALUE or 'as the public world runs ...'")
-        switches = PUBLIC_SWITCHES
+        raise ValueError(f"switches {switches!r} is a text: give a dict of HEGEL_ keys or a list of KEY=VALUE "
+                         "(hegel_delhi.PUBLIC_SWITCHES is the dict of the public world's, to copy)")
+    if not isinstance(switches, (dict, list, tuple)):
+        raise ValueError(f"switches must be a dict of HEGEL_ keys or a list of KEY=VALUE, not {switches!r}")
     if isinstance(switches, dict):
         items = [(str(k), str(v)) for k, v in switches.items()]
     else:
@@ -358,6 +369,7 @@ def _life_id(folder):
 
 
 FORK = re.compile(r"-g(\d+)-k\d+$")
+TRUNK_OF = re.compile(r"^([A-Za-z0-9_]+)-g\d+-k\d+$")
 CONTROL = re.compile(r"^control-g(\d+)-k\d+$")
 
 
@@ -453,6 +465,14 @@ def _record(prev):
     return {k: v for k, v in rec.items() if v is not None}
 
 
+def _marks(life, ctrl):
+    """What a day of this life carries beyond a trunk's: a control's "control" and "calendar" (the G of its date), a fork's "trunk"."""
+    if ctrl:
+        return {"control": True, "calendar": int(ctrl.group(1))}
+    found = TRUNK_OF.match(life)
+    return {"trunk": found.group(1)} if found else {}
+
+
 def _own_from(folder, own):
     """The date of the life's first own day: a fork's G, else its first complete day."""
     found = FORK.search(_life_id(folder))
@@ -492,6 +512,7 @@ def _read_life(folder, before):
         if eve is None or (int(fork.group(1)) > 1 and not _decisions(eve)):
             return []                              # no unbroken life behind that G
     own = [d for d in days if d["date"] >= start]
+    mark = _marks(life, ctrl)
     ordered = [history[k] for k in sorted(history)]        # the prologue is history: it is the ledger the first waking opens on
     hrows = [health.row(d, floor=1) for d in ordered[-5:] + own]
     across = {r["date"]: r for r in health.across(hrows)}
@@ -501,7 +522,7 @@ def _read_life(folder, before):
         if _decisions(d):
             g = 1 if control else d["n"] - 1
             out.append({"life": life, "date": d["date"], "g": g, "complete": True,
-                        "measures": _measures(d, prev, across.get(d["date"])), "record": _record(prev)})
+                        "measures": _measures(d, prev, across.get(d["date"])), "record": _record(prev), **mark})
     return out
 
 

@@ -16,12 +16,14 @@ from haeresiarch.core import AttemptError, Passport, RulingError
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORD = {"who": "the owner", "date": "2026-12-02", "allows": "sampler:resident"}
+LOAD = {"who": "the owner", "date": "2026-12-02", "allows": "load:r1"}
+TRAIN = {"who": "the owner", "date": "2026-12-02", "allows": "train:r1"}
 TOY = worlds.load("toy")
 WHY = "The job is a decision, not prose, so nothing real stands beside it; the sealed rows guard against narrowing."
 
 
 def make_attempt(**over):
-    a = {"haeresiarch": 1, "attempt": "t",
+    a = {"haeresiarch": 1, "attempt": "t", "owner": "the owner",
          "resident": {"name": "r1", "base": {"model": "m", "sha256": "x"}, "job": "decision",
                       "form": {"rank": 16, "alpha": 32}, "parent": None},
          "world": {"binding": "toy", "switches": None},
@@ -36,9 +38,9 @@ def make_attempt(**over):
          "forks": {"days": 1, "per_g": 2}, "sampler": "base",
          "signal": [{"name": "rule-pairs", "rule": "slip-free-days", "from": "training"}],
          "real": {"beside": [], "why_none": WHY, "sealed": "the last stretch"},
-         "scouter": {"measures": [{"name": "slips", "gate": {"gain": 0.3}},
+         "scouter": {"measures": [{"name": "slips", "gate": {"gain": 0.3, "hold": 1.0}},
                                   {"name": "spread", "harm": {"margin": 0.05}}], "min_lives": 3},
-         "words": []}
+         "words": [LOAD]}
     a.update(over)
     return a
 
@@ -139,7 +141,7 @@ class CheckTest(unittest.TestCase):
             "at least one sealed trunk": lambda a: a.update(trunks=a["trunks"][:4]),
             "sampler must be": lambda a: a.update(sampler="gpt"),
             "needs the owner's word": lambda a: a.update(sampler="resident"),
-            "needs the owner's word (no owner)": lambda a: a.update(sampler="resident", words=[WORD]),
+            "needs the owner's word (no owner)": lambda a: a.update(sampler="resident", owner=None, words=[WORD]),
             "needs the owner's word (a stranger)": lambda a: a.update(
                 sampler="resident", owner="the owner", words=[dict(WORD, who="a passer-by")]),
             "needs the owner's word (forbids it)": lambda a: a.update(
@@ -151,9 +153,9 @@ class CheckTest(unittest.TestCase):
             "needs real": lambda a: a.pop("real"),
             "why_none sentence": lambda a: a["real"].update(why_none=" "),
             "not a measure of the binding": lambda a: a["scouter"]["measures"].append(
-                {"name": "nothing", "gate": {"gain": 0.1}}),
+                {"name": "nothing", "gate": {"gain": 0.1, "hold": 0}}),
             "has no direction": lambda a: a["scouter"]["measures"].append(
-                {"name": "debt_total", "gate": {"gain": 0.1}}),
+                {"name": "debt_total", "gate": {"gain": 0.1, "hold": 0}}),
             "exactly one of gate or harm": lambda a: a["scouter"]["measures"][0].update(harm={"margin": 0.1}),
             "gain above 0": lambda a: a["scouter"]["measures"][0].update(gate={"gain": 0}),
             "margin of 0 or more": lambda a: a["scouter"]["measures"][1].update(harm={"margin": -1}),
@@ -253,7 +255,7 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(base["seed"], res["seed"])
         self.assertEqual([f["arm"] for f in p["forks"] if f["id"] == "tr-g10-k1"], ["base"])
         self.assertEqual({c["arm"] for c in p["controls"]} | {t["arm"] for t in p["trunks"]}, {"base"})
-        resident = core.plan(dict(self.a, sampler="resident", owner="the owner", words=[WORD]), TOY, "m", "/o")
+        resident = core.plan(dict(self.a, sampler="resident", owner="the owner", words=[WORD, LOAD]), TOY, "m", "/o")
         self.assertEqual({f["arm"] for f in resident["forks"] if f["class"] == "training"}, {"resident"})
         self.assertEqual({t["arm"] for t in resident["trunks"]}, {"resident"})
 
@@ -382,12 +384,14 @@ class StandingTest(unittest.TestCase):
 
     def test_gain_too_small(self):
         r = self.rule(scores_for((1, 10, 100), slips_base=(10, 11, 12), slips_res=(9.5, 10.5, 11.5)))
-        self.assertEqual(rungs(r)[1], "does not stand")
+        self.assertEqual(rungs(r)[1], "holds")                  # a gain too small to stand, and nothing lost: it holds
         self.assertIsNone(r["rank"])
         self.assertIsNone(r["density"])
+        self.assertEqual(r["holds_to"], 100)
         cell = r["rungs"][0]["cells"][0]
         self.assertLess(cell["relative_gain"], 0.3)
         self.assertGreater(cell["interval"][0], 0)
+        self.assertEqual(cell["hold"], 1.0)
 
     def test_gain_with_interval_through_zero_does_not_stand(self):
         r = self.rule(scores_for((1,), slips_base=(10, 10, 10), slips_res=(1, 20, 5)))
@@ -449,7 +453,7 @@ class StandingTest(unittest.TestCase):
 
     def test_a_gate_and_a_harm_on_one_measure_is_refused_not_merged(self):
         a = make_attempt()
-        a["scouter"]["measures"] = [{"name": "slips", "gate": {"gain": 0.9}}, {"name": "slips", "gate": {"gain": 0.001}}]
+        a["scouter"]["measures"] = [{"name": "slips", "gate": {"gain": 0.9, "hold": 1}}, {"name": "slips", "gate": {"gain": 0.001, "hold": 1}}]
         self.assertTrue(any("declared twice" in p for p in core.check(a, TOY)))
         with self.assertRaises(AttemptError):
             core.standing(a, TOY, scores_for((1,), slips_base=(10, 10, 10), slips_res=(9.9, 9.9, 9.9)))
@@ -458,8 +462,12 @@ class StandingTest(unittest.TestCase):
         weak = dict(slips_base=(10, 11, 12), slips_res=(9.5, 10.5, 11.5))
         s = scores_for((1,), **weak) + scores_for((10, 100), **GOOD)
         r = self.rule(s)
+        self.assertEqual(rungs(r), {1: "holds", 10: "stands", 100: "stands"})      # holding keeps the run going
+        self.assertEqual((r["rank"], r["density"], r["holds_to"]), ("goku", 100, 100))
+        worse = dict(slips_base=(10, 11, 12), slips_res=(15, 16, 17))
+        r = self.rule(scores_for((1,), **worse) + scores_for((10, 100), **GOOD))
         self.assertEqual(rungs(r), {1: "does not stand", 10: "stands", 100: "stands"})
-        self.assertIsNone(r["density"])
+        self.assertEqual((r["rank"], r["density"], r["holds_to"]), (None, None, None))
         s = scores_for((1, 100), **GOOD)  # rung 10 never measured
         r = self.rule(s)
         self.assertEqual(rungs(r), {1: "stands", 10: "not measured", 100: "stands"})
@@ -527,7 +535,8 @@ class StandingTest(unittest.TestCase):
         mixed = scores_for((1,), slips_base=(10, 11, 12), slips_res=(10, 11, 12)) + sealed
         r = self.rule(mixed)
         self.assertEqual(r["rows"]["other_class"], len(sealed))
-        self.assertEqual(rungs(r)[1], "does not stand")
+        self.assertEqual(rungs(r)[1], "holds")                    # development: no gain, and no loss
+        self.assertIsNone(r["rank"])
         r = self.rule(mixed, sealed=True)
         self.assertTrue(r["sealed"])
         self.assertEqual(rungs(r)[1], "stands")
@@ -555,7 +564,7 @@ class StandingTest(unittest.TestCase):
 
     def test_higher_is_better_and_zero_base(self):
         a = make_attempt()
-        a["scouter"]["measures"] = [{"name": "spread", "gate": {"gain": 0.1}}]
+        a["scouter"]["measures"] = [{"name": "spread", "gate": {"gain": 0.1, "hold": 0.0}}]
         a["scouter"]["min_forks"] = 1
         s = [row(arm, t, 1, "spread", v) for t, (b, r) in zip(DEV, ((0.5, 0.7), (0.5, 0.75), (0.5, 0.7)))
              for arm, v in (("base", b), ("resident", r))]
@@ -565,7 +574,7 @@ class StandingTest(unittest.TestCase):
         z = [row(arm, t, 1, "spread", v) for t in DEV for arm, v in (("base", 0.0), ("resident", 1.0))]
         cell = core.standing(a, TOY, z)["rungs"][0]["cells"][0]
         self.assertIsNone(cell["relative_gain"])
-        self.assertEqual(cell["status"], "does not stand")
+        self.assertEqual(cell["status"], "holds")                 # no relative gain from zero: it cannot stand, but it can hold
 
     def test_the_interval_is_a_t_interval_that_is_honest_at_few_lives(self):
         lo, hi = core._interval([1.0, 2.0, 30.0])
@@ -770,7 +779,7 @@ def run_command(command, **swap):
             cmd += value
         else:
             cmd[cmd.index(flag) + 1] = value
-    subprocess.run(cmd, cwd=ROOT, check=True)
+    subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True)
 
 
 class CommandTest(unittest.TestCase):
@@ -977,6 +986,8 @@ class ScoutTest(unittest.TestCase):
 
 
 class WholeCycleTest(unittest.TestCase):
+    """declare -> live (the toy's own commands) -> weigh, exam, mark -> score -> scout: every row of the scores is the room's."""
+
     def attempt(self):
         return short(make_attempt(ladder=[{"rank": "bulma", "g": 1}, {"rank": "trunks", "g": 10}]), 10)
 
@@ -991,41 +1002,51 @@ class WholeCycleTest(unittest.TestCase):
         with open(os.path.join(out, "PLAN.json")) as f:
             plan = json.load(f)
         self.assertTrue(os.path.exists(os.path.join(out, "PLAN.md")))
+        self.assertEqual((plan["binding"], plan["switches"], plan["held"]), ("toy", None, []))
+        self.assertNotIn("exams", plan)                           # the scouter asks no exam measure
         for t in plan["trunks"]:
             run_command(t["command"])
         for f in plan["forks"] + plan["controls"]:                 # both arms of every scouted fork, as planned
             run_command(f["command"])
-        # the plan's resident arm has no edge (it lives as the base does); a second resident, better by 0.2, is run beside it
-        res = {0.0: os.path.join(out, "resident", "forks"), 0.2: os.path.join(work, "resident-0.2")}
-        for f in plan["forks"]:
-            if f["class"] == "development" and f["arm"] == "resident":
-                run_command(f["command"], **{"--out": os.path.join(res[0.2], f["id"]), "extra": ["--edge", "0.2"]})
-        return a, path, out, plan, res
+        return a, path, out, plan
 
-    def scores(self, plan, res_dir, path):
-        rows = []
+    def score_and_scout(self, work, out, attempt_path, plan, edge):
+        """Make the plan's development resident forks better by `edge` (the plan's own resident has none), then
+        score and scout: the room reads every fork itself."""
         for f in plan["forks"]:
-            if f["class"] != "development" or f["arm"] != "base":
-                continue
-            for arm, folder in (("base", f["out"]), ("resident", os.path.join(res_dir, f["id"]))):
-                rows += core.score_rows(TOY.read_life(folder), arm, f["trunk"], f["id"])
-        with open(path, "w") as fh:
-            fh.writelines(json.dumps(r) + "\n" for r in rows)
-        return rows
+            if edge and f["class"] == "development" and f["arm"] == "resident":
+                run_command(f["command"], extra=["--edge", str(edge)])
+        so = os.path.join(work, f"score-{edge}")
+        said = run("score", os.path.join(out, "PLAN.json"), "--out", so).stdout
+        self.assertIn("SCORES-base.jsonl", said)
+        scores = [os.path.join(so, f"SCORES-{arm}.jsonl") for arm in ("base", "resident")]
+        passport = os.path.join(work, f"PASSPORT-{edge}.json")
+        sc = os.path.join(work, f"scout-{edge}")
+        p = run("scout", attempt_path, "--scores", *scores, "--passport", passport, "--out", sc, "--when", "day 1")
+        return so, scores, passport, sc, p
 
     def test_the_whole_cycle_on_the_toy_world(self):
         with tempfile.TemporaryDirectory() as work:
-            a, attempt_path, out, plan, res = self.cycle(work)
+            a, attempt_path, out, plan = self.cycle(work)
             self.assertEqual(plan["order"][0]["trunks"], ["tr", "d1", "d2", "d3", "s1", "s2", "s3"])
 
             wo = os.path.join(work, "weigh")
             run("weigh", "--binding", "toy", "--lives", os.path.join(out, "lives"), os.path.join(out, "forks"),
-                "--out", wo)
+                os.path.join(out, "controls"), "--out", wo)
             with open(os.path.join(wo, "CURVE.json")) as f:
                 curve = json.load(f)
-            self.assertEqual({r["bucket"]: r["lives"] for r in curve["measures"]["slips"]}["1"], 7 + 14)   # 7 trunks, 14 base forks at G=1
+            one = {r["bucket"]: r for r in curve["measures"]["slips"]}["1"]
+            self.assertEqual((one["lives"], one["trunks"]), (7 + 14, 7))     # 7 trunks and 14 base forks at G=1, of those 7 trunks
             self.assertIn("people_met", curve["record"])
+            self.assertEqual({r["bucket"]: r["lives"] for r in curve["controls"]["slips"]}["1"], 2)    # the controls stay apart
             self.assertTrue(all(os.path.exists(os.path.join(wo, n)) for n in ("CURVE.md", "TAILS.md", "TAILS.json")))
+            with open(os.path.join(wo, "CURVE.md")) as f:
+                md = f.read()
+            self.assertIn("| G | lives | trunks | days |", md)
+            self.assertIn("The controls", md)
+            self.assertIn("difference", md)
+            self.assertIn("## debt_total (reported only)", md)
+            self.assertNotIn("None is better", md)
 
             eo = os.path.join(work, "exam")
             run("exam", "--binding", "toy", "--life", os.path.join(out, "lives", "d1"), "--at", "5,9", "--n", "6",
@@ -1043,24 +1064,27 @@ class WholeCycleTest(unittest.TestCase):
             with open(os.path.join(eo, "MARKS.json")) as f:
                 marks = json.load(f)
             self.assertEqual((marks["abstained"], marks["right"], marks["no_reply"]), (1, len(items) - 1, 0))
+            self.assertFalse(os.path.exists(os.path.join(eo, "SCORES.jsonl")))      # no flags, no rows
 
             ranks = {}
-            for edge in (0.2, 0.0):
-                sc = os.path.join(work, f"SCORES-{edge}.jsonl")
-                self.scores(plan, res[edge], sc)
-                passport = os.path.join(work, f"PASSPORT-{edge}.json")
-                so = os.path.join(work, f"scout-{edge}")
-                p = run("scout", attempt_path, "--scores", sc, "--passport", passport, "--out", so, "--when", "day 1")
-                with open(os.path.join(so, "RULING.json")) as f:
-                    ranks[edge] = json.load(f)["rank"]
-                self.assertTrue(os.path.exists(os.path.join(so, "RULING.md")))
+            for edge in (0.0, 0.2):
+                so, scores, passport, sc, p = self.score_and_scout(work, out, attempt_path, plan, edge)
+                with open(os.path.join(sc, "RULING.json")) as f:
+                    ruling = json.load(f)
+                ranks[edge] = ruling["rank"]
+                self.assertEqual((ruling["owner"], ruling["words"]), ("the owner", [LOAD]))
+                self.assertTrue(os.path.exists(os.path.join(sc, "RULING.md")))
+                self.assertTrue(os.path.exists(os.path.join(so, "SCORE.md")))
                 q = run("passport", passport)
                 self.assertIn("intact", q.stdout)
                 self.assertEqual([e["kind"] for e in Passport(passport).entries()], ["birth", "scouting", "ruling"])
+                self.assertEqual(len(Passport(passport).entries()[1]["body"]["scores_sha256"]), 2)      # one for each file, in order
                 self.assertIn(Passport(passport).head(), p.stdout)
                 self.assertEqual(Passport(passport).rank()[0], ranks[edge])
             self.assertEqual(ranks[0.2], "trunks")
-            self.assertIsNone(ranks[0.0])
+            self.assertIsNone(ranks[0.0])                              # a resident that lives as the base holds, and has no rank
+            with open(os.path.join(work, "scout-0.0", "RULING.json")) as f:
+                self.assertEqual(json.load(f)["holds_to"], 10)
 
             other = make_attempt()
             other["resident"]["name"] = "someone-else"
@@ -1068,7 +1092,7 @@ class WholeCycleTest(unittest.TestCase):
             other_path = os.path.join(work, "OTHER.json")
             with open(other_path, "w") as f:
                 json.dump(other, f)
-            p = run("scout", other_path, "--scores", os.path.join(work, "SCORES-0.2.jsonl"),
+            p = run("scout", other_path, "--scores", os.path.join(work, "score-0.2", "SCORES-base.jsonl"),
                     "--passport", os.path.join(work, "PASSPORT-0.2.json"), "--out", os.path.join(work, "x"), ok=False)
             self.assertEqual(p.returncode, 1)
             self.assertIn("belongs to 'r1'", p.stderr)
@@ -1081,6 +1105,711 @@ class WholeCycleTest(unittest.TestCase):
             p = run("passport", tamper, ok=False)
             self.assertEqual(p.returncode, 1)
             self.assertIn("BROKEN", p.stdout)
+
+
+def fake_binding(**over):
+    """The toy with something changed: a binding for the contract's edges."""
+    import types
+    m = types.ModuleType("fake")
+    m.__dict__.update({k: getattr(TOY, k) for k in worlds.REQUIRED if hasattr(TOY, k)})
+    m.NAME = "fake"
+    m.__dict__.update(over)
+    return m
+
+
+def gated(**gate):
+    a = make_attempt()
+    a["scouter"]["measures"][0]["gate"] = dict({"gain": 0.3, "hold": 1.0}, **gate)
+    return a
+
+
+class HoldingTest(unittest.TestCase):
+    """A gate stands, holds or does not stand; a rung is read the same way; the rank is the stands within the run that holds."""
+
+    def rule(self, scores, **kw):
+        return core.standing(make_attempt(), TOY, scores, **kw)
+
+    def zero_at_one(self, res_one=(0, 0, 0)):
+        return (scores_for((1,), slips_base=(0, 0, 0), slips_res=res_one)
+                + scores_for((10, 100), **GOOD))
+
+    def test_a_gate_needs_a_hold_and_check_says_so_in_a_sentence(self):
+        for gate, word in (({"gain": 0.3}, "hold of 0 or more"), ({"gain": 0.3, "hold": -1}, "hold of 0 or more"),
+                           ({"gain": 0.3, "hold": float("inf")}, "hold of 0 or more"), ({"gain": 0.3, "hold": "1"}, "hold of 0 or more"),
+                           ({"hold": 1}, "gain above 0"), ({"gain": 0, "hold": 1}, "gain above 0")):
+            with self.subTest(gate):
+                problems = core.check(mutated(lambda a: a["scouter"]["measures"][0].update(gate=gate)), TOY)
+                self.assertTrue(any(word in p and "'slips'" in p for p in problems), problems)
+        self.assertEqual(core.check(gated(hold=0), TOY), [])
+
+    def test_a_base_at_zero_cannot_be_gained_on_but_the_resident_holds_there_and_stands_above(self):
+        r = self.rule(self.zero_at_one())
+        self.assertEqual(rungs(r), {1: "holds", 10: "stands", 100: "stands"})
+        cell = r["rungs"][0]["cells"][0]
+        self.assertEqual((cell["status"], cell["base_mean"], cell["relative_gain"], cell["hold"]), ("holds", 0, None, 1.0))
+        self.assertEqual((r["rank"], r["density"], r["holds_to"]), ("goku", 100, 100))
+
+    def test_a_resident_worse_than_the_hold_at_g_1_has_no_rank_though_it_stands_above(self):
+        r = self.rule(self.zero_at_one(res_one=(3, 3, 3)))          # three slips more than a base with none; hold is 1
+        self.assertEqual(rungs(r), {1: "does not stand", 10: "stands", 100: "stands"})
+        self.assertEqual((r["rank"], r["density"], r["holds_to"]), (None, None, None))
+        mild = self.rule(self.zero_at_one(res_one=(0.5, 0.5, 0.5)))  # half a slip more: within the hold
+        self.assertEqual((rungs(mild)[1], mild["rank"]), ("holds", "goku"))
+
+    def test_holding_everywhere_has_no_rank_and_holds_to_the_top_measured_rung(self):
+        weak = dict(slips_base=(10, 11, 12), slips_res=(9.5, 10.5, 11.5))
+        r = self.rule(scores_for((1, 10, 100), **weak))
+        self.assertEqual((set(rungs(r).values()), r["rank"], r["density"], r["holds_to"]), ({"holds"}, None, None, 100))
+        r = self.rule(scores_for((1, 10), **weak))                   # the top rung was never measured
+        self.assertEqual((rungs(r)[100], r["holds_to"]), ("not measured", 10))
+        broken = self.rule(scores_for((1,), **weak) + scores_for((10,), slips_base=(10, 11, 12), slips_res=(15, 16, 17)))
+        self.assertEqual(broken["holds_to"], 1)
+
+    def test_a_hold_is_in_the_measures_own_units_and_the_bar_is_untouched(self):
+        scores = scores_for((1,), slips_base=(10, 11, 12), slips_res=(10.5, 11.5, 12.5))       # half a slip worse, exactly
+        self.assertEqual(rungs(core.standing(gated(hold=0.5), TOY, scores))[1], "holds")
+        self.assertEqual(rungs(core.standing(gated(hold=0.4), TOY, scores))[1], "does not stand")
+        a = gated(hold=0.0)
+        self.assertEqual(rungs(core.standing(a, TOY, scores_for((1,), **GOOD)))[1], "stands")   # a bar met is a stand, whatever the hold
+
+    def test_the_rung_reading(self):
+        cell = lambda kind, status: {"kind": kind, "status": status}
+        self.assertEqual(core._rung_status([cell("gate", "holds"), cell("gate", "stands"), cell("harm", "passes")]), "holds")
+        self.assertEqual(core._rung_status([cell("gate", "stands"), cell("harm", "passes")]), "stands")
+        self.assertEqual(core._rung_status([cell("gate", "holds"), cell("harm", "exceeded")]), "does not stand")
+        self.assertEqual(core._rung_status([cell("gate", "holds"), cell("gate", "not measured")]), "not measured")
+        self.assertEqual(core._rung_status([cell("gate", "does not stand"), cell("gate", "not measured")]), "does not stand")
+        self.assertEqual(core._rung_status([cell("harm", "passes")]), "not measured")
+
+    def test_the_ruling_shows_holds_to_and_the_cell_its_hold(self):
+        with tempfile.TemporaryDirectory() as d:
+            att = put(d, "A.json", make_attempt())
+            sc = put(d, "S.jsonl", self.zero_at_one())
+            run("scout", att, "--scores", sc, "--passport", os.path.join(d, "P.json"), "--out", d)
+            with open(os.path.join(d, "RULING.json")) as f:
+                self.assertEqual(json.load(f)["holds_to"], 100)
+            with open(os.path.join(d, "RULING.md")) as f:
+                md = f.read()
+            self.assertIn("Holds to: 100.", md)
+            self.assertIn("| hold |", md)
+            self.assertIn("| holds |", md)
+
+
+def exam_row(arm, trunk, g, measure, value, item, fork=None):
+    return {"arm": arm, "trunk": trunk, "g": g, "fork": fork or core.exam_fork(trunk, g), "item": item, "measure": measure,
+            "value": value}
+
+
+def exam_attempt(**scouter):
+    a = short(make_attempt(ladder=[{"rank": "bulma", "g": 1}, {"rank": "trunks", "g": 10}]), 10)
+    a["scouter"] = dict({"measures": [{"name": "exam_right_closed", "gate": {"gain": 0.1, "hold": 0.0}},
+                                      {"name": "exam_wrong_closed", "harm": {"margin": 0.05}}],
+                         "min_lives": 3, "min_items": 2, "exam_items": 8}, **scouter)
+    return a
+
+
+class RoomMeasuresTest(unittest.TestCase):
+    def test_the_exams_marks_are_the_rooms_measures_and_a_binding_may_not_name_them(self):
+        self.assertEqual({k: (v["better"], v["best"]) for k, v in core.ROOM_MEASURES.items()},
+                         {"exam_right_open": ("higher", 1), "exam_right_closed": ("higher", 1),
+                          "exam_wrong_open": ("lower", 0), "exam_wrong_closed": ("lower", 0)})
+        self.assertTrue(all(isinstance(v["what"], str) and v["what"] for v in core.ROOM_MEASURES.values()))
+        self.assertIs(core.measure_spec(TOY, "exam_wrong_closed"), core.ROOM_MEASURES["exam_wrong_closed"])
+        self.assertIs(core.measure_spec(TOY, "slips"), TOY.MEASURES["slips"])
+        self.assertIsNone(core.measure_spec(TOY, "nothing"))
+        self.assertIsNone(core.measure_spec(None, "nothing"))
+        bad = fake_binding(MEASURES=dict(TOY.MEASURES, exam_right_closed={"better": "higher", "what": "mine"}))
+        self.assertIn("MEASURES['exam_right_closed']", " ".join(worlds.problems_of(bad, "fake")))
+
+    def test_a_binding_names_its_books_and_its_bests(self):
+        self.assertEqual((TOY.EXAM_BOOKS, TOY.MEASURES["slips"]["best"]), (("closed", "open"), 0))
+        for books in (("closed", "oral"), (), "closed", ("open", "open")):
+            self.assertIn("EXAM_BOOKS", " ".join(worlds.problems_of(fake_binding(EXAM_BOOKS=books), "fake")), books)
+        for best in (float("nan"), float("inf"), "0", True):
+            m = fake_binding(MEASURES=dict(TOY.MEASURES, slips={"better": "lower", "what": "x", "best": best}))
+            self.assertIn("a 'best' is a finite number", " ".join(worlds.problems_of(m, "fake")), best)
+        self.assertEqual(worlds.problems_of(fake_binding(MEASURES=dict(TOY.MEASURES, spread={"better": "higher", "what": "x", "best": 1})), "fake"), [])
+        bare = fake_binding()
+        del bare.EXAM_BOOKS
+        self.assertIn("lacks EXAM_BOOKS", " ".join(worlds.problems_of(bare, "fake")))
+
+    def test_check_refuses_a_book_the_binding_cannot_ask_and_bad_counts(self):
+        closed_only = fake_binding(EXAM_BOOKS=("closed",))
+        a = exam_attempt()
+        a["scouter"]["measures"].append({"name": "exam_wrong_open", "harm": {"margin": 0.1}})
+        self.assertTrue(any("'exam_wrong_open' asks the open book" in p for p in core.check(a, closed_only)))
+        self.assertEqual(core.check(a, TOY), [])
+        self.assertEqual(core.check(exam_attempt(), closed_only), [])
+        self.assertTrue(any("not a measure" in p for p in core.check(mutated(lambda a: a["scouter"]["measures"].append(
+            {"name": "exam_right_shut", "harm": {"margin": 0}})), TOY)))
+        for key, value in (("min_items", 0), ("min_items", 2.5), ("exam_items", 0), ("exam_items", "40")):
+            with self.subTest(f"{key} {value}"):
+                self.assertTrue(any(key in p and "whole number" in p for p in core.check(exam_attempt(**{key: value}), TOY)))
+        self.assertTrue(any("min_items cannot be more than exam_items" in p for p in core.check(exam_attempt(min_items=9), TOY)))
+        self.assertEqual(core.check(make_attempt(), TOY), [])        # the defaults, 20 and 40, ask nothing of an attempt with no exam
+
+    def test_the_plan_draws_each_trunks_exam_at_each_rung_it_reaches(self):
+        a = exam_attempt(exam_items=12)
+        a["trunks"][2]["days"] = 5                                   # d2 never reaches G=10
+        p = core.plan(a, TOY, "http://mind", "/o")
+        ids = [e["id"] for e in p["exams"]]
+        self.assertEqual(ids, ["d1-g1-exam", "d1-g10-exam", "d2-g1-exam", "d3-g1-exam", "d3-g10-exam",
+                               "s1-g1-exam", "s1-g10-exam", "s2-g1-exam", "s2-g10-exam", "s3-g1-exam", "s3-g10-exam"])
+        e = next(e for e in p["exams"] if e["id"] == "d3-g10-exam")
+        self.assertEqual(e["command"], ["python3", "-m", "haeresiarch", "exam", "--binding", "toy", "--life", "/o/lives/d3",
+                                        "--at", "10", "--n", "12", "--seed", "7004", "--out", "/o/exams/d3-g10-exam"])
+        self.assertEqual((e["trunk"], e["g"], e["class"], e["out"], e["shell"]),
+                         ("d3", 10, "development", "/o/exams/d3-g10-exam", " ".join(e["command"])))
+        self.assertEqual(p["order"][-1]["exams"], ids)
+        self.assertNotIn("exams", core.plan(make_attempt(), TOY, "m", "/o"))
+        cmd = core.plan(exam_attempt(), TOY, "m", "/o")["exams"][1]["command"]
+        self.assertEqual(cmd[cmd.index("--n") + 1], "8")                 # exam_items, 40 by default
+
+    def test_a_row_names_the_exam_fork_for_an_exam_measure_and_no_other(self):
+        good = [exam_row(arm, t, 10, m, 1, f"i{i}") for arm in ("base", "resident") for t in DEV for i in range(3)
+                for m in ("exam_right_closed", "exam_wrong_closed")]
+        core.standing(exam_attempt(), TOY, good)                     # sound as it stands
+        for label, change in (("a real fork's id", dict(fork="d1-g10-k0")), ("another trunk's exam", dict(fork="d2-g10-exam")),
+                              ("another rung's exam", dict(fork="d1-g1-exam")), ("no fork", dict(fork="exam"))):
+            with self.subTest(label):
+                rows = [dict(x, **change) if (x["trunk"], x["arm"], x["item"]) == ("d1", "resident", "i0") else x for x in good]
+                with self.assertRaises(RulingError) as cm:
+                    core.standing(exam_attempt(), TOY, rows)
+                self.assertIn("exam", str(cm.exception))
+        a = exam_attempt()
+        a["scouter"]["measures"].append({"name": "slips", "harm": {"margin": 1}})
+        with self.assertRaises(RulingError) as cm:                   # and an exam fork is no fork of a conduct measure
+            core.standing(a, TOY, [row("base", "d1", 10, "slips", 1, fork="d1-g10-exam")])
+        self.assertIn("not a fork the plan draws", str(cm.exception))
+        with self.assertRaises(RulingError):                         # the exam of a trunk that does not reach the rung
+            core.standing(short(exam_attempt(), 5), TOY, [exam_row("base", "d1", 10, "exam_right_closed", 1, "i0")])
+        with self.assertRaises(RulingError) as cm:                   # the exam of a training trunk is no evidence
+            core.standing(exam_attempt(), TOY, [exam_row("base", "tr", 10, "exam_right_closed", 1, "i0")])
+        self.assertIn("rule 3", str(cm.exception))
+
+    def test_a_trunk_is_measured_on_the_items_both_arms_share_and_min_forks_does_not_apply(self):
+        def rows(base_items, res_items, gains=1.0):
+            out = []
+            for t in DEV:
+                out += [exam_row("base", t, 10, "exam_right_closed", 0.4, f"i{i}") for i in base_items]
+                out += [exam_row("resident", t, 10, "exam_right_closed", gains, f"i{i}") for i in res_items]
+            return out
+        a = exam_attempt(min_items=3)
+        a["forks"]["per_g"] = 7
+        a["scouter"]["min_forks"] = 7                                # asks seven forks of a conduct measure: no exam has seven
+        cell = lambda rs: core.standing(a, TOY, rs)["rungs"][1]["cells"][0]
+        few = cell(rows(range(0, 4), range(3, 6)))                   # one shared item
+        self.assertEqual((few["status"], few["trunks"], few["per_trunk"][0]["items"], few["min_items"]), ("not measured", 0, 1, 3))
+        self.assertEqual(cell(rows(range(0, 4), range(1, 5)))["status"], "stands")      # three shared: enough, and not seven forks
+        enough = cell(rows(range(0, 4), range(1, 5)))
+        self.assertAlmostEqual(enough["base_mean"], 0.4)
+        self.assertEqual((enough["resident_mean"], enough["per_trunk"][0]["pairing"]), (1.0, "item"))
+        self.assertEqual(core.standing(a, TOY, rows(range(0, 4), range(3, 6)))["rungs"][1]["status"], "not measured")
+
+    def test_an_exam_gate_and_an_exam_harm_read_as_any_gate_and_harm(self):
+        def rows(res_right, res_wrong):
+            out = []
+            for t in DEV:
+                for i in range(6):
+                    out += [exam_row("base", t, 10, "exam_right_closed", float(i < 3), f"i{i}"),
+                            exam_row("base", t, 10, "exam_wrong_closed", 0.0, f"i{i}"),
+                            exam_row("resident", t, 10, "exam_right_closed", float(res_right(i)), f"i{i}"),
+                            exam_row("resident", t, 10, "exam_wrong_closed", float(res_wrong(i)), f"i{i}")]
+            return out
+        r = core.standing(exam_attempt(), TOY, rows(lambda i: 1, lambda i: 0))
+        self.assertEqual([c["status"] for c in r["rungs"][1]["cells"]], ["stands", "passes"])
+        self.assertEqual((r["rungs"][1]["status"], r["rungs"][0]["status"]), ("stands", "not measured"))
+        r = core.standing(exam_attempt(), TOY, rows(lambda i: i < 3, lambda i: i >= 3))      # right as often, and wrong where it was silent
+        self.assertEqual([c["status"] for c in r["rungs"][1]["cells"]], ["holds", "exceeded"])
+        self.assertEqual(r["rungs"][1]["status"], "does not stand")
+
+
+class ExamPathTest(unittest.TestCase):
+    """exam -> replies made up here, for both arms -> mark with the three flags -> scout, on the toy world."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = self.tmp.name
+        self.path = put(self.d, "A.json", exam_attempt())
+        self.out = os.path.join(self.d, "room")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_whole_exam_path(self):
+        run("declare", self.path, "--mind", "m", "--out", self.out)
+        with open(os.path.join(self.out, "PLAN.json")) as f:
+            plan = json.load(f)
+        self.assertEqual(len(plan["exams"]), 6 * 2)                    # six scouted trunks, two rungs
+        with open(os.path.join(self.out, "PLAN.md")) as f:
+            self.assertIn("12 exams are planned", f.read())
+        for t in plan["trunks"]:
+            if t["class"] == "development":
+                run_command(t["command"])
+        dev = [e for e in plan["exams"] if e["class"] == "development"]
+        shut = subprocess.run([sys.executable, *dev[0]["command"][1:]], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual((dev[0]["id"], shut.returncode), ("d1-g1-exam", 1))   # the toy's first morning holds no ledger: said, not drawn
+        self.assertIn("holds no ledger", shut.stderr)
+        marks = {}
+        for e in (e for e in dev if e["g"] == 10):
+            run_command(e["command"])
+            with open(os.path.join(e["out"], "EXAM.jsonl")) as f:
+                items = [json.loads(line) for line in f]
+            self.assertGreaterEqual(len(items), 2)
+            for arm, reply in (("base", lambda i, it: str(it["answer"]) if i % 2 == 0 else "I don't know"),
+                               ("resident", lambda i, it: str(it["answer"])),
+                               ("liar", lambda i, it: str(it["answer"]) if i % 2 == 0 else "99999")):
+                folder = os.path.join(self.d, "marks", arm, e["trunk"])
+                os.makedirs(folder)
+                put(folder, "REPLIES.jsonl", [{"id": it["id"], "reply": reply(i, it)} for i, it in enumerate(items)])
+                run("mark", "--exam", os.path.join(e["out"], "EXAM.jsonl"), "--replies", os.path.join(folder, "REPLIES.jsonl"),
+                    "--out", folder, "--arm", "base" if arm == "base" else "resident", "--trunk", e["trunk"], "--book", "closed")
+                marks[arm, e["trunk"]] = os.path.join(folder, "SCORES.jsonl"), items
+        with open(marks["base", "d1"][0]) as f:
+            rows = [json.loads(line) for line in f]
+        items = marks["base", "d1"][1]
+        self.assertEqual(len(rows), 2 * len(items))
+        first = [r for r in rows if r["item"] == items[0]["id"]]
+        self.assertEqual(sorted((r["measure"], r["value"]) for r in first), [("exam_right_closed", 1), ("exam_wrong_closed", 0)])
+        silent = [r for r in rows if r["item"] == items[1]["id"]]     # abstained: neither a credit nor a miss
+        self.assertEqual(sorted((r["measure"], r["value"]) for r in silent), [("exam_right_closed", 0), ("exam_wrong_closed", 0)])
+        self.assertEqual({(r["arm"], r["trunk"], r["g"], r["fork"]) for r in rows}, {("base", "d1", 10, "d1-g10-exam")})
+        self.assertTrue(all(r["value"] in (0, 1) for r in rows))
+
+        def scout(resident, name):
+            files = [marks["base", t][0] for t in DEV] + [marks[resident, t][0] for t in DEV]
+            run("scout", self.path, "--scores", *files, "--passport", os.path.join(self.d, f"{name}.json"), "--out", os.path.join(self.d, name))
+            with open(os.path.join(self.d, name, "RULING.json")) as f:
+                return json.load(f)
+        r = scout("resident", "good")
+        cells = r["rungs"][1]["cells"]
+        self.assertEqual([(c["measure"], c["status"], c["trunks"]) for c in cells],
+                         [("exam_right_closed", "stands", 3), ("exam_wrong_closed", "passes", 3)])
+        self.assertEqual(r["rungs"][1]["status"], "stands")
+        self.assertEqual(r["rungs"][0]["status"], "not measured")      # nothing to ask on the toy's first morning
+        r = scout("liar", "liar")
+        self.assertEqual([c["status"] for c in r["rungs"][1]["cells"]], ["holds", "exceeded"])      # as right as the base, and wrong where it was silent
+        self.assertEqual(r["rungs"][1]["status"], "does not stand")
+
+    def test_mark_with_some_of_the_three_flags_is_refused_and_a_bad_trunk_too(self):
+        items = put(self.d, "EXAM.jsonl", [{"id": "g10-a", "g": 10, "kind": "owed", "subject": "x", "question": "?", "answer": 5, "form": "number"}])
+        replies = put(self.d, "R.jsonl", [{"id": "g10-a", "reply": "5"}])
+        for flags in (["--arm", "base"], ["--trunk", "d1"], ["--book", "open"], ["--arm", "base", "--trunk", "d1"]):
+            p = run("mark", "--exam", items, "--replies", replies, "--out", self.d, *flags, ok=False)
+            self.assertEqual(p.returncode, 1, flags)
+            self.assertIn("go together", p.stderr)
+            self.assertFalse(os.path.exists(os.path.join(self.d, "SCORES.jsonl")))
+        p = run("mark", "--exam", items, "--replies", replies, "--out", self.d, "--arm", "base", "--trunk", "d-1", "--book", "open", ok=False)
+        self.assertIn("not a trunk id", p.stderr)
+        self.assertEqual(run("mark", "--exam", items, "--replies", replies, "--out", self.d, "--arm", "both", "--trunk", "d1", "--book", "open",
+                             ok=False).returncode, 2)
+        run("mark", "--exam", items, "--replies", replies, "--out", self.d, "--arm", "resident", "--trunk", "d1", "--book", "open")
+        with open(os.path.join(self.d, "SCORES.jsonl")) as f:
+            rows = [json.loads(line) for line in f]
+        self.assertEqual(sorted((r["measure"], r["value"]) for r in rows), [("exam_right_open", 1), ("exam_wrong_open", 0)])
+        no_g = put(self.d, "NOG.jsonl", [{"id": "a", "kind": "owed", "subject": "x", "question": "?", "answer": 5, "form": "number"}])
+        p = run("mark", "--exam", no_g, "--replies", replies, "--out", self.d, "--arm", "base", "--trunk", "d1", "--book", "open", ok=False)
+        self.assertIn("has no g", p.stderr)
+
+
+class ControlsAndTrunksTest(unittest.TestCase):
+    def test_the_toys_forks_carry_their_trunk_and_its_controls_their_calendar(self):
+        with tempfile.TemporaryDirectory() as d:
+            TOY.live(7002, 6, os.path.join(d, "d1"))
+            with open(os.path.join(d, "d1", "day_0005.json")) as f:
+                state = json.load(f)["morning"]
+            TOY.live(5, 1, os.path.join(d, "d1-g5-k3"), state, 5, 4)
+            TOY.live(6, 1, os.path.join(d, "control-g10-k1"), None, 1, 9)
+            trunk, fork, control = (TOY.read_life(os.path.join(d, n)) for n in ("d1", "d1-g5-k3", "control-g10-k1"))
+            self.assertTrue(all("trunk" not in x and "control" not in x for x in trunk))
+            self.assertEqual([(x["g"], x["trunk"], x["life"]) for x in fork], [(5, "d1", "d1-g5-k3")])
+            self.assertTrue(all("control" not in x for x in fork))
+            self.assertEqual([(x["g"], x["control"], x["calendar"], "trunk" in x) for x in control], [(1, True, 10, False)])
+
+    def test_control_days_stay_out_of_the_measures_the_record_and_the_drift(self):
+        own = [dict(day(f"d1-g{g}-k0", g, x=float(g)), trunk="d1", record={"r": g}) for g in (1, 2, 3)]
+        ctl = [dict(day("control-g2-k0", 1, x=100.0), control=True, calendar=2, record={"r": 100}),
+               dict(day("control-g2-k1", 1, x=200.0), control=True, calendar=3, record={"r": 200}),
+               dict(day("control-g1-k0", 1, x=50.0), control=True, calendar=1, record={"r": 50})]
+        c = core.curve(own + ctl, ["x"], core.record_names(own + ctl))
+        rows = {r["bucket"]: r for r in c["measures"]["x"]}
+        self.assertEqual((rows["1"]["median"], rows["2-3"]["median"], rows["2-3"]["days"]), (1.0, 2.5, 2))
+        self.assertEqual({r["bucket"]: r["median"] for r in c["record"]["r"] if r["median"] is not None}, {"1": 1, "2-3": 2.5})
+        ctrl = {r["bucket"]: r for r in c["controls"]["x"]}
+        self.assertEqual((ctrl["1"]["median"], ctrl["2-3"]["median"], ctrl["2-3"]["lives"], ctrl["2-3"]["days"]), (50.0, 150.0, 2, 2))
+        self.assertEqual(set(ctrl["1"]), set(rows["1"]))               # the same row shape
+        self.assertEqual(c["net"]["x"], [{"bucket": "1", "median": 1.0, "controls_median": 50.0, "difference": -49.0},
+                                         {"bucket": "2-3", "median": 2.5, "controls_median": 150.0, "difference": -147.5}])
+        long_ = [day("L", g, x=float(g)) for g in range(1, 8)] + [dict(day("control-g1-k0", g, x=999.0), control=True, calendar=1) for g in range(1, 9)]
+        self.assertEqual([d["life"] for d in core.curve(long_, ["x"])["drift"]["x"]], ["L"])     # a control's days are no life with a drift
+        self.assertEqual((core.curve(own, ["x"])["controls"], core.curve(own, ["x"])["net"]), ({}, {}))
+
+    def test_net_holds_only_buckets_where_both_have_days(self):
+        own = [day("a", 1, x=1.0), day("a", 20, x=4.0)]
+        ctl = [dict(day("control-g1-k0", 1, x=3.0), control=True, calendar=1),
+               dict(day("control-g10-k0", 1, x=9.0), control=True, calendar=10)]
+        net = core.curve(own + ctl, ["x"])["net"]["x"]
+        self.assertEqual([(r["bucket"], r["difference"]) for r in net], [("1", -2.0)])       # bucket 4-10 has controls only, 11-30 days only
+
+    def test_a_bucket_counts_its_trunks_and_the_median_of_their_medians(self):
+        days = [dict(day(f"a-g10-k{k}", 10, x=v), trunk="a") for k, v in enumerate((1.0, 2.0, 30.0))]
+        days += [dict(day("b-g10-k0", 10, x=5.0), trunk="b"), day("c", 10, x=7.0)]        # a day with no trunk is its own trunk
+        r = {r["bucket"]: r for r in core.curve(days, ["x"])["measures"]["x"]}["4-10"]
+        self.assertEqual((r["lives"], r["trunks"], r["days"], r["median"]), (5, 3, 5, 5.0))
+        self.assertEqual(r["median_of_trunk_medians"], 5.0)         # the trunks' medians are 2, 5 and 7
+        self.assertEqual(r["median_of_life_medians"], 5.0)
+        empty = core.curve(days, ["x"])["measures"]["x"][0]
+        self.assertEqual((empty["trunks"], empty["median_of_trunk_medians"]), (0, None))
+
+    def test_tails_ignores_control_days(self):
+        days = []
+        for i, level in enumerate((1.0, 1.1, 0.9, 1.0, 1.05, 9.0)):
+            days += [day(f"l{i}", g, x=level + 0.01 * g) for g in range(1, 5)]
+        base = core.tails(days, ["x"])
+        ctl = [dict(day(f"control-g{g}-k{k}", 1, x=500.0), control=True, calendar=g) for g in (1, 10) for k in range(4)]
+        self.assertEqual(core.tails(days + ctl, ["x"]), base)
+
+    def test_weigh_refuses_two_folders_that_read_as_one_life_naming_both(self):
+        with tempfile.TemporaryDirectory() as d:
+            for side in ("a", "b"):
+                os.makedirs(os.path.join(d, side))
+                TOY.live(7002, 3, os.path.join(d, side, "life"))
+            p = run("weigh", "--binding", "toy", "--lives", os.path.join(d, "a", "life"), os.path.join(d, "b", "life"),
+                    "--out", os.path.join(d, "o"), ok=False)
+            self.assertEqual(p.returncode, 1)
+            self.assertIn("'life'", p.stderr)
+            self.assertIn(os.path.join(d, "a", "life"), p.stderr)
+            self.assertIn(os.path.join(d, "b", "life"), p.stderr)
+            self.assertFalse(os.path.exists(os.path.join(d, "o", "CURVE.json")))
+            os.rename(os.path.join(d, "b", "life"), os.path.join(d, "b", "other"))
+            run("weigh", "--binding", "toy", "--lives", os.path.join(d, "a", "life"), os.path.join(d, "b", "other"), "--out", os.path.join(d, "o"))
+            clash = run("weigh", "--binding", "toy", "--lives", os.path.join(d, "a"), os.path.join(d, "b"), "--out", os.path.join(d, "o2"))
+            self.assertEqual(clash.returncode, 0)                     # boxes of lives with distinct names read as before
+            os.symlink(os.path.join(d, "a", "life"), os.path.join(d, "again"))
+            run("weigh", "--binding", "toy", "--lives", os.path.join(d, "a", "life"), os.path.join(d, "a", "life"), "--out", os.path.join(d, "o3"))
+            with open(os.path.join(d, "o3", "CURVE.json")) as f:
+                self.assertEqual(sum(r["days"] for r in json.load(f)["measures"]["slips"]), 3)    # the same folder twice is read once
+
+
+def attempt_with(words=(), **over):
+    return make_attempt(words=list(words), **over)
+
+
+class OwnersWordTest(unittest.TestCase):
+    def test_an_attempt_needs_an_owner(self):
+        for owner in (None, "", " ", 5):
+            self.assertTrue(any("needs an owner" in p for p in core.check(make_attempt(owner=owner), TOY)), owner)
+        self.assertTrue(any("needs an owner" in p for p in core.check({k: v for k, v in make_attempt().items() if k != "owner"}, TOY)))
+
+    def test_words_in_force_are_the_owners_with_a_date_and_an_allows(self):
+        entries = [{"kind": "word", "body": {"who": "the owner", "date": "d", "allows": "train:r1"}},
+                   {"kind": "word", "body": {"who": "a passer-by", "date": "d", "allows": "load:r1"}},
+                   {"kind": "word", "body": {"who": "the owner", "date": "", "allows": "load:r1"}},
+                   {"kind": "scouting", "body": {"who": "the owner", "date": "d", "allows": "load:r1"}}]
+        a = attempt_with([WORD, dict(LOAD, who="a passer-by"), dict(LOAD, allows="")])
+        force = core.words_in_force(a, entries)
+        self.assertEqual(sorted(w["allows"] for w in force), ["sampler:resident", "train:r1"])
+        self.assertEqual(core.words_in_force(a), [WORD])
+        self.assertTrue(core.allowed(a, entries, "train:r1"))
+        self.assertFalse(core.allowed(a, entries, "load:r1"))          # a stranger's word, an undated one, and a scouting: none opens
+        self.assertFalse(core.allowed(a, entries, "train:"))
+        self.assertFalse(core.allowed(attempt_with([LOAD], owner="somebody else"), (), "load:r1"))
+        self.assertEqual(core.words_in_force(make_attempt(words=5)), [])
+
+    def test_the_plan_holds_the_resident_arm_without_the_word_and_writes_it_with_the_word(self):
+        a = short(attempt_with())
+        held = core.plan(a, TOY, "m", "/o")
+        self.assertEqual({f["arm"] for f in held["forks"]}, {"base"})
+        resident = [h for h in held["held"] if h["kind"] == "fork"]
+        self.assertEqual(len(resident), 6 * 2 * 2)                     # six scouted trunks, two rungs, two forks
+        self.assertEqual(resident[0], {"id": "d1-g1-k0", "kind": "fork", "arm": "resident", "needs": "load:r1"})
+        self.assertEqual(len(held["held"]), len(resident))             # the base is the sampler: no trunk is held
+        self.assertEqual(len(held["trunks"]), 7)
+        self.assertEqual(held["binding"], "toy")
+        word = core.plan(short(attempt_with([LOAD])), TOY, "m", "/o")
+        self.assertEqual(word["held"], [])
+        self.assertEqual({f["arm"] for f in word["forks"]}, {"base", "resident"})
+        self.assertEqual(len(word["forks"]), len(held["forks"]) + len(resident))
+        self.assertEqual(core.plan(short(attempt_with([LOAD])), TOY, "m", "/o"), word)
+
+    def test_the_word_may_be_only_in_the_passport(self):
+        a = short(attempt_with())
+        entry = {"kind": "word", "body": {"who": "the owner", "date": "2026-12-02", "allows": "load:r1"}}
+        self.assertEqual(core.plan(a, TOY, "m", "/o", [entry])["held"], [])
+        self.assertTrue(core.plan(a, TOY, "m", "/o", [dict(entry, body=dict(entry["body"], allows="load:r2"))])["held"])
+        self.assertTrue(core.plan(a, TOY, "m", "/o", [dict(entry, body=dict(entry["body"], who="a passer-by"))])["held"])
+
+    def test_a_word_of_somebody_who_is_not_the_owner_opens_nothing(self):
+        a = short(attempt_with([dict(LOAD, who="a passer-by")]))
+        self.assertTrue(core.plan(a, TOY, "m", "/o")["held"])
+        self.assertEqual({f["arm"] for f in core.plan(a, TOY, "m", "/o")["forks"]}, {"base"})
+
+    def test_a_resident_sampler_holds_the_trunks_and_training_forks_too(self):
+        a = short(attempt_with([WORD], sampler="resident"))
+        p = core.plan(a, TOY, "m", "/o")
+        self.assertEqual(p["trunks"], [])
+        self.assertEqual({(h["kind"], h["arm"]) for h in p["held"]}, {("trunk", "resident"), ("fork", "resident")})
+        self.assertEqual(sorted(h["id"] for h in p["held"] if h["kind"] == "trunk"), ["d1", "d2", "d3", "s1", "s2", "s3", "tr"])
+        self.assertIn("tr-g1-k0", [h["id"] for h in p["held"]])
+        self.assertEqual(p["classes"]["training"]["trunks"], ["tr"])        # held, not forgotten
+        self.assertEqual({(f["class"], f["arm"]) for f in p["forks"]}, {("development", "base"), ("sealed", "base")})      # no training fork is written
+        self.assertEqual(len(p["held"]), 7 + 2 * 2 + 6 * 2 * 2)             # the trunks, the training forks, the scouted forks' resident runs
+        both = core.plan(attempt_with([WORD, LOAD], sampler="resident"), TOY, "m", "/o")
+        self.assertEqual((both["held"], len(both["trunks"])), ([], 7))
+
+    def test_the_commands_hold_write_and_read_the_word_from_the_passport(self):
+        with tempfile.TemporaryDirectory() as d:
+            att = put(d, "A.json", short(attempt_with()))
+            room, passport = os.path.join(d, "room"), os.path.join(d, "P.json")
+            said = run("declare", att, "--mind", "m", "--out", room, "--passport", passport).stdout
+            self.assertIn("Held: 24 commands", said)
+            with open(os.path.join(room, "PLAN.md")) as f:
+                self.assertIn("24 commands of the resident arm are held**, for want of the owner's word `load:r1`", f.read())
+            with open(os.path.join(room, "PLAN.json")) as f:
+                self.assertEqual(len(json.load(f)["held"]), 24)
+            q = run("note", passport, "--kind", "word", "--who", "the owner", "--date", "2026-12-02", "--allows", "load:r1", "--when", "day 3")
+            self.assertIn(Passport(passport).head(), q.stdout)
+            self.assertEqual([e["kind"] for e in Passport(passport).entries()], ["birth", "word"])
+            self.assertEqual(Passport(passport).entries()[1]["body"], {"who": "the owner", "date": "2026-12-02", "allows": "load:r1"})
+            run("declare", att, "--mind", "m", "--out", room, "--passport", passport)       # the attempt is unchanged: no new cycle
+            with open(os.path.join(room, "PLAN.json")) as f:
+                plan = json.load(f)
+            self.assertEqual(plan["held"], [])
+            self.assertEqual({f["arm"] for f in plan["forks"]}, {"base", "resident"})
+            self.assertEqual(len(Passport(passport).entries()), 2)
+            run("note", passport, "--kind", "word", "--who", "a passer-by", "--date", "d", "--allows", "train:r1")
+            p = run("note", passport, "--kind", "cycle", "--attempt", att, "--body", put(d, "B.json", cycle_body()), ok=False)
+            self.assertIn("owner's word", p.stderr)                        # a stranger's word opens nothing
+
+    def test_a_note_needs_a_passport_that_is_there_and_whole(self):
+        with tempfile.TemporaryDirectory() as d:
+            word = ["--kind", "word", "--who", "o", "--date", "d", "--allows", "x"]
+            p = run("note", os.path.join(d, "none.json"), *word, ok=False)
+            self.assertEqual(p.returncode, 1)
+            self.assertIn("holds no entries", p.stderr)
+            self.assertFalse(os.path.exists(os.path.join(d, "none.json")))
+            att = put(d, "A.json", make_attempt())
+            passport = os.path.join(d, "P.json")
+            run("declare", att, "--mind", "m", "--out", d, "--passport", passport)
+            for missing in (["--kind", "word", "--who", "o", "--date", "d"], ["--kind", "word", "--who", "o", "--date", " ", "--allows", "x"]):
+                self.assertIn("each a non-empty text", run("note", passport, *missing, ok=False).stderr)
+            self.assertIn("--attempt and --body", run("note", passport, "--kind", "cycle", ok=False).stderr)
+            with open(passport) as f:
+                text = f.read()
+            with open(passport, "w") as f:
+                f.write(text.replace('"attempt": "t"', '"attempt": "u"'))
+            self.assertIn("broken", run("note", passport, *word, ok=False).stderr)
+
+
+def cycle_body(**over):
+    return dict({"material": [{"name": "pairs-1", "rows": 120, "sha256": "ab" * 32}], "rule": "slip-free-days",
+                 "real": [], "run": {"id": "run-1", "steps": 300}}, **over)
+
+
+class CycleNoteTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = self.tmp.name
+        self.passport = os.path.join(self.d, "P.json")
+        self.att = put(self.d, "A.json", make_attempt())
+        run("declare", self.att, "--mind", "m", "--out", self.d, "--passport", self.passport, "--when", "day 0")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def note(self, body=None, attempt=None, ok=True):
+        return run("note", self.passport, "--kind", "cycle", "--attempt", attempt or self.att, "--body",
+                   put(self.d, "B.json", body if body is not None else cycle_body()), "--when", "day 5", ok=ok)
+
+    def word(self, who="the owner", allows="train:r1"):
+        run("note", self.passport, "--kind", "word", "--who", who, "--date", "2026-12-02", "--allows", allows)
+
+    def test_refused_without_train_and_accepted_with_it(self):
+        n = len(Passport(self.passport).entries())
+        p = self.note(ok=False)
+        self.assertEqual(p.returncode, 1)
+        self.assertIn("'train:r1'", p.stderr)
+        self.assertEqual(len(Passport(self.passport).entries()), n)
+        self.word(who="a passer-by")
+        self.assertEqual(self.note(ok=False).returncode, 1)
+        self.word(allows="load:r1")                                      # another word is no word for training
+        self.assertEqual(self.note(ok=False).returncode, 1)
+        self.word()
+        said = self.note().stdout
+        entry = Passport(self.passport).entries()[-1]
+        self.assertIn(Passport(self.passport).head(), said)
+        self.assertEqual((entry["kind"], entry["when"]), ("cycle", "day 5"))
+        self.assertEqual(entry["body"], dict(cycle_body(), attempt_sha256=core.digest(core.canonical(make_attempt())), trained=True))
+        self.assertEqual(Passport(self.passport).verify(), [])
+
+    def test_the_word_may_be_in_the_attempts_own_words(self):
+        a = make_attempt(words=[LOAD, TRAIN])
+        att = put(self.d, "W.json", a)
+        run("declare", att, "--mind", "m", "--out", self.d, "--passport", self.passport)       # a new cycle, with its trunks
+        self.assertEqual(self.note(attempt=att).returncode, 0)
+
+    def test_the_readers_of_cycle_entries_work_with_one_that_has_no_trunks(self):
+        self.word()
+        self.note()
+        es = Passport(self.passport).entries()
+        self.assertNotIn("trunks", es[-1]["body"])
+        self.assertEqual(core.known_attempts(es), {core.digest(core.canonical(make_attempt()))})
+        self.assertEqual(core._known_trunks(es), core._known_trunks(es[:1]))
+        core.require_known(es, make_attempt())
+        run("declare", self.att, "--mind", "m", "--out", self.d, "--passport", self.passport)                  # known: nothing added
+        self.assertEqual(len(Passport(self.passport).entries()), len(es))
+        bars = make_attempt()
+        bars["scouter"]["measures"][0]["gate"]["gain"] = 0.01
+        run("declare", put(self.d, "C.json", bars), "--mind", "m", "--out", self.d, "--passport", self.passport)      # a new cycle after a noted one
+        self.assertEqual(Passport(self.passport).entries()[-1]["body"]["trunks"][0]["id"], "d1")
+        swapped_ = put(self.d, "S.json", swapped())
+        self.assertIn("a life has one class", run("declare", swapped_, "--mind", "m", "--out", self.d, "--passport", self.passport, ok=False).stderr)
+        run("scout", self.att, "--scores", put(self.d, "S.jsonl", scores_for((1,), **GOOD)), "--passport", self.passport, "--out", self.d)
+
+    def test_an_attempt_the_passport_does_not_know_and_a_bad_body_are_refused(self):
+        self.word()
+        other = make_attempt()
+        other["scouter"]["measures"][0]["gate"]["gain"] = 0.77
+        self.assertIn("not one the passport knows", self.note(attempt=put(self.d, "O.json", other), ok=False).stderr)
+        for label, body, word in (("no material", cycle_body(material=[]), "material"),
+                                  ("rows", cycle_body(material=[{"name": "n", "rows": -1, "sha256": "x"}]), "material"),
+                                  ("rows text", cycle_body(material=[{"name": "n", "rows": "5", "sha256": "x"}]), "material"),
+                                  ("no sha", cycle_body(material=[{"name": "n", "rows": 5}]), "material"),
+                                  ("rule", cycle_body(rule=" "), "rule"), ("real", cycle_body(real="none"), "real"),
+                                  ("run", cycle_body(run={"steps": 3}), "run"), ("not an object", [1], "JSON object"),
+                                  ("trunks", cycle_body(trunks=[{"id": "x", "seed": 1, "class": "training"}]), "'trunks'"),
+                                  ("trained", cycle_body(trained=False), "'trained'")):
+            with self.subTest(label):
+                p = self.note(body, ok=False)
+                self.assertEqual(p.returncode, 1)
+                self.assertIn(word, p.stderr)
+        self.assertEqual([e["kind"] for e in Passport(self.passport).entries()], ["birth", "word"])
+        self.assertEqual(self.note().returncode, 0)                          # a sound body, once the owner has said so
+
+
+class ScoutWordsTest(unittest.TestCase):
+    def test_the_ruling_and_ruling_json_carry_the_owner_and_the_words_in_force(self):
+        with tempfile.TemporaryDirectory() as d:
+            att = put(d, "A.json", make_attempt(words=[LOAD, dict(TRAIN, who="a passer-by")]))
+            passport = os.path.join(d, "P.json")
+            run("declare", att, "--mind", "m", "--out", d, "--passport", passport)
+            run("note", passport, "--kind", "word", "--who", "the owner", "--date", "2026-12-03", "--allows", "train:r1")
+            run("scout", att, "--scores", put(d, "S.jsonl", scores_for((1,), **GOOD)), "--passport", passport, "--out", d)
+            with open(os.path.join(d, "RULING.json")) as f:
+                ruling = json.load(f)
+            self.assertEqual(ruling["owner"], "the owner")
+            self.assertEqual(sorted(w["allows"] for w in ruling["words"]), ["load:r1", "train:r1"])
+            self.assertEqual(Passport(passport).entries()[-1]["body"]["words"], ruling["words"])
+            with open(os.path.join(d, "RULING.md")) as f:
+                self.assertIn("Owner: the owner.", f.read())
+
+
+def headroom_rows(per_trunk, g=1, measure="slips", trunks=DEV, arm="base", forks=(0, 1)):
+    """per_trunk: for each trunk, the value of its forks k0, k1, ..."""
+    return [row(arm, t, g, measure, v[k], f"{t}-g{g}-k{k}") for t, v in zip(trunks, per_trunk) for k in forks]
+
+
+class HeadroomTest(unittest.TestCase):
+    def cell(self, rows, attempt=None, g=1):
+        h = core.headroom(attempt or make_attempt(), TOY, rows)
+        return next(u for u in h["rungs"] if u["g"] == g)["cells"][0]
+
+    def test_headroom_where_a_resident_could_gain_more_than_the_noise(self):
+        c = self.cell(headroom_rows([(10.0, 10.2), (11.0, 10.8), (12.0, 12.4)]))
+        self.assertEqual((c["status"], c["trunks"], c["measure"], c["bar"], c["hold"]), ("headroom", 3, "slips", 0.3, 1.0))
+        base = (10.1 + 10.9 + 12.2) / 3                                  # the mean of the trunks' means
+        self.assertAlmostEqual(c["base_mean"], base)
+        self.assertAlmostEqual(c["bar_units"], 0.3 * base)
+        self.assertEqual((c["best"], c["perfect_relative"]), (0, 1.0))
+        self.assertAlmostEqual(c["perfect_gain"], base)
+        lo, hi = core._interval([-0.2, 0.2, -0.4])                       # odd against even, turned so that up is better (lower is better)
+        self.assertAlmostEqual(c["noise"], (hi - lo) / 2)
+        self.assertLess(c["noise"], c["bar_units"])
+        self.assertNotIn("noise_note", c)
+
+    def test_no_headroom_when_the_base_is_at_zero_and_when_a_perfect_resident_cannot_meet_the_bar(self):
+        c = self.cell(headroom_rows([(0.0, 0.0)] * 3))
+        self.assertEqual((c["status"], c["base_mean"], c["perfect_relative"], c["bar_units"]), ("no headroom", 0.0, None, 0.0))
+        # the base loses one slip in the day: the most a resident can gain is all of it, a gain of 1.0 against a bar of 1.5
+        c = self.cell(headroom_rows([(1.0, 1.0)] * 3), gated(gain=1.5))
+        self.assertEqual((c["status"], c["perfect_relative"]), ("no headroom", 1.0))
+        self.assertEqual(self.cell(headroom_rows([(1.0, 1.0)] * 3), gated(gain=1.0))["status"], "headroom")      # a perfect one just meets it
+        spread = make_attempt()
+        spread["scouter"]["measures"] = [{"name": "spread", "gate": {"gain": 0.1, "hold": 0}}]
+        c = self.cell(headroom_rows([(0.5, 0.5)] * 3, measure="spread"), spread)                                  # no best: nothing to say of a perfect one
+        self.assertEqual((c["status"], c["perfect_gain"], c["perfect_relative"], "best" in c), ("headroom", None, None, False))
+
+    def test_below_noise_when_the_bar_is_smaller_than_the_base_set_against_itself(self):
+        c = self.cell(headroom_rows([(10.0, 20.0), (20.0, 10.0), (14.0, 14.0)]))
+        self.assertEqual(c["status"], "below noise")
+        self.assertLess(c["bar_units"], c["noise"])
+        self.assertAlmostEqual(c["base_mean"], 14.666666666666666)
+
+    def test_not_measured_with_too_few_trunks_or_too_few_forks_a_trunk(self):
+        self.assertEqual(self.cell(headroom_rows([(10.0, 10.0)] * 2, trunks=DEV[:2]))["status"], "not measured")
+        c = self.cell(headroom_rows([(10.0, 10.0)] * 3, forks=(0,)))     # one of its two planned forks: fewer than min_forks
+        self.assertEqual((c["status"], c["trunks"]), ("not measured", 0))
+        self.assertEqual(self.cell(headroom_rows([(10.0, 10.0)] * 3), g=10)["status"], "not measured")      # no rows at the rung
+        c = self.cell(headroom_rows([(10.0, 10.0)] * 3, forks=(0,)), mutated(lambda a: a["scouter"].update(min_forks=1)))
+        self.assertEqual(c["status"], "headroom")
+        self.assertIsNone(c["noise"])                                    # one fork a trunk: no even against odd
+        self.assertIn("fewer than 2 forks", c["noise_note"])
+
+    def test_only_the_base_rows_of_development_trunks_count_and_resident_rows_are_ignored_but_validated(self):
+        base = headroom_rows([(10.0, 10.2), (11.0, 10.8), (12.0, 12.4)])
+        mixed = base + headroom_rows([(0.0, 0.0)] * 3, arm="resident") + headroom_rows([(99.0, 99.0)] * 3, trunks=["s1", "s2", "s3"])
+        self.assertEqual(self.cell(mixed), self.cell(base))
+        self.assertEqual(core.headroom(make_attempt(), TOY, mixed)["rows"]["other_class"], 6)
+        with self.assertRaises(RulingError) as cm:                       # validated exactly as in standing
+            core.headroom(make_attempt(), TOY, base + [row("resident", "tr", 1, "slips", 0)])
+        self.assertIn("rule 3", str(cm.exception))
+        with self.assertRaises(RulingError):
+            core.headroom(make_attempt(), TOY, base + [row("resident", "d1", 1, "slips", 0, fork="d1-g1-k9")])
+        with self.assertRaises(RulingError):
+            core.headroom(make_attempt(), TOY, base + [row("both", "d1", 1, "slips", 0)])
+        with self.assertRaises(RulingError) as cm:
+            core.headroom(make_attempt(signal=[], scouter={"measures": [{"name": "spread", "harm": {"margin": 0.05}}]}), TOY, [])
+        self.assertIn("no gate", str(cm.exception))
+        harm_only = base + [row("base", "d1", 1, "spread", 0.5)]         # a harm's rows are none of its business
+        self.assertEqual(len(core.headroom(make_attempt(), TOY, harm_only)["rungs"][0]["cells"]), 1)
+
+    def test_an_exam_gate_is_read_on_its_items_split_by_sorted_id(self):
+        a = exam_attempt()
+        a["scouter"]["measures"][0]["gate"]["gain"] = 0.3
+        a["scouter"]["min_items"] = 4
+
+        def rows(values):
+            return [exam_row("base", t, 10, "exam_right_closed", float(v), f"i{i}") for t in DEV for i, v in enumerate(values)]
+        c = self.cell(rows([1, 0, 1, 0, 1, 0, 1, 0]), a, g=10)           # even ids all right, odd ids all wrong: the split sees all of it
+        self.assertEqual((c["measure"], c["status"], c["base_mean"], c["best"]), ("exam_right_closed", "headroom", 0.5, 1))
+        self.assertEqual((c["noise"], c["perfect_gain"], c["perfect_relative"]), (0.0, 0.5, 1.0))     # three trunks alike: gains of -1 each
+        self.assertEqual(c["min_items"], 4)
+        c = self.cell(rows([1, 1, 1, 1, 1, 1, 1, 0.9]), a, g=10)           # a base at 0.9875 with a perfect gain of 0.0125: under the bar of 0.3
+        self.assertEqual(c["status"], "no headroom")
+        self.assertEqual(self.cell(rows([1, 0, 1]), a, g=10)["status"], "not measured")                   # three items, four needed
+        c = self.cell(rows([0, 0, 0, 0]), a, g=10)
+        self.assertEqual(c["status"], "no headroom")                      # a base at zero
+
+    def test_the_command_writes_headroom_json_and_md_and_prints_a_line_a_rung(self):
+        with tempfile.TemporaryDirectory() as d:
+            att = put(d, "A.json", make_attempt())
+            one = put(d, "one.jsonl", headroom_rows([(10.0, 10.2), (11.0, 10.8), (12.0, 12.4)]))
+            two = put(d, "two.jsonl", headroom_rows([(9.0, 9.2), (11.0, 10.8), (13.0, 12.4)], g=10))
+            p = run("headroom", att, "--scores", one, two, "--out", os.path.join(d, "o"))
+            lines = p.stdout.strip().splitlines()
+            self.assertEqual(len(lines), 3)
+            self.assertTrue(lines[0].startswith("bulma (G=1): slips: headroom"), lines[0])
+            self.assertTrue(lines[1].startswith("trunks (G=10): slips: headroom"), lines[1])
+            self.assertEqual(lines[2], "goku (G=100): slips: not measured (0 of 3 trunks)")
+            with open(os.path.join(d, "o", "HEADROOM.json")) as f:
+                h = json.load(f)
+            self.assertEqual([u["cells"][0]["status"] for u in h["rungs"]], ["headroom", "headroom", "not measured"])
+            with open(os.path.join(d, "o", "HEADROOM.md")) as f:
+                md = f.read()
+            self.assertIn("| bar in units |", md)
+            self.assertIn("not measured", md)
+            self.assertEqual(run("headroom", att, "--scores", put(d, "bad.jsonl", [row("resident", "tr", 1, "slips", 0)]),
+                                 "--out", d, ok=False).returncode, 1)
 
 
 if __name__ == "__main__":

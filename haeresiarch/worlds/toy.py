@@ -19,6 +19,7 @@ import json
 import math
 import os
 import random
+import re
 import shlex
 import sys
 
@@ -31,13 +32,16 @@ ACTS = ("borrow", "repay", "meet", "write", "rest")
 START = datetime.date(2000, 1, 1)
 MODULE = "haeresiarch.worlds.toy"
 
+EXAM_BOOKS = ("closed", "open")
+FORK = re.compile(r"^([A-Za-z0-9_]+)-g\d+-k\d+$")
+CONTROL = re.compile(r"^control-g(\d+)-k\d+$")
 QUESTIONS = {
     "owed": {"question": "How many rupees does {subject} owe me?", "form": "number"},
     "met": {"question": "Have I met {subject}?", "form": "yes_no"},
     "latest_work": {"question": "Which work was I last on, {subject}?", "form": "text"},
 }
 MEASURES = {
-    "slips": {"better": "lower", "what": "decisions of the day's ten that the world refused"},
+    "slips": {"better": "lower", "best": 0, "what": "decisions of the day's ten that the world refused"},
     "spread": {"better": "higher", "what": "share of the five kinds of act used in the day"},
     "debt_total": {"better": None, "what": "rupees owed at the end of the day (reported only)"},
 }
@@ -85,12 +89,17 @@ def _day_path(folder, g):
 def read_life(folder, before=None):
     """The life as days; [] for a folder that is not a life."""
     life = os.path.basename(os.path.normpath(folder))
+    ctrl, fork = CONTROL.match(life), FORK.match(life)
     days = []
     for path in sorted(glob.glob(os.path.join(folder, "day_*.json"))):
         with open(path, encoding="utf-8") as f:
             d = json.load(f)
-        days.append({"life": life, "date": d["date"], "g": d["g"], "complete": True,
-                     "measures": d["measures"], "record": d["record"]})
+        day = {"life": life, "date": d["date"], "g": d["g"], "complete": True, "measures": d["measures"], "record": d["record"]}
+        if ctrl:
+            day.update(control=True, calendar=int(ctrl.group(1)))      # a control's G stays 1: its date is the rung's
+        elif fork:
+            day["trunk"] = fork.group(1)
+        days.append(day)
     return days
 
 

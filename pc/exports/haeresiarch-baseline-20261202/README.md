@@ -9,6 +9,13 @@ stood. What changed in these files: the measure `no_meal` is now `kitchen_shut` 
 the kitchen to him at home, not the days he went without a meal, which the state cannot say), and `CURVE.json` and
 `CURVE.md` carry the record by bucket of G beside the measures.
 
+It was run once more later that day, after the room learned to tell trunks, forks and controls apart. Every median,
+quartile and drift number stood, each compared one by one. What the re-run added: a `trunks` column in the tables (and
+`trunks` and `median_of_trunk_medians` beside each row of `CURVE.json`), and the heading of a measure with no direction
+now reads "(reported only)" instead of "(None is better)". Nothing else changed in these lives, which hold no forks and no
+controls: `controls` and `net` are empty here, and a day with no trunk counts its own life as its trunk, so the trunks
+column equals the lives column.
+
 ## What was read
 
 | Life | Where it comes from | Days read | G |

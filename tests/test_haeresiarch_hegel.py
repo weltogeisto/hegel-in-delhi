@@ -35,8 +35,8 @@ TRUNK = {"id": "t7001", "seed": 7001, "class": "training", "days": 8}
 
 
 def hegel_attempt(**over):
-    a = make_attempt(world={"binding": "hegel_delhi", "switches": "as the public world runs on 2026-12-02"}, **over)
-    a["scouter"]["measures"] = [{"name": "refused_draws", "gate": {"gain": 0.3}}, {"name": "place_bits", "harm": {"margin": 0.05}}]
+    a = make_attempt(world={"binding": "hegel_delhi", "switches": dict(H.PUBLIC_SWITCHES)}, **over)
+    a["scouter"]["measures"] = [{"name": "refused_draws", "gate": {"gain": 0.3, "hold": 1.0}}, {"name": "place_bits", "harm": {"margin": 0.05}}]
     return a
 
 
@@ -81,6 +81,7 @@ class Lives(unittest.TestCase):
             self.assertEqual(set(r["measures"]), set(H.MEASURES))
             self.assertGreater(r["measures"]["decisions"], 0)
         self.assertEqual(self.day(self.trunk, "2026-10-04")["n"] - 1, rows[1]["g"])
+        self.assertTrue(all("trunk" not in r and "control" not in r and "calendar" not in r for r in rows))   # its own life is its trunk
 
     def test_the_stand_in_has_no_draws_so_those_measures_are_null_not_zero(self):
         for r in H.read_life(self.trunk):
@@ -118,6 +119,7 @@ class Lives(unittest.TestCase):
     def test_the_fork_reads_as_one_day_at_its_g_with_the_trunks_history(self):
         rows = H.read_life(self.fork)
         self.assertEqual([(r["g"], r["date"], r["life"]) for r in rows], [(5, "2026-10-07", "t7001-g5-k0")])
+        self.assertEqual([(r["trunk"], "control" in r) for r in rows], [("t7001", False)])      # a fork's days name the trunk it came from
         trunk5 = H.read_life(self.trunk)[4]
         self.assertEqual(rows[0]["measures"], trunk5["measures"])      # history carried: the same variation and acts_seen_5
         self.assertEqual(rows[0]["record"], trunk5["record"])
@@ -125,6 +127,7 @@ class Lives(unittest.TestCase):
     def test_the_control_is_the_same_date_lived_as_a_first_day(self):
         rows = H.read_life(self.control)
         self.assertEqual([(r["g"], r["date"]) for r in rows], [(1, "2026-10-07")])
+        self.assertEqual([(r["control"], r["calendar"], "trunk" in r) for r in rows], [(True, 5, False)])    # G is 1; its date is the rung's
         day = self.day(self.control, "2026-10-07")
         self.assertEqual(day["n"], 6)                          # the calendar's number (2 October is 1); the control's G is 1
         self.assertEqual(day["opening"]["cash"], self.day(self.trunk, "2026-10-02")["state"]["imprest"])
@@ -249,6 +252,41 @@ class Code(unittest.TestCase):
                          {"refused_draws", "echo_draws", "calls_per_decision", "attempts_per_decision", "empty_share",
                           "repetition", "kitchen_shut", "acts_seen_5"})
         self.assertEqual({k for k, v in H.MEASURES.items() if v["better"] == "higher"}, {"brought", "place_bits", "variation"})
+        self.assertEqual({k: v["best"] for k, v in H.MEASURES.items() if "best" in v},
+                         {"refused_draws": 0, "echo_draws": 0, "calls_per_decision": 1, "attempts_per_decision": 1,
+                          "empty_share": 0, "repetition": 0, "kitchen_shut": 0, "acts_seen_5": 0})
+        self.assertEqual(H.EXAM_BOOKS, ("closed",))                # the open book is not built
+
+    def test_check_refuses_an_exam_book_the_binding_cannot_ask(self):
+        a = hegel_attempt()
+        a["scouter"]["measures"].append({"name": "exam_wrong_closed", "harm": {"margin": 0.05}})
+        self.assertEqual(core.check(a, H), [])
+        a["scouter"]["measures"].append({"name": "exam_right_open", "harm": {"margin": 0.05}})
+        problems = core.check(a, H)
+        self.assertTrue(any("'exam_right_open' asks the open book" in p for p in problems), problems)
+        plan = core.plan(hegel_attempt(), H, "stub", "/o")
+        self.assertNotIn("exams", plan)
+        a["scouter"]["measures"].pop()
+        self.assertEqual(core.plan(a, H, "stub", "/o")["exams"][0]["command"][4:6], ["--binding", "hegel_delhi"])
+
+    def test_the_switches_are_a_dict_or_a_list_and_a_text_is_refused_naming_the_list_to_copy(self):
+        for text in ("as the public world runs on 2026-12-02", "as the public world runs", "HEGEL_CULTURE=1"):
+            with self.assertRaises(ValueError) as cm:
+                H._pairs(text)
+            self.assertIn("hegel_delhi.PUBLIC_SWITCHES", str(cm.exception))
+            a = hegel_attempt()
+            a["world"]["switches"] = text
+            problems = core.check(a, H)
+            self.assertTrue(any("world.switches" in p and "hegel_delhi.PUBLIC_SWITCHES" in p for p in problems), problems)
+        for good in (None, {}, [], dict(H.PUBLIC_SWITCHES), [f"{k}={v}" for k, v in H.PUBLIC_SWITCHES.items()], {"HEGEL_DECISION_DRAWS": "4"}):
+            a = hegel_attempt()
+            a["world"]["switches"] = good
+            self.assertEqual(core.check(a, H), [], good)
+        self.assertEqual(H._pairs(dict(H.PUBLIC_SWITCHES)), H._pairs([f"{k}={v}" for k, v in H.PUBLIC_SWITCHES.items()]))
+        for bad in ({"HEGEL_SEED": "1"}, ["HEGEL_CULTURE"], {"culture": "1"}, 5):
+            a = hegel_attempt()
+            a["world"]["switches"] = bad
+            self.assertTrue(core.check(a, H), bad)                  # refused at check, not first at declare
 
     def test_owns_and_the_held_seeds_do_not_meet(self):
         self.assertFalse(any(H.owns(s) for s in H.HELD_SEEDS))
@@ -360,12 +398,15 @@ class Code(unittest.TestCase):
         for key in ("HEGEL_DECISION_ADAPTER_SCALE", "HEGEL_VOICE_ADAPTER_SCALE", "HEGEL_WRITE_ADAPTER_SCALE", "HEGEL_ENV"):
             with self.assertRaises(ValueError):                                # the arm is the room's, not the attempt's
                 H.trunk_command(TRUNK, "stub", {key: "1"}, "/o")
-        for bad in ({"CULTURE": "1"}, "something else", ["HEGEL_X"]):
+        for bad in ({"CULTURE": "1"}, "something else", ["HEGEL_X"], 5):
             with self.assertRaises(ValueError):
                 H.trunk_command(TRUNK, "stub", bad, "/o")
         with self.assertRaises(ValueError):
             H.trunk_command(TRUNK, "stub", None, "/o", arm="both")
-        public = H.trunk_command(TRUNK, "stub", "as the public world runs on 2026-12-02", "/o")
+        with self.assertRaises(ValueError) as cm:                  # a description is no list: the words are refused
+            H.trunk_command(TRUNK, "stub", "as the public world runs on 2026-12-02", "/o")
+        self.assertIn("hegel_delhi.PUBLIC_SWITCHES", str(cm.exception))
+        public = H.trunk_command(TRUNK, "stub", dict(H.PUBLIC_SWITCHES), "/o")
         sets = [public[i + 1] for i, a in enumerate(public) if a == "--set"]
         self.assertEqual(sorted(x for x in sets if "ADAPTER_SCALE" not in x),
                          sorted(f"{k}={v}" for k, v in H.PUBLIC_SWITCHES.items()))

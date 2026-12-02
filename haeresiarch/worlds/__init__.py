@@ -7,11 +7,13 @@ naming whatever is missing. worlds/toy.py is a complete binding to copy.
 
 import importlib
 import inspect
+import math
 
 from haeresiarch.exam import FORMS
 
 CALLABLES = ("owns", "trunk_command", "fork_command", "control_command", "read_life", "facts")
-REQUIRED = ("NAME", "HELD_SEEDS", "HELD_NOTES", "QUESTIONS", "MEASURES") + CALLABLES
+REQUIRED = ("NAME", "HELD_SEEDS", "HELD_NOTES", "QUESTIONS", "EXAM_BOOKS", "MEASURES") + CALLABLES
+BOOKS = ("closed", "open")
 DIRECTIONS = ("lower", "higher", None)
 ARMED = ("trunk_command", "fork_command", "control_command")     # these take arm= ("base" or "resident")
 
@@ -37,10 +39,19 @@ def problems_of(module, name=None):
     for kind, q in (getattr(module, "QUESTIONS", None) or {}).items():
         if not (isinstance(q, dict) and isinstance(q.get("question"), str) and q.get("form") in FORMS):
             out.append(f"QUESTIONS[{kind!r}] needs a 'question' text and a 'form' of {', '.join(FORMS)}")
+    books = getattr(module, "EXAM_BOOKS", ())
+    if hasattr(module, "EXAM_BOOKS") and not (isinstance(books, tuple) and books and all(b in BOOKS for b in books)
+                                              and len(set(books)) == len(books)):
+        out.append(f"EXAM_BOOKS must be a tuple out of {BOOKS}: the books the binding can ask")
     for m, spec in (getattr(module, "MEASURES", None) or {}).items():
         if not (isinstance(spec, dict) and spec.get("better") in DIRECTIONS and "better" in spec
                 and isinstance(spec.get("what"), str)):
             out.append(f"MEASURES[{m!r}] needs 'better' (lower, higher or None) and a 'what' line")
+        elif str(m).startswith("exam_"):
+            out.append(f"MEASURES[{m!r}]: the names that begin 'exam_' are the room's own (the exam's marks)")
+        elif "best" in spec and not (isinstance(spec["best"], (int, float)) and not isinstance(spec["best"], bool)
+                                     and math.isfinite(spec["best"])):
+            out.append(f"MEASURES[{m!r}]: a 'best' is a finite number")
     return out
 
 

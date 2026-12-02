@@ -1,23 +1,35 @@
 """The commands of the room; each is a thin wrapper over core, exam and a binding.
 
     python3 -m haeresiarch check    ATTEMPT.json
-    python3 -m haeresiarch declare  ATTEMPT.json --mind URL --out FOLDER [--passport PASSPORT.json] [--when DATE]
+    python3 -m haeresiarch declare  ATTEMPT.json --mind URL --out FOLDER [--passport PASSPORT.json] [--when TEXT]
     python3 -m haeresiarch weigh    --binding NAME --lives FOLDER [FOLDER ...] [--before FOLDER ...] --out FOLDER
-    python3 -m haeresiarch exam     --binding NAME --life FOLDER --at G[,G ...] --n 40 --seed 1 --out FOLDER
+    python3 -m haeresiarch score    PLAN.json --out FOLDER [--arm base|resident]
+    python3 -m haeresiarch headroom ATTEMPT.json --scores SCORES.jsonl [SCORES.jsonl ...] --out FOLDER
+    python3 -m haeresiarch exam     --binding NAME --life FOLDER --at G[,G ...] [--n 40] [--seed 1] --out FOLDER
     python3 -m haeresiarch mark     --exam EXAM.jsonl --replies REPLIES.jsonl --out FOLDER
-    python3 -m haeresiarch scout    ATTEMPT.json --scores SCORES.jsonl --passport PASSPORT.json --out FOLDER
-                                    [--sealed] [--when DATE] [--head SHA256]
+                                    [--arm ARM --trunk ID --book closed|open]
+    python3 -m haeresiarch scout    ATTEMPT.json --scores SCORES.jsonl [SCORES.jsonl ...] --passport PASSPORT.json
+                                    --out FOLDER [--sealed] [--head SHA256] [--when TEXT]
+    python3 -m haeresiarch note     PASSPORT.json --kind word --who NAME --date DATE --allows TEXT [--when TEXT]
+    python3 -m haeresiarch note     PASSPORT.json --kind cycle --attempt ATTEMPT.json --body BODY.json [--when TEXT]
     python3 -m haeresiarch passport PASSPORT.json [--head SHA256]
+
+declare writes PLAN.json (and PLAN.md): the trunks, forks, controls and exams as exact commands, and the commands of
+the resident arm held for want of the owner's word. weigh reads lives (curve, controls, net, tails). score reads the
+forks the plan drew into score rows, one file for each arm. headroom reads the base's rows alone. mark with --arm,
+--trunk and --book also writes the exam's marks as score rows. note adds the owner's word, or a training run, to the
+passport.
 
 JSON is written for programs and Markdown tables for people. Every command exits non-zero with
 a plain sentence on bad input. The passport's chain cannot tell a cut tail or a rewrite from any line
-on: scout and passport print its head, and --head checks a head you kept elsewhere against the file.
+on: scout, note and passport print its head, and --head checks a head you kept elsewhere against the file.
 """
 
 import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 
 from haeresiarch import core, exam, worlds
@@ -109,46 +121,122 @@ def plan_md(p):
                                                                           for t in p["trunks"]])
     text += "\nA trunk and a training fork are lived by the sampler arm; a development or sealed fork is run twice, once "
     text += "for each arm (the resident's in resident/forks).\n"
+    text += held_md(p.get("held") or [])
+    if "exams" in p:
+        text += (f"\n{len(p['exams'])} exams are planned (PLAN.json, \"exams\"): one for each development and sealed trunk at each "
+                 "rung it reaches, drawn from that trunk's ledger and asked of both arms.\n")
     text += "\n## Order\n\n"
     for s in p["order"]:
         if "trunks" in s:
             text += f"{s['step']}. {s['do']} ({', '.join(s['trunks'])}); {s['note']}.\n"
+        elif "exams" in s:
+            text += f"{s['step']}. {s['do']}: {len(s['exams'])} exams.\n"
         else:
             text += (f"{s['step']}. {s['do']}: {len(s['material'])} for material, {len(s['development'])} development, "
                      f"{len(s['sealed'])} sealed, {len(s['controls'])} controls.\n")
     return text + "\nThe fork and control commands are in PLAN.json.\n"
 
 
+def held_md(held):
+    """How many commands wait for the owner's word, and for which."""
+    if not held:
+        return ""
+    words = sorted({h["needs"] for h in held})
+    return (f"\n**{len(held)} commands of the resident arm are held**, for want of the owner's word `{'`, `'.join(words)}`: "
+            "they are listed under \"held\" in PLAN.json and written into the plan once the word is in the attempt's words "
+            "or the passport.\n")
+
+
+def passport_entries(path):
+    """The entries of a passport that is there and whole; none for a file that is not there yet."""
+    passport = core.Passport(path)
+    try:
+        entries = passport.entries()
+    except (OSError, ValueError) as e:
+        raise Refusal(f"cannot read the passport: {e}") from None
+    if entries and passport.verify():
+        raise Refusal("the passport is broken; run the passport command to see where")
+    return entries
+
+
 def cmd_declare(a):
     attempt, binding = bound_attempt(a.attempt)
-    p = core.plan(attempt, binding, a.mind, a.out)
+    entries = passport_entries(a.passport) if a.passport else []
+    p = core.plan(attempt, binding, a.mind, a.out, entries)
     prepare = getattr(binding, "prepare", None)
     if prepare:
         prepare(a.out)
     j = write_json(a.out, "PLAN.json", p)
     m = write(a.out, "PLAN.md", plan_md(p))
     print(f"Wrote {j} and {m}.")
+    if p["held"]:
+        print(f"Held: {len(p['held'])} commands of the resident arm wait for the owner's word {p['held'][0]['needs']}.")
     if a.passport:
         kind = core.introduce(core.Passport(a.passport), attempt, a.when)
         print(f"The passport {'was born with' if kind == 'birth' else 'was given' if kind else 'already knows'} "
               f"this attempt ({p['attempt_sha256'][:12]}). Head {core.Passport(a.passport).head()}.")
 
 
+def _lives_in(binding, folder, extra):
+    """[(folder, days)] a folder holds: itself if it is a life, else each of its subfolders that is one."""
+    life = binding.read_life(folder, **extra)
+    if life:
+        return [(folder, life)]
+    paths = [os.path.join(folder, sub) for sub in sorted(os.listdir(folder))]
+    return [(path, binding.read_life(path, **extra)) for path in paths if os.path.isdir(path)]
+
+
 def read_lives(binding, folders, before=None):
+    """The days of every life in the folders. Two different folders that read as one life id are refused, naming both."""
     extra = {"before": list(before)} if before else {}
-    days = []
+    days, owner, seen = [], {}, set()
     for folder in folders:
         if not os.path.isdir(folder):
             raise Refusal(f"{folder} is not a folder")
-        life = binding.read_life(folder, **extra)
-        if life:
+        for path, life in _lives_in(binding, folder, extra):
+            real = os.path.realpath(path)
+            if real in seen:
+                continue                                     # the same folder met twice is read once
+            seen.add(real)
+            for name in sorted({d["life"] for d in life}):
+                if name in owner:
+                    raise Refusal(f"two folders read as the same life {name!r}: {owner[name]} and {path}; "
+                                  "name each life by a folder of its own (a symlink with a unique name will do)")
+                owner[name] = path
             days += life
-            continue
-        for sub in sorted(os.listdir(folder)):
-            path = os.path.join(folder, sub)
-            if os.path.isdir(path):
-                days += binding.read_life(path, **extra)
     return days
+
+
+CURVE_HEAD = ["lives", "trunks", "days", "median", "q1", "q3", "median of lives"]
+
+
+def bucket_table(rows, first="G"):
+    return table([first] + CURVE_HEAD, [[r["bucket"], r["lives"], r["trunks"], r["days"], r["median"], r["q1"], r["q3"],
+                                         r["median_of_life_medians"]] for r in rows])
+
+
+def net_md(rows):
+    return "".join(f"- G {r['bucket']}: median {fmt(r['median'])} against the controls' {fmt(r['controls_median'])}: "
+                   f"difference {fmt(r['difference'])}\n" for r in rows)
+
+
+def curve_md(c, better):
+    md = "# Curve\n\n"
+    for m, rows in c["measures"].items():
+        md += f"## {m} ({better(m)})\n\n" + bucket_table(rows)
+        if c["drift"][m]:
+            md += "\nFirst third against last third of each long life:\n\n"
+            md += table(["life", "days", "first", "last", "change"],
+                        [[d["life"], d["days"], d["first_third"], d["last_third"], d["change"]] for d in c["drift"][m]])
+        if any(r["days"] for r in c["controls"].get(m, ())):
+            md += ("\nThe controls, a first day lived on the calendar date of each rung (G is the calendar's):\n\n"
+                   + bucket_table(c["controls"][m], "G (calendar)"))
+            md += ("\nNet, the forks' and trunks' days against the controls' of the same G:\n\n"
+                   + (net_md(c["net"][m]) or "No bucket has both.\n"))
+        md += "\n"
+    for m, rows in c["record"].items():
+        md += f"## record: {m}\n\n" + bucket_table(rows) + "\n"
+    return md
 
 
 def cmd_weigh(a):
@@ -160,28 +248,105 @@ def cmd_weigh(a):
     c, t = core.curve(days, names, core.record_names(days)), core.tails(days, names)
     write_json(a.out, "CURVE.json", c)
     write_json(a.out, "TAILS.json", t)
-    md = "# Curve\n\n"
-    for m, rows in c["measures"].items():
-        md += f"## {m} ({binding.MEASURES[m]['better']} is better)\n\n"
-        md += table(["G", "lives", "days", "median", "q1", "q3", "median of lives"],
-                    [[r["bucket"], r["lives"], r["days"], r["median"], r["q1"], r["q3"], r["median_of_life_medians"]]
-                     for r in rows])
-        if c["drift"][m]:
-            md += "\nFirst third against last third of each long life:\n\n"
-            md += table(["life", "days", "first", "last", "change"],
-                        [[d["life"], d["days"], d["first_third"], d["last_third"], d["change"]] for d in c["drift"][m]])
-        md += "\n"
-    for m, rows in c["record"].items():
-        md += f"## record: {m}\n\n"
-        md += table(["G", "lives", "days", "median", "q1", "q3", "median of lives"],
-                    [[r["bucket"], r["lives"], r["days"], r["median"], r["q1"], r["q3"], r["median_of_life_medians"]]
-                     for r in rows])
-        md += "\n"
-    write(a.out, "CURVE.md", md)
+    write(a.out, "CURVE.md", curve_md(c, lambda m: "reported only" if binding.MEASURES[m]["better"] is None
+                                      else f"{binding.MEASURES[m]['better']} is better"))
     md = "# Tails\n\n" + (t["why"] + "\n" if t["why"] else table(
         ["life", "days", "furthest on", "max |z|"], [[r["life"], r["days"], r["measure"], r["max_abs_z"]] for r in t["tails"]]))
     write(a.out, "TAILS.md", md)
     print(f"Read {len(days)} days; wrote CURVE and TAILS in {a.out}.")
+
+
+FORK_ID = re.compile(r"^(.+)-g(\d+)-k\d+$")
+
+
+def read_fork(binding, fork):
+    """The complete days of a planned fork at its G; [] for a folder that is missing or reads as no life."""
+    try:
+        days = binding.read_life(fork["out"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    return [d for d in days if d.get("complete") and d.get("g") == fork["g"]]
+
+
+def class_of(plan, trunk):
+    return next((c for c, v in plan["classes"].items() if trunk in v["trunks"]), None)
+
+
+def score_md(plan, counts, held):
+    text = f"# Score: {plan['attempt']}\n\nAttempt sha256 `{plan['attempt_sha256']}`.\n\n"
+    text += table(["class", "trunk", "G", "arm", "forks planned", "forks held", "forks read"],
+                  [[c, t, g, arm, v["planned"], v["held"], v["read"]] for (c, t, g, arm), v in sorted(counts.items())])
+    if held:
+        text += (f"\n## Held\n\n{len(held)} forks of the resident arm are held for want of the owner's word "
+                 f"`{held[0]['needs']}`; they are neither planned nor read:\n\n" + "".join(f"- {h['id']} ({h['arm']})\n" for h in held))
+    return text
+
+
+def cmd_score(a):
+    plan = read_json(a.plan)
+    if not (isinstance(plan, dict) and isinstance(plan.get("forks"), list) and isinstance(plan.get("classes"), dict)):
+        raise Refusal(f"{a.plan} is not a plan the room wrote (declare writes PLAN.json)")
+    if not isinstance(plan.get("binding"), str):
+        raise Refusal(f"{a.plan} names no binding (it is a plan from before score: declare the attempt again)")
+    binding = worlds.load(plan["binding"])
+    arms = [a.arm] if a.arm else ["base", "resident"]
+    rows, counts = {arm: [] for arm in arms}, {}
+
+    def count(cls, trunk, g, arm):
+        return counts.setdefault((cls, trunk, g, arm), {"planned": 0, "held": 0, "read": 0})
+
+    for f in plan["forks"]:
+        if f.get("class") in ("development", "sealed") and f.get("arm") in arms:
+            days = read_fork(binding, f)
+            here = count(f["class"], f["trunk"], f["g"], f["arm"])
+            here["planned"] += 1
+            here["read"] += bool(days)
+            rows[f["arm"]] += core.score_rows(days, f["arm"], f["trunk"], f["id"])
+    held = [h for h in plan.get("held") or [] if h.get("kind") == "fork" and h.get("arm") in arms]
+    kept = []
+    for h in held:
+        found = FORK_ID.match(h["id"])
+        cls = class_of(plan, found.group(1)) if found else None
+        if cls in ("development", "sealed"):
+            count(cls, found.group(1), int(found.group(2)), h["arm"])["held"] += 1
+            kept.append(h)
+    for arm in arms:
+        write_jsonl(a.out, f"SCORES-{arm}.jsonl", rows[arm])
+    write(a.out, "SCORE.md", score_md(plan, counts, kept))
+    n, read = sum(v["planned"] for v in counts.values()), sum(v["read"] for v in counts.values())
+    print(f"Read {read} of {n} planned forks into {sum(len(r) for r in rows.values())} rows"
+          f"{f', {len(kept)} held' if kept else ''}; wrote {', '.join(f'SCORES-{x}.jsonl' for x in arms)} and SCORE.md in {a.out}.")
+
+
+def cell_line(c):
+    if c["status"] == "not measured":
+        return f"{c['measure']}: not measured ({c['trunks']} of {c['min_lives']} trunks)"
+    noise = "unknown" if c["noise"] is None else fmt(c["noise"])
+    return (f"{c['measure']}: {c['status']} (base {fmt(c['base_mean'])}, bar {fmt(c['bar_units'])}, noise {noise}, "
+            f"a perfect resident gains {fmt(c['perfect_gain'])})")
+
+
+def headroom_md(h):
+    rows = [[u["rank"], u["g"], c["measure"], c["trunks"], c.get("base_mean"), c["bar"], c.get("bar_units"), c.get("noise"),
+             c.get("best"), c.get("perfect_gain"), c.get("perfect_relative"), c["status"]] for u in h["rungs"] for c in u["cells"]]
+    text = "# Headroom\n\nFrom the base's own forks on the development trunks; no resident is read.\n\n"
+    text += table(["rung", "G", "gate", "trunks", "base", "bar", "bar in units", "noise", "best", "perfect gain",
+                   "perfect relative", "status"], rows)
+    notes = sorted({c["noise_note"] for u in h["rungs"] for c in u["cells"] if c.get("noise_note")})
+    return text + "".join(f"\nNoise unknown: {n}.\n" for n in notes)
+
+
+def read_scores(paths):
+    return [r for path in paths for r in read_jsonl(path, objects=True)]
+
+
+def cmd_headroom(a):
+    attempt, binding = bound_attempt(a.attempt)
+    h = core.headroom(attempt, binding, read_scores(a.scores))
+    write_json(a.out, "HEADROOM.json", h)
+    write(a.out, "HEADROOM.md", headroom_md(h))
+    for u in h["rungs"]:
+        print(f"{u['rank']} (G={u['g']}): " + "; ".join(cell_line(c) for c in u["cells"]))
 
 
 def cmd_exam(a):
@@ -203,43 +368,67 @@ def cmd_exam(a):
     print(f"Drew {len(items)} items; EXAM.jsonl holds the answers, ASK.jsonl only the questions.")
 
 
+def exam_rows(items, marked, arm, trunk, book):
+    """Two score rows for each exam item: right (1 or 0) and wrong (1 or 0), on the exam's own fork."""
+    rows = []
+    for it, verdict in zip(items, marked["items"]):
+        if not (isinstance(it.get("g"), int) and not isinstance(it.get("g"), bool)):
+            raise Refusal(f"the exam item {it.get('id')!r} has no g: score rows need the G the question was asked at")
+        base = {"arm": arm, "trunk": trunk, "g": it["g"], "fork": core.exam_fork(trunk, it["g"]), "item": it["id"]}
+        rows += [{**base, "measure": f"exam_{kind}_{book}", "value": int(verdict["result"] == kind)} for kind in ("right", "wrong")]
+    return rows
+
+
 def cmd_mark(a):
+    given = [a.arm, a.trunk, a.book]
+    if any(x is not None for x in given) and not all(x is not None for x in given):
+        raise Refusal("--arm, --trunk and --book go together: give all three to write the exam's marks as score rows, or none")
+    if a.trunk is not None and not core.ID.fullmatch(a.trunk):
+        raise Refusal(f"--trunk {a.trunk!r} is not a trunk id (letters, digits and underscores)")
     items = read_jsonl(a.exam)
     replies = {}
     for r in read_jsonl(a.replies):
         replies[r.get("id")] = r.get("reply", r.get("text"))
     m = exam.mark(items, replies)
+    rows = exam_rows(items, m, a.arm, a.trunk, a.book) if a.arm else None
     write_json(a.out, "MARKS.json", m)
     head = ["kind", "n", "right", "wrong", "abstained", "hedged", "no reply"]
-    rows = [["all", m["n"], m["right"], m["wrong"], m["abstained"], m["hedged"], m["no_reply"]]] + [
+    table_rows = [["all", m["n"], m["right"], m["wrong"], m["abstained"], m["hedged"], m["no_reply"]]] + [
         [k, v["n"], v["right"], v["wrong"], v["abstained"], v["hedged"], v["no_reply"]] for k, v in m["by_kind"].items()]
-    write(a.out, "MARKS.md", "# Marks\n\n" + table(head, rows)
+    write(a.out, "MARKS.md", "# Marks\n\n" + table(head, table_rows)
           + f"\nShare of misses that were asserted, not abstained: {fmt(m['asserted_wrong_share'])}\n")
+    if rows is not None:
+        write_jsonl(a.out, "SCORES.jsonl", rows)
     print(f"Marked {m['n']}: {m['right']} right, {m['wrong']} wrong, {m['abstained']} abstained, "
-          f"{m['hedged']} hedged (right, but not sure), {m['no_reply']} without a reply.")
+          f"{m['hedged']} hedged (right, but not sure), {m['no_reply']} without a reply."
+          + (f" Wrote {len(rows)} score rows (SCORES.jsonl)." if rows is not None else ""))
 
 
 def ruling_md(r):
     rows = [[u["rank"], u["g"], c["measure"], c["kind"], c["trunks"], c.get("base_mean"), c.get("resident_mean"),
-             c.get("relative_gain"), c.get("interval") and f"{c['interval'][0]:.3g}..{c['interval'][1]:.3g}", c["status"]]
+             c.get("relative_gain"), c.get("interval") and f"{c['interval'][0]:.3g}..{c['interval'][1]:.3g}",
+             c.get("hold"), c["status"]]
             for u in r["rungs"] for c in u["cells"]]
-    text = f"# Ruling\n\nDensity: {fmt(r['density'])}. Rank: {r['rank'] or 'none'}.\n\n"
-    text += table(["rung", "G", "measure", "kind", "trunks", "base", "resident", "relative gain", "interval", "status"], rows)
+    text = f"# Ruling\n\nDensity: {fmt(r['density'])}. Rank: {r['rank'] or 'none'}. Holds to: {fmt(r['holds_to'])}.\n\n"
+    text += f"Owner: {r['owner']}. Words in force: " + (", ".join(f"{w['allows']} ({w['date']})" for w in r["words"]) or "none") + ".\n\n"
+    text += table(["rung", "G", "measure", "kind", "trunks", "base", "resident", "relative gain", "interval", "hold", "status"], rows)
     text += "\n" + table(["rung", "G", "status"], [[u["rank"], u["g"], u["status"]] for u in r["rungs"]])
     return text
 
 
-def scouting_body(ruling, path, sealed):
-    with open(path, "rb") as f:
-        sha = hashlib.sha256(f.read()).hexdigest()
+def scouting_body(ruling, paths, sealed):
+    shas = []
+    for path in paths:
+        with open(path, "rb") as f:
+            shas.append(hashlib.sha256(f.read()).hexdigest())
     cells = [{"g": c["g"], "measure": c["measure"], "trunks": c["trunks"], "base": c.get("base_mean"),
               "resident": c.get("resident_mean")} for u in ruling["rungs"] for c in u["cells"]]
-    return {"scores_sha256": sha, "sealed": sealed, "rows": ruling["rows"], "measures": cells}
+    return {"scores_sha256": shas, "sealed": sealed, "rows": ruling["rows"], "measures": cells}
 
 
 def cmd_scout(a):
     attempt, binding = bound_attempt(a.attempt)
-    scores = read_jsonl(a.scores, objects=True)
+    scores = read_scores(a.scores)
     passport = core.Passport(a.passport)
     try:
         entries = passport.entries()
@@ -254,7 +443,7 @@ def cmd_scout(a):
         core.require_known(entries, attempt)
         if a.sealed and any(e["kind"] == "scouting" and e["body"].get("sealed") for e in entries):
             raise Refusal("the sealed life has been scouted for this resident already; it is opened once")
-    ruling = core.standing(attempt, binding, scores, sealed=a.sealed)
+    ruling = core.standing(attempt, binding, scores, sealed=a.sealed, entries=entries)
     if not entries:
         core.introduce(passport, attempt, a.when)
     passport.add("scouting", scouting_body(ruling, a.scores, a.sealed), a.when)
@@ -263,6 +452,27 @@ def cmd_scout(a):
     write_json(a.out, "RULING.json", {**ruling, "passport": {"head": head, "entries": len(passport.entries())}})
     write(a.out, "RULING.md", ruling_md(ruling) + f"\nPassport head: `{head}`. Keep it outside the file.\n")
     print(f"Density: {fmt(ruling['density'])} (rank {ruling['rank'] or 'none'}). Wrote RULING in {a.out}. Passport head {head}.")
+
+
+def cmd_note(a):
+    entries = passport_entries(a.passport)
+    if not entries:
+        raise Refusal(f"{a.passport} holds no entries: declare an attempt into it first (declare --passport)")
+    passport = core.Passport(a.passport)
+    if a.kind == "word":
+        word = {"who": a.who, "date": a.date, "allows": a.allows}
+        if not all(isinstance(v, str) and v.strip() for v in word.values()):
+            raise Refusal("a word needs --who, --date and --allows, each a non-empty text")
+        passport.add("word", word, a.when)
+        what = f"the word {a.allows!r} of {a.who}"
+    else:
+        if not (a.attempt and a.body):
+            raise Refusal("a cycle note needs --attempt and --body")
+        attempt, _ = bound_attempt(a.attempt)
+        body = core.cycle_body(attempt, entries, read_json(a.body))
+        passport.add("cycle", body, a.when)
+        what = f"a training run ({body['run']['id']})"
+    print(f"Noted {what} in {a.passport}. Passport head {passport.head()}.")
 
 
 def cmd_passport(a):
@@ -302,11 +512,17 @@ def parser():
         (("--when",), {"default": "undated"}))
     add("weigh", cmd_weigh, (("--binding",), req), (("--lives",), {"nargs": "+", "required": True}),
         (("--before",), {"nargs": "+"}), (("--out",), req))
+    add("score", cmd_score, (("plan",), {}), (("--out",), req), (("--arm",), {"choices": ("base", "resident")}))
+    add("headroom", cmd_headroom, (("attempt",), {}), (("--scores",), {"nargs": "+", "required": True}), (("--out",), req))
     add("exam", cmd_exam, (("--binding",), req), (("--life",), req), (("--at",), req),
         (("--n",), {"type": int, "default": 40}), (("--seed",), {"type": int, "default": 1}), (("--out",), req))
-    add("mark", cmd_mark, (("--exam",), req), (("--replies",), req), (("--out",), req))
-    add("scout", cmd_scout, (("attempt",), {}), (("--scores",), req), (("--passport",), req), (("--out",), req),
-        (("--sealed",), {"action": "store_true"}), (("--when",), {"default": "undated"}), (("--head",), {}))
+    add("mark", cmd_mark, (("--exam",), req), (("--replies",), req), (("--out",), req),
+        (("--arm",), {"choices": ("base", "resident")}), (("--trunk",), {}), (("--book",), {"choices": ("closed", "open")}))
+    add("scout", cmd_scout, (("attempt",), {}), (("--scores",), {"nargs": "+", "required": True}), (("--passport",), req),
+        (("--out",), req), (("--sealed",), {"action": "store_true"}), (("--when",), {"default": "undated"}), (("--head",), {}))
+    add("note", cmd_note, (("passport",), {}), (("--kind",), {"required": True, "choices": ("word", "cycle")}),
+        (("--who",), {}), (("--date",), {}), (("--allows",), {}), (("--attempt",), {}), (("--body",), {}),
+        (("--when",), {"default": "undated"}))
     add("passport", cmd_passport, (("passport",), {}), (("--head",), {}))
     return ap
 
