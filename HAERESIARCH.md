@@ -1,6 +1,6 @@
 # The Häresiarch in this repository: the first room
 
-Written by Claude in the cloud on 29 November 2026 from a page of Welt's notebook, and rewritten on 2 December after his three corrections and four reviews. The room itself is specified in `haeresiarch/README.md`. This file is its first binding: what the room is here, for Hegel in Delhi, and what Welt decides. Nothing in it runs, loads an adapter or trains without his word.
+Written by Claude in the cloud on 29 November 2026 from a page of Welt's notebook, and rewritten on 2 December after his three corrections and four reviews. The room itself is specified in `haeresiarch/README.md`, and its code stands beside that file: built, attacked by a reviewer, and tested. This file is its first binding: what the room is here, for Hegel in Delhi, and what Welt decides. Nothing in it runs a night, loads an adapter or trains without his word.
 
 **The idea in one line: the adapter is the one in the room. Lives pass over it at rising gravity, and it leaves with a rank.**
 
@@ -50,11 +50,17 @@ Welt asked for the cloud's view. It is this.
 
 ### 1. The world
 
-- **The engine** at a named commit, every switch as the Pi runs it on the declared day. The PC seat reads the list from the Pi at the night's start and writes it down; the cloud's declaration names the day, not the list.
-- **Trunks start at the first waking,** his 3 October, on seeds of the room (7001 to 7999; `haeresiarch/worlds/hegel_delhi.py`). No saved morning of his is used.
+- **The engine** at a named commit, with its switches written out in the attempt file, one by one. A description such as "as the Pi runs it" is refused: a life in the room is decided by its command, and the command clears whatever the runner's machine has set.
+- **Trunks start at the first waking,** his 3 October, on seeds of the room (7001 to 7999; `haeresiarch/worlds/hegel_delhi.py`). No saved morning of his is used. Each starts from a copy of the prologue day that the room pins, never from whatever days a checkout holds.
 - **That morning is not unused.** T9's rehearsal lived 3 and 4 October, and T39's frozen test holds those two days (`pc/T9-REPETITION-20261013.md`, `tools/decision_split.py`). So T39's manifest is closed as a test for any resident of this room, and no later evaluation of one starts from the first waking.
 - **What the card gives.** About 13 minutes of wall time for a day of a trunk when two run side by side: 36 or 37 days of each in a night (night 2: 73 days in about eight hours). One-day forks: about 90 to 110 a night (night 1: 114 in ten hours).
 - **So a thousand days in a night is not on this card.** A hundred is. Three trunks of sixty days, his own gravity, take about three nights. A thousand-day trunk takes about four weeks of nights beside another.
+
+**What a hundred days of this world hold.** One trunk was lived to a hundred days with the stand-in, which walks and never thinks, to see whether the engine carries a long life. It does: a hundred whole days in 64 seconds, no crash and no empty day. Three things showed that bear on every rank above the second.
+
+- **The story is dated, and it ends.** The plot plays from his first waking on its own dates, so a room life lives the first act again. Its last dated events are of 21 November (`world/data/plot_file_act.json`), and in the stand-in's life nothing of the plot came after them but the German lessons. The holidays are listed to January 2027. A life of a hundred days is fifty days of an authored story and fifty that the street, the post and the lessons must fill. The world is the weight, and here the weight thins in November.
+- **A late first day is not a clean control.** A control lived on the date of G = 1,000 fired seven dated events on its one day, and his cash rose from ₹10,501 to ₹35,000. In this world the calendar carries the story. So the control says what the date does, and the date does a great deal.
+- **A look-up leaves the room.** When he has a phone and looks a thing up, the engine asks Wikipedia. The nights ran the same way, and a page once read is kept. It is still the one place where a room life touches the network, and a fork may differ from its trunk by what the network gave.
 
 ### 2. The residents
 
@@ -88,30 +94,59 @@ Three adapters are in view. Each is a densification attempt of its own, with its
 
 - **Conduct,** from the engine's own state: draws the world refused, repeats, calls and attempts a decision, what the world brought, empty moments, sameness with the five days before, meals missed. Each has a declared direction in the binding.
 - **Read and never preferred:** whom he meets again, whether he goes on with a work, where he is, what he holds. These describe him. No bar is set on them.
-- **The exam.** Questions drawn by code from his ledger at a morning: what he owes and to whom, his cash, the work he last sat down to, whom he has met. Asked without his memory in the prompt, it says what the weights carry. A question is a prompt of ours and stands outside the life, as the ceiling test's briefs do (`DECISIONS.md` 69, 70): asked in a fork that ends with the answer, never continued, never trained from.
+- **The exam.** Questions drawn by code from his ledger at a morning: what he owes and to whom, his cash, the work he last sat down to, whom he has met. Asked without his memory in the prompt, it says what the weights carry. A question is a prompt of ours and stands outside the life, as the ceiling test's briefs do (`DECISIONS.md` 69, 70): asked in a fork that ends with the answer, never continued, never trained from. **Only the closed book is built here.** The open book needs his morning's prompt rebuilt from the life's state, which Training 3's tools can do for a recorded decision and refuse to do for the room's dates.
 - **Harms,** beside every gain: days alike, a narrower range of acts, facts invented. The refusals of the world attach to going, buying and eating; staying at home can be refused only for its wording. An adapter trained on such pairs may lower refusals by keeping him in. So the share of moments at home and the spread of his places are read with every result.
 - **Readers, last.** Whether a piece argues something new is read by people of two families and then by Welt, by the amended question of `pc/INKLING-BAKEOFF.md`. No rule in code can tell it.
 
 ## What the record already says
 
-*Being read as this is written (task H1): his live days and the futures of nights 2 to 4, by the length of the life behind each day. Its numbers go here.*
+Read on 2 December with the room's own instrument (`python3 -m haeresiarch weigh`): his live days and the futures of nights 2 to 4, each day by the length of the life behind it. The figures are in `pc/exports/haeresiarch-baseline-20261202/`. All of it is evaluation material, read and never trained from.
+
+**The record cannot yet say what gravity does.** It holds nine lives and 181 days, and every one continues the one life from a late morning. G runs from 11 to 90. Nothing stands at 1, at 10 or at 100, so no rung of the ladder is read. That gap is what step 0 is for.
+
+It says four smaller things.
+
+**1. Where the plain model stands at his gravity.** Nine lives, 168 days with their draws kept, G from 31 to 90:
+
+| A day holds | Median | Middle half |
+|---|---:|---|
+| decisions | 28 | 25 to 31 |
+| replies drawn for a decision | 1.28 | 1.18 to 1.42 |
+| draws the world refused | 5 | 2 to 9 |
+| draws that only echoed him | 3 | 2 to 5 |
+| moments the world brought | 5 | 3 to 7 |
+| share of its acts already done in the five days before | 0.85 | 0.73 to 1.0 |
+| share of its thoughts reusing a phrase | 0.44 | 0.37 to 0.53 |
+
+This is the line a decisions resident is measured against at his gravity: about five refused draws in a day of about thirty-six.
+
+**2. The ledger grows and the load does not.** Between his second week and his second month the ledger he wakes to holds four times the meetings (33, then 132), nine times the sittings (2, then 19) and five works where it held one. His prompt shows him fourteen days and 850 characters of it throughout. G rose. The load stayed where it was.
+
+**3. The one drift in the record is the world's, not the weight's.** The two long lives of night 2 (G 54 to 90) turn for the worse, first third against last, on eight of the eleven measures that have a direction, in both lives. The world brought 6.7 and 6.8 moments a day, then 4.4 and 4.3. Refused draws rose from 4.5 to 5.9 and from 7.8 to 11.7. Thoughts reusing a phrase rose from 0.34 to 0.41 and from 0.40 to 0.56. Two things happen to the world in those weeks. His money runs out: cash from about ₹6,600 and ₹7,700 to ₹1,000 and ₹250, debts from ₹2,300 and ₹500 to ₹6,800 and ₹12,300. And no dated event of the story falls in them: the last is of 21 November, four days before these lives begin. The six shorter lives of nights 3 and 4 disagree among themselves, and his live days turn both ways. So the fall is read in a world that had no door and no next act. The paid work has since opened the door (`DECISIONS.md` 67, 74). Nothing in the record puts the fall on the length of the life.
+
+**4. As the world thinned he wrote more.** In both long lives the sittings he gave his works rose from the first third to the last (0.6 to 1.1 a day, and 0.3 to 1.1), and he began works where he had begun none. This is read and never preferred. Two lives carry no more than this sentence.
+
+**What this reading cannot carry.** The days below G = 31 are his live life alone, seven thin days, so a difference between early and late is a difference between lives. G is the calendar's count, and his live record has days with no mind in them. Days before the draws were kept say nothing of refusals. With nine lives and counts that are mostly zero, the lives named as furthest from the rest are weak evidence.
 
 ## The order of work
 
 Each step opens when the one before has been read and Welt gives his word.
 
 **0. The base's curve. No resident, no training.**
-- Three trunks from the first waking, lived to sixty days by the plain model: one for each class.
-- One-day forks from their mornings at G = 1, 10 and 60, with first-day controls on the same dates.
-- The exam at each G, with his memory in the prompt and without it.
-- It answers three things no night has: what gravity alone does to the plain model on one calendar; whether the world's refusals change in kind as G rises; and how much of his own life he knows when asked.
-- About five nights on the card. It is also the room's own proof: if nothing moves with G in the plain model, a label has nothing to teach and the room stays an instrument.
+- Three trunks from the first waking, lived to sixty days by the plain model. All three are development trunks: a class with fewer lives than the declared minimum can never be ruled on, and step 0 trains nothing.
+- One-day forks from their mornings at G = 1, 10 and 60, ten at each, with first-day controls on the same dates. Sixty is his own gravity: a rung of this room between the second and the third.
+- The exam at each G, closed book.
+- `headroom` on those forks: at which rung there is anything to gain, and whether three lives could show a gain of the declared size.
+- The attempt file is written and hashed before the first call, gates and margins included, for the resident it is meant for. That resident's own commands stay held, because no word to load it has been given.
+- It answers three things no night has: what gravity does to the plain model on one calendar; whether the world's refusals change in kind as G rises; and how much of his own life he knows when asked.
+- About five nights on the card: three for the trunks, one to two for 90 forks and 30 controls. It is also the room's own proof. If nothing moves with G in the plain model, a label has nothing to teach and the room stays an instrument.
+- **Three lives is the floor.** An interval over three is wide: a gain stands only where all three lives agree closely. Five lives halve it, for two more nights.
 
-**1. The first resident is scouted.** Whichever adapter has passed its own declared bars enters: the same forks, the resident doing its job, the base beside it. This is the day of its own that no adapter has had (`DECISIONS.md`, "Still open"). It needs Welt's word for each night an adapter is loaded.
+**1. The first resident is scouted.** Whichever adapter has passed its own declared bars enters: the same forks from the same mornings on the same seeds, the resident doing its job, the base beside it. This is the day of its own that no adapter has had (`DECISIONS.md`, "Still open"). The plan writes the resident's commands only on Welt's word to load it.
 
-**2. The first cycle that trains.** Material from the training trunk's forks at his gravity, by a rule in code; a frozen screen on the development trunk at every G; the sealed trunk once. For the decisions adapter this needs Training 3's tools changed first, each change reviewed: the sampler builds the world with the Pi's switches; candidate seeds come from the life's seed; a third source, `room`, beside `shadow` and `rehearsal`; an id that carries the life.
+**2. The first cycle that trains.** A training trunk and three sealed trunks enter as a new cycle, on the record; a life's class never changes. Material comes from the training trunk's forks at his gravity, by a rule in code; then a frozen screen on the development trunks at every G; then the sealed trunks, once. For the decisions adapter this needs Training 3's tools changed first, each change reviewed: the sampler builds the world with the attempt's switches; candidate seeds come from the life's seed; a third source, `room`, beside `shadow` and `rehearsal`; an id that carries the life.
 
-**The stop.** A cycle ends at the first of these that fails: what a perfect resident could save at all, counted from the plain model's own four answers; 200 pairs with his acts no narrower in the chosen than in the rejected; the rehearsal; the frozen screen; the fork night. The room trains from heavier lives only if a resident's gain was measured to fall as G rises. Otherwise it trains nothing more and stays an instrument.
+**The stop.** A cycle ends at the first of these that fails: the headroom, counted from the plain model's own forks; 200 pairs with his acts no narrower in the chosen than in the rejected; the rehearsal; the frozen screen; the fork night. The room trains from heavier lives only if a resident's gain was measured to fall as G rises. Otherwise it trains nothing more and stays an instrument.
 
 ## What of the room may train
 
@@ -142,16 +177,20 @@ So the room's claim to be new is narrow and plain: gravity set as a variable, in
 - **The limit is mostly the writer.** A stronger model, given his very messages, was named alone as arguing something new on 38 of 44 briefs, and his best arm alone on none (one family of readers, which failed its calibration; shown, not declared: `pc/CEILING-TEST-RESULT.md`). A rank changes what he does without effort. It does not change what the base can reach.
 - **The room may train him still.** What an adapter removes from a day, the refusal and the second try, may be what he was active against. So each resident is read for sameness as well as for speed.
 - **Nothing published shows that a longer simulated life deepens one character.** The room's step 0 is the first test of that here, and it may show nothing.
+- **The record so far shows no weight, only a world thinning.** The one drift in 181 days is money running out and a story ending. Whether sixty days of his own record press on a choice at all is not yet seen.
+- **The world thins before the third rank.** Its dated story runs to 21 November. A resident that stands at a hundred days here stands on fifty thin ones.
 
 ## What Welt decides
 
 1. **The room as specified:** the adapter as the resident, four gravities as ranks, trunks and forks, the passport. Recommended. Without his word it stays a specification and a tool that reads the lives the fast lane has made.
-2. **Step 0's nights:** three trunks to sixty days and their forks, about five nights, the plain model only, nothing loaded. Recommended, after Training 4 is read and the writer's ladder has had its night.
+2. **Step 0's nights:** three development trunks to sixty days and their forks, about five nights, the plain model only, nothing loaded. Recommended, after Training 4 is read and the writer's ladder has had its night. Five trunks in place of three is the better instrument for two more nights; the cloud would start with three and let `headroom` say whether five are needed.
 3. **The first waking as the room's start,** with T39 closed as a test for the room's residents. Recommended. The other way is to start trunks on 10 November, as Training 3's rehearsals did, and keep T39 open.
 4. **What of the room may train:** decision calls only, as pairs, from training trunks, the plain model living them. Recommended as written above.
 5. **The exam:** questions of ours put to him outside the life, in forks that end with the answer. Recommended; `DECISIONS.md` 69 and 70 allowed the ceiling test's briefs on the same ground.
 6. **Whether a resident may ever learn from its own lives.** Not recommended now. It is the loop that loses the tails, and no resident has yet stood at one day.
 7. **The reports of him:** whether the search is finished and the kept ones fetched, held as the essays are. Recommended; it needs two more evenings of small batches.
+8. **The unloaded fork.** A switch in the engine that withholds his memory from the prompt, off in his world and used only in the room. A fork run with it and without it from the same morning differs in the load alone, with the date and the story held still. It is the clean control in a world whose calendar carries the story, and it turns "load" from a word into a number. Recommended. It is a change to the engine, so it is his to allow.
+9. **The world past November.** The third and fourth ranks need a story that goes on. Nothing to decide now. It is said so that Goku is not promised on a thin world.
 
 ## A note on his own words
 
