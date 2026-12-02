@@ -2323,7 +2323,7 @@
   }
  },
  "owl": null,
- "complete": false,
+ "complete": true,
  "state": {
   "place": "home",
   "until": "2026-12-04T00:00+05:30",
@@ -2885,8 +2885,8 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "35ee52b886590a521218bd9889056d0b863ccf5dac4d8798b5c38a30aebaf0ce",
-  "complete": false,
+  "source_sha256": "365bffee328c42316940c8b51f3cabb40f3bb6b2f2377577b079c45ae73b39e9",
+  "complete": true,
   "steps_present": true,
   "records": [
    {
@@ -4195,68 +4195,68 @@
     "text": "Weather: 17 °C, a brown haze. Air quality index: 342."
    },
    {
-    "id": "2026-12-03:event:17d71ac0ef6163d8:1",
+    "id": "2026-12-03:event:4975fd9aebfe206a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "17d71ac0ef6163d8bbb9ca6d89f79674e59ee46656463908d80cd5f011305760"
+     "sha256": "4975fd9aebfe206ad6740ebcc4ea2ffb8013bf8142124841980e3bfe09d619b2"
     },
     "type": "cash",
-    "time": "00:00",
+    "time": "24:00",
     "amount": 5356,
-    "at_close": false,
+    "at_close": true,
     "place": null
    },
    {
-    "id": "2026-12-03:event:0f227563a7f88557:1",
+    "id": "2026-12-03:event:54747c8ecb2ae37a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "0f227563a7f885574e637b975a2616939683a02fcc9e101b94659e7497d7a18a"
+     "sha256": "54747c8ecb2ae37a953ffff21f486aaf4920dd5cc6f150f6cebfde917e193d1f"
     },
     "type": "location",
-    "time": "00:00",
+    "time": "24:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:1a44983b8f58b681:1",
+    "id": "2026-12-03:event:fe7fad9f65c30244:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "1a44983b8f58b681e2fd05c71ea655f82d1cff10629abcb6ebe430418d992163"
+     "sha256": "fe7fad9f65c30244336e4e3eb76ebd9403cefac26f6207d801671e4c14913154"
     },
     "type": "inventory",
-    "time": "00:00",
+    "time": "24:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:72f33c2b08801487:1",
+    "id": "2026-12-03:event:8e0996e0e1fa485a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "72f33c2b088014872cfcf33d74073781cc3075cd150562f18857e71a49d7dab2"
+     "sha256": "8e0996e0e1fa485a9234491f2c1164796358bd7bb939eeabb908864f23252a4c"
     },
     "type": "inventory",
-    "time": "00:00",
+    "time": "24:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:3bf26da4d31b6e74:1",
+    "id": "2026-12-03:event:9fc217fe73d49b15:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "3bf26da4d31b6e74bc480b93241ad7a4a52374b37f7a9ac0862d5e2452dd9365"
+     "sha256": "9fc217fe73d49b15f4112ad68d28de1e701cc71c63c4377f960141e6a4735f52"
     },
     "type": "inventory",
-    "time": "00:00",
+    "time": "24:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
