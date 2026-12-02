@@ -290,6 +290,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "14:53",
+   "to": "15:23",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -405,6 +412,22 @@
    "to": "Hegel",
    "text": "Very good, sir. I will keep the gate locked until you call for me.",
    "t": "14:23",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The gate locks, sealing me in with the heat and the haze. I am awake, but the air is too thick to walk, and the house is too quiet to ignore. I have not written since the morning, and the file on the table stares back at me. I must sit and think, or at least pretend to, before I pick up the pen.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans"
+    }
+   ],
+   "t": "14:53",
    "place": "home"
   }
  ],
@@ -610,6 +633,66 @@
      "text": "Thus a sufferer from indigestion feels pressure on the stomach, after partaking of certain food in slight quantity; whereas those whose digestive organs are sound remain free from the sensation, although they have eaten as much."
     }
    ]
+  },
+  {
+   "t": "14:53",
+   "end": "15:23",
+   "event": "Ramesh says: “Very good, sir. I will keep the gate locked until you call for me.” He nods slightly and turns to walk back toward the gate.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The gate locks, sealing me in with the heat and the haze. I am awake, but the air is too thick to walk, and the house is too quiet to ignore. I have not written since the morning, and the file on the table stares back at me. I must sit and think, or at least pretend to, before I pick up the pen.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 349."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.0,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "id": "dyde-right:548"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "id": "haldane-1:513"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "text": "The people's right to honest dealing and inspection of goods to prevent fraud may be enforced by a public functionary."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "text": "Diogenes Laertius says that he first gave himself the name φιλόσοφος, instead of σοφός; and men called this modesty, as if he thereby expressed, not the possession of wisdom, but only the struggle towards it, as towards an end which cannot be attained."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -632,7 +715,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T14:53+05:30",
+  "until": "2026-12-03T15:23+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1188,7 +1271,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "76c498d04b0d8a844c8700f05192ed1a86018925cd4be17db73237a722258533",
+  "source_sha256": "caf3739fc68db7ca302b15cc4f3b8c16c7d5114e8e97d71871b165f554d9ef4e",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1473,68 +1556,98 @@
     "text": "Weather: 22 °C, a brown haze. Air quality index: 349."
    },
    {
-    "id": "2026-12-03:event:61ad7e851a54be20:1",
+    "id": "2026-12-03:event:96aa1e11a6a902cd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 4,
+     "sha256": "96aa1e11a6a902cd3a0beedc284a1a5d194bc2c73038b9778e4cffcb2151a3b0"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "14:53",
+    "end": "15:23",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:5d8bc7246e5dc697:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      4,
+      0
+     ],
+     "sha256": "5d8bc7246e5dc6971bbc027cf53545c69b1bff47922a5c025e01e4bd201644cd"
+    },
+    "type": "observation",
+    "time": "14:53",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 349."
+   },
+   {
+    "id": "2026-12-03:event:ca9718ed1e91b00e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "61ad7e851a54be20eb50f91574b596f5fb01a929a27d6880fd716fcb4b100dbc"
+     "sha256": "ca9718ed1e91b00effdf3d80a3297961821ac40fb41c7d32000c13231a2fb201"
     },
     "type": "cash",
-    "time": "14:53",
+    "time": "15:23",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:be2fb48818a35b1b:1",
+    "id": "2026-12-03:event:220b666f810b6886:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "be2fb48818a35b1bbb1cfbb1a062bf5243da2b11b5f372661d96e2477ae5dd62"
+     "sha256": "220b666f810b6886c1a765eb247ad8dccec1056be84dd6ed1b3eab483505d706"
     },
     "type": "location",
-    "time": "14:53",
+    "time": "15:23",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:d3590ea9fcd0cdd8:1",
+    "id": "2026-12-03:event:4bab9ce74eb415a2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d3590ea9fcd0cdd81ae73c26afb3fd61123a367103ee78f9cac879410d98d29e"
+     "sha256": "4bab9ce74eb415a2616d57a2ab4b013c779f6c3dfb5743aa0b1f06206b46140f"
     },
     "type": "inventory",
-    "time": "14:53",
+    "time": "15:23",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:42a0766babae9423:1",
+    "id": "2026-12-03:event:f064d04c08ff56cb:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "42a0766babae9423c2ab33caacce47b9df847e23346ebabd48a5a529fabe69df"
+     "sha256": "f064d04c08ff56cb0b80c16c2837e9a64d2f9ba1ef8a23c0aefea7992fc2d8ed"
     },
     "type": "inventory",
-    "time": "14:53",
+    "time": "15:23",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:ce4c63b92a821da4:1",
+    "id": "2026-12-03:event:0f6f5337eb197aeb:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "ce4c63b92a821da46e78d8157d17497236141a9c04ecc59b88b1f7c55208db64"
+     "sha256": "0f6f5337eb197aebfaf5d66ceceb8614a5bf942cabf9f2f8582a6e4787856af0"
     },
     "type": "inventory",
-    "time": "14:53",
+    "time": "15:23",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
