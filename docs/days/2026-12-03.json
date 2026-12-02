@@ -381,6 +381,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "19:08",
+   "to": "19:23",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -834,6 +841,28 @@
     }
    ],
    "t": "18:08",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "From somewhere beyond the trees a brass band plays a film tune, the drums carrying further than the horns, and the sound swells and fades as the procession moves.",
+   "t": "19:08",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The brass band plays a film tune, the drums carrying further than the horns, swelling and fading as the procession moves. It is a strange, modern echo of the public spirit, audible even in this bungalow. I will let it wash over me; the dust is still thick, and my feet are still.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, Philosophy of Nature"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, Egypt"
+    }
+   ],
+   "t": "19:08",
    "place": "home"
   }
  ],
@@ -1867,6 +1896,67 @@
      "text": "Just as the pedagogue’s aim is to train up men so as to shield them from the world, or to keep them in a particular sphere—the counting-house, for instance, or bean-planting, if you wish to be idyllic—where they will neither know the world nor be known by it; so in Philosophy a return has been made to religious faith, and therefore to the Platonic philosophy."
     }
    ]
+  },
+  {
+   "t": "19:08",
+   "end": "19:23",
+   "event": "From somewhere beyond the trees a brass band plays a film tune, the drums carrying further than the horns, and the sound swells and fades as the procession moves.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The brass band plays a film tune, the drums carrying further than the horns, swelling and fading as the procession moves. It is a strange, modern echo of the public spirit, audible even in this bungalow. I will let it wash over me; the dust is still thick, and my feet are still.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 15,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, a brown haze. Air quality index: 343.",
+    "From somewhere beyond the trees a brass band plays a film tune, the drums carrying further than the horns, and the sound swells and fades as the procession moves."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "street:home_wedding_band"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 3.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, Philosophy of Nature",
+     "id": "haldane-2:413"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, Egypt",
+     "id": "sibree-history:654"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, Philosophy of Nature",
+     "text": "He explains this thus: “Brass is in capacity a statue; yet the motion to become a statue is not a motion of the brass so far as it is brass, but a motion of itself, as the capacity to become a statue. Hence this activity is an imperfect one (ἀτελής),” i.e. it has not its end within itself, “for mere capacity, whose activity is movement, is imperfect.”"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, Egypt",
+     "text": "These two are strictly connected,— the position of the Sun and that of the Nile; and to the Egyptian this is all in all. The Nile is that which essentially determines the boundaries of the country; beyond the Nile-valley begins the desert; on the north, Egypt is shut in by the sea, and on the south by torrid heat."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1889,7 +1979,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T19:08+05:30",
+  "until": "2026-12-03T19:23+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2437,7 +2527,7 @@
    "home_peahen": "2026-11-21",
    "home_monkey_wall": "2026-11-21",
    "iic_seminar_voice": "2026-11-22",
-   "home_wedding_band": "2026-11-22",
+   "home_wedding_band": "2026-12-03",
    "home_parakeet_roost": "2026-11-26",
    "home_smog_sunset": "2026-11-27",
    "home_wall_ball": "2026-11-29",
@@ -2448,7 +2538,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "3b4b730c7ba123f3087d310220da293b70cf2fda403a3b383364c5c4ae19abc8",
+  "source_sha256": "6e5427b2d1cd0b8665d10b6637c5682d7968ce64ccb2aba5e7ae39f1fc716e82",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2814,6 +2904,19 @@
     "type": "world",
     "text": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing.",
     "time": "18:08",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:946c2e4f528d50c5:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 40,
+     "sha256": "946c2e4f528d50c530d6daee3d2a9243bc38c321866e67b319b285f0300d1074"
+    },
+    "type": "world",
+    "text": "From somewhere beyond the trees a brass band plays a film tune, the drums carrying further than the horns, and the sound swells and fades as the procession moves.",
+    "time": "19:08",
     "place": "home"
    },
    {
@@ -3457,68 +3560,114 @@
     "text": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing."
    },
    {
-    "id": "2026-12-03:event:de185f2aab640be2:1",
+    "id": "2026-12-03:event:31763d302f1f4281:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 17,
+     "sha256": "31763d302f1f428114beb1b0f495d765e7264c69a6b33296da1c61a7b19a4819"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "19:08",
+    "end": "19:23",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:e5f71595faa1944c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      17,
+      0
+     ],
+     "sha256": "e5f71595faa1944cc7360461d4ddcc2313e6ecfd9de978617d778ce6ea5bcda6"
+    },
+    "type": "observation",
+    "time": "19:08",
+    "place": "home",
+    "text": "Weather: 18 °C, a brown haze. Air quality index: 343."
+   },
+   {
+    "id": "2026-12-03:event:d716e29d39c90dcd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      17,
+      1
+     ],
+     "sha256": "d716e29d39c90dcd36a8d98401e314ebbbec34d35e8b1228fdc976e882b4e4f7"
+    },
+    "type": "observation",
+    "time": "19:08",
+    "place": "home",
+    "text": "From somewhere beyond the trees a brass band plays a film tune, the drums carrying further than the horns, and the sound swells and fades as the procession moves."
+   },
+   {
+    "id": "2026-12-03:event:96b7242e79ab0ffe:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "de185f2aab640be293aac6497c58643664486f749b4c1251c0d2ef2fb763fec3"
+     "sha256": "96b7242e79ab0ffecd855225852e9c8166d7abf5a1e7dc40275f0c10fee732fe"
     },
     "type": "cash",
-    "time": "19:08",
+    "time": "19:23",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:6fc9d04d6a67dcc5:1",
+    "id": "2026-12-03:event:96117a28db47187a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "6fc9d04d6a67dcc56b7750e1a95d195d8df2ba40307df0e902b66c437fe5aca9"
+     "sha256": "96117a28db47187a3b4e0435bc93921dab1e46ed55570f047000347943a59125"
     },
     "type": "location",
-    "time": "19:08",
+    "time": "19:23",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:e2a9bb388fe14cbc:1",
+    "id": "2026-12-03:event:cffdf4e89efc34bc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "e2a9bb388fe14cbc67fe93542e1be1fe0dd3120e28b5aecf0f6c57c2d72f5abc"
+     "sha256": "cffdf4e89efc34bc3f813a57d7dca916407f317a05bec40ff9ecfb696e69d178"
     },
     "type": "inventory",
-    "time": "19:08",
+    "time": "19:23",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:094a59e8ee4a3011:1",
+    "id": "2026-12-03:event:2e013f2396ac1315:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "094a59e8ee4a30110e2bdaae833c59c42cd92207718fcf1d2fce74460e77a2b2"
+     "sha256": "2e013f2396ac1315e62c741290706182c1d954b4c3ab5972fbfe667f2ec30a09"
     },
     "type": "inventory",
-    "time": "19:08",
+    "time": "19:23",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:3ac06f17e278ddf9:1",
+    "id": "2026-12-03:event:6a00d8f240184c1f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "3ac06f17e278ddf99140e277fc7f77eace22c4e8343f32c967821f176bca5bf5"
+     "sha256": "6a00d8f240184c1f2e6ac77fb2d8f7518efe9852bba474e5d6a7d1c714bac6ba"
     },
     "type": "inventory",
-    "time": "19:08",
+    "time": "19:23",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
