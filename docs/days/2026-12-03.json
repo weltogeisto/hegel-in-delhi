@@ -346,6 +346,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "17:23",
+   "to": "17:38",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -683,6 +690,22 @@
    "to": "Hegel",
    "text": "Sir, I will check the tank first. If you want the second cup, just ring the bell.",
    "t": "17:08",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh retreats to his duties, leaving me with the silence of the bungalow and the weight of the unresolved file. The haze outside chokes the light, much like the bureaucratic fog that has swallowed my identity. I am still the ghost of Hegde, and the state does not recognize the man in the kurta. I must prepare for Ananya's lesson, but first, I will sit with the thought that my freedom here is contingent on a clerical error.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Middle Ages"
+    }
+   ],
+   "t": "17:23",
    "place": "home"
   }
  ],
@@ -1403,6 +1426,66 @@
      "text": "Xenophon says: \" Who does not stand in need of Athens? Is she not indispensable to all lands that are rich in corn and herds, in oil and wine — to all who wish to traffic either in money or in mind? — to craftsmen, sophists, philosophers, poets, and all who desire what is worth seeing or hearing in sacred and public matters?\""
     }
    ]
+  },
+  {
+   "t": "17:23",
+   "end": "17:38",
+   "event": "Ramesh says: “Sir, I will check the tank first. If you want the second cup, just ring the bell.” He nods once and turns toward the gate, balancing the tray with practiced ease.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh retreats to his duties, leaving me with the silence of the bungalow and the weight of the unresolved file. The haze outside chokes the light, much like the bureaucratic fog that has swallowed my identity. I am still the ghost of Hegde, and the state does not recognize the man in the kurta. I must prepare for Ananya's lesson, but first, I will sit with the thought that my freedom here is contingent on a clerical error.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 15,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, a brown haze. Air quality index: 345."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.6,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:23"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Middle Ages",
+     "id": "sibree-history:1194"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "With us philosophy is not practised as a private art, as it was by the GTreeks, but has a public place, and should therefore be employed only in the service of the state. The government has, up till now, shown such confidence in the scholars in this department as to leave the subject matter of philosophy wholly in their hands."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Middle Ages",
+     "text": "Their first united undertaking was the erection of a tower in which a bell was suspended: the ringing of the bell was a signal for a general rendezvous, and the object of the union thus appointed was the formation of a kind of militia."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1425,7 +1508,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T17:23+05:30",
+  "until": "2026-12-03T17:38+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1983,7 +2066,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "a5b5eb7de3efa44c62978fcfdc587674dc10ebf5897c6b2c1c46099a21375e1b",
+  "source_sha256": "77c667eb7e19e396ddb1b69de89e76ab57284ecc25c12a48ff5c9e0f196c771a",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2737,68 +2820,98 @@
     "text": "Weather: 19 °C, a brown haze. Air quality index: 345."
    },
    {
-    "id": "2026-12-03:event:1b7da496b0b0a618:1",
+    "id": "2026-12-03:event:d88cef3c14c914ab:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 12,
+     "sha256": "d88cef3c14c914ab54b2b3c547202a829aa62c088a4085c09c49e66f01cad797"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "17:23",
+    "end": "17:38",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:9cb000404d437188:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      0
+     ],
+     "sha256": "9cb000404d43718817baa59deab4dbb6549e42b6574c004592bd7e742077fe2a"
+    },
+    "type": "observation",
+    "time": "17:23",
+    "place": "home",
+    "text": "Weather: 19 °C, a brown haze. Air quality index: 345."
+   },
+   {
+    "id": "2026-12-03:event:b98266f7f1b9d03d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "1b7da496b0b0a618cc4c10f14a89d56fd07c50bf95d899ac15d0dca99e12cbb0"
+     "sha256": "b98266f7f1b9d03def1da1a5a67974588db9d9588e5925116af5c22fb79082c2"
     },
     "type": "cash",
-    "time": "17:23",
+    "time": "17:38",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:de014a2a65fa0ec9:1",
+    "id": "2026-12-03:event:a340d9c76e0ffcab:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "de014a2a65fa0ec969d1f0d7edd2cf4167e815dc0cc3cb6ccc5b415aa165e52e"
+     "sha256": "a340d9c76e0ffcab35c79ef0a6df785c2d32ba76a0cdb253aee655230b6954e8"
     },
     "type": "location",
-    "time": "17:23",
+    "time": "17:38",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:fe9f9cee90b4044e:1",
+    "id": "2026-12-03:event:7a9d676f857b596a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "fe9f9cee90b4044ee51caf4549fa4cf2d2531a4ab80a26e9e486bcfd6f9948a1"
+     "sha256": "7a9d676f857b596a074a49a6f500ae95723419e9bf51cd2b0dbf0231417d811e"
     },
     "type": "inventory",
-    "time": "17:23",
+    "time": "17:38",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:6a729812b4c91ab9:1",
+    "id": "2026-12-03:event:8313bbc185c265f3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "6a729812b4c91ab934de3d1680f8ee057b9a705c104d5f8ffd55749b86e9e4fc"
+     "sha256": "8313bbc185c265f3150c93a588fd2942090d3bb7c4c36403d163f36e26cb61fc"
     },
     "type": "inventory",
-    "time": "17:23",
+    "time": "17:38",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:9d07b7992ca63fab:1",
+    "id": "2026-12-03:event:3fa4b0d030320a94:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "9d07b7992ca63fab90df09a7110737fbe506c93e8bb37de42f10d841cb1473b4"
+     "sha256": "3fa4b0d030320a94270289185affe14e16de5451999c15196485df665bd10179"
     },
     "type": "inventory",
-    "time": "17:23",
+    "time": "17:38",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
