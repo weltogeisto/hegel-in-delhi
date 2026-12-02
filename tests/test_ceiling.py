@@ -102,6 +102,12 @@ class CeilingTest(unittest.TestCase):
             self.assertEqual(r["params"], src[b]["params"])                                    # another Qwen file: D's request as it was
             self.assertEqual(r["messages"], src[b]["messages"])
         self.assertEqual(kept["requests"], len(src))
+        ceiling.cmd_rearm(self.f, "D", "D2", {}, out, keep_budget=True, seed_offset=1)
+        for r in (json.loads(l) for l in out.read_text().splitlines()):
+            b = r["id"].split("|", 1)[1]
+            self.assertEqual(r["params"]["seed"], src[b]["params"]["seed"] + 1)                # the band arm: each seed plus one
+            self.assertEqual({k: v for k, v in r["params"].items() if k != "seed"}, {k: v for k, v in src[b]["params"].items() if k != "seed"})
+            self.assertEqual(r["messages"], src[b]["messages"])
 
     def requests(self):
         self.texts()

@@ -270,10 +270,11 @@ def cmd_requests(folder, days, scratch=None):
     return manifest
 
 
-def cmd_rearm(folder, source, arm, template, out, keep_budget=False):
+def cmd_rearm(folder, source, arm, template, out, keep_budget=False, seed_offset=0):
     """Another mind on the same messages: every request of arm `source`, as arm `arm`, with these chat-template arguments and
     no reasoning budget of Qwen's (the room it left in max_tokens stays), unless keep_budget (a mind that takes Qwen's thinking
-    switch: another file of Qwen, or a fine-tune of it). The messages are byte for byte the source arm's."""
+    switch: another file of Qwen, or a fine-tune of it). The messages are byte for byte the source arm's. `seed_offset` moves each
+    seed (the writer's ladder's band arm D2 is D with each seed plus one)."""
     folder, rows = Path(folder), []
     for p in sorted(folder.glob("REQUESTS-ceiling-*.jsonl")):
         for line in p.read_text(encoding="utf-8").splitlines():
@@ -282,10 +283,13 @@ def cmd_rearm(folder, source, arm, template, out, keep_budget=False):
                 params = {k: v for k, v in r["params"].items() if keep_budget or k != "reasoning_budget_tokens"}
                 if template:
                     params["template_kwargs"] = dict(template)
+                if seed_offset:
+                    params["seed"] = params["seed"] + seed_offset
                 rows.append(dict(r, id=f"{arm}|{r['id'].split('|', 1)[1]}", params=params))
     data = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in sorted(rows, key=lambda r: r["id"])).encode("utf-8")
     Path(out).write_bytes(data)
-    return {"arm": arm, "from": source, "requests": len(rows), "sha256": hashlib.sha256(data).hexdigest(), "template_kwargs": template}
+    return {"arm": arm, "from": source, "requests": len(rows), "sha256": hashlib.sha256(data).hexdigest(), "template_kwargs": template,
+            "seed_offset": seed_offset}
 
 
 def main(argv=None):
@@ -306,8 +310,9 @@ def main(argv=None):
     m.add_argument("--template", default="{}", help="chat-template arguments, as JSON")
     m.add_argument("--out", required=True)
     m.add_argument("--keep-budget", action="store_true", help="keep Qwen's reasoning budget (another file of Qwen, or a fine-tune of it)")
+    m.add_argument("--seed-offset", type=int, default=0, help="move each seed by this much (the band arm D2: 1)")
     a = ap.parse_args(argv)
-    res = (cmd_rearm(a.folder, a.source, a.arm, json.loads(a.template), a.out, a.keep_budget) if a.cmd == "rearm" else
+    res = (cmd_rearm(a.folder, a.source, a.arm, json.loads(a.template), a.out, a.keep_budget, a.seed_offset) if a.cmd == "rearm" else
            cmd_candidates(a.days, a.out) if a.cmd == "candidates" else cmd_texts(a.folder) if a.cmd == "texts" else cmd_requests(a.folder, a.days))
     print(json.dumps({k: v for k, v in res.items() if k != "switches"}, ensure_ascii=False, indent=1))
     return 0
