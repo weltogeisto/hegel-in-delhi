@@ -43,7 +43,7 @@ PUBLIC_SWITCHES is the dict to copy for the public world's. The room adds none o
 the engine pins (HEGEL_PUSH, HEGEL_STATE, HEGEL_PAUSE_AWAY) and HEGEL_SEED, which is the room's. check_attempt
 reads the switches as _pairs does, so a bad one is refused at `check`, not at `declare`.
 
-Reading a life. A life folder holds days/????-??-??.json or the day files themselves; anything else reads as
+Reading a life. (`before` is never given to a control: its history is its own pinned prologue.) A life folder holds days/????-??-??.json or the day files themselves; anything else reads as
 [] and never raises. A fork's folder also holds copies of the trunk's earlier days; those are history, not rows
 (the fork's own days start at G, read from its folder's name <trunk>-g<G>-k<K>). `before` folders add history
 the same way (days dated before the life's first own day), so "seen before" does not restart where a fork, or
@@ -68,6 +68,7 @@ from world.config import REPO
 NAME = "hegel_delhi"
 FIRST_WAKING = "2026-10-03"
 PROLOGUE = "2026-10-02"
+KEY = re.compile(r"HEGEL_[A-Z0-9_]+")
 PINNED = ("HEGEL_PUSH", "HEGEL_STATE", "HEGEL_PAUSE_AWAY", "HEGEL_SEED", "HEGEL_ENV",
           "HEGEL_DECISION_ADAPTER_SCALE", "HEGEL_VOICE_ADAPTER_SCALE", "HEGEL_WRITE_ADAPTER_SCALE")
 MINDS = health.MINDS            # the sources of a decision a mind took: "mind" and the stand-in "stub"
@@ -232,13 +233,18 @@ def _pairs(switches):
     if not isinstance(switches, (dict, list, tuple)):
         raise ValueError(f"switches must be a dict of HEGEL_ keys or a list of KEY=VALUE, not {switches!r}")
     if isinstance(switches, dict):
-        items = [(str(k), str(v)) for k, v in switches.items()]
+        items = list(switches.items())
+    elif all(isinstance(x, str) for x in switches):
+        items = [tuple(x.split("=", 1)) if "=" in x else (x, None) for x in switches]
     else:
-        items = [tuple(str(x).split("=", 1)) if "=" in str(x) else (str(x), None) for x in switches]
+        raise ValueError("a list of switches holds only KEY=VALUE texts")
     out = []
     for key, value in items:
-        if not key.startswith("HEGEL_") or not key.isupper() or value is None:
-            raise ValueError(f"a switch is HEGEL_KEY=VALUE, not {key!r}")
+        if not (isinstance(key, str) and KEY.fullmatch(key)) or value is None:
+            raise ValueError(f"a switch is HEGEL_KEY=VALUE (the key of capitals, digits and underscores, no space), not {key!r}")
+        if isinstance(value, bool) or not isinstance(value, (str, int)):
+            raise ValueError(f"the value of {key} is a text or a whole number, not {value!r}")
+        value = str(value)
         if key in PINNED:
             raise ValueError(f"{key} is pinned by the engine or the room and cannot be switched")
         out += ["--set", f"{key}={value}"]
@@ -502,7 +508,7 @@ def _read_life(folder, before):
     if ctrl and {d["date"] for d in days} - {PROLOGUE, _date(int(ctrl.group(1)))}:
         return []                                  # a control that went on from the record is not a first day
     history = {d["date"]: d for d in days if d["date"] < start}
-    for other in before or ():
+    for other in () if ctrl else before or ():      # a control has no life behind it: only the pinned prologue
         for d in _complete_days(other):
             if d["date"] < start:
                 history.setdefault(d["date"], d)

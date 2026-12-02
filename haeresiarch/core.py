@@ -6,15 +6,23 @@
                                                     (nothing here runs a command)
     curve(days, measures, record), tails(days, measures)
                                                     read lives: measures by G (forks and trunks), the controls
-                                                    by the G of their date, the net of the two, odd lives out
+                                                    by the G of their date, the net of the two, by exact G the
+                                                    forks beside the controls of that date ("rungs"), odd lives out
     standing(attempt, binding, scores, sealed=False, entries=()) -> the ruling, every number shown:
-                                                    stands, holds or does not stand at each rung; rank, holds_to
-    headroom(attempt, binding, scores) -> what there is to gain at each gate and rung, from the base's rows
+                                                    stands, holds or does not stand at each rung; rank, holds_to.
+                                                    A row is given once; an arm that leaves out items of a fork
+                                                    (or of an exam) is not paired on the rest; resident rows need
+                                                    the owner's word load:<resident>
+    headroom(attempt, binding, scores) -> what there is to gain at each gate and rung, from the base's rows;
+                                                    noise (scaled to the full forks) and noise_split (the raw half-width)
     measure_spec(binding, name), ROOM_MEASURES      a measure's spec: the binding's, or the exam's marks (the room's)
     words_in_force(attempt, entries), allowed(attempt, entries, what)   the owner's words
     cycle_body(attempt, entries, body)              the body of a cycle entry noting a training run
-    Passport(path)  entries() add() verify() rank() head()  the hash-chained record of a resident
-    introduce(passport, attempt, when), require_known(entries, attempt)   pin an attempt to a passport
+    Passport(path)  entries() add() verify() ruling() rank() head()  the hash-chained record of a resident (ruling() and
+                                                    rank() report the last sealed ruling if there is one)
+    introduction(passport, attempt) -> "birth" | "cycle" | None, or a RulingError, writing nothing
+    introduce(passport, attempt, when), require_known(entries, attempt)   pin an attempt to a passport (the birth
+                                                    records the owner; a new owner needs the birth owner's word owner:<name>)
     canonical(obj), digest(raw), score_rows(days, arm, trunk, fork)
 
 A binding is a module of haeresiarch/worlds (see README.md). days is the concatenation of the
@@ -34,6 +42,7 @@ from haeresiarch import CLASSES, FORMAT, LADDER
 
 BUCKETS = ((1, 1), (2, 3), (4, 10), (11, 30), (31, 100), (101, 300), (301, 1000))
 KINDS = ("birth", "cycle", "scouting", "ruling", "word")
+FORK_NAME = re.compile(r"-g(\d+)-k\d+$")   # a fork's folder: <trunk>-g<G>-k<K>
 ID = re.compile(r"[A-Za-z0-9_]+")       # a trunk id is a folder name and part of a fork's: no separators, no hyphen
 # two-sided 95% t, by degrees of freedom (the next lower one is used between rows: never too narrow)
 T95 = ((1, 12.706), (2, 4.303), (3, 3.182), (4, 2.776), (5, 2.571), (6, 2.447), (7, 2.365), (8, 2.306),
@@ -79,7 +88,12 @@ def _int(x):
 
 
 def _num(x):
-    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    if not isinstance(x, (int, float)) or isinstance(x, bool):
+        return False
+    try:
+        return math.isfinite(x)
+    except OverflowError:                       # a whole number too large for a float is no finite number here
+        return False
 
 
 def _text(x):
@@ -454,7 +468,8 @@ def plan(attempt, binding, mind, out, entries=()):
     """The exact commands, in order. Extras given to the binding: trunk["folder"] (where the trunk is
     lived), trunk["fork_days"] and trunk["prologue"] (the folder the room pins the first morning in);
     every command takes arm= ("base" or "resident": whose replies the life holds) and a control takes
-    prologue=. Trunks and training forks are lived by the sampler arm; each development and sealed
+    prologue=. Training trunks and their forks are lived by the sampler arm, every other trunk by the base (so a
+    resident sampler holds only the training lives); each development and sealed
     fork is run twice, once for each arm (the resident's in out/resident/forks). A command of the
     resident arm is written only if the owner allowed `load:<resident>` (the attempt's words, or the
     passport's entries): otherwise it is listed under "held". A binding may add fork_seed(trunk, g, k)
@@ -478,9 +493,10 @@ def plan(attempt, binding, mind, out, entries=()):
     for t in attempt["trunks"]:
         folder = os.path.join(out, "lives", t["id"])
         tr = dict(t, folder=folder, fork_days=fk["days"], prologue=prologue)
-        if may(sampler, "trunk", t["id"]):
-            trunks.append(_run("trunk", t["id"], list(binding.trunk_command(tr, mind, switches, folder, arm=sampler)), folder,
-                               trunk=t["id"], seed=t["seed"], arm=sampler, **{"class": t["class"], "days": t["days"]}))
+        lives = sampler if t["class"] == "training" else "base"       # the resident lives the lives that yield its own material only
+        if may(lives, "trunk", t["id"]):
+            trunks.append(_run("trunk", t["id"], list(binding.trunk_command(tr, mind, switches, folder, arm=lives)), folder,
+                               trunk=t["id"], seed=t["seed"], arm=lives, **{"class": t["class"], "days": t["days"]}))
         for _, g in ladder_of(attempt):
             for k in range(fk["per_g"]) if g <= t["days"] else ():
                 fid = f"{t['id']}-g{g}-k{k}"
@@ -555,25 +571,46 @@ def _trunk_of(d):
     return d.get("trunk") or d["life"]
 
 
+def _stats(days, name, field):
+    """lives, trunks, days, median, quartiles over days, the median of per-life medians and of per-trunk medians."""
+    per_life, per_trunk = {}, {}
+    for d in days:
+        if _num((d.get(field) or {}).get(name)):
+            per_life.setdefault(d["life"], []).append(d[field][name])
+            per_trunk.setdefault(_trunk_of(d), []).append(d[field][name])
+    flat = [v for vs in per_life.values() for v in vs]
+    row = {"lives": len(per_life), "trunks": len(per_trunk), "days": len(flat), "median": None, "q1": None, "q3": None,
+           "median_of_life_medians": None, "median_of_trunk_medians": None}
+    if flat:
+        row["median"] = statistics.median(flat)
+        row["q1"], row["q3"] = _quartiles(flat)
+        row["median_of_life_medians"] = statistics.median(statistics.median(v) for v in per_life.values())
+        row["median_of_trunk_medians"] = statistics.median(statistics.median(v) for v in per_trunk.values())
+    return row
+
+
 def _bucket_rows(complete, name, field, at="g"):
-    """One row per bucket of `at` (the day's G, or a control's calendar G): lives, trunks, days, median, quartiles
-    over days, the median of per-life medians and of per-trunk medians."""
+    """One row per bucket of `at` (the day's G, or a control's calendar G): see _stats."""
+    return [{"bucket": f"{lo}" if lo == hi else f"{lo}-{hi}", "lo": lo, "hi": hi,
+             **_stats([d for d in complete if lo <= d[at] <= hi], name, field)} for lo, hi in BUCKETS]
+
+
+def _anchor(d):
+    """True for the day a fork started at: its g is the G of its folder's name (a later day of a longer fork is not)."""
+    found = FORK_NAME.search(str(d.get("life")))
+    return not found or d["g"] == int(found.group(1))
+
+
+def _rung_rows(forks, ctl, name):
+    """One row for each exact G that has fork days: the forks at that G (the anchor day of each fork, the day whose g
+    is the G it started at) beside the controls whose calendar is that G, and the difference of their medians."""
     rows = []
-    for lo, hi in BUCKETS:
-        per_life, per_trunk = {}, {}
-        for d in complete:
-            if lo <= d[at] <= hi and _num((d.get(field) or {}).get(name)):
-                per_life.setdefault(d["life"], []).append(d[field][name])
-                per_trunk.setdefault(_trunk_of(d), []).append(d[field][name])
-        flat = [v for vs in per_life.values() for v in vs]
-        row = {"bucket": f"{lo}" if lo == hi else f"{lo}-{hi}", "lo": lo, "hi": hi, "lives": len(per_life),
-               "trunks": len(per_trunk), "days": len(flat), "median": None, "q1": None, "q3": None,
-               "median_of_life_medians": None, "median_of_trunk_medians": None}
-        if flat:
-            row["median"] = statistics.median(flat)
-            row["q1"], row["q3"] = _quartiles(flat)
-            row["median_of_life_medians"] = statistics.median(statistics.median(v) for v in per_life.values())
-            row["median_of_trunk_medians"] = statistics.median(statistics.median(v) for v in per_trunk.values())
+    for g in sorted({d["g"] for d in forks}):
+        here = [d for d in ctl if d["calendar"] == g]
+        row = {"g": g, "forks": _stats([d for d in forks if d["g"] == g], name, "measures"),
+               "controls": _stats(here, name, "measures") if here else None, "difference": None}
+        if row["controls"] and row["forks"]["median"] is not None and row["controls"]["median"] is not None:
+            row["difference"] = row["forks"]["median"] - row["controls"]["median"]
         rows.append(row)
     return rows
 
@@ -594,21 +631,37 @@ def curve(days, measures, record=()):
     record the days carry (the ledger he wakes to: its size, by G), under "record", for the names in `record`.
     Per measure, the drift of each life with six complete days: mean of its first third against its last third.
     Control days (a first day lived on the calendar date of a rung: "control": True, "calendar": G) are none of
-    these: they are read apart under "controls", per measure and bucket of their calendar G, and "net" sets each
-    bucket's median of the others' days against the controls' (both empty when there are no controls). Only
-    complete days count; null values are skipped."""
+    these: they are read apart under "controls", per measure and bucket of their calendar G (their "trunks" column
+    is blank: each control is its own life), and "net" sets each bucket's median of the others' days against the
+    controls' (both empty when there are no controls). "rungs" reads by exact G, for each measure, where fork days
+    exist (the day each fork started at, among the days with "trunk"): the forks whose g is that G beside the controls whose calendar is that G, and the
+    difference (empty when there are no forks). Only complete days count; null values are skipped. A control day
+    without a whole-number calendar, or a day of a life named like a fork that carries no "trunk", is a RulingError."""
     complete = [d for d in days if d.get("complete")]
     own = [d for d in complete if not d.get("control")]
     ctl = [d for d in complete if d.get("control")]
+    for d in ctl:
+        if not _int(d.get("calendar")):
+            raise RulingError(f"a control day of life {d.get('life')!r} has no calendar (the whole-number G of its date): "
+                              "a control is read by the date it was lived on")
+    for d in own:
+        if not d.get("trunk") and FORK_NAME.search(str(d.get("life"))):
+            raise RulingError(f"life {d.get('life')!r} is named like a fork (<trunk>-g<G>-k<K>) but its day carries no trunk: "
+                              "the binding's read_life must name the trunk a fork came from")
     res = {"buckets": [list(b) for b in BUCKETS], "outside_buckets": sum(1 for d in own if not bucket_of(d["g"]))
            + sum(1 for d in ctl if not bucket_of(d["calendar"])),
-           "measures": {}, "record": {}, "drift": {}, "controls": {}, "net": {}}
+           "measures": {}, "record": {}, "drift": {}, "controls": {}, "net": {}, "rungs": {}}
+    forks = [d for d in own if d.get("trunk") and _anchor(d)]
     lives = _by_life(days)
     for name in measures:
         res["measures"][name] = _bucket_rows(own, name, "measures")
         if ctl:
             res["controls"][name] = _bucket_rows(ctl, name, "measures", at="calendar")
+            for r in res["controls"][name]:
+                r["trunks"] = None                  # a control is its own life: the column would only repeat "lives"
             res["net"][name] = _net(res["measures"][name], res["controls"][name])
+        if forks:
+            res["rungs"][name] = _rung_rows(forks, ctl, name)
         drift = []
         for life, ds in sorted(lives.items()):
             if len(ds) < 6:
@@ -688,10 +741,22 @@ def _interval(gains):
     return [mean - half, mean + half]
 
 
+def _items_of(rows, fork):
+    return {i for f, i in rows if f == fork}
+
+
+def _matched(b, r, fork):
+    """Both arms answered the fork with the same items, or (the items named differently) with as many. An arm
+    that left out some of a fork's items, and the other not, has not answered the fork the other did."""
+    ib, ir = _items_of(b, fork), _items_of(r, fork)
+    return ib == ir or (not ib & ir and len(ib) == len(ir))
+
+
 def _per_trunk(cell, expected, need, exam=False):
-    """One entry for each trunk either arm has rows for. A trunk is measured only on the forks both
-    arms have, and only if there are `need` of them (min_forks); what each arm lacks is listed. On an
-    exam measure there is one fork, and a trunk is measured on the items both arms answered (min_items)."""
+    """One entry for each trunk either arm has rows for. A trunk is measured only on the forks both arms
+    answered with the same items, and only if there are `need` of them (min_forks); what each arm lacks is
+    listed, and so are the forks whose items differ. On an exam measure there is one fork, and a trunk is
+    measured only if both arms answered the same items, and at least `need` of them (min_items)."""
     out = []
     for t in sorted(set(cell["base"]) | set(cell["resident"])):
         b, r = cell["base"].get(t, {}), cell["resident"].get(t, {})
@@ -699,16 +764,17 @@ def _per_trunk(cell, expected, need, exam=False):
             out.append(_exam_trunk(t, b, r, need))
             continue
         fb, fr = {f for f, _ in b}, {f for f, _ in r}
-        paired = sorted(fb & fr)
+        paired = sorted(f for f in fb & fr if _matched(b, r, f))
         row = {"trunk": t, "measured": len(paired) >= need, "forks": len(paired), "forks_expected": len(expected.get(t, ())),
                "forks_base": len(fb), "forks_resident": len(fr),
-               "forks_missing": sorted(set(expected.get(t, ())) - set(paired)), "pairing": None, "pairs": 0}
+               "forks_missing": sorted(set(expected.get(t, ())) - set(paired)),
+               "forks_mismatched": sorted((fb & fr) - set(paired)), "pairing": None, "pairs": 0}
         if row["measured"]:
             b = {k: v for k, v in b.items() if k[0] in paired}
             r = {k: v for k, v in r.items() if k[0] in paired}
             keys = sorted(set(b) & set(r), key=repr)
-            if keys:
-                bm, rm, how = (_mean([_mean(b[k]) for k in keys]), _mean([_mean(r[k]) for k in keys]), "item")
+            if len(keys) == len(b) == len(r):
+                bm, rm, how = _mean([_mean(b[k]) for k in keys]), _mean([_mean(r[k]) for k in keys]), "item"
             else:
                 bm, rm, how = (_mean([v for vs in b.values() for v in vs]),
                                _mean([v for vs in r.values() for v in vs]), "trunk")
@@ -719,12 +785,11 @@ def _per_trunk(cell, expected, need, exam=False):
 
 def _exam_trunk(trunk, b, r, need):
     ib, ir = {i for _, i in b}, {i for _, i in r}
-    shared = sorted(ib & ir, key=str)
-    row = {"trunk": trunk, "measured": len(shared) >= need, "items": len(shared), "items_base": len(ib), "items_resident": len(ir),
-           "pairing": None, "pairs": 0}
+    row = {"trunk": trunk, "measured": ib == ir and len(ib) >= need, "items": len(ib & ir), "items_base": len(ib),
+           "items_resident": len(ir), "items_missing": sorted(ib ^ ir, key=str), "pairing": None, "pairs": 0}
     if row["measured"]:
-        mean = lambda rows: _mean([_mean(v) for k, v in rows.items() if k[1] in shared])
-        row.update(pairing="item", pairs=len(shared), base=mean(b), resident=mean(r))
+        mean = lambda rows: _mean([_mean(v) for v in rows.values()])
+        row.update(pairing="item", pairs=len(ib), base=mean(b), resident=mean(r))
     return row
 
 
@@ -779,6 +844,8 @@ def _row(i, r):
             raise RulingError(f"score row {i} needs a {key} that is text, not {r.get(key)!r}")
     if not _int(r.get("g")):
         raise RulingError(f"score row {i} needs g as a whole number, not {r.get('g')!r}")
+    if not (r.get("item") is None or isinstance(r["item"], str) or _num(r["item"])):
+        raise RulingError(f"score row {i} needs an item that is text or a number, not {r.get('item')!r}")
     if not _num(r.get("value")):
         raise RulingError(f"score row {i} has a value that is not a finite number ({r.get('value')!r})")
     return r
@@ -795,15 +862,21 @@ def _forks_of(planned, trunk, g, measure):
 def _read_rows(attempt, scores, want):
     """The score rows as {(g, measure): {"base": {trunk: {(fork, item): [value]}}, "resident": ...}} for the
     trunks of class `want`, and the counts of rows used, ignored and of the other class. A row that is not a row,
-    names an arm, trunk or fork it may not, or comes from a training trunk is a RulingError naming it (rule 3)."""
+    names an arm, trunk or fork it may not, repeats an earlier row (one value for each arm, fork, item and measure,
+    whichever file it came from), or comes from a training trunk is a RulingError naming it (rule 3)."""
     classes = {t["id"]: t["class"] for t in attempt["trunks"]}
     by_name = {m["name"] for m in (attempt.get("scouter") or {}).get("measures") or []}
     rungs = {g for _, g in ladder_of(attempt)}
     planned = fork_ids(attempt)
-    table, used, ignored, skipped = {}, 0, 0, 0
+    table, used, ignored, skipped, seen = {}, 0, 0, 0, {}
     for i, r in enumerate(scores, 1):
         r = _row(i, r)
         trunk = r["trunk"]
+        key = (r["arm"], trunk, r["fork"], r.get("item"), r["measure"])
+        if key in seen:
+            raise RulingError(f"score row {i} repeats row {seen[key]} (arm {r['arm']!r}, fork {r['fork']!r}, item "
+                              f"{r.get('item')!r}, measure {r['measure']!r}): a value is given once, in one file only")
+        seen[key] = i
         if trunk not in classes:
             raise RulingError(f"score row {i} names trunk {trunk!r}, which the attempt does not declare")
         if classes[trunk] == "training":
@@ -857,6 +930,10 @@ def standing(attempt, binding, scores, sealed=False, entries=()):
     ladder = ladder_of(attempt)
     planned = fork_ids(attempt)
     table, rows = _read_rows(attempt, scores, want)
+    name = attempt["resident"]["name"]
+    if any(r["arm"] == "resident" for r in scores) and not allowed(attempt, entries, f"load:{name}"):
+        raise RulingError(f"the resident's rows are ruled on only if the owner's word let it be loaded (rule 9): the attempt's "
+                          f"words or the passport hold no word of {attempt.get('owner')!r}, with a date, that allows exactly 'load:{name}'")
     min_lives = scouter.get("min_lives", 3)
     out_rungs, density, rank, holds_to, climbing = [], None, None, None, True
     for name, g in ladder:
@@ -901,16 +978,19 @@ def _halves(units, exam):
 
 
 def _noise(trunks, sign, exam):
-    """(half-width of the interval of the trunks' odd-against-even gains, None) or (None, why)."""
+    """(noise_split, noise, None) or (None, None, why). noise_split is the half-width of the interval of the trunks'
+    odd-against-even gains: each half holds half the forks. noise is that over the square root of 2: what both arms on
+    all the forks, unpaired, would show of a null resident. Pairing both arms on the same morning can only narrow
+    it (the fork effect cancels); the base alone cannot say by how much."""
     gains = []
     for units in trunks:
         even, odd = _halves(units, exam)
         if not even or not odd:
-            return None, ("a trunk has fewer than 2 " + ("items" if exam else "forks")
-                          + ", or none on one side of the split: its even and odd cannot be set against each other")
+            return None, None, ("a trunk has fewer than 2 " + ("items" if exam else "forks")
+                                + ", or none on one side of the split: its even and odd cannot be set against each other")
         gains.append(sign * (_mean(odd) - _mean(even)))
     lo, hi = _interval(gains)
-    return (hi - lo) / 2, None
+    return (hi - lo) / 2, (hi - lo) / 2 / math.sqrt(2), None
 
 
 def _headroom_cell(spec, spec_of, g, rows, scouter, attempt):
@@ -927,7 +1007,8 @@ def _headroom_cell(spec, spec_of, g, rows, scouter, attempt):
     sign = 1 if spec_of["better"] == "higher" else -1
     base = _mean([_mean(list(u.values())) for u in per.values()])
     res.update(base_mean=base, bar_units=spec["gate"]["gain"] * abs(base))
-    res["noise"], note = _noise(list(per.values()), sign, exam)
+    res["noise_split"], res["noise"], note = _noise(list(per.values()), sign, exam)
+    res["noise_df"] = len(per) - 1
     if note:
         res["noise_note"] = note
     best = spec_of.get("best")
@@ -937,7 +1018,9 @@ def _headroom_cell(spec, spec_of, g, rows, scouter, attempt):
     res["perfect_relative"] = res["perfect_gain"] / abs(base) if best is not None and base else None
     if not base or (res["perfect_relative"] is not None and res["perfect_relative"] < spec["gate"]["gain"]):
         res["status"] = "no headroom"
-    elif res["noise"] is not None and res["bar_units"] < res["noise"]:
+    elif res["noise"] is None:
+        res["status"] = "noise unknown"
+    elif res["bar_units"] <= res["noise"]:          # a gain at the bar then has an interval from zero: it cannot stand
         res["status"] = "below noise"
     else:
         res["status"] = "headroom"
@@ -946,9 +1029,10 @@ def _headroom_cell(spec, spec_of, g, rows, scouter, attempt):
 
 def headroom(attempt, binding, scores):
     """What there is to gain, from the base's own forks alone: for each gate at each rung, the base's mean, the
-    declared gain in the measure's units, the noise of this design (the base's even forks against its odd), and
-    what a resident at the measure's best value would gain. Development trunks only; resident rows are validated
-    and then ignored. Status: not measured, no headroom, below noise, headroom."""
+    declared gain in the measure's units, the noise of this design (the base's even forks against its odd, scaled to
+    the full count of forks: "noise_split" is the raw half-width; pairing can only narrow it), and what a resident at
+    the measure's best value would gain. Development trunks only; resident rows are validated and then ignored.
+    Status: not measured, no headroom, noise unknown, below noise, headroom."""
     scouter, specs = _sound(attempt, binding)
     table, rows = _read_rows(attempt, scores, "development")
     rungs = []
@@ -1012,6 +1096,8 @@ class Passport:
                 problems.append(f"{label} is numbered {e['n']}")
             if e["kind"] not in KINDS or (i == 1 and e["kind"] != "birth"):
                 problems.append(f"{label} is not a valid {'birth' if i == 1 else 'kind'}")
+            if not isinstance(e["body"], dict):
+                problems.append(f"{label} has a body that is not an object")
             if e["prev"] != prev:
                 problems.append(f"{label} does not follow the entry before it: its prev is not that entry's sha256")
             if digest(canonical({k: v for k, v in e.items() if k != "sha256"})) != e["sha256"]:
@@ -1032,11 +1118,15 @@ class Passport:
             return [f"the pinned head {head[:12]} is not in this passport: its tail was cut or a line rewritten"]
         return []
 
+    def ruling(self):
+        """The ruling the passport reports: the last sealed one if there is one (the final candidate's, which a
+        later development ruling under a moved bar does not replace), else the last; None if there is none."""
+        rulings = [e["body"] for e in self.entries() if e.get("kind") == "ruling" and isinstance(e.get("body"), dict)]
+        return ([b for b in rulings if b.get("sealed")] or rulings or [None])[-1]
+
     def rank(self):
-        for e in reversed(self.entries()):
-            if e.get("kind") == "ruling":
-                return e["body"].get("rank"), e["body"].get("density")
-        return None, None
+        body = self.ruling()
+        return (body.get("rank"), body.get("density")) if body else (None, None)
 
 
 # ---- the passport holds the attempt -----------------------------------------------------
@@ -1077,6 +1167,8 @@ def _cycle_problems(body):
     if not isinstance(body, dict):
         return ["the body of a cycle note must be a JSON object"]
     out = [f"the body of a cycle note must not hold {k!r}: the room writes it" for k in ("attempt_sha256", "trained", "trunks") if k in body]
+    out += [f"the body of a cycle note must not hold {k!r}: it holds material, rule, real and run, and nothing else"
+            for k in body if k not in ("material", "rule", "real", "run", "attempt_sha256", "trained", "trunks")]
     material = body.get("material")
     if not (isinstance(material, list) and material and all(
             isinstance(m, dict) and _text(m.get("name")) and _int(m.get("rows")) and m["rows"] >= 0 and _text(m.get("sha256"))
@@ -1105,32 +1197,68 @@ def cycle_body(attempt, entries, body):
     if not allowed(attempt, entries, f"train:{name}"):
         raise RulingError(f"a training run is entered only on the owner's word: the attempt's words or the passport hold no word "
                           f"of {attempt.get('owner')!r}, with a date, that allows exactly 'train:{name}'")
+    run = body["run"]["id"]
+    if any(((e.get("body") or {}).get("run") or {}).get("id") == run for e in entries if e.get("kind") == "cycle"):
+        raise RulingError(f"the training run {run!r} is in the passport already: a run is entered once")
     return {**body, "attempt_sha256": digest(canonical(attempt)), "trained": True}
+
+
+def _owners(entries):
+    """The owners the passport has on record: the birth's first, then each cycle's. Empty for a passport written
+    before owners were recorded."""
+    return [o for e in entries if e.get("kind") in ("birth", "cycle") for o in [(e.get("body") or {}).get("owner")] if o]
+
+
+def _owner_problem(es, attempt):
+    """None, or why this attempt's owner may not enter: an owner the passport has not seen is let in only by the word
+    'owner:<name>' of the owner of its birth, in the passport (the new owner's own words cannot let itself in)."""
+    owners, new = _owners(es), attempt["owner"]
+    if not owners or new in owners:
+        return None
+    word = f"owner:{new}"
+    if any(w.get("who") == owners[0] and w.get("allows") == word and _text(w.get("date"))
+           for w in (e.get("body") for e in es if e.get("kind") == "word") if isinstance(w, dict)):
+        return None
+    return (f"the owner of this attempt, {new!r}, is not an owner this passport knows ({', '.join(map(repr, owners))}): "
+            f"only a word of {owners[0]!r}, in the passport, that allows exactly {word!r} lets a new owner in")
+
+
+def introduction(passport, attempt):
+    """What giving the passport this attempt would do, writing nothing: "birth" if it has none, "cycle" for a new
+    attempt, None if it knows the attempt; a RulingError if it would refuse. A trunk's id and seed never change class
+    from one cycle to the next, and a new owner needs the birth owner's word."""
+    es = passport.entries()
+    if not es:
+        return "birth"
+    if passport.verify():
+        raise RulingError("the passport is broken; run the passport command to see where")
+    birth, r = es[0]["body"], attempt["resident"]
+    if birth.get("resident") != r["name"] or birth.get("resident_sha256") != resident_sha256(attempt):
+        raise RulingError("the resident of this attempt is not the one the passport was born for")
+    if digest(canonical(attempt)) in known_attempts(es):
+        return None
+    for t in trunk_record(attempt):
+        for k in _known_trunks(es):
+            if (k["id"] == t["id"] or k["seed"] == t["seed"]) and k != t:
+                raise RulingError(f"trunk {t['id']!r} (seed {t['seed']}, {t['class']}) was {k['id']!r} (seed {k['seed']}, "
+                                  f"{k['class']}) in an earlier cycle: a trunk's id, seed and class are fixed: "
+                                  "a life has one class, for ever (rule 3)")
+    problem = _owner_problem(es, attempt)
+    if problem:
+        raise RulingError(problem)
+    return "cycle"
 
 
 def introduce(passport, attempt, when):
     """Give the passport an attempt: the birth if it has none, else a cycle entry (nothing if the passport
-    knows the attempt). A trunk's id and seed never change class from one cycle to the next."""
-    es = passport.entries()
-    sha, rec = digest(canonical(attempt)), trunk_record(attempt)
-    r = attempt["resident"]
-    if not es:
+    knows the attempt), after the same refusals as introduction(). Both entries record the owner."""
+    kind = introduction(passport, attempt)
+    sha, rec, r = digest(canonical(attempt)), trunk_record(attempt), attempt["resident"]
+    if kind == "birth":
         passport.add("birth", {"resident": r["name"], "resident_sha256": resident_sha256(attempt), "base": r["base"],
-                               "job": r["job"], "form": r["form"], "parent": r.get("parent"),
+                               "job": r["job"], "form": r["form"], "parent": r.get("parent"), "owner": attempt["owner"],
                                "attempt": attempt.get("attempt"), "attempt_sha256": sha, "trunks": rec}, when)
-        return "birth"
-    if passport.verify():
-        raise RulingError("the passport is broken; run the passport command to see where")
-    birth = es[0]["body"]
-    if birth.get("resident") != r["name"] or birth.get("resident_sha256") != resident_sha256(attempt):
-        raise RulingError("the resident of this attempt is not the one the passport was born for")
-    if sha in known_attempts(es):
-        return None
-    known = _known_trunks(es)
-    for t in rec:
-        for k in known:
-            if (k["id"] == t["id"] or k["seed"] == t["seed"]) and k != t:
-                raise RulingError(f"trunk {t['id']!r} (seed {t['seed']}, {t['class']}) was {k['id']!r} (seed {k['seed']}, "
-                                  f"{k['class']}) in an earlier cycle: a life has one class, for ever (rule 3)")
-    passport.add("cycle", {"attempt": attempt.get("attempt"), "attempt_sha256": sha, "trunks": rec}, when)
-    return "cycle"
+    elif kind == "cycle":
+        passport.add("cycle", {"attempt": attempt.get("attempt"), "attempt_sha256": sha, "owner": attempt["owner"],
+                               "trunks": rec}, when)
+    return kind

@@ -14,7 +14,7 @@ quartile and drift number stood, each compared one by one. What the re-run added
 `trunks` and `median_of_trunk_medians` beside each row of `CURVE.json`), and the heading of a measure with no direction
 now reads "(reported only)" instead of "(None is better)". Nothing else changed in these lives, which hold no forks and no
 controls: `controls` and `net` are empty here, and a day with no trunk counts its own life as its trunk, so the trunks
-column equals the lives column.
+column equals the lives column. A third run, after the second review of the room, moved no number (each file compared with the old one, key by key); `CURVE.json` gained an empty `rungs`, the reading by exact G, which needs forks and controls that these lives do not hold.
 
 ## What was read
 

@@ -46,7 +46,7 @@ Gravity is only a variable if it can be set. Long lives and short lives differ i
 - **A fork** is a short run, one day unless declared otherwise, started from one of a trunk's mornings.
 - **A control** is a first day lived on the calendar date of a rung.
 
-A fork from a trunk's hundredth morning is a day at 100 G. A fork from its first is a day at 1 G. Many forks at each G give many samples at each G, on one calendar. The room reads the controls apart, by the G of their date, and sets each rung's forks beside the controls of the same date: the difference is what the life behind the day did, with the date taken out.
+A fork from a trunk's hundredth morning is a day at 100 G. A fork from its first is a day at 1 G. Many forks at each G give many samples at each G, on one calendar. The room reads the controls apart, by the G of their date, and sets each rung's forks beside the controls of the same date: the difference is what the life behind the day did, with the date taken out. That reading is by rung, the forks at exactly that G. A second one, by bucket of G, takes in every day of every life and is the coarser view.
 
 Every trunk belongs to one class, declared before its first call, and never changes:
 
@@ -75,7 +75,7 @@ Names are fixed, because a folder's name says what it holds: a trunk's id is let
 
 The room calls no model and trains nothing itself. It declares, reads and rules.
 
-**Who lives the lives.** By default the plain base lives every life that yields training material (`"sampler": "base"`). A resident trained on its own lives narrows unless guarded, so the other mode, `"sampler": "resident"`, runs only on the owner's word. In both modes the resident itself does the job when it is scouted. Nothing it writes there trains anything.
+**Who lives the lives.** By default the plain base lives every life (`"sampler": "base"`). A resident trained on its own lives narrows unless guarded, so the other mode, `"sampler": "resident"`, runs only on the owner's word, and then the resident lives the training trunks and nothing else. Development and sealed trunks are always lived by the base: both arms must fork from one ledger that neither of them made alone. The resident itself does the job when it is scouted. Nothing it writes there trains anything.
 
 ## The scouter
 
@@ -95,12 +95,19 @@ Four kinds of measure. Each is a number a program computes. None is a model's op
 
 A reply is marked right, wrong, abstained, hedged (right, but not sure: no credit and no miss) or absent. A wrong assertion stays wrong whatever hedge it wears. Two of the harms are read this way: facts invented is a harm on `exam_wrong_closed`, and what the base knew and the resident lost is a harm on `exam_right_open`. A binding says which books it can ask (`EXAM_BOOKS`).
 
-**What there is to gain.** Before any resident is trained, `headroom` reads the base's own forks and says, for each gate at each rung: the base's mean; what the declared gain comes to in the measure's own units; the noise of this design, which is the base set against itself, its even forks against its odd; and, where the binding names a measure's best value, what a perfect resident would gain. A rung is marked `no headroom` when a perfect resident could not meet the bar, and `below noise` when the bar is smaller than what the design can tell from nothing. This is the first and cheapest stop.
+**What there is to gain.** Before any resident is trained, `headroom` reads the base's own forks and says, for each gate at each rung: the base's mean; what the declared gain comes to in the measure's own units; the unpaired noise of this design; and, where the binding names a measure's best value, what a perfect resident would gain.
+
+- **The unpaired noise** is the base set against itself: its even forks against its odd from the same morning, scaled to the full count of forks. It is what the design could tell from nothing if running both arms from one morning on one seed bought nothing. That pairing can only narrow it, and by how much is not known before a resident exists. With three trunks the figure itself is rough, and the output says on how many it rests.
+- `no headroom`: the base is already at the measure's best, or a perfect resident could not meet the bar. **This ends a cycle.** It is the first and cheapest stop.
+- `below unpaired noise`: the bar is no larger than that noise. This is a caution and not a stop: the gain can show only through the pairing, or with more forks and more trunks.
+- `noise unknown`: one fork a trunk, so nothing can be set against anything.
 
 **Standing, exactly.**
 
 - A score is one number for one arm on one fork: `{"arm", "trunk", "g", "fork", "item", "measure", "value"}`, the arm `base` or `resident`. The fork must be one the plan drew from that trunk at that G.
-- A trunk counts at a rung only on the forks both arms answered, and only if there are `min_forks` of them: all of them, unless the attempt declares fewer. An arm cannot leave out the forks it lost. On an exam measure a trunk counts with `min_items` questions both arms answered.
+- A trunk counts at a rung only on the forks both arms answered, and only if there are `min_forks` of them: all of them, unless the attempt declares fewer. A fork counts only if both arms gave the same items of it. On an exam measure a trunk counts only if both arms answered the same questions, at least `min_items` of them. So an arm cannot leave out what it lost: a missing fork, day or question takes the trunk out of the count, and the ruling names it.
+- A row is given once. The same arm, trunk, fork, item and measure a second time, in one file or across files, is refused.
+- The resident's rows are ruled on only with the owner's word to load it.
 - Each trunk gives one gain: the resident's mean minus the base's, turned so that up is better.
 - The interval is a two-sided 95% t interval of the mean of those gains, one gain a trunk.
 - A **gate** stands when the mean gain, as a share of the base's mean, meets the declared `gain`, and the interval's lower end lies above zero. It holds when it does not stand and the interval's lower end is no lower than minus the declared `hold`, in the measure's own units.
@@ -116,28 +123,33 @@ Each resident carries one file, chained by hash. It holds, in order:
 
 | Entry | Written by | What it holds |
 |---|---|---|
-| `birth` | `declare --passport`, or the first `scout` | the resident whole (name, base, job, form, parent) and its hash; the attempt's hash; the trunks with seed and class |
-| `cycle` | `declare --passport` with a changed attempt | the new attempt's hash and its trunks. Refused if a trunk's id or seed changes class |
-| `cycle` | `note --kind cycle` | the material with its counts and hashes, the rule that sorted it, the real texts beside it, the training run. Refused without the owner's word to train |
+| `birth` | `declare --passport`, or the first `scout` | the resident whole (name, base, job, form, parent) and its hash; the owner; the attempt's hash; the trunks with seed and class |
+| `cycle` | `declare --passport` with a changed attempt | the new attempt's hash, its owner and its trunks. Refused if a trunk's id, seed or class differs from what the passport holds, or if the owner is another and the first owner has not let them in |
+| `cycle` | `note --kind cycle` | the material with its counts and hashes, the rule that sorted it, the real texts beside it, the training run, and nothing else. Refused without the owner's word to train, and a run is entered once |
 | `word` | `note --kind word` | who gave which word on which day |
 | `scouting` | `scout` | the score file's hash; every declared measure at every G, for resident and base |
 | `ruling` | `scout` | density, rank, every rung and cell, the owner and the words in force |
 
-`scout` rules only on an attempt the passport has been given. So a bar cannot move after the first output: a moved bar is a new attempt, and it enters as a new cycle, on the record. The sealed life is opened once for each passport.
+`scout` rules only on an attempt the passport has been given. So a bar cannot move after the first output: a moved bar is a new attempt, and it enters as a new cycle, on the record. `declare` asks the passport first and writes nothing where it refuses.
 
-**The chain shows accidents. It cannot show a rewrite.** Whoever can write the file can recompute every hash, and a cut tail still verifies. So every command prints the head, the hash of the last entry. Keep it outside the file: commit it. Given back with `--head`, it proves the passport still contains the entry it was pinned at.
+The sealed life is opened once for each passport. A sealed scouting that measured no rung is refused and opens nothing. Once the sealed life has been read, the passport reports that ruling as the resident's rank, whatever is scouted afterwards.
+
+**The chain shows accidents. It cannot show a rewrite.** Whoever can write the file can recompute every hash, and a cut tail still verifies. So every command that writes to the passport prints the head, the hash of the last entry. Keep it outside the file: commit it. Given back with `--head`, it proves the passport still contains the entry it was pinned at.
 
 The passport is what moves with an adapter from one simulation to the next. A rank earned in one world says nothing of another until it is scouted there.
 
 ## The owner's word
 
-The attempt names its `owner`. Three things wait for the owner's word. Each is an entry `{"who", "date", "allows"}`, in the attempt's `words` or in the passport, with `allows` exactly:
+The attempt names its `owner`, and the passport holds that name from the birth on. A word is an entry `{"who", "date", "allows"}` whose `who` is the owner, in the attempt's own `words` or noted into the passport. Anybody else's word is kept and opens nothing.
 
-| Word | What it opens |
-|---|---|
-| `sampler:resident` | the resident lives the lives that yield its own material |
-| `load:<resident>` | the plan writes the resident arm's commands. Without it they are listed as held |
-| `train:<resident>` | a training run may be entered into the passport |
+| Word, exactly | What it opens | For how long |
+|---|---|---|
+| `sampler:resident` | the resident lives the training trunks | the attempt that carries it. It is read from the attempt's own words only, because it must be declared before anything runs |
+| `load:<resident>` | the plan writes the resident arm's commands, and `scout` rules on the resident's rows. Without it the commands are listed as held | one cycle: the attempt that carries it, or the stretch of the passport that began when that attempt entered |
+| `train:<resident>` | a training run may be entered into the passport | one run. A second run needs a second word |
+| `owner:<name>` | another owner may bring an attempt to this passport | from the first owner only, noted into the passport |
+
+A word is not carried into the next cycle. A new attempt asks again.
 
 ## The rules of the room
 
@@ -147,9 +159,9 @@ The attempt names its `owner`. Three things wait for the owner's word. Each is a
 4. **Code sorts, and nobody's taste.** A label is a rule in code. No model stronger than the base writes or chooses a target, and no reader does.
 5. **The real stays beside,** wherever the resident's job is prose. A round that cannot keep real texts beside it says why, and names what guards it against narrowing.
 6. **Train at the gravity it will serve. Judge at every gravity.**
-7. **Every gain is read beside its harms.**
-8. **Cheapest stop first.** In order: the headroom, counted from the base's own forks; the count of material; a rehearsal of the run; a frozen screen on development forks, then on sealed ones; last, lives lived on end, for what only builds up over days. A failure at any step ends the cycle.
-9. **The owner's word** for each training run and each time a resident is loaded.
+7. **Every gain is read beside its harms.** An attempt that declares a gate and no harm is refused.
+8. **Cheapest stop first.** In order: the headroom, counted from the base's own forks (`no headroom` ends the cycle); the count of material; a rehearsal of the run; a frozen screen on development forks, then on sealed ones; last, lives lived on end, for what only builds up over days. A failure at any step ends the cycle.
+9. **The owner's word** for each training run and for each cycle in which a resident is loaded.
 
 ## What a binding provides
 
@@ -198,12 +210,12 @@ Everything else is the room's: the attempt file, the classes, the curve, the hea
       {"name": "refused_draws", "gate": {"gain": 0.33, "hold": 1.0}},
       {"name": "place_bits", "harm": {"margin": 0.2}},
       {"name": "exam_wrong_closed", "harm": {"margin": 0.05}}],
-    "min_lives": 3, "min_forks": 20, "min_items": 20},
+    "min_lives": 3, "min_forks": 20, "min_items": 20, "exam_items": 40},
   "words": [{"who": "the owner", "date": "2026-12-02", "allows": "load:r1"}]
 }
 ```
 
-With trunks of a hundred days the fourth rung is never reached. `check` says so in a note, and the rung stays "not measured".
+With trunks of a hundred days the fourth rung is never reached. `check` says so in a note, and the rung stays "not measured". An exam draws `exam_items` questions at each rung, and `min_items` of them must be answered by both arms.
 
 ## Commands
 
@@ -211,8 +223,8 @@ With trunks of a hundred days the fourth rung is never reached. `check` says so 
 python3 -m haeresiarch check    ATTEMPT.json
 python3 -m haeresiarch declare  ATTEMPT.json --mind URL --out FOLDER [--passport PASSPORT.json] [--when TEXT]
 python3 -m haeresiarch weigh    --binding NAME --lives FOLDER [FOLDER ...] [--before FOLDER ...] --out FOLDER
-python3 -m haeresiarch score    FOLDER/PLAN.json --out FOLDER [--arm base]
-python3 -m haeresiarch headroom ATTEMPT.json --scores SCORES.jsonl --out FOLDER
+python3 -m haeresiarch score    FOLDER/PLAN.json --out FOLDER [--arm base|resident]
+python3 -m haeresiarch headroom ATTEMPT.json --scores SCORES.jsonl [SCORES.jsonl ...] --out FOLDER
 python3 -m haeresiarch exam     --binding NAME --life FOLDER --at G[,G ...] [--n 40] [--seed 1] --out FOLDER
 python3 -m haeresiarch mark     --exam EXAM.jsonl --replies REPLIES.jsonl --out FOLDER
                                 [--arm ARM --trunk ID --book closed|open]
@@ -223,7 +235,7 @@ python3 -m haeresiarch note     PASSPORT.json --kind cycle --attempt ATTEMPT.jso
 python3 -m haeresiarch passport PASSPORT.json [--head SHA256]
 ```
 
-`score` turns the forks a plan drew into score rows, one file for each arm it finds. `mark` with `--arm`, `--trunk` and `--book` also writes the exam's marks as score rows. `scout` takes them all.
+`score` turns the forks a plan drew into score rows, one file for each arm; it checks the plan against itself first, so a fork cannot be read from another fork's folder or under another class. `mark` with `--arm`, `--trunk` and `--book` also writes the exam's marks as score rows, and refuses an exam drawn from another trunk's life. `scout` takes them all.
 
 Standard library only. No model is called and no network is touched by the room. Every command ends a bad input with a plain sentence.
 

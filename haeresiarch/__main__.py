@@ -15,10 +15,12 @@
     python3 -m haeresiarch passport PASSPORT.json [--head SHA256]
 
 declare writes PLAN.json (and PLAN.md): the trunks, forks, controls and exams as exact commands, and the commands of
-the resident arm held for want of the owner's word. weigh reads lives (curve, controls, net, tails). score reads the
-forks the plan drew into score rows, one file for each arm. headroom reads the base's rows alone. mark with --arm,
---trunk and --book also writes the exam's marks as score rows. note adds the owner's word, or a training run, to the
-passport.
+the resident arm held for want of the owner's word; with --passport it asks the passport first and writes nothing if it
+refuses. weigh reads lives (curve, controls, net, by rung, tails). score reads the forks the plan drew into score rows,
+one file for each arm, after checking the plan against itself (a fork's class and folder are the plan's own). headroom
+reads the base's rows alone. exam records the trunk whose life it asks about; mark with --arm, --trunk and --book also
+writes the exam's marks as score rows, of that trunk only. scout refuses a sealed scouting that measured no rung. note
+adds the owner's word, or a training run, to the passport. passport prints the last sealed ruling's density if there is one.
 
 JSON is written for programs and Markdown tables for people. Every command exits non-zero with
 a plain sentence on bad input. The passport's chain cannot tell a cut tail or a rewrite from any line
@@ -119,8 +121,8 @@ def plan_md(p):
                                                                 for c, v in p["classes"].items()])
     text += "\n## Trunks\n\n" + table(["id", "class", "days", "command"], [[t["id"], t["class"], t["days"], f"`{t['shell']}`"]
                                                                           for t in p["trunks"]])
-    text += "\nA trunk and a training fork are lived by the sampler arm; a development or sealed fork is run twice, once "
-    text += "for each arm (the resident's in resident/forks).\n"
+    text += "\nA training trunk and a training fork are lived by the sampler arm and every other trunk by the base; a "
+    text += "development or sealed fork is run twice, once for each arm (the resident's in resident/forks).\n"
     text += held_md(p.get("held") or [])
     if "exams" in p:
         text += (f"\n{len(p['exams'])} exams are planned (PLAN.json, \"exams\"): one for each development and sealed trunk at each "
@@ -162,6 +164,8 @@ def passport_entries(path):
 def cmd_declare(a):
     attempt, binding = bound_attempt(a.attempt)
     entries = passport_entries(a.passport) if a.passport else []
+    if a.passport:
+        core.introduction(core.Passport(a.passport), attempt)       # the passport may refuse: then nothing is written
     p = core.plan(attempt, binding, a.mind, a.out, entries)
     prepare = getattr(binding, "prepare", None)
     if prepare:
@@ -220,10 +224,26 @@ def net_md(rows):
                    f"difference {fmt(r['difference'])}\n" for r in rows)
 
 
+RUNG_HEAD = ["G", "fork lives", "trunks", "days", "median", "q1", "q3", "median of trunks", "control days", "controls' median",
+             "difference"]
+
+
+def rungs_md(rows):
+    def line(r):
+        f, c = r["forks"], r["controls"] or {}
+        return [r["g"], f["lives"], f["trunks"], f["days"], f["median"], f["q1"], f["q3"], f["median_of_trunk_medians"],
+                c.get("days"), c.get("median"), r["difference"]]
+    return table(RUNG_HEAD, [line(r) for r in rows])
+
+
 def curve_md(c, better):
     md = "# Curve\n\n"
     for m, rows in c["measures"].items():
-        md += f"## {m} ({better(m)})\n\n" + bucket_table(rows)
+        md += f"## {m} ({better(m)})\n\n"
+        if any(r["forks"]["days"] for r in c["rungs"].get(m, ())):
+            md += ("By rung, the forks at exactly that G beside the controls whose calendar is that G (the date taken out; "
+                   "a fork's later days and a trunk's own days are not in it):\n\n" + rungs_md(c["rungs"][m]) + "\nBy bucket:\n\n")
+        md += bucket_table(rows)
         if c["drift"][m]:
             md += "\nFirst third against last third of each long life:\n\n"
             md += table(["life", "days", "first", "last", "change"],
@@ -260,16 +280,54 @@ FORK_ID = re.compile(r"^(.+)-g(\d+)-k\d+$")
 
 
 def read_fork(binding, fork):
-    """The complete days of a planned fork at its G; [] for a folder that is missing or reads as no life."""
+    """The complete days of a planned fork at its G; [] for a folder that is missing or reads as no life. Every
+    day must carry the fork's own trunk: a folder that holds another trunk's life is refused."""
     try:
         days = binding.read_life(fork["out"])
     except (OSError, ValueError, KeyError, TypeError):
         return []
-    return [d for d in days if d.get("complete") and d.get("g") == fork["g"]]
+    days = [d for d in days if d.get("complete") and d.get("g") == fork["g"]]
+    for d in days:
+        if d.get("trunk") != fork["trunk"]:
+            raise Refusal(f"the folder {fork['out']} of fork {fork['id']!r} holds a day of trunk {d.get('trunk')!r}, "
+                          f"not of trunk {fork['trunk']!r}")
+    return days
 
 
 def class_of(plan, trunk):
-    return next((c for c, v in plan["classes"].items() if trunk in v["trunks"]), None)
+    return next((c for c, v in plan["classes"].items() if isinstance(v, dict) and isinstance(v.get("trunks"), list)
+                 and trunk in v["trunks"]), None)
+
+
+def plan_forks(plan, path):
+    """The forks of a plan, each checked against the plan itself: a fork is an object with an id, a trunk, a G, a k,
+    an arm, a class and a folder; its id is <trunk>-g<G>-k<K>; its class is the one the plan's classes give its trunk;
+    its folder is where the plan puts it (out/forks/<id>, or out/resident/forks/<id> for a resident's scouted fork).
+    A plan edited to read another fork's folder, or to call a trunk by another class, is refused."""
+    out = plan.get("out")
+    if not isinstance(out, str):
+        raise Refusal(f"{path} is not a plan the room wrote: it names no out folder")
+    for i, f in enumerate(plan["forks"], 1):
+        ok = (isinstance(f, dict) and all(isinstance(f.get(k), str) for k in ("id", "trunk", "arm", "class", "out"))
+              and all(isinstance(f.get(k), int) and not isinstance(f.get(k), bool) for k in ("g", "k")))
+        if not ok:
+            raise Refusal(f"{path}: fork {i} needs an id, trunk, arm, class and out (text) and a g and k (whole numbers)")
+        if f["arm"] not in ("base", "resident") or f["class"] not in core.CLASSES:
+            raise Refusal(f"{path}: fork {f['id']!r} has arm {f['arm']!r} and class {f['class']!r}; an arm is base or resident "
+                          f"and a class one of {', '.join(core.CLASSES)}")
+        if f["id"] != f"{f['trunk']}-g{f['g']}-k{f['k']}":
+            raise Refusal(f"{path}: fork {f['id']!r} is not <trunk>-g<G>-k<K> of its own trunk, G and k")
+        if class_of(plan, f["trunk"]) != f["class"]:
+            raise Refusal(f"{path}: fork {f['id']!r} is of class {f['class']!r}, but the plan's classes give trunk "
+                          f"{f['trunk']!r} class {class_of(plan, f['trunk'])!r}")
+        own = f["class"] == "training" or f["arm"] == "base"
+        where = os.path.join(out, "forks", f["id"]) if own else os.path.join(out, "resident", "forks", f["id"])
+        if f["out"] != where:
+            raise Refusal(f"{path}: fork {f['id']!r} reads {f['out']!r}, not the folder the plan gives it ({where!r})")
+    for h in plan.get("held") or ():
+        if not (isinstance(h, dict) and isinstance(h.get("id"), str)):
+            raise Refusal(f"{path}: every entry of held needs an id (text)")
+    return plan["forks"]
 
 
 def score_md(plan, counts, held):
@@ -289,14 +347,15 @@ def cmd_score(a):
     if not isinstance(plan.get("binding"), str):
         raise Refusal(f"{a.plan} names no binding (it is a plan from before score: declare the attempt again)")
     binding = worlds.load(plan["binding"])
+    forks = plan_forks(plan, a.plan)
     arms = [a.arm] if a.arm else ["base", "resident"]
     rows, counts = {arm: [] for arm in arms}, {}
 
     def count(cls, trunk, g, arm):
         return counts.setdefault((cls, trunk, g, arm), {"planned": 0, "held": 0, "read": 0})
 
-    for f in plan["forks"]:
-        if f.get("class") in ("development", "sealed") and f.get("arm") in arms:
+    for f in forks:
+        if f["class"] in ("development", "sealed") and f["arm"] in arms:
             days = read_fork(binding, f)
             here = count(f["class"], f["trunk"], f["g"], f["arm"])
             here["planned"] += 1
@@ -322,16 +381,21 @@ def cell_line(c):
     if c["status"] == "not measured":
         return f"{c['measure']}: not measured ({c['trunks']} of {c['min_lives']} trunks)"
     noise = "unknown" if c["noise"] is None else fmt(c["noise"])
-    return (f"{c['measure']}: {c['status']} (base {fmt(c['base_mean'])}, bar {fmt(c['bar_units'])}, noise {noise}, "
-            f"a perfect resident gains {fmt(c['perfect_gain'])})")
+    return (f"{c['measure']}: {c['status']} (base {fmt(c['base_mean'])}, bar {fmt(c['bar_units'])}, noise {noise} "
+            f"on {c['noise_df']} degrees of freedom, a perfect resident gains {fmt(c['perfect_gain'])})")
 
 
 def headroom_md(h):
     rows = [[u["rank"], u["g"], c["measure"], c["trunks"], c.get("base_mean"), c["bar"], c.get("bar_units"), c.get("noise"),
-             c.get("best"), c.get("perfect_gain"), c.get("perfect_relative"), c["status"]] for u in h["rungs"] for c in u["cells"]]
+             c.get("noise_split"), c.get("noise_df"), c.get("best"), c.get("perfect_gain"), c.get("perfect_relative"), c["status"]]
+            for u in h["rungs"] for c in u["cells"]]
     text = "# Headroom\n\nFrom the base's own forks on the development trunks; no resident is read.\n\n"
-    text += table(["rung", "G", "gate", "trunks", "base", "bar", "bar in units", "noise", "best", "perfect gain",
-                   "perfect relative", "status"], rows)
+    text += table(["rung", "G", "gate", "trunks", "base", "bar", "bar in units", "noise", "noise split", "noise df", "best",
+                   "perfect gain", "perfect relative", "status"], rows)
+    text += ("\nThe noise split is the half-width of the base's even forks set against its odd, each half holding half the forks; "
+             "the noise is that over the square root of 2, what both arms on all the forks would show of a null resident "
+             "unpaired. Pairing both arms on the same morning can only narrow it, by an amount the base alone cannot say. "
+             "It rests on as many degrees of freedom as there are trunks less one: with few trunks it is itself uncertain.\n")
     notes = sorted({c["noise_note"] for u in h["rungs"] for c in u["cells"] if c.get("noise_note")})
     return text + "".join(f"\nNoise unknown: {n}.\n" for n in notes)
 
@@ -351,14 +415,24 @@ def cmd_headroom(a):
 
 def cmd_exam(a):
     binding = worlds.load(a.binding)
+    try:
+        gs = [int(x) for x in a.at.split(",") if x.strip()]
+    except ValueError:
+        raise Refusal(f"--at {a.at!r} is not a list of whole-number G separated by commas") from None
+    if not gs or any(g < 1 for g in gs):
+        raise Refusal(f"--at {a.at!r} needs at least one G, each a whole number from 1")
+    if a.n < 1:
+        raise Refusal("--n must be at least 1: an exam asks at least one question")
+    name = os.path.basename(os.path.normpath(a.life))
+    life = {"trunk": name} if core.ID.fullmatch(name) else {}       # the trunk whose life this is: mark checks it
     items = []
-    for g in [int(x) for x in a.at.split(",") if x.strip()]:
+    for g in gs:
         facts = binding.facts(a.life, g)
         if not facts:
             raise Refusal(f"the life in {a.life} holds no ledger at the morning of G={g} (the day before it is not there): "
                           "nothing is drawn from an older ledger")
         for it in exam.draw(facts, binding.QUESTIONS, a.n, a.seed):
-            items.append({**it, "id": f"g{g}-{it['id']}", "g": g})
+            items.append({**it, "id": f"g{g}-{it['id']}", "g": g, **life})
     if not items:
         raise Refusal("the ledger of that life holds no facts to ask about at those G")
     write_jsonl(a.out, "EXAM.jsonl", items)
@@ -385,10 +459,20 @@ def cmd_mark(a):
         raise Refusal("--arm, --trunk and --book go together: give all three to write the exam's marks as score rows, or none")
     if a.trunk is not None and not core.ID.fullmatch(a.trunk):
         raise Refusal(f"--trunk {a.trunk!r} is not a trunk id (letters, digits and underscores)")
-    items = read_jsonl(a.exam)
+    items = read_jsonl(a.exam, objects=True)
+    for n, it in enumerate(items, 1):
+        if not (isinstance(it.get("id"), str) and isinstance(it.get("kind"), str) and it.get("form") in exam.FORMS
+                and "answer" in it):
+            raise Refusal(f"{a.exam} item {n} needs an id and a kind (text), a form of {', '.join(exam.FORMS)} and an answer")
+    drawn = sorted({it["trunk"] for it in items if isinstance(it.get("trunk"), str)} - {a.trunk}) if a.trunk else []
+    if drawn:
+        raise Refusal(f"the exam was drawn from the life of trunk {drawn[0]!r}, not {a.trunk!r}: its marks are rows of the "
+                      "trunk whose life it asked about")
     replies = {}
-    for r in read_jsonl(a.replies):
-        replies[r.get("id")] = r.get("reply", r.get("text"))
+    for n, r in enumerate(read_jsonl(a.replies, objects=True), 1):
+        if not isinstance(r.get("id"), str):
+            raise Refusal(f"{a.replies} line {n} needs an id that is text")
+        replies[r["id"]] = r.get("reply", r.get("text"))
     m = exam.mark(items, replies)
     rows = exam_rows(items, m, a.arm, a.trunk, a.book) if a.arm else None
     write_json(a.out, "MARKS.json", m)
@@ -444,6 +528,9 @@ def cmd_scout(a):
         if a.sealed and any(e["kind"] == "scouting" and e["body"].get("sealed") for e in entries):
             raise Refusal("the sealed life has been scouted for this resident already; it is opened once")
     ruling = core.standing(attempt, binding, scores, sealed=a.sealed, entries=entries)
+    if a.sealed and all(u["status"] == "not measured" for u in ruling["rungs"]):
+        raise Refusal("no rung was measured, and the sealed life is opened once: give the rows of both arms for the sealed "
+                      "trunks (nothing was written)")
     if not entries:
         core.introduce(passport, attempt, a.when)
     passport.add("scouting", scouting_body(ruling, a.scores, a.sealed), a.when)
@@ -483,13 +570,16 @@ def cmd_passport(a):
         raise Refusal(f"cannot read the passport: {e}") from None
     if not entries:
         raise Refusal(f"{a.passport} holds no entries")
-    for e in entries:
-        print(f"{e['n']:>3}  {e['kind']:<9} {e['when']}  {e['sha256'][:12]}")
     problems = p.verify() + p.pinned(a.head)
+    for e in entries:
+        if isinstance(e, dict) and {"n", "kind", "when", "sha256"} <= set(e):
+            print(f"{e['n']!s:>3}  {e['kind']!s:<9} {e['when']}  {str(e['sha256'])[:12]}")
     for line in problems:
         print("BROKEN: " + line)
-    name, g = p.rank()
-    print(f"Density: {fmt(g)} (rank {name or 'none'}). Head: {p.head()}. "
+    body = p.ruling() if not problems else None
+    name, g = p.rank() if body else (None, None)
+    which = " from the sealed ruling" if body and body.get("sealed") else " from the last ruling" if body else ""
+    print(f"Density: {fmt(g)} (rank {name or 'none'}){which}. Head: {p.head() if not problems else None}. "
           f"Chain: {'broken' if problems else 'intact' + ('' if a.head else ', head not pinned')}.")
     if problems:
         raise Refusal("the passport's chain is broken")

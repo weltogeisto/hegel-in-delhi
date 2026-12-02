@@ -132,6 +132,15 @@ class Lives(unittest.TestCase):
         self.assertEqual(day["n"], 6)                          # the calendar's number (2 October is 1); the control's G is 1
         self.assertEqual(day["opening"]["cash"], self.day(self.trunk, "2026-10-02")["state"]["imprest"])
 
+    def test_a_control_ignores_before_for_it_has_no_life_behind_it_but_its_pinned_prologue(self):
+        plain = H.read_life(self.control)
+        self.assertEqual(H.read_life(self.control, before=[self.trunk]), plain)       # the trunk's earlier days are no history of a control
+        self.assertEqual(H.read_life(self.control, before=[self.trunk, self.prologue]), plain)
+        (row,) = plain
+        self.assertEqual(row["record"], H.read_life(self.control, before=[self.trunk])[0]["record"])
+        fork_days = H.read_life(self.fork, before=[self.trunk])                      # a fork still takes its history from before
+        self.assertEqual([d["g"] for d in fork_days], [5])
+
     def test_before_gives_a_later_stretch_the_days_that_came_first(self):
         later = self.tmp / "later" / "future"
         (later / "days").mkdir(parents=True)
@@ -287,6 +296,19 @@ class Code(unittest.TestCase):
             a = hegel_attempt()
             a["world"]["switches"] = bad
             self.assertTrue(core.check(a, H), bad)                  # refused at check, not first at declare
+
+    def test_a_switch_the_engine_would_read_differently_is_refused_at_check(self):
+        for bad in ({"HEGEL_PUSH ": "1"}, {" HEGEL_CULTURE": "1"}, {"HEGEL_A B": "1"}, {"HEGEL_": "1"}, {"HEGEL_A=B": "1"},
+                    {"HEGEL_x": "1"}, {"HEGEL_X": None}, {"HEGEL_X": True}, {"HEGEL_X": {"a": 1}}, {"HEGEL_X": [1]}, {"HEGEL_X": 1.5},
+                    ["HEGEL_PUSH =1"], ["HEGEL_X"], ["HEGEL_X=1", 5], [["HEGEL_X", "1"]]):
+            with self.subTest(bad):
+                with self.assertRaises(ValueError):
+                    H._pairs(bad)
+                a = hegel_attempt()
+                a["world"]["switches"] = bad
+                self.assertTrue(any("world.switches" in p for p in core.check(a, H)), bad)
+        self.assertEqual(H._pairs({"HEGEL_X": 1, "HEGEL_Y_2": "a b"}), ["--set", "HEGEL_X=1", "--set", "HEGEL_Y_2=a b"])
+        self.assertEqual(H._pairs(["HEGEL_X=", "HEGEL_Y=a=b"]), ["--set", "HEGEL_X=", "--set", "HEGEL_Y=a=b"])
 
     def test_owns_and_the_held_seeds_do_not_meet(self):
         self.assertFalse(any(H.owns(s) for s in H.HELD_SEEDS))

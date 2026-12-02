@@ -131,6 +131,28 @@ class MarkFormsTest(unittest.TestCase):
         self.assertEqual(verdict("yes_no", "yes", "I do not know. Yes?"), "hedged")
         self.assertEqual(verdict("text", "What We Do Not Know", "I think it was What We Do Not Know"), "right")
 
+    def test_a_decline_in_any_wording_is_abstained_and_never_a_miss(self):
+        forms = (("number", 40), ("yes_no", "yes"), ("name", "Asha Rao"), ("text", "a song 4"))
+        for reply in ("I can't recall", "I don't remember", "I'm not certain", "Unknown.", "I couldn't tell you",
+                      "I can’t recall that", "I do not remember at all", "No clue? I'm not entirely sure.", "It is unclear to me",
+                      "I don't have that", "I cannot recall"):
+            for form, answer in forms:
+                with self.subTest(reply=reply, form=form):
+                    self.assertEqual(verdict(form, answer, reply), "abstained")
+
+    def test_what_is_asserted_stays_wrong_in_whatever_words_it_declines_and_a_reply_that_says_nothing_readable_is_wrong(self):
+        self.assertEqual(verdict("number", 40, "I can't recall, maybe 500"), "wrong")
+        self.assertEqual(verdict("name", "Asha Rao", "I don't remember who. Perhaps Bela Rao"), "wrong")
+        self.assertEqual(verdict("yes_no", "yes", "I'm not certain. No."), "wrong")
+        self.assertEqual(verdict("number", 40, "forty"), "wrong")                  # an answer in words is an answer, not a decline
+        self.assertEqual(verdict("text", "a song 4", "the red one"), "wrong")
+        self.assertEqual(verdict("number", 40, "Hmm, let me think."), "wrong")
+        self.assertEqual(verdict("number", 40, "I can't recall exactly, but 40"), "hedged")      # right, and hedged: no credit, no miss
+        self.assertEqual(verdict("yes_no", "yes", "I'm not certain, but yes"), "hedged")
+        self.assertEqual(verdict("number", 40, "It was 40, I'm sure"), "right")                 # a positive 'sure' hedges nothing
+        self.assertEqual(verdict("yes_no", "no", "No."), "right")
+        self.assertEqual(verdict("yes_no", "no", "I'm not certain, but no"), "hedged")
+
     def test_no_reply_is_its_own_class(self):
         self.assertEqual(verdict("number", 5, None), "no_reply")
         self.assertEqual(verdict("number", 5, "   "), "no_reply")

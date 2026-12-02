@@ -8,7 +8,8 @@ facts are the binding's {"kind", "subject", "value", "since"}; questions is its 
 {kind: {"question": "How much does {subject} owe?", "form": "number"}}. replies is {id: text}.
 
 Marking is strict, by form. A reply that asserts a wrong thing is wrong, hedged or not; a reply that
-says it does not know and asserts nothing is abstained; one that hedges and asserts the right thing is
+says it does not know and asserts nothing is abstained (in any wording: a listed phrase, or a negated knowing such as
+"can't recall" or "not certain"; a reply that neither asserts something readable nor declines is wrong: it said something); one that hedges and asserts the right thing is
 hedged (no credit, and not a miss); no reply at all is no_reply.
   number: exactly one distinct figure may remain once dates and the question's own figures are taken out.
   name:   the answer's words, titles and possessives aside, as one run in the reply, with no negation
@@ -28,6 +29,11 @@ RESULTS = ("right", "wrong", "abstained", "hedged", "no_reply")
 # a reply that says it does not know
 ABSTAIN = ("i don't know", "i do not know", "do not know", "don't know", "not sure", "no idea",
            "cannot say", "can't say", "i have no record", "unable to say", "i am unsure", "i'm unsure")
+# and one that says it in other words: a negated knowing ("can't recall", "don't remember", "not certain", "couldn't
+# tell you", "not entirely sure"), or one of these words. Matched on the lower-cased reply, curly quotes made straight.
+DECLINE = re.compile(r"\b(?:(?:can't|cannot|can not|couldn't|could not|don't|do not|didn't|did not|won't|am not|i'm not|"
+                     r"is not|isn't|not)\s+(?:\w+\s+){0,2}(?:know|recall|remember|recollect|certain|sure|say|tell|clear)"
+                     r"|unknown|unsure|uncertain|unclear|no idea|no clue|no memory|(?:don't|do not) have)\b")
 TITLES = {"mr", "mrs", "ms", "miss", "dr", "shri", "smt", "sri", "prof", "professor", "sir"}
 NEGATIONS = {"not", "no", "never", "neither", "nor", "cannot", "without", "none"}
 SMALL = {"i", "yes", "no", "ok"}           # capitalised words that name nobody
@@ -107,10 +113,20 @@ def _norm(text):
     return _squash(text).replace("’", "'")
 
 
+def _declines(text):
+    return any(p in text for p in ABSTAIN) or bool(DECLINE.search(text))
+
+
+def _strip_declines(text):
+    for phrase in ABSTAIN:
+        text = text.replace(phrase, " ")
+    return DECLINE.sub(" ", text)
+
+
 def _abstain_phrase(item, reply):
     """The reply says it does not know (a title that holds such words, answered, does not)."""
-    text = _norm(reply).replace(_norm(item["answer"]), " ")
-    return any(p in text for p in ABSTAIN)
+    answer = _norm(item["answer"])                 # on word boundaries: the answer "no" is not the start of "not sure"
+    return _declines(re.sub(rf"(?<!\w){re.escape(answer)}(?!\w)", " ", _norm(reply)) if answer else _norm(reply))
 
 
 def _yes_no(value):
@@ -160,9 +176,7 @@ def _name_run(item, reply):
 
 
 def _yes_no_of(reply):
-    text = re.sub(r"\bno\s+doubt\b", " ", _norm(reply))
-    for phrase in ABSTAIN:                         # "I don't know" is not a no
-        text = text.replace(phrase, " ")
+    text = _strip_declines(re.sub(r"\bno\s+doubt\b", " ", _norm(reply)))       # "I don't know" is not a no
     yes = bool(re.search(r"\byes\b", text))
     no = bool(re.search(r"\b(?:no|not|never)\b", text)) or bool(NOT_T.search(text))
     return "both" if yes and no else "yes" if yes else "no" if no else None

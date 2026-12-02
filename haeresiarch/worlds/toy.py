@@ -63,8 +63,29 @@ def control_seed(g, k):
     return _seed("control", g, k)
 
 
+def _switches(switches):
+    """The toy's switches as arguments: a list of texts (each one argument), or one text of flags ("--edge 0.3");
+    nothing for None. Anything else is refused: a switch the command would drop is a switch nobody ran."""
+    if switches in (None, "", [], ()):
+        return []
+    if isinstance(switches, str) and switches.startswith("-"):
+        return shlex.split(switches)
+    if isinstance(switches, (list, tuple)) and all(isinstance(x, str) for x in switches):
+        return list(switches)
+    raise ValueError(f"the toy's switches are a list of texts or one text of flags, not {switches!r}")
+
+
+def check_attempt(attempt):
+    """The room's check() asks this of an attempt that is otherwise sound: its switches are ones the toy keeps."""
+    try:
+        _switches((attempt.get("world") or {}).get("switches"))
+    except ValueError as e:
+        return [f"world.switches: {e}"]
+    return []
+
+
 def _live(seed, days, out, switches, *more):
-    extra = shlex.split(switches) if isinstance(switches, str) and switches.startswith("-") else []
+    extra = _switches(switches)
     return ["python3", "-m", MODULE, "live", "--seed", str(seed), "--days", str(days), "--out", str(out), *more, *extra]
 
 
@@ -92,9 +113,12 @@ def read_life(folder, before=None):
     ctrl, fork = CONTROL.match(life), FORK.match(life)
     days = []
     for path in sorted(glob.glob(os.path.join(folder, "day_*.json"))):
-        with open(path, encoding="utf-8") as f:
-            d = json.load(f)
-        day = {"life": life, "date": d["date"], "g": d["g"], "complete": True, "measures": d["measures"], "record": d["record"]}
+        try:
+            with open(path, encoding="utf-8") as f:
+                d = json.load(f)
+            day = {"life": life, "date": d["date"], "g": d["g"], "complete": True, "measures": d["measures"], "record": d["record"]}
+        except (OSError, ValueError, KeyError, TypeError):
+            return []                                    # a folder with a day that cannot be read is no life
         if ctrl:
             day.update(control=True, calendar=int(ctrl.group(1)))      # a control's G stays 1: its date is the rung's
         elif fork:
