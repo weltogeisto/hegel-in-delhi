@@ -374,6 +374,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "18:08",
+   "to": "19:08",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -805,6 +812,28 @@
     }
    ],
    "t": "17:58",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing.",
+   "t": "18:08",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The paper star and the distant singing are small, but they mark the boundary of the day. The church belongs to a world that has moved beyond the dream of the East, yet here it is, faint in the haze. I am tired. The file will not answer itself, and the heat is gone, replaced by a cold stillness. It is time to rest.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato"
+    }
+   ],
+   "t": "18:08",
    "place": "home"
   }
  ],
@@ -1777,6 +1806,67 @@
      "text": "The a priori conceptions of these inquirers are so rooted that no testimony can avail against them, and they have even denied what they had seen with their own eyes. In order to believe in this department even what one sees with these eyes, and still more to understand it, the first requisite is not to be in bondage to the hard and fast categories of the practical intellect."
     }
    ]
+  },
+  {
+   "t": "18:08",
+   "end": "19:08",
+   "event": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The paper star and the distant singing are small, but they mark the boundary of the day. The church belongs to a world that has moved beyond the dream of the East, yet here it is, faint in the haze. I am tired. The file will not answer itself, and the heat is gone, replaced by a cold stillness. It is time to rest.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 60,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, a brown haze. Air quality index: 344.",
+    "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "street:home_star_lantern"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 4.3,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "id": "dyde-right:549"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato",
+     "id": "haldane-2:20"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "text": "Note. — In contrast with freedom of business and trade in the civic community stands the other extreme of the establishment and direction of the work of all by means of official regulation. Under this head comes perhaps the construction of the pyramids and other monstrous Egyptian and Asiatic works."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato",
+     "text": "Just as the pedagogue’s aim is to train up men so as to shield them from the world, or to keep them in a particular sphere—the counting-house, for instance, or bean-planting, if you wish to be idyllic—where they will neither know the world nor be known by it; so in Philosophy a return has been made to religious faith, and therefore to the Platonic philosophy."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1799,7 +1889,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T18:08+05:30",
+  "until": "2026-12-03T19:08+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2350,14 +2440,15 @@
    "home_wedding_band": "2026-11-22",
    "home_parakeet_roost": "2026-11-26",
    "home_smog_sunset": "2026-11-27",
-   "home_wall_ball": "2026-11-29"
+   "home_wall_ball": "2026-11-29",
+   "home_star_lantern": "2026-12-03"
   },
   "fed_at": "2026-12-03T16:23+05:30"
  },
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "ffb6561eda222e028d0d65fab123f9a2a7a0c9b34ab808641d48852bad8f3795",
+  "source_sha256": "3b4b730c7ba123f3087d310220da293b70cf2fda403a3b383364c5c4ae19abc8",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2710,6 +2801,19 @@
     "words": "One moment, sir. The air is settling down anyway.",
     "verified": false,
     "time": "17:48",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:1d8dd2585e729087:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 38,
+     "sha256": "1d8dd2585e729087036d60e2e7bae69df1d8f89ddda88f20a940db3afb67b4d7"
+    },
+    "type": "world",
+    "text": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing.",
+    "time": "18:08",
     "place": "home"
    },
    {
@@ -3307,68 +3411,114 @@
     "text": "Weather: 19 °C, a brown haze. Air quality index: 345."
    },
    {
-    "id": "2026-12-03:event:2d8d6552cf3f78a4:1",
+    "id": "2026-12-03:event:618c42839891ae88:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 16,
+     "sha256": "618c42839891ae88214c8e5bda061ffce3c433e74fa306764d8d31ba43f524cf"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "18:08",
+    "end": "19:08",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:f6daba1ce5ef2b72:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      0
+     ],
+     "sha256": "f6daba1ce5ef2b72f8122306c1c9704dcfccb7ca4a26ccd47faf58988ad0f71d"
+    },
+    "type": "observation",
+    "time": "18:08",
+    "place": "home",
+    "text": "Weather: 18 °C, a brown haze. Air quality index: 344."
+   },
+   {
+    "id": "2026-12-03:event:2bfaf299491043dd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      1
+     ],
+     "sha256": "2bfaf299491043dd0fa4bb80bfbdeaf57a2f8c2da4d17ba0a343c9b720260c8c"
+    },
+    "type": "observation",
+    "time": "18:08",
+    "place": "home",
+    "text": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing."
+   },
+   {
+    "id": "2026-12-03:event:de185f2aab640be2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "2d8d6552cf3f78a4e06eedbf3be851ed78c190c3aca2c5508d7e751128f1346a"
+     "sha256": "de185f2aab640be293aac6497c58643664486f749b4c1251c0d2ef2fb763fec3"
     },
     "type": "cash",
-    "time": "18:08",
+    "time": "19:08",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:dad788214084da5f:1",
+    "id": "2026-12-03:event:6fc9d04d6a67dcc5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "dad788214084da5f65d81aa3b1947253ae99eded9b54fb89b6899a029b7f4c0c"
+     "sha256": "6fc9d04d6a67dcc56b7750e1a95d195d8df2ba40307df0e902b66c437fe5aca9"
     },
     "type": "location",
-    "time": "18:08",
+    "time": "19:08",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:95d3b029540993b8:1",
+    "id": "2026-12-03:event:e2a9bb388fe14cbc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "95d3b029540993b8b34cb0267b88139f5a3ab0f78f530cacbb3d5e741d053271"
+     "sha256": "e2a9bb388fe14cbc67fe93542e1be1fe0dd3120e28b5aecf0f6c57c2d72f5abc"
     },
     "type": "inventory",
-    "time": "18:08",
+    "time": "19:08",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:0c8d09b6351f15f7:1",
+    "id": "2026-12-03:event:094a59e8ee4a3011:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "0c8d09b6351f15f7f4ef30232ec73ee9d9ca91924b51f131362a036ee2418d3b"
+     "sha256": "094a59e8ee4a30110e2bdaae833c59c42cd92207718fcf1d2fce74460e77a2b2"
     },
     "type": "inventory",
-    "time": "18:08",
+    "time": "19:08",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:2458405fb4a5c005:1",
+    "id": "2026-12-03:event:3ac06f17e278ddf9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "2458405fb4a5c0059f27ccd20556d8739cdc47358d7ec9b057a19e54c1a5c844"
+     "sha256": "3ac06f17e278ddf99140e277fc7f77eace22c4e8343f32c967821f176bca5bf5"
     },
     "type": "inventory",
-    "time": "18:08",
+    "time": "19:08",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
