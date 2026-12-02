@@ -395,6 +395,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "19:38",
+   "to": "20:08",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -901,6 +908,37 @@
    "to": "Hegel",
    "text": "Likely stays, sir. It’s thick over the road tonight. I’ll open the windows early if the sun decides to show itself.",
    "t": "19:23",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh speaks of the haze with the practical resignation of a man who has lived here long enough to know it is a climate, not a weather. The pulao is simple, but the heat of the day has made it a necessity. I eat with attention, not appetite, for the body requires its fuel even when the spirit is occupied with the absurdity of my name on a government file. The brown sky presses down, a ceiling of dust that reminds one of the cave, but here the shadows are not cast by a fire behind us, but by the city’s own exhalation.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction"
+    }
+   ],
+   "t": "19:38",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "It is good, Ramesh. The rice is well cooked. Thank you.",
+   "to": "Ramesh",
+   "t": "19:38",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Thank you, sir. I’ll leave the raita out in case you want a little more later.",
+   "t": "19:38",
    "place": "home"
   }
  ],
@@ -2059,6 +2097,73 @@
      "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
     }
    ]
+  },
+  {
+   "t": "19:38",
+   "end": "20:08",
+   "event": "Ramesh says: “Likely stays, sir. It’s thick over the road tonight. I’ll open the windows early if the sun decides to show itself.” He glances up at the brown sky, then back at the bungalow's entrance. Ramesh serves dinner before he goes home: vegetable pulao and raita.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh speaks of the haze with the practical resignation of a man who has lived here long enough to know it is a climate, not a weather. The pulao is simple, but the heat of the day has made it a necessity. I eat with attention, not appetite, for the body requires its fuel even when the spirit is occupied with the absurdity of my name on a government file. The brown sky presses down, a ceiling of dust that reminds one of the cave, but here the shadows are not cast by a fire behind us, but by the city’s own exhalation.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "It is good, Ramesh. The rice is well cooked. Thank you.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, a brown haze. Air quality index: 343.",
+    "Ramesh serves dinner before he goes home: vegetable pulao and raita."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "meal"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Thank you, sir. I’ll leave the raita out in case you want a little more later.",
+    "does": "He wipes the counter with a cloth before stepping back."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato",
+     "id": "haldane-2:65"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction",
+     "id": "sibree-history:97"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato",
+     "text": "The idea which he makes use of is as follows:—“Let us think of an underground den like a cave with a long entrance opening to the light. Its inhabitants are chained so that they cannot move their necks, and can see only the back of the cave. Far behind their backs a torch burns above them."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction",
+     "text": "They attained no calm enjoyment; their whole life was labour and trouble; their whole nature was nought else but their master-passion. When their object is attained they fall off like empty hulls from the kernel. They die early, like Alexander; they are murdered, like Caesar; transported to St. Helena, like Napoleon."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2081,7 +2186,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T19:38+05:30",
+  "until": "2026-12-03T20:08+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2173,7 +2278,8 @@
     ]
    },
    "lunch": true,
-   "tea": true
+   "tea": true,
+   "dinner": true
   },
   "account": {
    "advance": 15000,
@@ -2502,8 +2608,8 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-03T14:23+05:30",
-  "snacks": 1,
+  "last_meal": "2026-12-03T19:38+05:30",
+  "snacks": 0,
   "works": [
    {
     "id": "on-the-ethical-substance-and-the-dream-o",
@@ -2634,13 +2740,12 @@
    "home_smog_sunset": "2026-11-27",
    "home_wall_ball": "2026-11-29",
    "home_star_lantern": "2026-12-03"
-  },
-  "fed_at": "2026-12-03T16:23+05:30"
+  }
  },
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "ea7e9942d7f5066fb244834097d22951e515bf1c30a56ea33458156519c8f57b",
+  "source_sha256": "00b228ca27d13c075b063e0131b92a2d85beff7556fe9f3aaa5bd43c59188df2",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3049,6 +3154,36 @@
     "words": "Likely stays, sir. It’s thick over the road tonight. I’ll open the windows early if the sun decides to show itself.",
     "verified": false,
     "time": "19:23",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:32de422f7a22d210:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 46,
+     "sha256": "32de422f7a22d2100b35cd05a89fab40ea088ff8a23e4e710eb8ec0d5eee5f4a"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "It is good, Ramesh. The rice is well cooked. Thank you.",
+    "verified": false,
+    "time": "19:38",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:abe756e11b88dd92:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 47,
+     "sha256": "abe756e11b88dd92d9abcb04c2cd31747e4065363d145383c191b851dcb0c6e2"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Thank you, sir. I’ll leave the raita out in case you want a little more later.",
+    "verified": false,
+    "time": "19:38",
     "place": "home"
    },
    {
@@ -3784,68 +3919,114 @@
     "text": "Nothing in particular happens. The evening goes on."
    },
    {
-    "id": "2026-12-03:event:dfa375f93db43523:1",
+    "id": "2026-12-03:event:92478020ff8c338c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 19,
+     "sha256": "92478020ff8c338cc44cd089a41dc80ccd688bb9c00804a736a620a398383a20"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "19:38",
+    "end": "20:08",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:e5f71595faa1944c:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      19,
+      0
+     ],
+     "sha256": "e5f71595faa1944cc7360461d4ddcc2313e6ecfd9de978617d778ce6ea5bcda6"
+    },
+    "type": "observation",
+    "time": "19:38",
+    "place": "home",
+    "text": "Weather: 18 °C, a brown haze. Air quality index: 343."
+   },
+   {
+    "id": "2026-12-03:event:cdd8644dc719be08:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      19,
+      1
+     ],
+     "sha256": "cdd8644dc719be084e036748d193e096a3dc594e24fffd2f898db0307662ce2b"
+    },
+    "type": "observation",
+    "time": "19:38",
+    "place": "home",
+    "text": "Ramesh serves dinner before he goes home: vegetable pulao and raita."
+   },
+   {
+    "id": "2026-12-03:event:fe5e611a8c001bcb:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "dfa375f93db435239e4bf614950855ea5dbdb00e8aabf168f8081552f8431186"
+     "sha256": "fe5e611a8c001bcb7de4a3d157b1fa7d941747bb28b0cd9ed7fb4732b23c553b"
     },
     "type": "cash",
-    "time": "19:38",
+    "time": "20:08",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:6da76fa98c4542db:1",
+    "id": "2026-12-03:event:9ecc0ff309de9dcf:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "6da76fa98c4542db02c81e575a546b04111f2af1100580f01172bc30dde118de"
+     "sha256": "9ecc0ff309de9dcf1b1b50ba2ffb89afd8983d5ce422d931e0e163bb888a3842"
     },
     "type": "location",
-    "time": "19:38",
+    "time": "20:08",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:725eebe30d9232d1:1",
+    "id": "2026-12-03:event:99474c52fa14aca9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "725eebe30d9232d1a03a5667c00dc39854d249b6a12a4df8b08fc685d98de27c"
+     "sha256": "99474c52fa14aca9f0f0b9955a606e1fc1818fb27ed4db91687c06105694213f"
     },
     "type": "inventory",
-    "time": "19:38",
+    "time": "20:08",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:a46b8de369b3f220:1",
+    "id": "2026-12-03:event:b8de00f96542c448:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "a46b8de369b3f2206a3239502a31e9000de97cf809426382f83d840a49105da6"
+     "sha256": "b8de00f96542c448190726b0c632400c9fc03817cd1f72c22e27b1e75f6b35b5"
     },
     "type": "inventory",
-    "time": "19:38",
+    "time": "20:08",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:302e327b804878f3:1",
+    "id": "2026-12-03:event:f8f99693d402c55e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "302e327b804878f3a189fdd906bf517e36a3d78928d06273a5e3cdda4de071fa"
+     "sha256": "f8f99693d402c55ee281830075c95aa01872ae5eeb379900fb092fdee76a27f2"
     },
     "type": "inventory",
-    "time": "19:38",
+    "time": "20:08",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
