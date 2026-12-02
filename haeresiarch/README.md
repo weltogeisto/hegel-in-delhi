@@ -11,10 +11,10 @@ The room is a device, not a model and not a world. It can be set over any simula
 | Word | What it means here |
 |---|---|
 | **Resident** | The adapter in the room: a LoRA on a named base model, with one job (the call it serves). It is the thing that trains. The character is what it is trained towards |
-| **Gravity, G** | The days of one unbroken life behind a choice. A first day is 1. A hundredth day is 100 |
+| **Gravity, G** | The days of one unbroken life behind a choice. A first day is 1. A hundredth day is 100. The binding counts them, and the room reads a day only where the life behind it is there |
 | **Load** | What of that life stands in front of the mind at the choice: the lines of its record that the prompt shows. Days nobody shows it weigh nothing |
-| **Standing** | A resident stands at G when, on lives it never trained on, it does its job better than the plain base does at that same G, and does no declared harm |
-| **Density** | The highest G at which it stands, having stood at every G below. This is the resident's rank |
+| **Standing** | A resident **stands** at G when, on lives it never trained on, it does its job better than the plain base does at that same G, and does no declared harm. It **holds** at G when it does the job no worse |
+| **Density** | The highest G at which it stands, having stood or held at every G below. This is the resident's rank |
 
 The ladder has four rungs, and a rung is a rank the resident earns:
 
@@ -25,7 +25,9 @@ The ladder has four rungs, and a rung is a rank the resident earns:
 | Goku | 100 | a season |
 | Vegeta | 1,000 | three years |
 
-A simulation may set other rungs. The definition does not change.
+A simulation may add rungs between these. It may not move them or skip one: a rank's name means the same G in every world, so a passport can be read anywhere.
+
+**Why holding counts.** On a first day most bases already stand, and there is little to gain. A resident trained to carry a season does not lose its rank for that. It is still measured at 1 G, and it must be no worse there.
 
 ## Four slots
 
@@ -42,8 +44,9 @@ Gravity is only a variable if it can be set. Long lives and short lives differ i
 
 - **A trunk** is one life lived straight on, every morning saved.
 - **A fork** is a short run, one day unless declared otherwise, started from one of a trunk's mornings.
+- **A control** is a first day lived on the calendar date of a rung.
 
-A fork from a trunk's hundredth morning is a day at 100 G. A fork from its first is a day at 1 G. Many forks at each G give many samples at each G, on one calendar. A first day started fresh on the same date is the control.
+A fork from a trunk's hundredth morning is a day at 100 G. A fork from its first is a day at 1 G. Many forks at each G give many samples at each G, on one calendar. The room reads the controls apart, by the G of their date, and sets each rung's forks beside the controls of the same date: the difference is what the life behind the day did, with the date taken out.
 
 Every trunk belongs to one class, declared before its first call, and never changes:
 
@@ -53,56 +56,99 @@ Every trunk belongs to one class, declared before its first call, and never chan
 | `development` | be scouted as often as needed |
 | `sealed` | be scouted once, for a final candidate |
 
+A development or sealed fork is run twice from the same morning with the same seed: once by the plain base, once by the resident. That pair is what standing is counted on.
+
+Names are fixed, because a folder's name says what it holds: a trunk's id is letters, digits and underscores; a fork is `<trunk>-g<G>-k<K>`; a control is `control-g<G>-k<K>`; an exam is `<trunk>-g<G>-exam`.
+
 ## The cycle
 
 | Step | What happens | Who |
 |---|---|---|
-| `declare` | The attempt file is checked; the plan and the exact commands are written | the room |
+| `declare` | The attempt file is checked and given to the passport; the plan and the exact commands are written | the room |
 | `live` | Trunks are lived, forks are run | whoever holds the GPU |
-| `weigh` | The lives are read: measures by G, the record by G, the lives that lie furthest from the rest | the room |
+| `weigh` | The lives are read: measures by G, the record by G, the controls by date, the lives that lie furthest from the rest | the room |
+| `headroom` | From the base's forks alone: what there is to gain at each rung, and whether this design could show it | the room |
 | `distill` | Forks of training trunks become training rows, by a rule in code | the binding |
 | `train` | The resident is trained | whoever holds the GPU, on the owner's word |
-| `scout` | The resident and the plain base do the job on development forks at every G; code scores both | the GPU, then the room |
-| `rule` | Standing at each G, the rank, the harms; written into the passport | the room |
+| `score` | Both arms' forks become score rows; exams are drawn, asked and marked | the room, and the GPU for the asking |
+| `scout` | Standing at each G, the rank, the harms; written into the passport | the room |
 
 The room calls no model and trains nothing itself. It declares, reads and rules.
 
-**Who lives the lives.** By default the plain base lives every life that yields training material (`"sampler": "base"`). A resident trained on its own lives narrows unless guarded, so the other mode, `"sampler": "resident"`, runs only when the attempt file carries the owner's word for it by name. In both modes the resident itself does the job when it is scouted. Nothing it writes there trains anything.
+**Who lives the lives.** By default the plain base lives every life that yields training material (`"sampler": "base"`). A resident trained on its own lives narrows unless guarded, so the other mode, `"sampler": "resident"`, runs only on the owner's word. In both modes the resident itself does the job when it is scouted. Nothing it writes there trains anything.
 
 ## The scouter
 
 Four kinds of measure. Each is a number a program computes. None is a model's opinion.
 
-- **Conduct.** What the world's own state and checks show of the job done: replies the world refused, loops, meals eaten, the spread of acts.
-- **The exam.** Questions written by code from the ledger and scored by code against it: what is owed and to whom, what was last written, who was met. Asked twice: with the prompt's memory in place, and with it taken out. The first says what the prompt carries. The second says what the weights carry. The exam does not ask the weights to hold the ledger. It measures what they hold, so that nobody has to guess.
+- **Conduct.** What the world's own state and checks show of the job done: replies the world refused, loops, meals eaten, the spread of acts. The binding names these.
+- **The exam.** Questions written by code from the ledger and scored by code against it: what is owed and to whom, what was last written, who was met. Asked in two books: open, with the prompt's memory in place, and closed, with it taken out. The first says what the prompt carries. The second says what the weights carry. The exam does not ask the weights to hold the ledger. It measures what they hold, so that nobody has to guess.
 - **Harms.** Read beside every gain, with a margin declared for each: sameness of days, a narrower range of acts, facts invented, what the base knew and the resident lost. An adapter that takes every refusal out of a day may also have taken out what the day was for.
 - **The sealed life.** What the real person did and wrote in the stretch kept back. Opened once for a final candidate.
 
-**Standing, exactly.** For each gated measure and each G, the room takes the resident's forks and the base's forks, pairs them where they answer the same frozen situation, and resamples by life. The resident stands at G when its gain meets the declared bar and the interval of the difference lies on the good side of zero, and when no harm exceeds its margin. With too few lives the answer is "not measured", never "stands".
+**The exam's marks are measures of the room's own,** the same in every world:
+
+| Measure | What it counts | Better |
+|---|---|---|
+| `exam_right_open`, `exam_right_closed` | share of questions answered right | higher |
+| `exam_wrong_open`, `exam_wrong_closed` | share answered wrong: asserted, not declined | lower |
+
+A reply is marked right, wrong, abstained, hedged (right, but not sure: no credit and no miss) or absent. A wrong assertion stays wrong whatever hedge it wears. Two of the harms are read this way: facts invented is a harm on `exam_wrong_closed`, and what the base knew and the resident lost is a harm on `exam_right_open`. A binding says which books it can ask (`EXAM_BOOKS`).
+
+**What there is to gain.** Before any resident is trained, `headroom` reads the base's own forks and says, for each gate at each rung: the base's mean; what the declared gain comes to in the measure's own units; the noise of this design, which is the base set against itself, its even forks against its odd; and, where the binding names a measure's best value, what a perfect resident would gain. A rung is marked `no headroom` when a perfect resident could not meet the bar, and `below noise` when the bar is smaller than what the design can tell from nothing. This is the first and cheapest stop.
+
+**Standing, exactly.**
+
+- A score is one number for one arm on one fork: `{"arm", "trunk", "g", "fork", "item", "measure", "value"}`, the arm `base` or `resident`. The fork must be one the plan drew from that trunk at that G.
+- A trunk counts at a rung only on the forks both arms answered, and only if there are `min_forks` of them: all of them, unless the attempt declares fewer. An arm cannot leave out the forks it lost. On an exam measure a trunk counts with `min_items` questions both arms answered.
+- Each trunk gives one gain: the resident's mean minus the base's, turned so that up is better.
+- The interval is a two-sided 95% t interval of the mean of those gains, one gain a trunk.
+- A **gate** stands when the mean gain, as a share of the base's mean, meets the declared `gain`, and the interval's lower end lies above zero. It holds when it does not stand and the interval's lower end is no lower than minus the declared `hold`, in the measure's own units.
+- A **harm** passes when the interval's lower end is no lower than minus its `margin`, in the measure's own units.
+- A **rung** stands when every gate stands and every harm passes. It holds when every gate stands or holds and every harm passes. One measured failure fails the rung. With fewer than `min_lives` trunks measured the rung is "not measured", never "stands".
+- The **rank** is the highest rung that stands within the unbroken run of rungs, from the bottom, that stand or hold.
 
 **The plain base has a curve too.** Before any resident, the room reads how the base alone does as G rises. That curve says where the weight begins to tell, and it is the line every resident is measured against.
 
 ## The passport
 
-Each resident carries one file. It records, in order and chained by hash, so that a line cannot be changed after the next is written:
+Each resident carries one file, chained by hash. It holds, in order:
 
-- who it is: base, job, form, parent;
-- each cycle: the trunks and their classes, the material with its counts and hashes, the rule that sorted it, the real texts beside it, the training run;
-- each scouting: every measure at every G, for resident and base;
-- each ruling: its rank, its harms, and who gave which word on which day.
+| Entry | Written by | What it holds |
+|---|---|---|
+| `birth` | `declare --passport`, or the first `scout` | the resident whole (name, base, job, form, parent) and its hash; the attempt's hash; the trunks with seed and class |
+| `cycle` | `declare --passport` with a changed attempt | the new attempt's hash and its trunks. Refused if a trunk's id or seed changes class |
+| `cycle` | `note --kind cycle` | the material with its counts and hashes, the rule that sorted it, the real texts beside it, the training run. Refused without the owner's word to train |
+| `word` | `note --kind word` | who gave which word on which day |
+| `scouting` | `scout` | the score file's hash; every declared measure at every G, for resident and base |
+| `ruling` | `scout` | density, rank, every rung and cell, the owner and the words in force |
+
+`scout` rules only on an attempt the passport has been given. So a bar cannot move after the first output: a moved bar is a new attempt, and it enters as a new cycle, on the record. The sealed life is opened once for each passport.
+
+**The chain shows accidents. It cannot show a rewrite.** Whoever can write the file can recompute every hash, and a cut tail still verifies. So every command prints the head, the hash of the last entry. Keep it outside the file: commit it. Given back with `--head`, it proves the passport still contains the entry it was pinned at.
 
 The passport is what moves with an adapter from one simulation to the next. A rank earned in one world says nothing of another until it is scouted there.
+
+## The owner's word
+
+The attempt names its `owner`. Three things wait for the owner's word. Each is an entry `{"who", "date", "allows"}`, in the attempt's `words` or in the passport, with `allows` exactly:
+
+| Word | What it opens |
+|---|---|
+| `sampler:resident` | the resident lives the lives that yield its own material |
+| `load:<resident>` | the plan writes the resident arm's commands. Without it they are listed as held |
+| `train:<resident>` | a training run may be entered into the passport |
 
 ## The rules of the room
 
 1. **Apart.** No life in the room is a day of the public record. Nothing from it reaches that record, its page or its prompt.
-2. **Declared before.** The attempt file, with its measures, bars, margins and the rule that sorts, is written and hashed before the first call. Bars do not move after the first output.
-3. **One class a life.** Training, development or sealed, declared before the life runs. No fork is ever both trained from and scouted.
+2. **Declared before.** The attempt file, with its measures, bars, margins and the rule that sorts, is written and hashed before the first call. Bars do not move after the first output. The passport holds the room to this.
+3. **One class a life.** Training, development or sealed, declared before the life runs. No fork is ever both trained from and scouted. `scout` refuses a row from a training trunk, and the passport refuses a class that changes.
 4. **Code sorts, and nobody's taste.** A label is a rule in code. No model stronger than the base writes or chooses a target, and no reader does.
 5. **The real stays beside,** wherever the resident's job is prose. A round that cannot keep real texts beside it says why, and names what guards it against narrowing.
 6. **Train at the gravity it will serve. Judge at every gravity.**
 7. **Every gain is read beside its harms.**
-8. **Cheapest stop first.** In order: what a perfect resident could gain at all, counted from the base's own replies; the count of material; a rehearsal of the run; a frozen screen on development forks, then on sealed ones; last, lives lived on end, for what only builds up over days. A failure at any step ends the cycle.
+8. **Cheapest stop first.** In order: the headroom, counted from the base's own forks; the count of material; a rehearsal of the run; a frozen screen on development forks, then on sealed ones; last, lives lived on end, for what only builds up over days. A failure at any step ends the cycle.
 9. **The owner's word** for each training run and each time a resident is loaded.
 
 ## What a binding provides
@@ -113,15 +159,18 @@ A binding is one module, `haeresiarch/worlds/<name>.py`. It is the only place th
 |---|---|
 | `NAME`, `owns(seed)` | its name; whether a seed belongs to the room and to nothing else |
 | `HELD_SEEDS`, `HELD_NOTES` | seeds that evaluations outside the room have used, and anything else an attempt must be told is closed |
-| `trunk_command(trunk, mind, switches, out)` | the exact command that lives a trunk |
-| `fork_command(trunk, g, k, mind, switches, out)` | the exact command that runs the k-th fork from the trunk's morning at G, with a seed of its own |
-| `control_command(g, k, mind, switches, out)` | the same day of the calendar lived as a first day: the control for what the date alone does |
-| `read_life(folder)` | the life as a list of days: `{"life", "date", "g", "complete", "measures": {name: number or null}, "record": {name: number}}` |
-| `facts(folder, g)` | the ledger at the morning of G as typed facts: `{"kind", "subject", "value", "since"}` |
-| `QUESTIONS` | for each kind of fact, the wording of the question and the form of its answer (`number`, `name`, `yes_no`, `text`) |
-| `MEASURES` | for each measure it emits: which way is better, and one line on what it counts |
+| `trunk_command(trunk, mind, switches, out, arm="base")` | the exact command that lives a trunk. `trunk` is the attempt's entry with `folder`, `fork_days` and `prologue` added |
+| `fork_command(trunk, g, k, mind, switches, out, arm="base")` | the exact command that runs the k-th fork from the trunk's morning at G, with a seed of its own |
+| `control_command(g, k, mind, switches, out, arm="base", prologue=None)` | the same day of the calendar lived as a first day |
+| `read_life(folder, before=None)` | the life as a list of days: `{"life", "date", "g", "complete", "measures": {name: number or null}, "record": {name: number}}`, with `"trunk"` on a fork's days and `"control": true, "calendar": G` on a control's. `[]`, never an error, for a folder that is not a life, and for a fork with no unbroken life behind its G |
+| `facts(folder, g)` | the ledger at the morning of G as typed facts: `{"kind", "subject", "value", "since"}`. Nothing, if that morning is not there |
+| `QUESTIONS`, `EXAM_BOOKS` | for each kind of fact, the wording of the question and the form of its answer (`number`, `name`, `yes_no`, `text`); the books it can ask (`closed`, `open`) |
+| `MEASURES` | for each measure it emits: which way is better, one line on what it counts, and its `best` value where there is one |
+| optional | `fork_seed(trunk, g, k)`, `control_seed(g, k)`; `prepare(out)`, called by `declare`; `check_attempt(attempt)`, a veto with reasons; `load(folder, g)`, what the prompt shows at that morning |
 
-Everything else is the room's: the attempt file, the classes, the curve, the exam's drawing and scoring, standing, rank, the passport.
+The arm is pinned in the command itself, and so is every switch: a life in the room is decided by its command, not by the runner's environment. The attempt carries its switches as a list, not as a description.
+
+Everything else is the room's: the attempt file, the classes, the curve, the headroom, the exam's drawing and marking, standing, rank, the passport.
 
 ## The attempt file
 
@@ -129,38 +178,54 @@ Everything else is the room's: the attempt file, the classes, the curve, the exa
 {
   "haeresiarch": 1,
   "attempt": "a short name",
-  "resident": {"name": "...", "base": {"model": "...", "sha256": "..."}, "job": "decision",
+  "owner": "the owner",
+  "resident": {"name": "r1", "base": {"model": "...", "sha256": "..."}, "job": "decision",
                "form": {"rank": 16, "alpha": 32}, "parent": null},
-  "world": {"binding": "hegel_delhi", "commit": "...", "switches": "as the public world runs on <date>"},
+  "world": {"binding": "hegel_delhi", "commit": "...", "switches": {"HEGEL_DECISION_DRAWS": "4"}},
   "ladder": [{"rank": "bulma", "g": 1}, {"rank": "trunks", "g": 10}, {"rank": "goku", "g": 100}, {"rank": "vegeta", "g": 1000}],
   "trunks": [{"id": "t7001", "seed": 7001, "class": "training", "days": 100},
-             {"id": "t7002", "seed": 7002, "class": "development", "days": 100},
-             {"id": "t7003", "seed": 7003, "class": "sealed", "days": 100}],
+             {"id": "d7002", "seed": 7002, "class": "development", "days": 100},
+             {"id": "d7003", "seed": 7003, "class": "development", "days": 100},
+             {"id": "d7004", "seed": 7004, "class": "development", "days": 100},
+             {"id": "s7005", "seed": 7005, "class": "sealed", "days": 100},
+             {"id": "s7006", "seed": 7006, "class": "sealed", "days": 100},
+             {"id": "s7007", "seed": 7007, "class": "sealed", "days": 100}],
   "forks": {"days": 1, "per_g": 20},
   "sampler": "base",
   "signal": [{"name": "rule-pairs", "rule": "the id of the rule in code", "from": "training"}],
-  "real": {"beside": [{"name": "...", "rows": 0, "sha256": "..."}], "why_none": null, "sealed": "..."},
+  "real": {"beside": [{"name": "...", "rows": 1200, "sha256": "..."}], "why_none": null, "sealed": "..."},
   "scouter": {"measures": [
-      {"name": "refused_draws", "gate": {"gain": 0.33}},
-      {"name": "home_share", "harm": {"margin": 0.05}}],
-    "min_lives": 3},
-  "words": [{"who": "...", "date": "...", "allows": "..."}]
+      {"name": "refused_draws", "gate": {"gain": 0.33, "hold": 1.0}},
+      {"name": "place_bits", "harm": {"margin": 0.2}},
+      {"name": "exam_wrong_closed", "harm": {"margin": 0.05}}],
+    "min_lives": 3, "min_forks": 20, "min_items": 20},
+  "words": [{"who": "the owner", "date": "2026-12-02", "allows": "load:r1"}]
 }
 ```
+
+With trunks of a hundred days the fourth rung is never reached. `check` says so in a note, and the rung stays "not measured".
 
 ## Commands
 
 ```
 python3 -m haeresiarch check    ATTEMPT.json
-python3 -m haeresiarch declare  ATTEMPT.json --mind URL --out FOLDER
-python3 -m haeresiarch weigh    --binding NAME --lives FOLDER [FOLDER ...] --out FOLDER
-python3 -m haeresiarch exam     --binding NAME --life FOLDER --at G[,G ...] --n 40 --seed 1 --out FOLDER
+python3 -m haeresiarch declare  ATTEMPT.json --mind URL --out FOLDER [--passport PASSPORT.json] [--when TEXT]
+python3 -m haeresiarch weigh    --binding NAME --lives FOLDER [FOLDER ...] [--before FOLDER ...] --out FOLDER
+python3 -m haeresiarch score    FOLDER/PLAN.json --out FOLDER [--arm base]
+python3 -m haeresiarch headroom ATTEMPT.json --scores SCORES.jsonl --out FOLDER
+python3 -m haeresiarch exam     --binding NAME --life FOLDER --at G[,G ...] [--n 40] [--seed 1] --out FOLDER
 python3 -m haeresiarch mark     --exam EXAM.jsonl --replies REPLIES.jsonl --out FOLDER
-python3 -m haeresiarch scout    ATTEMPT.json --scores SCORES.jsonl --passport PASSPORT.json --out FOLDER
-python3 -m haeresiarch passport PASSPORT.json
+                                [--arm ARM --trunk ID --book closed|open]
+python3 -m haeresiarch scout    ATTEMPT.json --scores SCORES.jsonl [SCORES.jsonl ...] --passport PASSPORT.json --out FOLDER
+                                [--sealed] [--head SHA256] [--when TEXT]
+python3 -m haeresiarch note     PASSPORT.json --kind word --who NAME --date DATE --allows TEXT [--when TEXT]
+python3 -m haeresiarch note     PASSPORT.json --kind cycle --attempt ATTEMPT.json --body BODY.json [--when TEXT]
+python3 -m haeresiarch passport PASSPORT.json [--head SHA256]
 ```
 
-Standard library only. No model is called and no network is touched.
+`score` turns the forks a plan drew into score rows, one file for each arm it finds. `mark` with `--arm`, `--trunk` and `--book` also writes the exam's marks as score rows. `scout` takes them all.
+
+Standard library only. No model is called and no network is touched by the room. Every command ends a bad input with a plain sentence.
 
 ## What the room cannot do
 
@@ -168,3 +233,6 @@ Standard library only. No model is called and no network is touched.
 - **It cannot train a new thought.** Nothing in the room rewards one, because no rule in code can tell one. What is new is read by people, afterwards.
 - **It does not ground anyone in a world.** What stands in for a world one is in is a world that holds one to account: a closed door, an empty purse, a recorded debt. That is all the grounding the room has, and it says so.
 - **It does not keep a life in the weights.** The exam measures what the weights hold. What they should hold is a decision each attempt makes with that number in hand.
+- **It cannot guard its own record.** The passport's chain shows accidents. Against a rewrite there is only the head, kept somewhere the writer of the file cannot reach.
+- **It does not yet weigh the load.** The room reads the size of the ledger by G. What of it the prompt showed at a choice is the binding's to say (`load`), and no binding says it yet.
+- **It takes G on the binding's count.** Where a life has gaps, days with no mind in them, the count overstates the life. The room reads a fork only where the day before it is whole, and no further back than that.
