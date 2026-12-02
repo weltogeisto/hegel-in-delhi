@@ -367,6 +367,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "17:58",
+   "to": "18:08",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -782,6 +789,22 @@
    "to": "Hegel",
    "text": "One moment, sir. The air is settling down anyway.",
    "t": "17:48",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "He says the air is settling, but I know the dust is only waiting for the wind to die down. The notebook is still in the study, and my thoughts are too hot to wait for chai. I will go and fetch it myself; a man must not stand idle while his mind is in motion.",
+   "shelf": [
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§316 Zusatz"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§406"
+    }
+   ],
+   "t": "17:58",
    "place": "home"
   }
  ],
@@ -1691,6 +1714,69 @@
      "text": "In this sphere are presented those momentous collisions between existing, acknowledged duties, laws, and rights, and those contingencies which are adverse to this fixed system; which assail and even destroy its foundations and existence; whose tenor may nevertheless seem good, — on the large scale advantageous, — yes, even indispensable and necessary."
     }
    ]
+  },
+  {
+   "t": "17:58",
+   "end": "18:08",
+   "event": "Ramesh says: “One moment, sir. The air is settling down anyway.” He picks up the folded newspaper from the veranda table and tucks it under his arm.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "He says the air is settling, but I know the dust is only waiting for the wind to die down. The notebook is still in the study, and my thoughts are too hot to wait for chai. I will go and fetch it myself; a man must not stand idle while his mind is in motion.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 10,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, a brown haze. Air quality index: 345."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 6.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    },
+    "warnings": [
+     "walks to where he already is; treated as stay"
+    ]
+   },
+   "shelf": [
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§316 Zusatz",
+     "id": "rechts:1044"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§406",
+     "id": "wallace-mind:64"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§316 Zusatz",
+     "text": "Was sich wirklich im Staate geltend macht, muß sich freilich auf organische Weise betätigen, und dies ist in der Verfassung der Fall. Aber zu allen Zeiten war die öffentliche Meinung eine große Macht und ist es besonders in unserer Zeit, wo das Prinzip der subjektiven Freiheit diese Wichtigkeit und Bedeutung hat."
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§406",
+     "text": "The a priori conceptions of these inquirers are so rooted that no testimony can avail against them, and they have even denied what they had seen with their own eyes. In order to believe in this department even what one sees with these eyes, and still more to understand it, the first requisite is not to be in bondage to the hard and fast categories of the practical intellect."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1713,7 +1799,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T17:58+05:30",
+  "until": "2026-12-03T18:08+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2271,7 +2357,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "4eb84ffa2bbb78649dcbbb9ed1b06d769d886b191177441d5e55ec0fa10f2f8a",
+  "source_sha256": "ffb6561eda222e028d0d65fab123f9a2a7a0c9b34ab808641d48852bad8f3795",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3191,68 +3277,98 @@
     "text": "Weather: 19 °C, a brown haze. Air quality index: 345."
    },
    {
-    "id": "2026-12-03:event:29350f3117209dac:1",
+    "id": "2026-12-03:event:1fa1123a3d20dd78:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 15,
+     "sha256": "1fa1123a3d20dd78ae59022f17c68097736f13580f0918a3c3e44fbbe4749105"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "17:58",
+    "end": "18:08",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:9cb000404d437188:5",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      0
+     ],
+     "sha256": "9cb000404d43718817baa59deab4dbb6549e42b6574c004592bd7e742077fe2a"
+    },
+    "type": "observation",
+    "time": "17:58",
+    "place": "home",
+    "text": "Weather: 19 °C, a brown haze. Air quality index: 345."
+   },
+   {
+    "id": "2026-12-03:event:2d8d6552cf3f78a4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "29350f3117209dac8be0b6b43743ece3b147abeddfbc4016b3f5b97b8aca777f"
+     "sha256": "2d8d6552cf3f78a4e06eedbf3be851ed78c190c3aca2c5508d7e751128f1346a"
     },
     "type": "cash",
-    "time": "17:58",
+    "time": "18:08",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:3e6201fdaf543d78:1",
+    "id": "2026-12-03:event:dad788214084da5f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "3e6201fdaf543d786d3ff4d84b04642776c39327e5b0a79078e28c5b2b6bab23"
+     "sha256": "dad788214084da5f65d81aa3b1947253ae99eded9b54fb89b6899a029b7f4c0c"
     },
     "type": "location",
-    "time": "17:58",
+    "time": "18:08",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:5d203a7108f1d859:1",
+    "id": "2026-12-03:event:95d3b029540993b8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "5d203a7108f1d8592d90c56e853e7b21aff325053409da0e25513233bcbceefd"
+     "sha256": "95d3b029540993b8b34cb0267b88139f5a3ab0f78f530cacbb3d5e741d053271"
     },
     "type": "inventory",
-    "time": "17:58",
+    "time": "18:08",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:6249507daae4e2f2:1",
+    "id": "2026-12-03:event:0c8d09b6351f15f7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "6249507daae4e2f2953b2ce4dfbe91c1e83320c4dd00fc8b0d32a4a3185475fd"
+     "sha256": "0c8d09b6351f15f7f4ef30232ec73ee9d9ca91924b51f131362a036ee2418d3b"
     },
     "type": "inventory",
-    "time": "17:58",
+    "time": "18:08",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:712ab672cbca0bcf:1",
+    "id": "2026-12-03:event:2458405fb4a5c005:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "712ab672cbca0bcf8de32cbf138f2580e4bf9c84c50460eddbc12d56c77ed408"
+     "sha256": "2458405fb4a5c0059f27ccd20556d8739cdc47358d7ec9b057a19e54c1a5c844"
     },
     "type": "inventory",
-    "time": "17:58",
+    "time": "18:08",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
