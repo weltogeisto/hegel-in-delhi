@@ -283,6 +283,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "14:23",
+   "to": "14:53",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -367,6 +374,37 @@
    "to": "Hegel",
    "text": "Nahi, sir, I have already had my lunch. You eat while it is still hot.",
    "t": "13:53",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh declines the food, his hands behind his back in that respectful distance. I will eat quickly; the haze outside makes the air feel heavy, and I have a lesson to prepare for later. The state's error remains, but a man must eat.",
+   "shelf": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§171"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§195"
+    }
+   ],
+   "t": "14:23",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. I will finish it before it cools.",
+   "to": "Ramesh",
+   "t": "14:23",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Very good, sir. I will keep the gate locked until you call for me.",
+   "t": "14:23",
    "place": "home"
   }
  ],
@@ -507,6 +545,71 @@
      "text": "Denn die Roheit, die Begierde, das Unrecht sind das Böse; der Mensch, als in ihm gefangen, ist der Sittlichkeit und Religiosität unfähig, und dieses gewalttätige Wollen eben ist es, wovon die Zucht ihn befreit hat."
     }
    ]
+  },
+  {
+   "t": "14:23",
+   "end": "14:53",
+   "event": "Ramesh says: “Nahi, sir, I have already had my lunch. You eat while it is still hot.” He steps back slightly, keeping his hands behind his back.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh declines the food, his hands behind his back in that respectful distance. I will eat quickly; the haze outside makes the air feel heavy, and I have a lesson to prepare for later. The state's error remains, but a man must eat.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "Thank you, Ramesh. I will finish it before it cools.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 349."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Very good, sir. I will keep the gate locked until you call for me.",
+    "does": "He nods slightly and turns to walk back toward the gate."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§171",
+     "id": "wallace-logic:782"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§195",
+     "id": "wallace-logic:876"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§171",
+     "text": "Far from occupying the same level, and being of equal value, the different species of judgment form a series of steps, the difference of which rests upon the logical significance of the predicate. That judgments differ in value is evident even in our ordinary ways of thinking."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§195",
+     "text": "Thus a sufferer from indigestion feels pressure on the stomach, after partaking of certain food in slight quantity; whereas those whose digestive organs are sound remain free from the sensation, although they have eaten as much."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -529,7 +632,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T14:23+05:30",
+  "until": "2026-12-03T14:53+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -949,7 +1052,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-03T13:53+05:30",
+  "last_meal": "2026-12-03T14:23+05:30",
   "snacks": 0,
   "works": [
    {
@@ -1085,7 +1188,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "43bca4a6858647c7f8162435d3ed288c8db9de3296a3b5d49f03a1d64cc60888",
+  "source_sha256": "76c498d04b0d8a844c8700f05192ed1a86018925cd4be17db73237a722258533",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1167,6 +1270,36 @@
     "words": "Nahi, sir, I have already had my lunch. You eat while it is still hot.",
     "verified": false,
     "time": "13:53",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:dafabfa54daa9cfd:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 8,
+     "sha256": "dafabfa54daa9cfdaa162307840304d845c1d68b222b6ac12398b56d4ff753b6"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. I will finish it before it cools.",
+    "verified": false,
+    "time": "14:23",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:statement:3ce4df9fb1a9f7ec:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 9,
+     "sha256": "3ce4df9fb1a9f7ecf9f7caa05191a19c7bc1705a3a6f4e58c1f2232930d959f0"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Very good, sir. I will keep the gate locked until you call for me.",
+    "verified": false,
+    "time": "14:23",
     "place": "home"
    },
    {
@@ -1310,68 +1443,98 @@
     "text": "Ramesh has laid out lunch: chhole, rotis and onions in lemon."
    },
    {
-    "id": "2026-12-03:event:9d5852bfcea178a0:1",
+    "id": "2026-12-03:event:f99ba6fc7d634a41:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 3,
+     "sha256": "f99ba6fc7d634a41dbd9a753723391f45944a01d5487c575f84003000d9c7a71"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "14:23",
+    "end": "14:53",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:5d8bc7246e5dc697:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      3,
+      0
+     ],
+     "sha256": "5d8bc7246e5dc6971bbc027cf53545c69b1bff47922a5c025e01e4bd201644cd"
+    },
+    "type": "observation",
+    "time": "14:23",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 349."
+   },
+   {
+    "id": "2026-12-03:event:61ad7e851a54be20:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "9d5852bfcea178a089c318de6e280a440fd2321aab5678ce01848c4a23dbab1f"
+     "sha256": "61ad7e851a54be20eb50f91574b596f5fb01a929a27d6880fd716fcb4b100dbc"
     },
     "type": "cash",
-    "time": "14:23",
+    "time": "14:53",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:9111e6c834803186:1",
+    "id": "2026-12-03:event:be2fb48818a35b1b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "9111e6c8348031869ab8508df74ccb871820f9846dd4af1c9b484b6545f9070a"
+     "sha256": "be2fb48818a35b1bbb1cfbb1a062bf5243da2b11b5f372661d96e2477ae5dd62"
     },
     "type": "location",
-    "time": "14:23",
+    "time": "14:53",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:c36965e6008f72f8:1",
+    "id": "2026-12-03:event:d3590ea9fcd0cdd8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "c36965e6008f72f87275923e69d2423ce64377b1449416faed04e12f92a75e92"
+     "sha256": "d3590ea9fcd0cdd81ae73c26afb3fd61123a367103ee78f9cac879410d98d29e"
     },
     "type": "inventory",
-    "time": "14:23",
+    "time": "14:53",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:2056c7404fc2f9e5:1",
+    "id": "2026-12-03:event:42a0766babae9423:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "2056c7404fc2f9e593b12b8d3453fb8c339e80059413551bc4bc6cf0bffe553b"
+     "sha256": "42a0766babae9423c2ab33caacce47b9df847e23346ebabd48a5a529fabe69df"
     },
     "type": "inventory",
-    "time": "14:23",
+    "time": "14:53",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:0182124d14787e46:1",
+    "id": "2026-12-03:event:ce4c63b92a821da4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "0182124d14787e46ea06571e0d05faff657af7cc17b1b2b5f444268bd347b872"
+     "sha256": "ce4c63b92a821da46e78d8157d17497236141a9c04ecc59b88b1f7c55208db64"
     },
     "type": "inventory",
-    "time": "14:23",
+    "time": "14:53",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
