@@ -12,7 +12,7 @@
   "source": "open-meteo",
   "hours": [
    {
-    "temp": 15,
+    "temp": 16,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 349
@@ -24,6 +24,12 @@
     "aqi": 349
    },
    {
+    "temp": 15,
+    "sky": "a brown haze",
+    "rain": 0,
+    "aqi": 349
+   },
+   {
     "temp": 14,
     "sky": "a brown haze",
     "rain": 0,
@@ -31,19 +37,7 @@
    },
    {
     "temp": 14,
-    "sky": "overcast",
-    "rain": 0,
-    "aqi": 349
-   },
-   {
-    "temp": 14,
-    "sky": "overcast",
-    "rain": 0,
-    "aqi": 350
-   },
-   {
-    "temp": 13,
-    "sky": "overcast",
+    "sky": "a brown haze",
     "rain": 0,
     "aqi": 350
    },
@@ -51,7 +45,7 @@
     "temp": 13,
     "sky": "a brown haze",
     "rain": 0,
-    "aqi": 351
+    "aqi": 350
    },
    {
     "temp": 13,
@@ -60,7 +54,13 @@
     "aqi": 351
    },
    {
-    "temp": 14,
+    "temp": 13,
+    "sky": "a brown haze",
+    "rain": 0,
+    "aqi": 351
+   },
+   {
+    "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 351
@@ -78,13 +78,13 @@
     "aqi": 352
    },
    {
-    "temp": 20,
+    "temp": 21,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 352
    },
    {
-    "temp": 21,
+    "temp": 22,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 351
@@ -97,7 +97,7 @@
    },
    {
     "temp": 22,
-    "sky": "a brown haze",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 349
    },
@@ -138,13 +138,13 @@
     "aqi": 343
    },
    {
-    "temp": 16,
+    "temp": 17,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 342
    },
    {
-    "temp": 15,
+    "temp": 16,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 340
@@ -318,6 +318,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "16:18",
+   "to": "16:38",
+   "mode": "inside",
+   "at": "home",
+   "now": "Writing at home."
   }
  ],
  "entries": [
@@ -527,6 +534,35 @@
    "to": "Hegel",
    "text": "Right away, sir. The notebook is on the left shelf, and I’ll have the chai on in five minutes. The silence usually settles once the sun drops behind the haze.",
    "t": "16:03",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The notebook is there, a blank page waiting for the chaos of the day to be ordered. I will write before the chai arrives; the dust outside is thick, but the mind must be clearer. The query on my identity gnaws at me, a bureaucratic ghost that haunts the living room. I shall commit to paper the shape of this impossible existence, before I allow myself the comfort of the cup.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt"
+    }
+   ],
+   "t": "16:18",
+   "place": "home"
+  },
+  {
+   "k": "writing",
+   "title": "On the Ethical Substance and the Dream of the East",
+   "kind": "notes",
+   "to": null,
+   "sitting": 12,
+   "text": "3 December 2026, 16:18. The air quality is 347, a brown haze that turns the afternoon into a room without windows. I am in white cotton, already powdered. Ramesh has gone to put the chai on; he says the silence usually settles once the sun drops behind the haze. I do not know whether that is weather or manners. In a Swabian evening the sun lingers; here it is dismissed.\n\nThe file remains unanswered. The Directorate asks for proof that I am Shri G. Hegde. I am not. I am a guest, or a mistake, or a name that has been typed over another. I have paid Ramesh eight thousand rupees for cooking today, and the money leaves my pocket while the error stays in the paper. The missed lesson with Ananya costs another thousand; she has gone, and the hour is gone with her. Friday I shall try again at five, but that is intention, not fact.\n\nWhat disturbs me is not the dust, but the shape of the authority that lives in the bungalow. The state gives the house, withers the name, and expects the resident to become legible. If the ethical idea is actual in the state, then its actuality is here, in the ledger, the voucher, the query, the caretaker’s cloth, the chai that has not yet arrived. The universal does not stand above the particular; it must be carried in it, even when the particular is a misallotted bungalow.\n\nThe old note about the East needs revision. I used to say that India stands outside the movement of world history, a dream without a state of its own making. But this house is a state of its own making in a smaller sense: a household order that feeds, cleans, waits, and records. The dream is not merely passive. It dreams in files, in wages, in the silence that settles after the sun. If the ethical substance is not only the great state, then this bungalow is a specimen of it, or a wound in it. I do not yet know which.\n\nThe notebook was on the left shelf, as Ramesh said. The page is blank enough to hold the contradiction. I write before the chai is ready, because a man who waits for the cup to think will find the thought already cold.",
+   "work": "on-the-ethical-substance-and-the-dream-o",
+   "words": 388,
+   "mode": "chat",
+   "t": "16:18",
    "place": "home"
   }
  ],
@@ -980,6 +1016,66 @@
      "text": "Nicht der Unterschied, welcher sich als bestimmtes Ding, oder als Bewußtsein eines bestimmten natürlichen Daseins, als ein Gefühl, oder als Begierde und Zweck für dieselbe, ob er durch das eigene oder durch ein fremdes Bewußtsein gesetzt sei, hat mehr Wesenheit, sondern allein der Unterschied, der ein gedachter, oder unmittelbar nicht von Mir unterschieden ist."
     }
    ]
+  },
+  {
+   "t": "16:18",
+   "end": "16:38",
+   "event": "Ramesh says: “Right away, sir. The notebook is on the left shelf, and I’ll have the chai on in five minutes. The silence usually settles once the sun drops behind the haze.”",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The notebook is there, a blank page waiting for the chaos of the day to be ordered. I will write before the chai arrives; the dust outside is thick, but the mind must be clearer. The query on my identity gnaws at me, a bureaucratic ghost that haunts the living room. I shall commit to paper the shape of this impossible existence, before I allow myself the comfort of the cup.",
+    "action": "write",
+    "place": "home",
+    "minutes": 20,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, a brown haze. Air quality index: 347."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 74.4,
+    "draws": {
+     "n": 2,
+     "refused": 0,
+     "echo": 1,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "id": "haldane-1:1189"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "id": "welt-1:528"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "text": "For “when Antisthenes turned outside a hole in his cloak, Socrates said to him, I see thy vanity through the hole in thy cloak.” Clothing is not a thing of rational import, but is regulated through needs that arise of themselves. In the North the clothing must be different from that in Central Africa; and in winter we do not wear cotton garments."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1002,7 +1098,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-03T16:18+05:30",
+  "until": "2026-12-03T16:38+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1431,10 +1527,10 @@
     "kind": "notes",
     "to": null,
     "started": "2026-10-13",
-    "words": 5382,
-    "sittings": 11,
-    "last": "2026-11-29",
-    "tail": "spirit that never makes a state of its own. This is an East that has made a state, but a state that dreams of its subjects as data. The castes are fixed, yes, but so are the files. The many gods are gone, replaced by the one god of the record.\n\nI will not write the letter to the Directorate tonight. I will sit with this. The haze is a veil, but it is also a medium. It allows me to see the shape of things without their sharp edges. In this blurring, the distinction between Hegel and Hegde becomes less a matter of fact and more a matter of will. I am here. I am real. The file is a shadow. Let the shadow dance. I will wait for the answer from Lindner. It is due in a few days. Until then, I am in the brown haze, suspended, neither here nor there, but wholly present in the act of thinking."
+    "words": 5770,
+    "sittings": 12,
+    "last": "2026-12-03",
+    "tail": "it, even when the particular is a misallotted bungalow.\n\nThe old note about the East needs revision. I used to say that India stands outside the movement of world history, a dream without a state of its own making. But this house is a state of its own making in a smaller sense: a household order that feeds, cleans, waits, and records. The dream is not merely passive. It dreams in files, in wages, in the silence that settles after the sun. If the ethical substance is not only the great state, then this bungalow is a specimen of it, or a wound in it. I do not yet know which.\n\nThe notebook was on the left shelf, as Ramesh said. The page is blank enough to hold the contradiction. I write before the chai is ready, because a man who waits for the cup to think will find the thought already cold."
    },
    {
     "id": "letter-to-the-directorate-of-estates",
@@ -1558,7 +1654,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-03",
-  "source_sha256": "b9a29977d718755d3ff7088ccdad5f495d8bc79136c489f03ea89a29a2a6d21f",
+  "source_sha256": "d74bef14a6d35891d21b42b635eb6eb7823f68e07fa929164f0986525fe0ed28",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1730,6 +1826,24 @@
     "words": "Right away, sir. The notebook is on the left shelf, and I’ll have the chai on in five minutes. The silence usually settles once the sun drops behind the haze.",
     "verified": false,
     "time": "16:03",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:work:9a7308929d212946:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 19,
+     "sha256": "9a7308929d2129466a3622319ff52bdfb6ef90295cbec4840d3add02b9358be3"
+    },
+    "work_id": "on-the-ethical-substance-and-the-dream-o",
+    "title": "On the Ethical Substance and the Dream of the East",
+    "genre": "notes",
+    "recipient": null,
+    "text": "3 December 2026, 16:18. The air quality is 347, a brown haze that turns the afternoon into a room without windows. I am in white cotton, already powdered. Ramesh has gone to put the chai on; he says the silence usually settles once the sun drops behind the haze. I do not know whether that is weather or manners. In a Swabian evening the sun lingers; here it is dismissed.\n\nThe file remains unanswered. The Directorate asks for proof that I am Shri G. Hegde. I am not. I am a guest, or a mistake, or a name that has been typed over another. I have paid Ramesh eight thousand rupees for cooking today, and the money leaves my pocket while the error stays in the paper. The missed lesson with Ananya costs another thousand; she has gone, and the hour is gone with her. Friday I shall try again at five, but that is intention, not fact.\n\nWhat disturbs me is not the dust, but the shape of the authority that lives in the bungalow. The state gives the house, withers the name, and expects the resident to become legible. If the ethical idea is actual in the state, then its actuality is here, in the ledger, the voucher, the query, the caretaker’s cloth, the chai that has not yet arrived. The universal does not stand above the particular; it must be carried in it, even when the particular is a misallotted bungalow.\n\nThe old note about the East needs revision. I used to say that India stands outside the movement of world history, a dream without a state of its own making. But this house is a state of its own making in a smaller sense: a household order that feeds, cleans, waits, and records. The dream is not merely passive. It dreams in files, in wages, in the silence that settles after the sun. If the ethical substance is not only the great state, then this bungalow is a specimen of it, or a wound in it. I do not yet know which.\n\nThe notebook was on the left shelf, as Ramesh said. The page is blank enough to hold the contradiction. I write before the chai is ready, because a man who waits for the cup to think will find the thought already cold.",
+    "status": "draft",
+    "sitting": 12,
+    "time": "16:18",
     "place": "home"
    },
    {
@@ -2055,68 +2169,98 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-03:event:1b761feda84b6e41:1",
+    "id": "2026-12-03:event:91ded5a5a1905933:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 8,
+     "sha256": "91ded5a5a1905933c886f018e4ba2395a7c0d89a339672e73372210e3ef433cb"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "16:18",
+    "end": "16:38",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-03:event:e9c820d9f6bfccc8:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      8,
+      0
+     ],
+     "sha256": "e9c820d9f6bfccc8be34d1f8b6738073fe4d17f0bd758ea6966385d936ad1ff1"
+    },
+    "type": "observation",
+    "time": "16:18",
+    "place": "home",
+    "text": "Weather: 21 °C, a brown haze. Air quality index: 347."
+   },
+   {
+    "id": "2026-12-03:event:a1c2cb6ba5830f6e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "1b761feda84b6e415e256d018c0ba9e4a03d37d168aade9d4cc19b32ca6b1909"
+     "sha256": "a1c2cb6ba5830f6e5cd3aa2449cfc2f760a5d61ef58223e7fae2c6f314adfab8"
     },
     "type": "cash",
-    "time": "16:18",
+    "time": "16:38",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-03:event:5343f23b9fe6413a:1",
+    "id": "2026-12-03:event:56cf24aa1495e604:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "5343f23b9fe6413a77a1490917ebff861e93d980e715308f8f103d6e380d478c"
+     "sha256": "56cf24aa1495e6044ccc822bc6cf04661031fe2e7da6f64cdca12cc59cbd3ec2"
     },
     "type": "location",
-    "time": "16:18",
+    "time": "16:38",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-03:event:0eb84c51a7f7ada6:1",
+    "id": "2026-12-03:event:d1164d4e17cb9769:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "0eb84c51a7f7ada657ed17203fcc51b32e8605bd3e37f9c9c6ba303054d9ce26"
+     "sha256": "d1164d4e17cb97692c42c90d91ca73eba7e3e5c28154199f073fc9b7c5ec8e36"
     },
     "type": "inventory",
-    "time": "16:18",
+    "time": "16:38",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-03:event:c3f69f9e4b1792ae:1",
+    "id": "2026-12-03:event:25e95a3bfa0ab5fd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "c3f69f9e4b1792aee4cf581faa9c49c77145f0a31a12606cd180774aa92ea95f"
+     "sha256": "25e95a3bfa0ab5fd9311feb9a98dae17fc64c6975ae78eaeae9b55f4a675ce1b"
     },
     "type": "inventory",
-    "time": "16:18",
+    "time": "16:38",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-03:event:a196668912394379:1",
+    "id": "2026-12-03:event:74b3db9f2c73e60a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "a1966689123943793688de287a2f7181297a379adb7fd7eb2cbd5d458ec81805"
+     "sha256": "74b3db9f2c73e60a887e4080f9cd2a3bec3e1e0da93e3219f6db400a0d5ccd04"
     },
     "type": "inventory",
-    "time": "16:18",
+    "time": "16:38",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
