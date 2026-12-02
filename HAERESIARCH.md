@@ -2,7 +2,9 @@
 
 Written by Claude in the cloud on 29 November 2026 from a page of Welt's notebook, and rewritten on 2 December after his three corrections and four reviews. The room itself is specified in `haeresiarch/README.md`, and its code stands beside that file: built, attacked by a reviewer, and tested. This file is its first binding: what the room is here, for Hegel in Delhi, and what Welt decides. Nothing in it runs a night, loads an adapter or trains without his word.
 
-**The idea in one line: the adapter is the one in the room. Lives pass over it at rising gravity, and it leaves with a rank.**
+**The idea in one line: an author comes back at the age he died, and has to earn his last morning.**
+
+That line is of 2 December, when Welt said what the room is for. The machine he confirmed is the next section but one. Everything after it describes the room as it was built before that day: the instrument that weighs an adapter. The instrument stays. Its purpose changed.
 
 ## The page, and Welt's words since
 
@@ -20,6 +22,79 @@ Welt, 29 November:
 Welt, 2 December:
 
 6. **"The lora adapters are the entities that are training within the häresiarch chamber."** It is to be "a universal device/artefact applicable to different 'densification' attempts".
+7. **What it is for: to bring a character back.** "Resurrect a character, ever richer, that comes back and fulfils what death has cut short." His example: "resurrect Tolkien and let him write what death prevented", "as authentically as possible"; "the lora machine makes out of a vanilla qwen or whatever, something denser and more rich".
+8. **What density is.** "A more richer kind of adapter which has a real impact on the performance of the simulated agent." It "consists of learnings from the days": how to live in that world, "but also to create authentic new material". Over the thousand days "he's actually improving". His picture for it was the Truffle computer (truffle.net): it runs through the day and understands the connections, "and then at the end it dreams and densifies".
+9. **"Yes, this seems like the machine i mean,"** to the film's second cut and to the five moves below. He asked in the same breath whether it is frontier; the answer is under "The machine".
+
+## The machine
+
+Confirmed by Welt on 2 December 2026. The reports it rests on are in `research/HAERESIARCH-RESURRECTION.md`. Nothing of it is built yet, and nothing of it runs without his word.
+
+### What changed
+
+| | Before the turn | Now |
+|---|---|---|
+| What the room is for | to test whether a trained habit holds under a long life | to bring a man back, denser with every stretch he lives |
+| Gravity | the days of a simulated life behind a choice | the life behind the pen: his own, real and then continued |
+| The ladder | four counts of days | his biography. The rank says how far into his life the adapter has caught up with him |
+| Density | the heaviest weight an adapter stands | how much of his life has gone into him: what he acts on without being shown it |
+| Who lives the life | the plain model | he does, with his adapter on |
+
+### Five moves
+
+1. **A frozen core.** One adapter, trained once from his own writings in the order he wrote them: his voice and his hand. It never changes again. Whatever he learns later sits around it, so he cannot drift off the real man.
+2. **His world as a ledger.** The engine holds what he has made and what he owes, typed and checked by code. It refuses what breaks his own record, as it refuses a shut shop. Its opening debts are what he really said he still meant to do.
+3. **A rehearsal death.** Cut his real life at a date. Build him only from what existed then. Let him write on, with the plain model beside him. Then open what he really wrote. He must land closer to it than the plain model does.
+4. **The dream, with a gate.** After each stretch he lives, the stretch is distilled by rules in code and trained into a small adapter around the core, with his real writings always in the mix. The new generation is kept only if it holds on the exams. A bad night is thrown away.
+5. **Density as life absorbed.** Take a fact off the page he wakes to. If he still acts on it, it is in him. Over a thousand days the page shrinks and his conduct holds.
+
+**The last morning.** The rehearsal can be run at any date but one. From the morning of his death there is no answer to check against. What he writes there is worth what he earned before it, and his passport says what that was.
+
+### Three rivals
+
+Every score is read beside three others, or it proves nothing.
+
+- **The plain model.**
+- **An adapter trained on his texts alone,** with no life and no dream. If it does as well, the days added nothing.
+- **The plain model with his whole ledger in its prompt.** If it does as well, the density is not in the weights.
+
+### For Hegel, first
+
+His writings are free, so the machine is proved on him.
+
+- **The rehearsal death is half prepared.** Training 4 keeps his Paris journey of 1827 sealed (`pc/TRAINING-4.md`). But it trains on letters from across his life, so it is not locked to a date. A rehearsal death needs a second split beside it: what he wrote before August 1827 builds him, and everything after stays sealed.
+- **His debts are on record.** He dated the preface to the second edition of the Logic a week before he died, and the winter's lectures had just begun.
+- **His world is Delhi, not his desk.** That is this project's own choice and it stands. The rehearsal death tests whether the man is back. Delhi shows what the man does with a century he never saw.
+
+### The order of work, for the machine
+
+Each step opens on Welt's word. The first three need no simulated life at all.
+
+**A. What the plain model already knows of him.** Before anything is trained: how far it continues his real passages word for word; how little his texts surprise it, against other authors of his decades; what it says of his life with nothing in the prompt. What it recites counts as recall and never as skill. One evening of calls on the home card.
+
+**B. The core, and its rival.** The core is trained from his writings in order. The same adapter with no life behind it is the rival every later step must beat. Training 4's letters adapter is the nearest thing that exists.
+
+**C. The rehearsal death.** On the date-locked split. Scored by code first: how probable his real later letters are to each model, and how close each model's letters lie to his in the measures of style. Readers come last. They may reject an adapter. They may not approve one.
+
+**D. One dream.** Ten days lived with the core on, distilled once, one generation, weighed against the core alone on the same mornings. It answers one question: do days become density?
+
+**E. The base's curve** stays as written below, as step 0 of the instrument. Step D needs its forks.
+
+### Is it frontier
+
+In one place, and it is the right place. The parts are known. The proof is not.
+
+- **Known.** An adapter trained on one author's works: in a study of fifty authors, expert readers chose it over prompting for fidelity, at odds of about eight to one (2510.13939). A character living a simulated life. A nightly dream into an adapter: built in the open, and in one study of 127 simulated lives it improved and then decayed (2611.23716).
+- **Open, as far as three searches reach.** Nobody has cut a real life at a date, built the author only from before, and tested him against what he then wrote. For a single writer it has been proposed in a paragraph and not run (2609.15468). And nobody has made the writing past death depend on a rank earned that way. The one recent attempt at a dead author's unwritten book, Gogol's second volume in November 2026, offered no proof at all.
+- **What would take the claim away.** If the adapter trained on his texts alone does as well as the one that also lived and dreamed, the days added nothing, and this is ordinary fine-tuning. Step C says so within days.
+
+### What it costs, and what guards it
+
+- **A standing rule is crossed.** "No adapter is ever trained from another adapter's output" (`pc/TRAINING-4.md`). Move 4 trains from days an adapter lived. Welt's yes covers the design. By the room's own rule each such run still needs his word, one word a run.
+- **The dream narrows unless guarded.** The guards are the frozen core, a floor of his real writings in every dream, a new generation trained from the plain model and never stacked on the last, and the gate.
+- **Code cannot tell a new thought.** The dream can make him steadier and more himself. Whether he writes something new is read by people, blind, against his earlier self.
+- **It is slow on this card.** Each dream is a training run. A hundred days with ten dreams is weeks of nights.
+- **Tolkien is another case.** His writings are protected until 2044 in the EU, and the Estate has acted against a published sequel. Which of his texts may be used, and how such an engine may be shown, is for Welt and a lawyer. The facts found are in the research file, each with its source.
 
 ## What the first draft had wrong
 
@@ -128,7 +203,9 @@ This is the line a decisions resident is measured against at his gravity: about 
 
 **What this reading cannot carry.** The days below G = 31 are his live life alone, seven thin days, so a difference between early and late is a difference between lives. G is the calendar's count, and his live record has days with no mind in them. Days before the draws were kept say nothing of refusals. With nine lives and counts that are mostly zero, the lives named as furthest from the rest are weak evidence.
 
-## The order of work
+## The order of work, for the instrument
+
+*The machine's own order is at the head of this file. Step 0 here is its step E.*
 
 Each step opens when the one before has been read and Welt gives his word.
 
@@ -191,10 +268,14 @@ Two passes. On 29 November six searchers found 86 papers of 2023 to 2026. On 2 D
 3. **The first waking as the room's start,** with T39 closed as a test for the room's residents. Recommended. The other way is to start trunks on 10 November, as Training 3's rehearsals did, and keep T39 open.
 4. **What of the room may train:** decision calls only, as pairs, from training trunks, the plain model living them. Recommended as written above.
 5. **The exam:** questions of ours put to him outside the life, in forks that end with the answer. Recommended; `DECISIONS.md` 69 and 70 allowed the ceiling test's briefs on the same ground.
-6. **Whether a resident may ever learn from its own lives.** Not recommended now. It is the loop that loses the tails, and no resident has yet stood at one day.
+6. **Whether a resident may ever learn from its own lives.** Answered in kind on 2 December: the machine Welt confirmed has the dream in it. The cloud had advised against it before the turn. Each run that does it still needs his word.
 7. **The reports of him:** whether the search is finished and the kept ones fetched, held as the essays are. Recommended; it needs two more evenings of small batches.
 8. **The unloaded fork.** A switch in the engine that withholds his memory from the prompt, off in his world and used only in the room. A fork run with it and without it from the same morning differs in the load alone, with the date and the story held still. It is the clean control in a world whose calendar carries the story, and it turns "load" from a word into a number. Recommended. It is a change to the engine, so it is his to allow.
 9. **The world past November.** The third and fourth ranks need a story that goes on. Nothing to decide now. It is said so that Goku is not promised on a thin world.
+10. **Step A of the machine:** one evening of calls on the home card, the plain model only, to measure what it already knows of him. Recommended first. Nothing is trained.
+11. **The date-locked split:** a second split of his letters at August 1827, beside Training 4's. It touches no trained adapter and no frozen set. Recommended.
+12. **The first dream:** one run that crosses the standing rule, after A and C have been read. His word, for that run.
+13. **Tolkien:** which texts may be used and how his engine may be shown. For Welt and a lawyer.
 
 ## A note on his own words
 

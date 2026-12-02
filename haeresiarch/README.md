@@ -249,3 +249,13 @@ Standard library only. No model is called and no network is touched by the room.
 - **It cannot guard its own record.** The passport's chain shows accidents. Against a rewrite there is only the head, kept somewhere the writer of the file cannot reach.
 - **It does not yet weigh the load.** The room reads the size of the ledger by G. What of it the prompt showed at a choice is the binding's to say (`load`), and no binding says it yet.
 - **It takes G on the binding's count.** Where a life has gaps, days with no mind in them, the count overstates the life. The room reads a fork only where the day before it is whole, and no further back than that.
+
+## What the room is for, and what it does not yet do
+
+The room was built to weigh. On 2 December 2026 its owner said what the weighing is for: to bring an author back, denser with every stretch he lives, and to let him earn the right to write on past his death. That machine is described in `HAERESIARCH.md`, "The machine". This file specifies only what the code does. Not built, and so not specified here:
+
+- **The frozen core:** an adapter from the real person's writings that later generations sit around and never change.
+- **The rehearsal death:** the real life cut at a date, the later real work sealed and used as the answer.
+- **The dream:** a stretch of lived days distilled into the next generation, with a gate that throws out a bad one.
+- **Density as life absorbed:** what the resident acts on when a fact is taken off its page. Today density is the highest gravity at which a resident stands.
+- **The rivals:** an adapter trained on the texts alone, and the base with the whole ledger in its prompt. Today the only rival is the plain base.

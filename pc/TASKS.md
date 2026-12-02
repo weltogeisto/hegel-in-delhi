@@ -16,6 +16,10 @@ The room is specified in `haeresiarch/README.md`; this repository's order for it
 | H5 · Training 3's tools for the room | Claude, reviewed | NOT STARTED: the sampler builds the world with the attempt's switches; candidate seeds from the life's seed; a third source `room`; an id that carries the life | Only if a resident's cycle is to train, after step 0 is read |
 | H6 · the open book | Claude, reviewed | NOT STARTED: the exam asked with his morning's prompt in place. It needs that prompt rebuilt from a room life's state; `tools/decision_situations.py` does it for a recorded decision and refuses the room's dates | After step 0 is allowed |
 | H7 · the unloaded fork | Claude, reviewed | NOT STARTED: one switch in the engine, off in his world, that withholds his memory from the prompt, so that a fork with and without it differs in the load alone | Welt's answer 8 in `HAERESIARCH.md` |
+| H8 · the machine, step A: what the plain model knows of him | the PC seat, on Welt's word | NOT DECLARED (`HAERESIARCH.md`, "The machine", `DECISIONS.md` 76). The plain model only, nothing trained: how far it continues his real passages word for word; how little his texts surprise it against other authors of his decades; what it says of his life with nothing in the prompt | Welt's answer 10. Then the cloud writes the request file |
+| H9 · the date-locked split | Claude, reviewed | NOT STARTED: a second split of his letters at August 1827, beside Training 4's, so that a rehearsal death can be run. It touches no trained adapter and no frozen set | Welt's answer 11 |
+| H10 · the rehearsal death | the PC seat, on Welt's word | NOT DECLARED: the core and its rival built from before the cut, the plain model beside them, scored against what he then wrote | After H8 and H9 |
+| H11 · one dream | the PC seat, on Welt's word for that run | NOT DECLARED: ten days lived with the core on, distilled once, one generation, weighed against the core alone. It crosses the standing rule of `pc/TRAINING-4.md` | Welt's answer 12, after H10 is read |
 
 ## The world, phase two: week 0 · Welt's go, 16 November (`DECISIONS.md` 36)
 
