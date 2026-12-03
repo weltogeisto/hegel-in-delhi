@@ -1064,6 +1064,23 @@ class CheckTest(unittest.TestCase):
         finally:
             box.close()
 
+    def test_world_check_knows_the_culture_places_a_day_has_visited(self):
+        box = Sandbox()
+        try:
+            shutil.copytree(REPO / "mind", box.tmp / "mind")
+            shutil.copytree(REPO / "world", box.tmp / "world", ignore=shutil.ignore_patterns("__pycache__"))
+            day = box.run_day(D(3))
+            day["segments"][-1]["at"] = "national_museum"          # as a day lived with HEGEL_CULTURE on (28 November)
+            box.days.save(day)
+            self.assertEqual(self._check(box), (0, "ok"))
+            day["segments"][-1]["at"] = "mars"
+            box.days.save(day)
+            code, out = self._check(box)
+            self.assertEqual(code, 1)
+            self.assertIn("2026-10-03: unknown place mars", out)
+        finally:
+            box.close()
+
     @staticmethod
     def _check(box):
         got = subprocess.run([sys.executable, "-m", "world", "check"], cwd=REPO, env=dict(os.environ, HEGEL_ENV=os.devnull, HEGEL_REPO=str(box.tmp)), capture_output=True, text=True)
