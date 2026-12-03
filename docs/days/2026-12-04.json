@@ -278,6 +278,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "09:42",
+   "to": "10:12",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -361,6 +368,37 @@
    "text": "Yes, sir. The chai is already hot on the stove, and I will place the papers on the table in a moment.",
    "t": "09:12",
    "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The air index of 314 makes the outside a hazard; the lungs will not permit a long walk today. I will keep to the verandah, where the overcast light is soft enough for reading, and let Ramesh bring the papers. The identity query remains the pressing matter, but the lungs must be respected first.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§245"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§244 Zusatz"
+    }
+   ],
+   "t": "09:42",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. Please set the poha and chai on the table. I shall remain on the verandah; the air is too thick for a walk this morning.",
+   "to": "Ramesh",
+   "t": "09:42",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes, sir. The poha is ready with the peanuts. I will bring it to the verandah so you do not have to stand in the smog.",
+   "t": "09:42",
+   "place": "home"
   }
  ],
  "steps": [
@@ -434,6 +472,75 @@
      "text": "The really living totality,—that which preserves, in other words continually produces the state in general and its constitution, is the government. The organisation which natural necessity gives is seen in the rise of the family and of the’estates’ of civil society."
     }
    ]
+  },
+  {
+   "t": "09:42",
+   "end": "10:12",
+   "event": "Ramesh says: “Yes, sir. The chai is already hot on the stove, and I will place the papers on the table in a moment.” He nods slightly and turns to fetch the newspaper bundle from the verandah. Ramesh has laid out breakfast: poha with peanuts and a pot of tea. The air is very poor today: the index stands at 314.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The air index of 314 makes the outside a hazard; the lungs will not permit a long walk today. I will keep to the verandah, where the overcast light is soft enough for reading, and let Ramesh bring the papers. The identity query remains the pressing matter, but the lungs must be respected first.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "Thank you, Ramesh. Please set the poha and chai on the table. I shall remain on the verandah; the air is too thick for a walk this morning.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 16 °C, overcast. Air quality index: 314.",
+    "Ramesh has laid out breakfast: poha with peanuts and a pot of tea.",
+    "The air is very poor today: the index stands at 314."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "meal",
+    "air"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes, sir. The poha is ready with the peanuts. I will bring it to the verandah so you do not have to stand in the smog.",
+    "does": "He picks up the plate of poha and the steel tumbler of chai, carrying them carefully to the verandah table."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 13.7,
+    "draws": {
+     "n": 2,
+     "refused": 1,
+     "echo": 0,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§245",
+     "id": "dyde-right:563"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§244 Zusatz",
+     "id": "rechts:979"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§245",
+     "text": "If upon the more wealthy classes the burden were directly laid of maintaining the poor at the level of their ordinary way of life, or if in public institutions, such as rich hospitals, foundations, or cloisters, the poor could receive direct support, they would be assured of subsistence without requiring to do any work."
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§244 Zusatz",
+     "text": "Somit entsteht im Pöbel das Böse, daß er die Ehre nicht hat, seine Subsistenz durch seine Arbeit zu finden, und doch, seine Subsistenz zu finden, als sein Recht anspricht. Gegen die Natur kann kein Mensch ein Recht behaupten; aber im Zustande der Gesellschaft gewinnt der Mangel sogleich die Form eines Unrechts, was dieser oder jener Klasse angetan wird."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -463,7 +570,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T09:42+05:30",
+  "until": "2026-12-04T10:12+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -552,7 +659,9 @@
     "home": [
      "ramesh"
     ]
-   }
+   },
+   "breakfast": true,
+   "bad_air": true
   },
   "account": {
    "advance": 15000,
@@ -883,7 +992,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-04T09:12+05:30",
+  "last_meal": "2026-12-04T09:42+05:30",
   "snacks": 0,
   "works": [
    {
@@ -948,14 +1057,15 @@
   ],
   "commissions": [],
   "post": {
-   "outbox": [
+   "outbox": [],
+   "sent": [
     {
+     "posted": "2026-12-04",
      "written": "2026-12-03",
-     "title": "Letter to Dr. Clara Lindner",
-     "text": "3 December 2026\n\nDear Dr. Lindner,\n\nYour letter reached me at the worst possible moment: just as the haze outside had thickened into something that is not weather but a condition of the city. The air index this morning stood at 351, a number I had not known could be attached to a living day. I kept the windows shut, and Ramesh moved through the rooms with a cloth in his hand, as if he were not cleaning a house but arguing with the atmosphere. You asked what he thinks of the dust motes. He does not think of them as motes. He sees them as the day’s residue, the part of the world that remains after the world has passed. When I pointed to the brown light coming through the glass, he only looked at the sill and said, in his way, that the dust would be worse if the window were open, but the air would be worse if it were shut. I have begun to suspect that this is a complete philosophy of compromise.\n\nI have had a small embarrassment, which I confess because you have given me the example of confessing. The German lesson was missed. Ananya waited, and then went away. I had sat down to write, and the hour, which ought to be a servant, behaved like a master. I do not like to think of a pupil’s patience as a mere particular inconvenience. It is a small ethical fact: she came, she waited, she left, and my house received her without giving her what she had come for. The fee is a trifle; the interruption is not.\n\nThe file remains where it was. The query about proof of identity as Shri G. Hegde is still unanswered. I have written, and the paper has accepted my name, but the Directorate has not yet accepted the contradiction between the name on the allotment and the face in the room. I paid Ramesh eight thousand rupees this morning for his wage in cooking. It left the pocket lighter and the conscience clearer, though not the file. One cannot make the state rational by paying the cook, but one can at least keep the table from becoming a protest.\n\nI am not ill, except in the way a man is ill when he has been waiting too long for a reply that is not his to command. The heat is less cruel than the dust. I would give a good deal for a bottle of wine, but the city is dry and the grocer’s eye is sharp. I suppose the cunning of reason has found my glass again.\n\nTell me whether Munich has any frost left, or whether it has already turned to the gray patience of December. I find that I am learning to wait here, not as a student, but as a man who has discovered that waiting is also a form of labor.\n\nYour friend,\nGeorg Wilhelm Friedrich Hegel"
+     "text": "3 December 2026\n\nDear Dr. Lindner,\n\nYour letter reached me at the worst possible moment: just as the haze outside had thickened into something that is not weather but a condition of the city. The air index this morning stood at 351, a number I had not known could be attached to a living day. I kept the windows shut, and Ramesh moved through the rooms with a cloth in his hand, as if he were not cleaning a house but arguing with the atmosphere. You asked what he thinks of the dust motes. He does not think of them as motes. He sees them as the day’s residue, the part of the world that remains after the world has passed. When I pointed to the brown light coming through the glass, he only looked at the sill and said, in his way, that the dust would be worse if the window were open, but the air would be worse if it were shut. I have begun to suspect that this is a complete philosophy of compromise.\n\nI have had a small embarrassment, which I confess because you have given me the example of confessing. The German lesson was missed. Ananya waited, and then went away. I had sat down to write, and the hour, which ought to be a servant, behaved like a master. I do not like to think of a pupil’s patience as a mere particular inconvenience. It is a small ethical fact: she came, she waited, she left, and my house received her without giving her what she had come for. The fee is a trifle; the interruption is not.\n\nThe file remains where it was. The query about proof of identity as Shri G. Hegde is still unanswered. I have written, and the paper has accepted my name, but the Directorate has not yet accepted the contradiction between the name on the allotment and the face in the room. I paid Ramesh eight thousand rupees this morning for his wage in cooking. It left the pocket lighter and the conscience clearer, though not the file. One cannot make the state rational by paying the cook, but one can at least keep the table from becoming a protest.\n\nI am not ill, except in the way a man is ill when he has been waiting too long for a reply that is not his to command. The heat is less cruel than the dust. I would give a good deal for a bottle of wine, but the city is dry and the grocer’s eye is sharp. I suppose the cunning of reason has found my glass again.\n\nTell me whether Munich has any frost left, or whether it has already turned to the gray patience of December. I find that I am learning to wait here, not as a student, but as a man who has discovered that waiting is also a form of labor.\n\nYour friend,\nGeorg Wilhelm Friedrich Hegel",
+     "due": "2026-12-14"
     }
    ],
-   "sent": [],
    "letters": [
     {
      "by": "Dr. Lindner",
@@ -971,6 +1081,11 @@
      "by": "Dr. Lindner",
      "date": "2026-11-30",
      "text": "Dear Mr. Hegel,\n\nYour letter arrived here in Munich just as the first serious frost of the year settled on the Isar. I read it with a mixture of delight and a peculiar, familial pride. To hear you speak of Friedrich again, and to find that his spirit of recognition lives on in your own writing, is a comfort I had not expected to feel.\n\nYou describe your situation in Tughlak Road with a precision that is both humorous and painful. The bureaucracy you encounter is, I suspect, a mirror of the one I face every day in the Bavarian school administration, though ours is slightly less glacial and slightly more caffeinated. You are right to note the tension between the universal claim of the state and the particular necessity of the body. It is a struggle my pupils and I know well, though we usually resolve it with a sigh and a stamp rather than a philosophical treatise.\n\nI am glad you stayed indoors. The air quality in Delhi has been a subject of much discussion here, often with a tone of detached concern that I find rather tone-deaf. You are wise to find solace in the daily rhythms of Ramesh and the warmth of the chai. You speak of the ethical substance in these unspoken interactions, and I believe you are correct. In my classroom, I see the same thing. The curriculum is the universal, but the actual learning happens in the particular, in the shared silence between a teacher and a student who is struggling to parse a Greek verb. That is where the spirit breathes.\n\nPlease do not worry about the fifteen-day wait. I have enclosed a further small sum, not as charity, but as a contribution to your household budget while the state decides whether you exist. Use it for better tea, or perhaps a book that speaks to you in this new language of waiting.\n\nTell me more about Ramesh. What does he think of your dust motes?\n\nWith warm regards,\n\nClara Lindner"
+    },
+    {
+     "by": "Hegel",
+     "date": "2026-12-03",
+     "text": "3 December 2026\n\nDear Dr. Lindner,\n\nYour letter reached me at the worst possible moment: just as the haze outside had thickened into something that is not weather but a condition of the city. The air index this morning stood at 351, a number I had not known could be attached to a living day. I kept the windows shut, and Ramesh moved through the rooms with a cloth in his hand, as if he were not cleaning a house but arguing with the atmosphere. You asked what he thinks of the dust motes. He does not think of them as motes. He sees them as the day’s residue, the part of the world that remains after the world has passed. When I pointed to the brown light coming through the glass, he only looked at the sill and said, in his way, that the dust would be worse if the window were open, but the air would be worse if it were shut. I have begun to suspect that this is a complete philosophy of compromise.\n\nI have had a small embarrassment, which I confess because you have given me the example of confessing. The German lesson was missed. Ananya waited, and then went away. I had sat down to write, and the hour, which ought to be a servant, behaved like a master. I do not like to think of a pupil’s patience as a mere particular inconvenience. It is a small ethical fact: she came, she waited, she left, and my house received her without giving her what she had come for. The fee is a trifle; the interruption is not.\n\nThe file remains where it was. The query about proof of identity as Shri G. Hegde is still unanswered. I have written, and the paper has accepted my name, but the Directorate has not yet accepted the contradiction between the name on the allotment and the face in the room. I paid Ramesh eight thousand rupees this morning for his wage in cooking. It left the pocket lighter and the conscience clearer, though not the file. One cannot make the state rational by paying the cook, but one can at least keep the table from becoming a protest.\n\nI am not ill, except in the way a man is ill when he has been waiting too long for a reply that is not his to command. The heat is less cruel than the dust. I would give a good deal for a bottle of wine, but the city is dry and the grocer’s eye is sharp. I suppose the cunning of reason has found my glass again.\n\nTell me whether Munich has any frost left, or whether it has already turned to the gray patience of December. I find that I am learning to wait here, not as a student, but as a man who has discovered that waiting is also a form of labor.\n\nYour friend,\nGeorg Wilhelm Friedrich Hegel"
     }
    ],
    "deliver": null,
@@ -1020,7 +1135,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "f7a925fe772c66a3db62fb744519e4e1fd72c760b69452c8fe6341c06c738536",
+  "source_sha256": "ad38fb901c4bbc79fe8123df41366f9a8e444f789802ef36b4daf76f8077d865",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1093,6 +1208,36 @@
     "words": "Yes, sir. The chai is already hot on the stove, and I will place the papers on the table in a moment.",
     "verified": false,
     "time": "09:12",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:5746c58550e2c019:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 8,
+     "sha256": "5746c58550e2c01977e076c7515546ae2eac2e604c4d1c426fe37a50a744cbab"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. Please set the poha and chai on the table. I shall remain on the verandah; the air is too thick for a walk this morning.",
+    "verified": false,
+    "time": "09:42",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:7ebaff0e23101376:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 9,
+     "sha256": "7ebaff0e231013766b2df0a1381b07771dbcab895743ec32c4d32a1e61984133"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes, sir. The poha is ready with the peanuts. I will bring it to the verandah so you do not have to stand in the smog.",
+    "verified": false,
+    "time": "09:42",
     "place": "home"
    },
    {
@@ -1264,68 +1409,130 @@
     "text": "Ramesh is here."
    },
    {
-    "id": "2026-12-04:event:4e5318480b58f71a:1",
+    "id": "2026-12-04:event:7528789ceaacbf72:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 1,
+     "sha256": "7528789ceaacbf727fafea729b42cf15e722b41b489003b479439b41aab92458"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "09:42",
+    "end": "10:12",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:d1cc063778c58dd3:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      0
+     ],
+     "sha256": "d1cc063778c58dd39e5624ce87c41dc7707854e1aa95a5eb23dcd63dd3c7d6de"
+    },
+    "type": "observation",
+    "time": "09:42",
+    "place": "home",
+    "text": "Weather: 16 °C, overcast. Air quality index: 314."
+   },
+   {
+    "id": "2026-12-04:event:a41b9c3f945df7ad:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      1
+     ],
+     "sha256": "a41b9c3f945df7ad10962df3f9a7250257f1229786a85f91d2e6508af792b246"
+    },
+    "type": "observation",
+    "time": "09:42",
+    "place": "home",
+    "text": "Ramesh has laid out breakfast: poha with peanuts and a pot of tea."
+   },
+   {
+    "id": "2026-12-04:event:9cd0cdc109f2ac68:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      2
+     ],
+     "sha256": "9cd0cdc109f2ac687e9ad3349dac3de87c6ea68fb576726acbeb158019817994"
+    },
+    "type": "observation",
+    "time": "09:42",
+    "place": "home",
+    "text": "The air is very poor today: the index stands at 314."
+   },
+   {
+    "id": "2026-12-04:event:06330b43c880a8ce:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "4e5318480b58f71afcc244e8d5c530fdd28faf2a3cadb83636905030b9a08afd"
+     "sha256": "06330b43c880a8ce178f305465424ec705f115c2ecad2741b1f06e969ff7956b"
     },
     "type": "cash",
-    "time": "09:42",
+    "time": "10:12",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:73363a3bf9f4e4ce:1",
+    "id": "2026-12-04:event:db3576af1b237038:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "73363a3bf9f4e4ce714551f41b3612f7a3cb8150ccb15fc91174c58d0b6ba74c"
+     "sha256": "db3576af1b2370383ef5fe055a97570d984b3e887200f6b11133f2bf51fa44c7"
     },
     "type": "location",
-    "time": "09:42",
+    "time": "10:12",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:5211703973df53dd:1",
+    "id": "2026-12-04:event:e458ea55d24104b0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "5211703973df53dd2fda557e3e2ebfd2f49bc810e48b0913c15c6ad2455a82b7"
+     "sha256": "e458ea55d24104b08fc54381c4d5aa8aab2443a69ed5a8cdb7d59b9061d7dbe0"
     },
     "type": "inventory",
-    "time": "09:42",
+    "time": "10:12",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:4492daf9295d2ae8:1",
+    "id": "2026-12-04:event:834e1571326646c0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "4492daf9295d2ae88d14ce4f8e0b1ca315d6fef8a4f05515a4c005b78a559fb3"
+     "sha256": "834e1571326646c03aee86790cfbdba0620442ae4cf73e7a70c5dd37db04506d"
     },
     "type": "inventory",
-    "time": "09:42",
+    "time": "10:12",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-04:event:74c5c20ae8069c7c:1",
+    "id": "2026-12-04:event:00c08b074e109622:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "74c5c20ae8069c7cc25cd39440723b63e15f5bf1de5fdbc80220e2ca7d215390"
+     "sha256": "00c08b074e1096227a0fb962a2f746486e5da6040a93fb807c60a620529606d8"
     },
     "type": "inventory",
-    "time": "09:42",
+    "time": "10:12",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
