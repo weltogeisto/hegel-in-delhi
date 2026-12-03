@@ -306,6 +306,13 @@
    "mode": "inside",
    "at": "estates",
    "now": "Talking with Mr. Saxena at the Directorate of Estates."
+  },
+  {
+   "from": "11:23",
+   "to": "11:28",
+   "mode": "inside",
+   "at": "estates",
+   "now": "Talking with Mr. Saxena at the Directorate of Estates."
   }
  ],
  "entries": [
@@ -537,6 +544,37 @@
    "to": "Hegel",
    "text": "I don't note things that haven't happened, Sir. Bring the receipt when the money is actually in the account, and I'll close the query then. Until then, it stays open.",
    "t": "11:08",
+   "place": "estates"
+  },
+  {
+   "k": "diary",
+   "text": "He is right in the mechanics of the system, if not in the spirit of it. The state demands proof of the actual before it will acknowledge the potential, just as the concept must be shown in its reality. I have no receipt for money that has not yet moved, so I must simply wait for the transaction to become actual. I will not argue with the file; I will let the time pass and the money flow.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§299"
+    }
+   ],
+   "t": "11:23",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "text": "Understood. I shall return when the transaction is complete. Good day, Mr. Saxena.",
+   "to": "Mr. Saxena",
+   "t": "11:23",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "by": "Mr. Saxena",
+   "to": "Hegel",
+   "text": "Chalo. The door is that way.",
+   "t": "11:23",
    "place": "estates"
   }
  ],
@@ -889,6 +927,71 @@
      "text": "Thus, then, royal possession no longer denotes a kind of private property, private possession of estates, demesnes, jurisdiction, &c., but has become a State-property — a function pertaining to and involved with the State."
     }
    ]
+  },
+  {
+   "t": "11:23",
+   "end": "11:28",
+   "event": "Mr. Saxena says: “I don't note things that haven't happened, Sir. Bring the receipt when the money is actually in the account, and I'll close the query then. Until then, it stays open.” He taps the file folder with two fingers and pushes it slightly away from the edge of the desk.",
+   "present": [
+    "Mr. Saxena, a section officer"
+   ],
+   "decision": {
+    "thought": "He is right in the mechanics of the system, if not in the spirit of it. The state demands proof of the actual before it will acknowledge the potential, just as the concept must be shown in its reality. I have no receipt for money that has not yet moved, so I must simply wait for the transaction to become actual. I will not argue with the file; I will let the time pass and the money flow.",
+    "action": "talk",
+    "place": "estates",
+    "minutes": 5,
+    "says": "Understood. I shall return when the transaction is complete. Good day, Mr. Saxena.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, a brown haze. Air quality index: 313."
+   ],
+   "observed_at": "estates",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Mr. Saxena",
+    "says": "Chalo. The door is that way.",
+    "does": "Mr. Saxena takes a sip of his tea and returns to his paperwork."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§299",
+     "id": "dyde-right:757"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§299",
+     "text": "Money is, in fact, not a special kind of wealth, but the universal element in all kinds, in so far as they in production are given such an external reality as can be apprehended as an object."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -918,7 +1021,7 @@
  "complete": false,
  "state": {
   "place": "estates",
-  "until": "2026-12-04T11:23+05:30",
+  "until": "2026-12-04T11:28+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "bandhgala",
@@ -1473,7 +1576,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "d6b2cf1acf632d3f71c8662863257438ff42daf4c1ed459af08f1c794378a87f",
+  "source_sha256": "083cee3dd86ab791ad424738aa0436247d0772c19f5895de4e7e88246dac5e4c",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1712,6 +1815,36 @@
     "words": "I don't note things that haven't happened, Sir. Bring the receipt when the money is actually in the account, and I'll close the query then. Until then, it stays open.",
     "verified": false,
     "time": "11:08",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-04:statement:5c68798f4c4b0366:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 22,
+     "sha256": "5c68798f4c4b036644feede925ffc4622a106c5e7998583966872c0d02c26459"
+    },
+    "speaker": "Hegel",
+    "recipient": "Mr. Saxena",
+    "words": "Understood. I shall return when the transaction is complete. Good day, Mr. Saxena.",
+    "verified": false,
+    "time": "11:23",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-04:statement:05c9e1189e6e6f65:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 23,
+     "sha256": "05c9e1189e6e6f6538ecd75576af572e0aa6a0efd4a8469b5a269d3882ae9da2"
+    },
+    "speaker": "Mr. Saxena",
+    "recipient": "Hegel",
+    "words": "Chalo. The door is that way.",
+    "verified": false,
+    "time": "11:23",
     "place": "estates"
    },
    {
@@ -2085,68 +2218,98 @@
     "text": "Mr. Saxena is here."
    },
    {
-    "id": "2026-12-04:event:324b6808914bb5cf:1",
+    "id": "2026-12-04:event:6e39da60638dfdd1:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 5,
+     "sha256": "6e39da60638dfdd1a3548a6a084d8cda61fd30643006cf7ea7b74e91a3f9df44"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "11:23",
+    "end": "11:28",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-04:event:eddb7a12b54b7213:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      5,
+      0
+     ],
+     "sha256": "eddb7a12b54b7213235b825d85167120dbfbeb72d29a180bf45365f3e006b7c2"
+    },
+    "type": "observation",
+    "time": "11:23",
+    "place": "estates",
+    "text": "Weather: 20 °C, a brown haze. Air quality index: 313."
+   },
+   {
+    "id": "2026-12-04:event:d8d2174ad8fead11:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "324b6808914bb5cf33c059ec6f9e104ab000d525ae867f254330cafbe9f3a085"
+     "sha256": "d8d2174ad8fead11b2e63f2b4436808ce04f09bd5bbe4d73d6cc2d9b2acc61a7"
     },
     "type": "cash",
-    "time": "11:23",
+    "time": "11:28",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:72f7c5dca279dda0:1",
+    "id": "2026-12-04:event:aa3de6bc6c8c62fd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "72f7c5dca279dda0b60851e2b4e15a452a7f77da02839963a7bd3bcae4056657"
+     "sha256": "aa3de6bc6c8c62fd30b0072792e92481d1f633064fe5b217eeeac548332368d5"
     },
     "type": "location",
-    "time": "11:23",
+    "time": "11:28",
     "place": "estates",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:755e922567e4e04d:1",
+    "id": "2026-12-04:event:1fc69369a8776c3c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "755e922567e4e04d5fc1515ea782264b6d6cb0beaf2fe931f6555ee7dfb0075f"
+     "sha256": "1fc69369a8776c3c5483c8438b0793bfff45bbc1455511a96c849f47b853469f"
     },
     "type": "inventory",
-    "time": "11:23",
+    "time": "11:28",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"bandhgala\""
    },
    {
-    "id": "2026-12-04:event:56500a8c435f7a81:1",
+    "id": "2026-12-04:event:6f6d3c387a2f6311:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "56500a8c435f7a812f6b82d003ef7e394379fcaa750333daff6d98502253e252"
+     "sha256": "6f6d3c387a2f6311b007cfe4e01078239cc7e4c5467be0ccc95cced49927d85f"
     },
     "type": "inventory",
-    "time": "11:23",
+    "time": "11:28",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 10:42.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 10:42.\"}]"
    },
    {
-    "id": "2026-12-04:event:30783186e22be66e:1",
+    "id": "2026-12-04:event:99cc08a1b5ab3915:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "30783186e22be66e2a91cd28ae3af01947aada96321f74d71fb8197e248b5c6d"
+     "sha256": "99cc08a1b5ab3915bc9872572409e82bf04e3cba32e6d0ab76c198725aca735b"
     },
     "type": "inventory",
-    "time": "11:23",
+    "time": "11:28",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -2165,7 +2328,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:23",
+    "time": "11:28",
     "place": null
    }
   ]
