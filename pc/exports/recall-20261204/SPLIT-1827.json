@@ -1,0 +1,1701 @@
+{
+ "note": "A list of the letters on each side of the cut of 1827; it is not a training set and nothing is trained on it. The side is the letter's place in the edition; year_contradicts_side lists the letters whose head year says the other side (a misplaced letter or a misread year), and the side stays as the edition has it.",
+ "training_eligible": false,
+ "cut": {
+  "section": "Reise nach Paris, Cassel Sonntags früh 19/8 27",
+  "journey_began": "1827-08-19",
+  "rule": "a letter's place in the edition"
+ },
+ "german_rule": {
+  "rule": "share of the words that voice4.GERMAN matches (der die das und ich nicht ein eine zu den mit von ist war wir auf sich so als daß)",
+  "threshold": 0.08,
+  "letter": "german when its words reach the threshold; 'french' when it has 80 words or more and falls below it; 'short' under 80 words (no passage possible); 'empty' without words",
+  "passage": "kept when its own share reaches the threshold"
+ },
+ "before": {
+  "hegel": [
+   {
+    "id": "9218c41e3a",
+    "head": "Hegel an Baag, um ½12 Uhr, d. 8. Juni 1785",
+    "language": "german",
+    "words": 392
+   },
+   {
+    "id": "b6a38f40f6",
+    "head": "Hegel an Schelling, 7 24. Dec. 1794",
+    "language": "german",
+    "words": 608
+   },
+   {
+    "id": "cdb944b72e",
+    "head": "Hegel an Schelling, Bern, Januar 1795",
+    "language": "german",
+    "words": 994
+   },
+   {
+    "id": "15efb3a594",
+    "head": "Hegel an Schelling, Bern, 16. Apr. 1795",
+    "language": "german",
+    "words": 882
+   },
+   {
+    "id": "bfdcd1e14c",
+    "head": "Hegel an Schelling, über Bern, 30. August 1795",
+    "language": "german",
+    "words": 1468
+   },
+   {
+    "id": "990e4b1816",
+    "head": "Hegel an Hölderlin, bei Bern im Herbst 1796",
+    "language": "german",
+    "words": 589
+   },
+   {
+    "id": "94bce8b251",
+    "head": "Hegel an Schelling, am Mayn 2. Nov. 1800",
+    "language": "german",
+    "words": 513
+   },
+   {
+    "id": "a9f8399052",
+    "head": "Hegel an Bufnagel, Jena d. 30. Dec. 1801",
+    "language": "german",
+    "words": 538
+   },
+   {
+    "id": "ee0fb86906",
+    "head": "Hegel an Schelling, Jena, 16. August 1803",
+    "language": "german",
+    "words": 733
+   },
+   {
+    "id": "16e4a2e0cd",
+    "head": "Hegel an Schelling, Jena, 16. Nov. 1803",
+    "language": "german",
+    "words": 690
+   },
+   {
+    "id": "9ea92a45d9",
+    "head": "Hegel an Schelling, Jena 27. Febr. 1804",
+    "language": "german",
+    "words": 121
+   },
+   {
+    "id": "3f7b99d9d7",
+    "head": "Hegel an Niethammer, Jena d. 10. Dec. 1804",
+    "language": "german",
+    "words": 725
+   },
+   {
+    "id": "78144117ee",
+    "head": "Hegel an Doß, Jena 1805",
+    "language": "german",
+    "words": 606
+   },
+   {
+    "id": "f2edcafa10",
+    "head": "Hegel an Niethammer, Jena den 4. Merz 1805",
+    "language": "german",
+    "words": 581
+   },
+   {
+    "id": "9038e21198",
+    "head": "Hegel an Niethammer, Jena 17. Mai 1806",
+    "language": "german",
+    "words": 189
+   },
+   {
+    "id": "c3bf62454a",
+    "head": "Hegel an Niethammer, Jena, d. 6. Aug. 1806",
+    "language": "german",
+    "words": 545
+   },
+   {
+    "id": "1d17b9a8a4",
+    "head": "Hegel an Niethammer, Jena 5. Sept. 1806",
+    "language": "german",
+    "words": 1162
+   },
+   {
+    "id": "82aeb6d558",
+    "head": "Hegel an Nielhammer, Montags 13 Octbr. 1806",
+    "language": "german",
+    "words": 686
+   },
+   {
+    "id": "bdb642eac1",
+    "head": "Hegel an Niethammer, Jena d. 18. Octbr 06",
+    "language": "german",
+    "words": 1504
+   },
+   {
+    "id": "c8f88c1437",
+    "head": "Hegel an Schelling",
+    "language": "german",
+    "words": 959
+   },
+   {
+    "id": "2c1b79e2fe",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 290
+   },
+   {
+    "id": "9f0e8f2f70",
+    "head": "Hegel an Zellmann, Jena, 28. Jan. 1807",
+    "language": "german",
+    "words": 552
+   },
+   {
+    "id": "c3bf74cf49",
+    "head": "Hegel an Niethammer, Jena 20. Febr. 1807",
+    "language": "german",
+    "words": 856
+   },
+   {
+    "id": "82cdb059d4",
+    "head": "Hegel an Schelling, Jena 28 Febr. 1807",
+    "language": "german",
+    "words": 1611
+   },
+   {
+    "id": "1d68e482cf",
+    "head": "Hegel an Niethammer, Dienstag, 7. Apr. 1807",
+    "language": "german",
+    "words": 220
+   },
+   {
+    "id": "bba1d7490f",
+    "head": "Hegel an Schelling, Bamberg d. 1. May 1807",
+    "language": "german",
+    "words": 834
+   },
+   {
+    "id": "587996ea6b",
+    "head": "Hegel an Niethammer, Sonnabend 2. Mai 1807",
+    "language": "german",
+    "words": 266
+   },
+   {
+    "id": "5451d1f7ad",
+    "head": "Hegel an Frau Niethammer, Bamberg. 30. Mai 1807",
+    "language": "german",
+    "words": 1247
+   },
+   {
+    "id": "11422bff04",
+    "head": "Hegel an Niethammer, Bamberg. 30. May 1807",
+    "language": "german",
+    "words": 902
+   },
+   {
+    "id": "4e3738420c",
+    "head": "Hegel an Niethammer, Bamberg, den 8. July 1807",
+    "language": "german",
+    "words": 1150
+   },
+   {
+    "id": "b8c63cbd6a",
+    "head": "Hegel an Niethammer, Bamberg. 8. August 1807",
+    "language": "german",
+    "words": 1428
+   },
+   {
+    "id": "5cd1baff16",
+    "head": "Hegel an Niethammer, Bamberg 29 Aug. 07",
+    "language": "german",
+    "words": 1082
+   },
+   {
+    "id": "60872a4625",
+    "head": "Hegel an v. Knebel, Bamberg, 30. August 1807",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "1312f02f66",
+    "head": "Hegel an Niethammer, Bamberg, 13 Oct. 07",
+    "language": "german",
+    "words": 657
+   },
+   {
+    "id": "3154607735",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 1376
+   },
+   {
+    "id": "3b4c862b3f",
+    "head": "Hegel an v. Knebel, Bamberg d. 21. Nov. 1807",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "630febc324",
+    "head": "Hegel an Niethammer, Bamberg. 23. Dec. 07",
+    "language": "german",
+    "words": 1071
+   },
+   {
+    "id": "414703cba1",
+    "head": "Hegel an Niethammer, Bamberg, 22. Jan. 1808",
+    "language": "german",
+    "words": 1439
+   },
+   {
+    "id": "34c472e7b3",
+    "head": "Hegel an Niethammer, Bamberg. 11. Februar. 08",
+    "language": "german",
+    "words": 522
+   },
+   {
+    "id": "d6455c2619",
+    "head": "Hegel an Niethammer, Bamberg. 28. März 08",
+    "language": "german",
+    "words": 375
+   },
+   {
+    "id": "45ad061f01",
+    "head": "Hegel an Niethammer, Bamberg 20. May. 08",
+    "language": "german",
+    "words": 2406
+   },
+   {
+    "id": "4c7bba93a8",
+    "head": "Hegel an Niethammer, Bamberg. 20. Aug. 1808",
+    "language": "german",
+    "words": 705
+   },
+   {
+    "id": "397c911a78",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 1009
+   },
+   {
+    "id": "1a5b2bc04c",
+    "head": "Hegel an Niethammer, Bamberg. 1. Oct. 1808",
+    "language": "german",
+    "words": 254
+   },
+   {
+    "id": "58213ee540",
+    "head": "Hegel an v. Knebel, Bamberg, 14. Oct. 1808",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "32c7e8c8ac",
+    "head": "Hegel an Niethammer, Bamberg, 28. Okt. 08",
+    "language": "german",
+    "words": 1061
+   },
+   {
+    "id": "0d71225700",
+    "head": "Hegel an Niethammer, Bamberg, den 4. Nov. 1808",
+    "language": "german",
+    "words": 317
+   },
+   {
+    "id": "1c91364a80",
+    "head": "Hegel an Niethammer, Bamberg, den 22. Nov. 1808",
+    "language": "german",
+    "words": 979
+   },
+   {
+    "id": "1953d2a5f3",
+    "head": "Hegel an Niethammer, Nürnberg, den 14. Dec. 1808",
+    "language": "german",
+    "words": 1499
+   },
+   {
+    "id": "ab032fbb63",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 1426
+   },
+   {
+    "id": "5a8fa0f460",
+    "head": "Hegel an Niethammer, Nürnberg 20. Febr. 1809",
+    "language": "german",
+    "words": 1530
+   },
+   {
+    "id": "6ec358d665",
+    "head": "Hegel an Niethammer, Nürnberg den 7. May 1809",
+    "language": "german",
+    "words": 1152
+   },
+   {
+    "id": "ce83ab5186",
+    "head": "Hegel an Niethammer, Nürnberg den 26 Juni 1809",
+    "language": "german",
+    "words": 1251
+   },
+   {
+    "id": "f0a48826a3",
+    "head": "Hegel an Niethammer, Nürnberg den 2. Sept. 1809",
+    "language": "german",
+    "words": 1106
+   },
+   {
+    "id": "025b649f9f",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 770
+   },
+   {
+    "id": "bb7628813e",
+    "head": "Hegel an van Ghert, Nürnberg den 16 Dec. 1809",
+    "language": "german",
+    "words": 553
+   },
+   {
+    "id": "47273b36c7",
+    "head": "Hegel an Niethammer, Nürnberg den 21 Dec. 1809",
+    "language": "german",
+    "words": 533
+   },
+   {
+    "id": "89e22b733d",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 1230
+   },
+   {
+    "id": "e37b9d9893",
+    "head": "Hegel an Windischmann, Nürnberg d. 27. May 1810",
+    "language": "german",
+    "words": 690
+   },
+   {
+    "id": "cf828b4614",
+    "head": "Hegel an Niethammer, Nürnberg d. 7. Aug. 1810",
+    "language": "german",
+    "words": 660
+   },
+   {
+    "id": "2f90b8ffa5",
+    "head": "Hegel an Sinclair",
+    "language": "german",
+    "words": 613
+   },
+   {
+    "id": "84df3254ce",
+    "head": "Hegel an Niethammer, Nürnberg d. 27. Sept. 1810",
+    "language": "german",
+    "words": 766
+   },
+   {
+    "id": "a3fb21299b",
+    "head": "Hegel an van Gerth, Nürnberg d. 15. Okt. 1810",
+    "language": "german",
+    "words": 528
+   },
+   {
+    "id": "57fb461311",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 828
+   },
+   {
+    "id": "cf13547812",
+    "head": "Hegel an Niethammer, Nürnberg 3. Nov. 1810",
+    "language": "german",
+    "words": 714
+   },
+   {
+    "id": "24ecf46e0f",
+    "head": "Hegel an v. Knebel, Nürnberg, 14 Dec. 1810",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "f51f078f6c",
+    "head": "Hegel an Niethammer, Nürnberg 22. Dec. 1810",
+    "language": "german",
+    "words": 849
+   },
+   {
+    "id": "2c0409095c",
+    "head": "Hegel an Niethammer, Nürnberg d. 23. Febr. 1811",
+    "language": "german",
+    "words": 657
+   },
+   {
+    "id": "5ef6413a57",
+    "head": "Hegel an Niethammer, Nürnberg d. 18 Apr. 1811",
+    "language": "german",
+    "words": 505
+   },
+   {
+    "id": "b8849ccd88",
+    "head": "Hegel an Niethammer, Nürnberg, d. 30. May 1811",
+    "language": "german",
+    "words": 1437
+   },
+   {
+    "id": "b0e79eeee2",
+    "head": "Hegel an Caroline Paulus, Nürnberg 13. Juli 1811",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "c6342193c6",
+    "head": "Hegel an Niethammer, Nürnberg d. 14. Juli 1811",
+    "language": "german",
+    "words": 620
+   },
+   {
+    "id": "83997785a6",
+    "head": "Hegel an van Ghert, Nürnberg, 29. Juli 1811",
+    "language": "german",
+    "words": 229
+   },
+   {
+    "id": "9fa663260d",
+    "head": "Hegel an Niethammer, Nürnberg d. 16. Aug. 1811",
+    "language": "german",
+    "words": 390
+   },
+   {
+    "id": "7f18ebb250",
+    "head": "Hegel an Niethammer, Nürnberg d. 27 Aug. 1811",
+    "language": "german",
+    "words": 621
+   },
+   {
+    "id": "01de1ec36d",
+    "head": "Hegel an Marie v. Tucher, im Sommer 1811",
+    "language": "german",
+    "words": 720
+   },
+   {
+    "id": "2f82c509ff",
+    "head": "Hegel an Marie v. Tucher, im Sommer 1811",
+    "language": "german",
+    "words": 444
+   },
+   {
+    "id": "0c15e3221a",
+    "head": "Hegel an Niethammer, Nürnberg 10. Oct. 1811",
+    "language": "german",
+    "words": 1788
+   },
+   {
+    "id": "9899aa1ab1",
+    "head": "Hegel an Niethammer, Nürnberg, 28. Dec. 1811",
+    "language": "german",
+    "words": 91
+   },
+   {
+    "id": "27cc178cce",
+    "head": "Hegel an Niethammer, Nürnberg d. 5. Febr. 1812",
+    "language": "german",
+    "words": 841
+   },
+   {
+    "id": "c716e8e82e",
+    "head": "Hegel an Niethammer, Nürnberg d. 24. März 1812",
+    "language": "german",
+    "words": 711
+   },
+   {
+    "id": "9ed7b70646",
+    "head": "Hegel an Niethammer, Nürnberg d. 19 Juli 1812",
+    "language": "german",
+    "words": 650
+   },
+   {
+    "id": "3656389256",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 284
+   },
+   {
+    "id": "7e4ca8dd4f",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 660
+   },
+   {
+    "id": "12fedaab33",
+    "head": "Hegel an van Gerth, Nürnberg den 18. Dec. 1812",
+    "language": "german",
+    "words": 235
+   },
+   {
+    "id": "f480df6586",
+    "head": "Hegel an Niethammer, Nürnberg d. 20. Dec. 1812",
+    "language": "german",
+    "words": 559
+   },
+   {
+    "id": "f60e89d3ef",
+    "head": "Hegel an Sinclair",
+    "language": "german",
+    "words": 946
+   },
+   {
+    "id": "b6a1f56ea4",
+    "head": "Hegel an Niethammer, Nürnberg d. 21. May 1813",
+    "language": "german",
+    "words": 237
+   },
+   {
+    "id": "b3a8993383",
+    "head": "Hegel an Niethammer, Nürnberg d. 11. Juni 1813",
+    "language": "german",
+    "words": 213
+   },
+   {
+    "id": "e6abcb268e",
+    "head": "Hegel an Niethammer, Nürnberg d. 4. Jul. 1813",
+    "language": "german",
+    "words": 471
+   },
+   {
+    "id": "db4ab50c4b",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 931
+   },
+   {
+    "id": "06ed665a67",
+    "head": "Hegel an Niethammer, Nürnberg d. 6. Jan. 1814",
+    "language": "german",
+    "words": 459
+   },
+   {
+    "id": "ea6f34afa4",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 691
+   },
+   {
+    "id": "146f30ae57",
+    "head": "Hegel an Paulus, Nürnberg 18. April 1814",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "daea7482f6",
+    "head": "Hegel an Niethammer, Nürnberg 29. Apr. 1814",
+    "language": "german",
+    "words": 808
+   },
+   {
+    "id": "bde9919a00",
+    "head": "Hegel an Niethammer, Nürnberg d. 1. Juli 1814",
+    "language": "german",
+    "words": 235
+   },
+   {
+    "id": "ff3a55ea5b",
+    "head": "Hegel an Paulus, Nürnberg, 30. Juli 1814",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "33199eac05",
+    "head": "Hegel an Niethammer, Nürnberg 27. Sept. 1814",
+    "language": "german",
+    "words": 144
+   },
+   {
+    "id": "257f10e85f",
+    "head": "Hegel an Paulus, Nürnberg, 9. Oct. 1814",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "6dae437f59",
+    "head": "Hegel an Niethammer, Nürnberg, 26. Oct. 1814",
+    "language": "german",
+    "words": 389
+   },
+   {
+    "id": "11f03a05f8",
+    "head": "Hegel an Niethammer, Nürnberg 29 Dec. 14",
+    "language": "german",
+    "words": 159
+   },
+   {
+    "id": "318e910146",
+    "head": "Hegel an Niethammer, Nürnberg 21. Febr. 1815",
+    "language": "german",
+    "words": 817
+   },
+   {
+    "id": "27b5506463",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 232
+   },
+   {
+    "id": "e29e168b52",
+    "head": "Hegel an Niethammer, Nürnb. d. 17. Jul. 1815",
+    "language": "german",
+    "words": 288
+   },
+   {
+    "id": "72522097ec",
+    "head": "Hegel an Paulus, Nürnberg, 16. Aug. 1815",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "db132f8886",
+    "head": "Hegel an Niethammer, Nürnberg 20. Sept. 1815",
+    "language": "german",
+    "words": 368
+   },
+   {
+    "id": "2807de2509",
+    "head": "Hegel an Niethammer, Nürnbg. 23 Nov. 1815",
+    "language": "german",
+    "words": 642
+   },
+   {
+    "id": "370b93a61c",
+    "head": "Hegel an Niethammer, Nürnberg 28. Dec. 1815",
+    "language": "german",
+    "words": 336
+   },
+   {
+    "id": "5347fe1b87",
+    "head": "Hegel an Paulus, Nürnberg 2. Mai 1816",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "0771b4a386",
+    "head": "Hegel an Niethammer, Nürnberg den 8. Juni 1816",
+    "language": "german",
+    "words": 336
+   },
+   {
+    "id": "8caff7b597",
+    "head": "Hegel an Paulus, Nürnberg, 13. Juni 1816",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "c89316cb73",
+    "head": "Hegel an Niethammer, Nürnberg den 12 Juli 1816",
+    "language": "german",
+    "words": 860
+   },
+   {
+    "id": "16f636faa9",
+    "head": "Hegel an Friedrich v. Raumer, 2. Aug. 1816",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "e675525b1d",
+    "head": "Hegel an Daub",
+    "language": "german",
+    "words": 379
+   },
+   {
+    "id": "449c488ed6",
+    "head": "Hegel an Paulus, Nürnberg, 8. August 1816",
+    "language": "short",
+    "words": 25
+   },
+   {
+    "id": "446e628ba0",
+    "head": "Hegel an Niethammer, Nürnberg 11 Aug. 1816",
+    "language": "german",
+    "words": 411
+   },
+   {
+    "id": "352f73193e",
+    "head": "Hegel an Daub, Nürnberg 20. Aug. 1816",
+    "language": "german",
+    "words": 885
+   },
+   {
+    "id": "fa8a8bb219",
+    "head": "Hegel an Daub, Nürnberg, den 29. Aug. 1816",
+    "language": "german",
+    "words": 235
+   },
+   {
+    "id": "759ad39d39",
+    "head": "Hegel an Paulus",
+    "language": "short",
+    "words": 4
+   },
+   {
+    "id": "35c71ddb11",
+    "head": "Hegel an Daub, Nürnberg. 8. Sept. 1816",
+    "language": "german",
+    "words": 343
+   },
+   {
+    "id": "1b69b2ea74",
+    "head": "Hegel an v. Thaden, Nürnberg 30/9 16",
+    "language": "german",
+    "words": 379
+   },
+   {
+    "id": "d6dd037b25",
+    "head": "Hegel an Niethammer",
+    "language": "german",
+    "words": 346
+   },
+   {
+    "id": "869771dfa3",
+    "head": "Hegel an Niethammer, Heidelberg d. 19. Apr. 1817",
+    "language": "german",
+    "words": 942
+   },
+   {
+    "id": "699b8983d2",
+    "head": "Hegel an van Ghert, Heidelberg, d. 25. Juli 1817",
+    "language": "german",
+    "words": 473
+   },
+   {
+    "id": "3f45490a59",
+    "head": "Hegel an Niethammer, Heidelberg d. 11 Dec. 1817",
+    "language": "german",
+    "words": 590
+   },
+   {
+    "id": "57a2750929",
+    "head": "Hegel an Niethammer, Heidelberg 31. Jan. 1818",
+    "language": "german",
+    "words": 570
+   },
+   {
+    "id": "a6044d4c6a",
+    "head": "Hegel an Cousi",
+    "language": "french",
+    "words": 676
+   },
+   {
+    "id": "40babdae2a",
+    "head": "Hegel an Hinrichs, Berlin, November? 1819",
+    "language": "german",
+    "words": 409
+   },
+   {
+    "id": "f6a4bc45ac",
+    "head": "Hegel an Goethe, Berlin, den 24. Febr. 1821",
+    "language": "german",
+    "words": 1308
+   },
+   {
+    "id": "469f3ba314",
+    "head": "Hegel an Hinrichs, Berlin d. 7. April 1821",
+    "language": "german",
+    "words": 1301
+   },
+   {
+    "id": "2ff3a6476c",
+    "head": "Hegel an Daub, Berlin, 9. Aprils) 1821",
+    "language": "german",
+    "words": 617
+   },
+   {
+    "id": "901ca635f4",
+    "head": "Hegel an Creuzer, Berlin im Sommer 1821",
+    "language": "german",
+    "words": 775
+   },
+   {
+    "id": "39799441da",
+    "head": "Hegel an seine Frau, Donnerstags früh 20/9 21",
+    "language": "german",
+    "words": 501
+   },
+   {
+    "id": "ff47f4bb8f",
+    "head": "Hegel an Hinrichs, Berlin, den 4 April 1822",
+    "language": "german",
+    "words": 309
+   },
+   {
+    "id": "7a78a8952b",
+    "head": "Hegel an Hinrichs, am Ostertage, 9. April 1822",
+    "language": "german",
+    "words": 482
+   },
+   {
+    "id": "6824f78ac9",
+    "head": "Hegel an Dubor, Berlin, den 30. Juli 1822",
+    "language": "german",
+    "words": 1486
+   },
+   {
+    "id": "3e22678d6e",
+    "head": "Hegel an Hinrichs, Berlin 18. Aug. 1822",
+    "language": "german",
+    "words": 468
+   },
+   {
+    "id": "c2eaf88176",
+    "head": "Hegel an Dubor, Berlin, den 22. Dec. 1822",
+    "language": "german",
+    "words": 258
+   },
+   {
+    "id": "31a1aa9b3c",
+    "head": "Hegel an Dubor, Berlin den 29. April 1823",
+    "language": "german",
+    "words": 1201
+   },
+   {
+    "id": "54594365ad",
+    "head": "Hegel an Windischmann, Berlin d. 23. Aug. 1823",
+    "language": "german",
+    "words": 560
+   },
+   {
+    "id": "1a17d14ca3",
+    "head": "Hegel an Windischmann, Berlin d. 11 Apr. 1824",
+    "language": "german",
+    "words": 881
+   },
+   {
+    "id": "3e3d9be900",
+    "head": "Hegel an Cousin, Berlin 5/4 26",
+    "language": "french",
+    "words": 1367
+   },
+   {
+    "id": "bca5861ed8",
+    "head": "Hegel an Daub, Berlin, d. 15 Aug. 1826",
+    "language": "german",
+    "words": 536
+   },
+   {
+    "id": "00ccb8ff93",
+    "head": "Hegel an seine Frau, — Dienstags 29 /8 26",
+    "language": "german",
+    "words": 611
+   },
+   {
+    "id": "62ed789df0",
+    "head": "Hegel an Gans, Berlin, 3. Oct. 1826",
+    "language": "german",
+    "words": 935
+   },
+   {
+    "id": "f9d7f15998",
+    "head": "Hegel an Daub, Berlin d. 19 Dec. 1826",
+    "language": "german",
+    "words": 779
+   },
+   {
+    "id": "0a666903eb",
+    "head": "Hegel an Daub, Berlin d. 29 May 1827",
+    "language": "german",
+    "words": 518
+   },
+   {
+    "id": "9727c61932",
+    "head": "Hegel an Cousin, Berlin 1 Juillet 1827",
+    "language": "french",
+    "words": 714
+   }
+  ],
+  "to_hegel": [
+   {
+    "id": "19ca7296c8",
+    "head": "Govethe an Hegel, 1804",
+    "language": "short",
+    "words": 30
+   },
+   {
+    "id": "e6d280c926",
+    "head": "Möller an Hegel, Münster den 14. Novemb. 1804",
+    "language": "german",
+    "words": 662
+   },
+   {
+    "id": "c77a8f0da5",
+    "head": "Niethammer an Hegel, Würzburg, 19ten Dec. 1804",
+    "language": "german",
+    "words": 960
+   },
+   {
+    "id": "1b8c308e92",
+    "head": "Voß an Hegel, Heidelberg 24. Aug. 5",
+    "language": "german",
+    "words": 153
+   },
+   {
+    "id": "943ce7c31b",
+    "head": "Goethe an Hegel, 1806",
+    "language": "short",
+    "words": 19
+   },
+   {
+    "id": "d862969262",
+    "head": "Niethammer an Hegel, Bamberg, 16ten Febr. 1807",
+    "language": "german",
+    "words": 758
+   },
+   {
+    "id": "934b8a2954",
+    "head": "Seebeck an Hegel, Jena den 29ten Jun. 1807",
+    "language": "german",
+    "words": 874
+   },
+   {
+    "id": "9f1b5acd0b",
+    "head": "v. Knebel an Hegel",
+    "language": "german",
+    "words": 553
+   },
+   {
+    "id": "9925e55471",
+    "head": "v. Knebel an Hegel, Jena den 27. Nov. 1807",
+    "language": "german",
+    "words": 453
+   },
+   {
+    "id": "5396602129",
+    "head": "Seebeck an Hegel, Jena den 29t Januar 1808",
+    "language": "german",
+    "words": 817
+   },
+   {
+    "id": "07800f3522",
+    "head": "Seebeck an Hegel, Jena den 13 März 1808",
+    "language": "german",
+    "words": 858
+   },
+   {
+    "id": "b5de1557b1",
+    "head": "von Berger an Hegel, bei Kiel) 13. April 1808",
+    "language": "german",
+    "words": 321
+   },
+   {
+    "id": "0f3e30d82e",
+    "head": "Niethammer an Hegel, München, den 8Sten Mai 1808",
+    "language": "german",
+    "words": 378
+   },
+   {
+    "id": "10c7cfb62d",
+    "head": "v. Knebel an Hegel, Jena 28. 7br September 1808",
+    "language": "german",
+    "words": 503
+   },
+   {
+    "id": "bd7f4ab2df",
+    "head": "v. Knebel an Hegel, Jena den 7. Okt. 1808",
+    "language": "german",
+    "words": 736
+   },
+   {
+    "id": "08fee9d2b9",
+    "head": "Niethammer an Hegel",
+    "language": "german",
+    "words": 109
+   },
+   {
+    "id": "97c1c1d5f9",
+    "head": "Niethammer an Hegel, München, 26ten Oct. 1808",
+    "language": "german",
+    "words": 129
+   },
+   {
+    "id": "0b12a90078",
+    "head": "Paulus an Hegel",
+    "language": "german",
+    "words": 322
+   },
+   {
+    "id": "aba1cea419",
+    "head": "Niethammer an Hegel, München, 17ten Nov. 1808",
+    "language": "german",
+    "words": 178
+   },
+   {
+    "id": "bc6965226f",
+    "head": "Paulus an Hegel",
+    "language": "german",
+    "words": 1174
+   },
+   {
+    "id": "5f6d061825",
+    "head": "van Ghert an Hegel",
+    "language": "german",
+    "words": 1164
+   },
+   {
+    "id": "7892968705",
+    "head": "Windischmann an Hegel, 27. April 1810",
+    "language": "german",
+    "words": 1046
+   },
+   {
+    "id": "51f0716c8c",
+    "head": "Binrlair an Hegel, vor der Höhe 16ten Aug. 10",
+    "language": "german",
+    "words": 921
+   },
+   {
+    "id": "944b5450b1",
+    "head": "Caroline Paulus an Hegel, D. 15. Dez. 1810",
+    "language": "german",
+    "words": 378
+   },
+   {
+    "id": "6c5733c9ea",
+    "head": "Caroline Paulus an Hegel, Ansbach 8. Jan. 1811",
+    "language": "german",
+    "words": 429
+   },
+   {
+    "id": "06a013d842",
+    "head": "Hinrlair an Hegel, vor der Höhe 16ten Apr. 1811",
+    "language": "german",
+    "words": 480
+   },
+   {
+    "id": "cf6b83e4eb",
+    "head": "Niethammer an Hegel, München, den 5ten Mai 1811",
+    "language": "german",
+    "words": 1044
+   },
+   {
+    "id": "28815e575b",
+    "head": "Caroline Paulus an Hegel, 18 Juli 1811",
+    "language": "german",
+    "words": 726
+   },
+   {
+    "id": "e7c2138fce",
+    "head": "Sinclair an Hegel, vor der Höhe Sten Febr. 1812",
+    "language": "german",
+    "words": 1064
+   },
+   {
+    "id": "3fa2c3cbc1",
+    "head": "Niethammer an Hegel",
+    "language": "german",
+    "words": 408
+   },
+   {
+    "id": "c05cb59482",
+    "head": "Niethammer an Hegel, München, 29ten Nov. 1814",
+    "language": "german",
+    "words": 406
+   },
+   {
+    "id": "4c9d31f77d",
+    "head": "Niethammer an Hegel, München, 19ten Nov. 1815",
+    "language": "german",
+    "words": 410
+   },
+   {
+    "id": "97aeba2ebb",
+    "head": "Caroline Paulus an Hegel, 12. Dez. 1815",
+    "language": "german",
+    "words": 360
+   },
+   {
+    "id": "499a5db32f",
+    "head": "Niethammer an Hegel",
+    "language": "german",
+    "words": 1625
+   },
+   {
+    "id": "44154532ce",
+    "head": "Daub an Hegel, Heidelberg, 30. Juli 1816",
+    "language": "german",
+    "words": 466
+   },
+   {
+    "id": "9401eb69ed",
+    "head": "Friedrich v. Raumer an Hegel, 7. August 1816",
+    "language": "german",
+    "words": 846
+   },
+   {
+    "id": "29cdfde82d",
+    "head": "Minister v. Schuckmann an Hegel, August 1816",
+    "language": "german",
+    "words": 240
+   },
+   {
+    "id": "a9ec09f786",
+    "head": "Niethammer an Hegel, Altenburg, 21. Aug. 1816",
+    "language": "german",
+    "words": 406
+   },
+   {
+    "id": "445d29e66d",
+    "head": "Niethammer an Hegel, Jena, den 13ten Sept. 1816",
+    "language": "german",
+    "words": 324
+   },
+   {
+    "id": "95507edb2c",
+    "head": "Goethe an Hegel, Jena d. 8t. July 1817",
+    "language": "german",
+    "words": 87
+   },
+   {
+    "id": "0ebd7111dd",
+    "head": "Niethammer an Hegel, München, 27sten Dec. 1817",
+    "language": "german",
+    "words": 733
+   },
+   {
+    "id": "66c9066aee",
+    "head": "Holger an Hegel, Berlin Sommer 1817",
+    "language": "german",
+    "words": 235
+   },
+   {
+    "id": "ad36a8ac5e",
+    "head": "Creuzer an Hegel, Heidelberg d. 30. Mai 1820",
+    "language": "german",
+    "words": 1111
+   },
+   {
+    "id": "49f0b8b3dd",
+    "head": "Daub an Hegel, Heidelberg, 30. Sept. 1820",
+    "language": "german",
+    "words": 274
+   },
+   {
+    "id": "bba5f8884d",
+    "head": "Goethe an Hegel, Jena den 7. Oct. 1820",
+    "language": "german",
+    "words": 299
+   },
+   {
+    "id": "f2c052bb16",
+    "head": "Ir. Roth an Hegel, München 18. Dec. 1820",
+    "language": "german",
+    "words": 166
+   },
+   {
+    "id": "bbc9e9ac9e",
+    "head": "Goethe an Hegel, Weimar den 13. April 1821",
+    "language": "german",
+    "words": 180
+   },
+   {
+    "id": "aec1a2df4a",
+    "head": "Niethammer an Hegel, Baireuth, 16ten April 1821",
+    "language": "german",
+    "words": 573
+   },
+   {
+    "id": "93fb4b7abb",
+    "head": "v. Berger an Hegel, Kiel 5 Jul. 1821",
+    "language": "german",
+    "words": 489
+   },
+   {
+    "id": "1b3b309c47",
+    "head": "Creuzer an Hegel, Heidelberg d. 8. Sept. 1821",
+    "language": "german",
+    "words": 848
+   },
+   {
+    "id": "c4317d365b",
+    "head": "Daub an Hegel, Heidelberg, 19t Sept. 1821",
+    "language": "german",
+    "words": 403
+   },
+   {
+    "id": "72fdb31c23",
+    "head": "Creuzer an Hegel, 26. Jan. 1822",
+    "language": "german",
+    "words": 721
+   },
+   {
+    "id": "bbfb322106",
+    "head": "E. Dubor an Hegel, Eppendorf) den 6ten Juny 22",
+    "language": "german",
+    "words": 193
+   },
+   {
+    "id": "2643b3b379",
+    "head": "Dubor an Hegel, Eppendorff im July. 1822",
+    "language": "german",
+    "words": 1028
+   },
+   {
+    "id": "152019d731",
+    "head": "Niethammer an Hegel, München, 9ten Sept. 1822",
+    "language": "german",
+    "words": 922
+   },
+   {
+    "id": "10db0bfb93",
+    "head": "Dubor an Hegel, Hg. 3. März 28",
+    "language": "german",
+    "words": 636
+   },
+   {
+    "id": "a073504dc7",
+    "head": "Creuzer an Hegel, Heidelberg, d. 8ten Juni 1828",
+    "language": "german",
+    "words": 915
+   },
+   {
+    "id": "b91b89c973",
+    "head": "Windischmann an Hegel, Bonn, 2. Juni 1823",
+    "language": "german",
+    "words": 456
+   },
+   {
+    "id": "02b89d77a8",
+    "head": "Kapp an Hegel, Töplitz d. 15. September 1823",
+    "language": "german",
+    "words": 696
+   },
+   {
+    "id": "7208ac6292",
+    "head": "Abegg an Hegel, Königsberg 15ten September 1823",
+    "language": "german",
+    "words": 576
+   },
+   {
+    "id": "1dd966368c",
+    "head": "Gans an Hegel, Berlin, October 1828",
+    "language": "german",
+    "words": 155
+   },
+   {
+    "id": "c584ebd0be",
+    "head": "Windischmann an Hegel, Bonn, 13. Octob. 1823",
+    "language": "german",
+    "words": 446
+   },
+   {
+    "id": "4663f366f0",
+    "head": "Windischmann an Hegel, Bonn 3 März 1824",
+    "language": "german",
+    "words": 571
+   },
+   {
+    "id": "2797c2851d",
+    "head": "Jarcke an Hegel, Bonn, 5. März 1824",
+    "language": "german",
+    "words": 381
+   },
+   {
+    "id": "52943f5a3b",
+    "head": "Goethe an Hegel, Weimar, den.. Mai 1824",
+    "language": "german",
+    "words": 161
+   },
+   {
+    "id": "9eb6b3fa19",
+    "head": "Beiberg an Hegel, Kiel d. 20sten Februar 1825",
+    "language": "german",
+    "words": 657
+   },
+   {
+    "id": "b9368cefdb",
+    "head": "Cousin an Hegel",
+    "language": "french",
+    "words": 1021
+   },
+   {
+    "id": "95734fca55",
+    "head": "Rust an Hegel, Rheinkreise, 21. September 1825",
+    "language": "german",
+    "words": 571
+   },
+   {
+    "id": "a7a9092408",
+    "head": "Schlosser an Hegel, Heidelberg, 20ten Oct. 1825",
+    "language": "german",
+    "words": 191
+   },
+   {
+    "id": "fd4f560fde",
+    "head": "Cousin an Hegel, Paris 13 Décembre 1825",
+    "language": "french",
+    "words": 527
+   },
+   {
+    "id": "e1ef4a7f37",
+    "head": "Weise an Hegel, Leipzig am 4ten März 1826",
+    "language": "german",
+    "words": 418
+   },
+   {
+    "id": "9d40f48b5b",
+    "head": "Cousin an Hegel, Paris 25 Avril 1826",
+    "language": "french",
+    "words": 164
+   },
+   {
+    "id": "fa37d8b2cf",
+    "head": "Cousin an Hegel, Paris ier Aout 1826",
+    "language": "french",
+    "words": 1282
+   },
+   {
+    "id": "34f06fcb9e",
+    "head": "Beber an Hegel, Löwen, den 9. Juni 1826",
+    "language": "german",
+    "words": 777
+   },
+   {
+    "id": "65c9a8d2d7",
+    "head": "Gans an Hegel",
+    "language": "german",
+    "words": 1228
+   },
+   {
+    "id": "6724a43b15",
+    "head": "Niethammer an Hegel, München, 12ten Oct. 1826",
+    "language": "german",
+    "words": 1367
+   },
+   {
+    "id": "e6aba98b9c",
+    "head": "Cyvusin an Hegel, Paris 15 Dec. 1826",
+    "language": "french",
+    "words": 353
+   },
+   {
+    "id": "59e5379b31",
+    "head": "W. v. Humboldt an Hegel, 25. Jan. 1827",
+    "language": "german",
+    "words": 159
+   },
+   {
+    "id": "16b8e286d5",
+    "head": "Cousin an Hegel, Paris le 15 Mars 1827",
+    "language": "french",
+    "words": 441
+   },
+   {
+    "id": "e5e6458018",
+    "head": "Goethe an Hegel, Weimar den 9. May 1827",
+    "language": "german",
+    "words": 382
+   },
+   {
+    "id": "ecdf484447",
+    "head": "Daub an Hegel, Heidelberg 18t. May 1827",
+    "language": "german",
+    "words": 510
+   },
+   {
+    "id": "9d34ebdcd6",
+    "head": "Cousin an Hegel, Paris le 16 Juillet 1827",
+    "language": "french",
+    "words": 689
+   },
+   {
+    "id": "981106f2b4",
+    "head": "Goethe an Hegel, Weimar d. 17. Aug. 1827",
+    "language": "german",
+    "words": 330
+   }
+  ]
+ },
+ "after": {
+  "hegel": [
+   {
+    "id": "d0407ce879",
+    "head": "Hegel an Cousin, Berlin 3 Mars 1828",
+    "language": "french",
+    "words": 1103
+   },
+   {
+    "id": "ad6d3edf99",
+    "head": "Hegel an Gabler, Berlin 4 März 1828",
+    "language": "german",
+    "words": 626
+   },
+   {
+    "id": "f39be6ec17",
+    "head": "Hegel an Ravenstein, Berlin 10 May 1829",
+    "language": "german",
+    "words": 436
+   },
+   {
+    "id": "5b4dfa6d66",
+    "head": "Hegel an seine Frau, Carlsbad 4 Sept. 1829",
+    "language": "german",
+    "words": 126
+   },
+   {
+    "id": "914ef9a9b6",
+    "head": "Hegel an Daub, Berlin 27. Sept. 1829",
+    "language": "german",
+    "words": 573
+   },
+   {
+    "id": "1d0ee8cb8c",
+    "head": "Hegel an Fr. Förster, Berlin 3. Oct. 1829",
+    "language": "german",
+    "words": 229
+   },
+   {
+    "id": "64ccceabe0",
+    "head": "Hegel an Cousin, Berlin le 26 Février 1830",
+    "language": "french",
+    "words": 523
+   },
+   {
+    "id": "3585aa99d1",
+    "head": "Hegel an Varnhagen von Ense, Berlin 23. May 1830",
+    "language": "german",
+    "words": 362
+   },
+   {
+    "id": "7b0e846766",
+    "head": "Hegel an Staatsminister Freih. Stein v. Altenstein",
+    "language": "german",
+    "words": 544
+   },
+   {
+    "id": "c0ce6fa4b6",
+    "head": "Hegel an Jr. Förster, Berlin, d. 22. Juni 1830",
+    "language": "german",
+    "words": 85
+   },
+   {
+    "id": "babb5dd9b4",
+    "head": "Hegel an Göschel, Berlin 13 Dec. 1830",
+    "language": "german",
+    "words": 859
+   },
+   {
+    "id": "2c88546712",
+    "head": "Hegel an Heinrich Beer, Sonnabend 1. Sept. 1831",
+    "language": "german",
+    "words": 350
+   }
+  ],
+  "to_hegel": [
+   {
+    "id": "92df36050f",
+    "head": "Gabler an Hegel, Nürnberg d. 28st. Sept. 1827",
+    "language": "german",
+    "words": 1210
+   },
+   {
+    "id": "e107bcee9e",
+    "head": "Niethammer an Hegel, München im Herbst 1827",
+    "language": "german",
+    "words": 629
+   },
+   {
+    "id": "b9cbcb062e",
+    "head": "Lev an Hegel, Jena d. 20. December 1827",
+    "language": "german",
+    "words": 955
+   },
+   {
+    "id": "20d70a0741",
+    "head": "Cousin an Hegel, Paris 7 Avril 1828",
+    "language": "french",
+    "words": 1168
+   },
+   {
+    "id": "33348d09f9",
+    "head": "Carové an Hegel, Frankf. a. M. 8 Apr. 1828",
+    "language": "german",
+    "words": 468
+   },
+   {
+    "id": "70749ed992",
+    "head": "Cypusin an Hegel, Paris 15 Abut 1828",
+    "language": "french",
+    "words": 596
+   },
+   {
+    "id": "a173b02f3a",
+    "head": "Gabler an Hegel, Bayreuth d. 16t. August 1828",
+    "language": "german",
+    "words": 424
+   },
+   {
+    "id": "7e81b91e33",
+    "head": "Thibaut an Hegel, Heidelberg d. 1. Sptbr. 1828",
+    "language": "german",
+    "words": 294
+   },
+   {
+    "id": "557be60b9a",
+    "head": "Rust an Hegel, Erlangen d. 8t. September 1828",
+    "language": "german",
+    "words": 552
+   },
+   {
+    "id": "2d6d6eec72",
+    "head": "Ludwig Jeuerbach an Hegel, Ansbach 22. Nov. 1828",
+    "language": "empty",
+    "words": 0
+   },
+   {
+    "id": "23e6c90717",
+    "head": "Ravenstein an Hegel, Pasewalk am 5. April 1829",
+    "language": "german",
+    "words": 408
+   },
+   {
+    "id": "f08deec3dc",
+    "head": "Daub an Hegel, Heidelberg 15t April 1829",
+    "language": "german",
+    "words": 317
+   },
+   {
+    "id": "0866da7949",
+    "head": "IJ. B. Fichte an Hegel, 2ten Juni 1829",
+    "language": "german",
+    "words": 768
+   },
+   {
+    "id": "3a45446549",
+    "head": "Windischmann an Hegel, Bonn, 1 Aug. 1829",
+    "language": "german",
+    "words": 707
+   },
+   {
+    "id": "5e15109fe5",
+    "head": "Rapp an Hegel",
+    "language": "german",
+    "words": 280
+   },
+   {
+    "id": "3d63fd867d",
+    "head": "Göschel an Hegel, Naumburg 14 Oct. 1829",
+    "language": "german",
+    "words": 858
+   },
+   {
+    "id": "1c79378f11",
+    "head": "Weise an Hegel, Leipzig am 27. Februar 1830",
+    "language": "german",
+    "words": 479
+   },
+   {
+    "id": "e018ecef98",
+    "head": "Cousin an Hegel, Paris, 5 Avril 1830",
+    "language": "french",
+    "words": 493
+   },
+   {
+    "id": "359e41badb",
+    "head": "Staatsminister v. Altenstein an Hegel, Mai 1830",
+    "language": "german",
+    "words": 454
+   },
+   {
+    "id": "7d604fdd22",
+    "head": "A. Günther an Hegel, Wien, 31. Juli 1830",
+    "language": "german",
+    "words": 759
+   },
+   {
+    "id": "eafa85dc3c",
+    "head": "Franz Baader an Hegel, München 20. Septbr. 1830",
+    "language": "german",
+    "words": 148
+   },
+   {
+    "id": "c673c4843b",
+    "head": "Staatsrath Schulk an Hegel, 6 Decbr 1830",
+    "language": "german",
+    "words": 570
+   },
+   {
+    "id": "832b69b2e6",
+    "head": "Göschel an Hegel, Naumburg, 31. December 1830",
+    "language": "german",
+    "words": 1044
+   },
+   {
+    "id": "75a986a94c",
+    "head": "Göschel an Hegel, Naumburg 24 Februar 1831",
+    "language": "german",
+    "words": 407
+   },
+   {
+    "id": "2e59440341",
+    "head": "Cousin an Hegel, Paris! 13 Sept. 1831",
+    "language": "french",
+    "words": 788
+   },
+   {
+    "id": "be7182b0f9",
+    "head": "Cousin an Hegel",
+    "language": "french",
+    "words": 253
+   },
+   {
+    "id": "1b8e7ced79",
+    "head": "Varnhagen von Ense an Hegel, 4. November 1831",
+    "language": "german",
+    "words": 645
+   }
+  ]
+ },
+ "counts": {
+  "before-hegel": {
+   "letters": 148,
+   "words": 97070,
+   "german": 131,
+   "french": 3,
+   "short": 2,
+   "empty": 12,
+   "german_words": 94284
+  },
+  "before-to_hegel": {
+   "letters": 83,
+   "words": 47052,
+   "german": 74,
+   "french": 7,
+   "short": 2,
+   "empty": 0,
+   "german_words": 42526
+  },
+  "after-hegel": {
+   "letters": 12,
+   "words": 5816,
+   "german": 10,
+   "french": 2,
+   "short": 0,
+   "empty": 0,
+   "german_words": 4190
+  },
+  "after-to_hegel": {
+   "letters": 27,
+   "words": 15674,
+   "german": 21,
+   "french": 5,
+   "short": 0,
+   "empty": 1,
+   "german_words": 12376
+  }
+ },
+ "year_contradicts_side": [
+  {
+   "id": "a073504dc7",
+   "head": "Creuzer an Hegel, Heidelberg, d. 8ten Juni 1828",
+   "year": 1828,
+   "side": "before",
+   "language": "german"
+  },
+  {
+   "id": "1dd966368c",
+   "head": "Gans an Hegel, Berlin, October 1828",
+   "year": 1828,
+   "side": "before",
+   "language": "german"
+  }
+ ]
+}
