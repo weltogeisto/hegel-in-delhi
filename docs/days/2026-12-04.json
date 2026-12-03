@@ -313,6 +313,13 @@
    "mode": "inside",
    "at": "estates",
    "now": "Talking with Mr. Saxena at the Directorate of Estates."
+  },
+  {
+   "from": "11:28",
+   "to": "11:54",
+   "mode": "walk",
+   "a": "estates",
+   "b": "home"
   }
  ],
  "entries": [
@@ -575,6 +582,37 @@
    "to": "Hegel",
    "text": "Chalo. The door is that way.",
    "t": "11:23",
+   "place": "estates"
+  },
+  {
+   "k": "diary",
+   "text": "The query remains as it was: an impasse of paper and identity. I have said what needed to be said, and his dismissal is a form of bureaucratic finality that I can neither argue with nor ignore. The haze outside is thick, but the air in this office is thicker with unspoken friction. I will leave before the afternoon heat makes the walk to the verandah an ordeal, and return to the solitude of the bungalow where the German lesson awaits.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§219"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§138"
+    }
+   ],
+   "t": "11:28",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "text": "Good day, Mr. Saxena.",
+   "to": "Mr. Saxena",
+   "t": "11:28",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "by": "Mr. Saxena",
+   "to": "Hegel",
+   "text": "Chalo. The door is that way.",
+   "t": "11:28",
    "place": "estates"
   }
  ],
@@ -992,6 +1030,72 @@
      "text": "Money is, in fact, not a special kind of wealth, but the universal element in all kinds, in so far as they in production are given such an external reality as can be apprehended as an object."
     }
    ]
+  },
+  {
+   "t": "11:28",
+   "end": "11:54",
+   "event": "Mr. Saxena says: “Chalo. The door is that way.” Mr. Saxena takes a sip of his tea and returns to his paperwork.",
+   "present": [
+    "Mr. Saxena, a section officer"
+   ],
+   "decision": {
+    "thought": "The query remains as it was: an impasse of paper and identity. I have said what needed to be said, and his dismissal is a form of bureaucratic finality that I can neither argue with nor ignore. The haze outside is thick, but the air in this office is thicker with unspoken friction. I will leave before the afternoon heat makes the walk to the verandah an ordeal, and return to the solitude of the bungalow where the German lesson awaits.",
+    "action": "walk",
+    "place": "home",
+    "minutes": 45,
+    "says": "Good day, Mr. Saxena.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "home",
+   "observations": [
+    "Weather: 20 °C, a brown haze. Air quality index: 313."
+   ],
+   "observed_at": "estates",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Mr. Saxena",
+    "says": "Chalo. The door is that way.",
+    "does": "He takes a sip of his tea and returns to his paperwork."
+   },
+   "left": "estates",
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.0,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§219",
+     "id": "dyde-right:527"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§138",
+     "id": "dyde-right:320"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§219",
+     "text": "Eight, having entered reality in the form of law, and having become an actual fact, stands in independent opposition to the particular will and opinion of right, and has to vindicate itself as a tmiversal. The recognition and realization of right in each special case without the subjective instigation of private interests, is the office of a public power, the court of justice."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§138",
+     "text": "When the visible world has become untrue to freedom, the will no longer finds itself in the established morality, and is forced to seek the harmony, which the actual world has lost, in the inner ideal life. Since the right, which self-consciousness acquires in this way, is formal,, everything depends upon the nature of the content, which it gives, itself. ',"
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1020,8 +1124,8 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "estates",
-  "until": "2026-12-04T11:28+05:30",
+  "place": "home",
+  "until": "2026-12-04T11:54+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "bandhgala",
@@ -1116,8 +1220,8 @@
    },
    "breakfast": true,
    "bad_air": true,
-   "walked": 1950,
-   "strain": 1950,
+   "walked": 3900,
+   "strain": 3900,
    "recouped": true
   },
   "account": {
@@ -1576,7 +1680,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "083cee3dd86ab791ad424738aa0436247d0772c19f5895de4e7e88246dac5e4c",
+  "source_sha256": "1e392a937b98bb22b36f2362b2e7f6637d4724f9a56babdc25d2e28b58459059",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1845,6 +1949,36 @@
     "words": "Chalo. The door is that way.",
     "verified": false,
     "time": "11:23",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-04:statement:9c6802c7d969850b:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 25,
+     "sha256": "9c6802c7d969850b82f362b308f08168921f30bea5a349f5013ed4e50dfc876a"
+    },
+    "speaker": "Hegel",
+    "recipient": "Mr. Saxena",
+    "words": "Good day, Mr. Saxena.",
+    "verified": false,
+    "time": "11:28",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-04:statement:b1f8bedb9e399377:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 26,
+     "sha256": "b1f8bedb9e399377678e3a9e0579f36daa6ed9b7fb910e2c5cbde6534ca55fee"
+    },
+    "speaker": "Mr. Saxena",
+    "recipient": "Hegel",
+    "words": "Chalo. The door is that way.",
+    "verified": false,
+    "time": "11:28",
     "place": "estates"
    },
    {
@@ -2248,68 +2382,100 @@
     "text": "Weather: 20 °C, a brown haze. Air quality index: 313."
    },
    {
-    "id": "2026-12-04:event:d8d2174ad8fead11:1",
+    "id": "2026-12-04:event:ad0c02f3fd719fa5:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 6,
+     "sha256": "ad0c02f3fd719fa5d8a947a8ad4a7e692f2365bf070d7373a8abd82ed9980da6"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "11:28",
+    "end": "11:54",
+    "place": null,
+    "origin": "estates",
+    "destination": "home"
+   },
+   {
+    "id": "2026-12-04:event:eddb7a12b54b7213:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      0
+     ],
+     "sha256": "eddb7a12b54b7213235b825d85167120dbfbeb72d29a180bf45365f3e006b7c2"
+    },
+    "type": "observation",
+    "time": "11:28",
+    "place": "estates",
+    "text": "Weather: 20 °C, a brown haze. Air quality index: 313."
+   },
+   {
+    "id": "2026-12-04:event:6894dd7172b67e71:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "d8d2174ad8fead11b2e63f2b4436808ce04f09bd5bbe4d73d6cc2d9b2acc61a7"
+     "sha256": "6894dd7172b67e7171de77dc87101f66d783d2657d9f0a3bfd09971b6d2fbe4e"
     },
     "type": "cash",
-    "time": "11:28",
+    "time": "11:54",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:aa3de6bc6c8c62fd:1",
+    "id": "2026-12-04:event:950fa6549f188555:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "aa3de6bc6c8c62fd30b0072792e92481d1f633064fe5b217eeeac548332368d5"
+     "sha256": "950fa6549f188555d1065df7a9a7428f3aec18d2e5aac79a419db6af099e0cea"
     },
     "type": "location",
-    "time": "11:28",
-    "place": "estates",
+    "time": "11:54",
+    "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:1fc69369a8776c3c:1",
+    "id": "2026-12-04:event:c70db5b7e86349a3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "1fc69369a8776c3c5483c8438b0793bfff45bbc1455511a96c849f47b853469f"
+     "sha256": "c70db5b7e86349a36f93cc97cfc1dc64207e793ea8be898c5e67b95bce819f02"
     },
     "type": "inventory",
-    "time": "11:28",
+    "time": "11:54",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"bandhgala\""
    },
    {
-    "id": "2026-12-04:event:6f6d3c387a2f6311:1",
+    "id": "2026-12-04:event:5b7a74caf69b878d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "6f6d3c387a2f6311b007cfe4e01078239cc7e4c5467be0ccc95cced49927d85f"
+     "sha256": "5b7a74caf69b878d6b6142088bf67b9d675e7faff0651b2dab957f8eadb16f24"
     },
     "type": "inventory",
-    "time": "11:28",
+    "time": "11:54",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 10:42.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 10:42.\"}]"
    },
    {
-    "id": "2026-12-04:event:99cc08a1b5ab3915:1",
+    "id": "2026-12-04:event:d83c274217513546:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "99cc08a1b5ab3915bc9872572409e82bf04e3cba32e6d0ab76c198725aca735b"
+     "sha256": "d83c27421751354675408a1683b0f9bae7b9d2ce95f904363c6b856b5231d144"
     },
     "type": "inventory",
-    "time": "11:28",
+    "time": "11:54",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -2328,7 +2494,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:28",
+    "time": "11:54",
     "place": null
    }
   ]
