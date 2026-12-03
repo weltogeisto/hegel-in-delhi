@@ -348,6 +348,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "14:09",
+   "to": "14:54",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -762,6 +769,37 @@
    "to": "Hegel",
    "text": "I will eat in a corner, sir. You take your time; the bhindi is fresh from the market this morning.",
    "t": "13:39",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The bhindi is fresh, a small triumph of the market over the haze. Ramesh eats in the corner, maintaining the proper distance between servant and master, a quiet reflection of the ethical order even in this confused household. I will eat my lunch now, for the lesson with Ananya is in three hours and I must be sharp.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Anaxagoras"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt"
+    }
+   ],
+   "t": "14:09",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. It is good to have something fresh.",
+   "to": "Ramesh",
+   "t": "14:09",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Market is crowded today, sir. Too much smoke in the air, so the bhindi came in fast before it wilted.",
+   "t": "14:09",
    "place": "home"
   }
  ],
@@ -1496,6 +1534,71 @@
      "text": "Nach dem Geiste der Sitten unserer Zeit ist ohnehin die unmittelbare Zucht nicht, etwa wie bei den Spartanern, eine öffentliche Sache, eine Veranstaltung des Staats, sondern Geschäft und Pflicht der Eltern; — außer in Waisenhäusern oder Seminarien, überhäupt in solchen Anstalten, welche die ganze Existenz eines jungen Menschen umfassen."
     }
    ]
+  },
+  {
+   "t": "14:09",
+   "end": "14:54",
+   "event": "Ramesh says: “I will eat in a corner, sir. You take your time; the bhindi is fresh from the market this morning.” Ramesh pulls up a wooden chair and sits at the far end of the table, keeping his distance.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The bhindi is fresh, a small triumph of the market over the haze. Ramesh eats in the corner, maintaining the proper distance between servant and master, a quiet reflection of the ethical order even in this confused household. I will eat my lunch now, for the lesson with Ananya is in three hours and I must be sharp.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 45,
+    "says": "Thank you, Ramesh. It is good to have something fresh.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 309."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Market is crowded today, sir. Too much smoke in the air, so the bhindi came in fast before it wilted.",
+    "does": "Ramesh nods slightly and takes a small bite of the bhindi."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Anaxagoras",
+     "id": "haldane-1:837"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "id": "welt-1:528"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Anaxagoras",
+     "text": "The end of trees is said to be that their fruit may be consumed and that they should give us wood for heat; many animals have skins for warm clothing; the sea in northern climates floats timber to the shores because on these shores themselves no wood grows, and the inhabitants can hence obtain it, and so on."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1525,7 +1628,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T14:09+05:30",
+  "until": "2026-12-04T14:54+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1937,7 +2040,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-04T13:39+05:30",
+  "last_meal": "2026-12-04T14:09+05:30",
   "snacks": 0,
   "works": [
    {
@@ -2092,7 +2195,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "f9e8c27feddb51fd255c9c06094b8b8a8f942afdb446777706df84e398d5f3df",
+  "source_sha256": "da03867cc50ceee9dcacfa6b78f7130fb5d510ae6681a56c289adaae2e6b803d",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2497,6 +2600,36 @@
     "words": "I will eat in a corner, sir. You take your time; the bhindi is fresh from the market this morning.",
     "verified": false,
     "time": "13:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:20f62e798106b5c9:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 39,
+     "sha256": "20f62e798106b5c9c3af45f1d67efaf8ddb9dacbbfe8791687e2a9ac2a86689b"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. It is good to have something fresh.",
+    "verified": false,
+    "time": "14:09",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:0488b9daa242800d:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 40,
+     "sha256": "0488b9daa242800d8dfb03184aef6a6a1d336a0cf5eecbdbb8ea93fb5ea5a640"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Market is crowded today, sir. Too much smoke in the air, so the bhindi came in fast before it wilted.",
+    "verified": false,
+    "time": "14:09",
     "place": "home"
    },
    {
@@ -3100,68 +3233,98 @@
     "text": "Ramesh has laid out lunch: dal, rice, bhindi and curd."
    },
    {
-    "id": "2026-12-04:event:bd69bafefd52a607:1",
+    "id": "2026-12-04:event:d74a2edf72997401:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 11,
+     "sha256": "d74a2edf7299740151727584ae8248c471832aa9fbb69aff3137e1e41744146d"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "14:09",
+    "end": "14:54",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:497bf1b129cc8c8f:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      11,
+      0
+     ],
+     "sha256": "497bf1b129cc8c8f98a25362c9553498133c17c403310df2e0365bd442fa14d3"
+    },
+    "type": "observation",
+    "time": "14:09",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 309."
+   },
+   {
+    "id": "2026-12-04:event:ba828b7e4ac893db:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "bd69bafefd52a607d68316e5caefcb32c923e8dadd1361933cd6ed233d1f8cf0"
+     "sha256": "ba828b7e4ac893db522c24f08ff9e4b9f667cc9a3c991cd3b5bee592102d43da"
     },
     "type": "cash",
-    "time": "14:09",
+    "time": "14:54",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:784582640558d5f4:1",
+    "id": "2026-12-04:event:727f376b115b5049:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "784582640558d5f468949562d243ab8e9f306671707a962275c4e33e3961bd2e"
+     "sha256": "727f376b115b504973429793cab20a39a3b10f5d971c0a387d9b6b4f7b7b9647"
     },
     "type": "location",
-    "time": "14:09",
+    "time": "14:54",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:705cdacf6486f48f:1",
+    "id": "2026-12-04:event:d32d2ffd45d54d20:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "705cdacf6486f48f99f80043f8d14d2b4f9d8d6dfd7cba7310325feb892d6d8b"
+     "sha256": "d32d2ffd45d54d20d8f2fe6352fa1d09467598a1930170c5c1c6d29a230cd506"
     },
     "type": "inventory",
-    "time": "14:09",
+    "time": "14:54",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:075a123f082477bc:1",
+    "id": "2026-12-04:event:71756075d36e8a6e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "075a123f082477bcceedb511bb0e70434afbc2f29115cdb61dce45fc8068668d"
+     "sha256": "71756075d36e8a6e14b0d569cd1b64eeb270998edbf0f04fab1599bb1bfb22eb"
     },
     "type": "inventory",
-    "time": "14:09",
+    "time": "14:54",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:45f59d59a71505fb:1",
+    "id": "2026-12-04:event:01d3a9a2f68c9e29:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "45f59d59a71505fb1be97a3a29e036f1831956262024e59735fa37683a4846c1"
+     "sha256": "01d3a9a2f68c9e2910e69920d5749d3d8f0249a6b23a8842ec91e32eae196b52"
     },
     "type": "inventory",
-    "time": "14:09",
+    "time": "14:54",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -3180,7 +3343,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "14:09",
+    "time": "14:54",
     "place": null
    }
   ]
