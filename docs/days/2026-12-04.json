@@ -411,6 +411,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "19:15",
+   "to": "19:25",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -1120,6 +1127,37 @@
    "to": "Hegel",
    "text": "Sir, I am not late, I am just arriving. And I already told you yesterday that I will not entertain your 'Hegel' joke before I eat. Ramesh, please, bring the food.",
    "t": "19:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Hegde’s insistence on eating before arguing is a practical assertion of the body over the abstract. I shall let him have his food; the query regarding my identity can wait for a full stomach, and the air quality is too poor to stand in the doorway discussing metaphysics.",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§24"
+    }
+   ],
+   "t": "19:15",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Very well, Shri Hegde. Let the meal come. The air outside is thick today, and it is better to speak within.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "19:15",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Agreed, Sir. The weather is indeed disagreeable, so let us wait for Ramesh to bring the food before we continue with this discussion.",
+   "t": "19:15",
    "place": "home"
   }
  ],
@@ -2437,6 +2475,72 @@
      "text": "Nach dem Geiste der Sitten unserer Zeit ist ohnehin die unmittelbare Zucht nicht, etwa wie bei den Spartanern, eine öffentliche Sache, eine Veranstaltung des Staats, sondern Geschäft und Pflicht der Eltern; — außer in Waisenhäusern oder Seminarien, überhäupt in solchen Anstalten, welche die ganze Existenz eines jungen Menschen umfassen."
     }
    ]
+  },
+  {
+   "t": "19:15",
+   "end": "19:25",
+   "event": "Shri G. Hegde says: “Sir, I am not late, I am just arriving. And I already told you yesterday that I will not entertain your 'Hegel' joke before I eat. Ramesh, please, bring the food.”",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Hegde’s insistence on eating before arguing is a practical assertion of the body over the abstract. I shall let him have his food; the query regarding my identity can wait for a full stomach, and the air quality is too poor to stand in the doorway discussing metaphysics.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Very well, Shri Hegde. Let the meal come. The air outside is thick today, and it is better to speak within.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, overcast. Air quality index: 309."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Agreed, Sir. The weather is indeed disagreeable, so let us wait for Ramesh to bring the food before we continue with this discussion.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "id": "sibree-history:515"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§24",
+     "id": "wallace-logic:135"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "text": "For History requires Understanding— the power of looking at an object in an independent objective light, and comprehending it in its rational connection with other objects."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§24",
+     "text": "The story does not close with the expulsion from Paradise. We are further told, God said, 'Behold Adam is become as one of us, to know good and evil.' Knowledge is now spoken of as divine, and not, as before, as something wrong and forbidden. Such words contain a confutation of the idle talk that philosophy pertains only to the finitude of the mind."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2466,7 +2570,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T19:15+05:30",
+  "until": "2026-12-04T19:25+05:30",
   "asleep": false,
   "imprest": 6356,
   "wearing": "kurta",
@@ -3039,7 +3143,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "4aca7dbec266179e0329b94442b72252dd8eb70f4948ee5f2e47dac33b59e253",
+  "source_sha256": "d08c6ce79ed0b2a1bbd4cd38f2e402f4a044f0ade0c4831058726e68caaea4b0",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3723,6 +3827,36 @@
     "words": "Sir, I am not late, I am just arriving. And I already told you yesterday that I will not entertain your 'Hegel' joke before I eat. Ramesh, please, bring the food.",
     "verified": false,
     "time": "19:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:23c2e7d74fb79195:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 66,
+     "sha256": "23c2e7d74fb79195f50fe84c3acaac3661bd97c0dac4dc74857c189ce05dfc44"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Very well, Shri Hegde. Let the meal come. The air outside is thick today, and it is better to speak within.",
+    "verified": false,
+    "time": "19:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:931d48112be626ed:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 67,
+     "sha256": "931d48112be626ed05b073806d0c43f34205e3ea29dcf2e77b93f8559be9f1df"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Agreed, Sir. The weather is indeed disagreeable, so let us wait for Ramesh to bring the food before we continue with this discussion.",
+    "verified": false,
+    "time": "19:15",
     "place": "home"
    },
    {
@@ -4692,68 +4826,98 @@
     "text": "Shri G. Hegde is here."
    },
    {
-    "id": "2026-12-04:event:e4c4576382d2c7b9:1",
+    "id": "2026-12-04:event:e999aeaf54d04d66:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 20,
+     "sha256": "e999aeaf54d04d66cf6cab458caabc4084a10a009cc4d0a74b4fd97a60d61982"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "19:15",
+    "end": "19:25",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:4a2678ba85fb1aca:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      20,
+      0
+     ],
+     "sha256": "4a2678ba85fb1acaf79ee77b095fa703b591bd12fcc5849e022bcd27ef91343e"
+    },
+    "type": "observation",
+    "time": "19:15",
+    "place": "home",
+    "text": "Weather: 18 °C, overcast. Air quality index: 309."
+   },
+   {
+    "id": "2026-12-04:event:0979bb00a223f3fd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "e4c4576382d2c7b9460524f2f80004734e789cc95becf11d9fa3d76e36ec7e58"
+     "sha256": "0979bb00a223f3fd80c9b969013b9be95059fd44116b1036e05d297a2ae3ba3c"
     },
     "type": "cash",
-    "time": "19:15",
+    "time": "19:25",
     "amount": 6356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:81413358d45c84e8:1",
+    "id": "2026-12-04:event:0491d1d7645d1437:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "81413358d45c84e8767f7c74954a669e5c08341f4b0a753763be1f346f5fcdd8"
+     "sha256": "0491d1d7645d14379629c5e9d2f5c59378edc8dd6894d1e61a6750bb60a8de17"
     },
     "type": "location",
-    "time": "19:15",
+    "time": "19:25",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:a36c17049ffcea9b:1",
+    "id": "2026-12-04:event:bab4074c7ab10bc9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "a36c17049ffcea9b7c408cc2926602edecbf6df25c4c1237b19d0046541ee7d5"
+     "sha256": "bab4074c7ab10bc9dd33dd02ddadaed9c27cabf46fb9f14d8747610ab09912fe"
     },
     "type": "inventory",
-    "time": "19:15",
+    "time": "19:25",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:51322549f46f7d3d:1",
+    "id": "2026-12-04:event:8c703438d2a2a352:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "51322549f46f7d3d0d715f4e5a2483da7feea7ebcd04332ba517ba4be570843a"
+     "sha256": "8c703438d2a2a3521790d049b8a41c1695002a929c35a0649e226986ddff89f2"
     },
     "type": "inventory",
-    "time": "19:15",
+    "time": "19:25",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:4547fce3c14f320e:1",
+    "id": "2026-12-04:event:b9a25de16416fa24:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "4547fce3c14f320e410fe421fe6bb8358cf0915a30ad85df788f321230203a68"
+     "sha256": "b9a25de16416fa2455d4095447ffbdea41713cebb541a1cb1d11389dabef9dba"
     },
     "type": "inventory",
-    "time": "19:15",
+    "time": "19:25",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -4772,7 +4936,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "19:15",
+    "time": "19:25",
     "place": null
    }
   ]
