@@ -1,0 +1,122 @@
+# Training 4's instrument run
+
+Declared on 23 November 2026 by Claude in the cloud, before any call. The plan is `pc/TRAINING-4.md`; the tool is `tools/voice4.py`. Inference only, plain Qwen on the live server, which is never restarted. No adapter is loaded and nothing is trained. **Welt's go: 23 November** (`DECISIONS.md` 65). The development journey is Vienna alone, since the Netherlands journey joined the training letters.
+
+## What the night makes
+
+| Step | Calls | What it gives |
+|---|---:|---|
+| Cards for the 43 development passages | 43 | what each passage states about the world |
+| The symmetry check, at most twice | up to 86 | cards that hold what two checks found; none is dropped for lacking (rule of 24 November) |
+| Letters P0, P1 and P2 in German | 129 | the three rungs without training |
+| The real passages and the 300 controls into English | 343 | the real side, and the classifier's qualification |
+| The letters into English | 129 | both sides through one translation |
+| The fixed judge on the 296 marked rewrites | 296 | whether the judge may gate |
+
+About 1,030 calls, in this order. A run that ends early is resumed by the same commands.
+
+## For the PC seat
+
+**By day on 24 November, in the spare slot beside him,** with the latency guard of the earlier day jobs (`--latency-observation`), so that his own steps stay as fast as they are. What is not done by 20:45 goes on at night, after his day is complete. One stream; `tools/run_requests.py` as before, each requests file with its own job folder.
+
+```sh
+F=pc/exports/voice4-instrument-20261124
+python3 tools/voice4.py passages --out $F        # PASSAGES-MANIFEST.json must equal main's; stop if it differs
+python3 tools/voice4.py cards --folder $F        # then run REQUESTS-cards.jsonl      -> $F/REPLIES-cards.jsonl
+python3 tools/voice4.py check --folder $F --round 1    # run REQUESTS-check1.jsonl    -> $F/REPLIES-check1.jsonl
+python3 tools/voice4.py merge --folder $F --round 1    # says how many cards are still open
+python3 tools/voice4.py check --folder $F --round 2    # only if any is open: run     -> $F/REPLIES-check2.jsonl
+python3 tools/voice4.py merge --folder $F --round 2    # writes CARDS.jsonl and DROPPED.json
+python3 tools/voice4.py arms --folder $F         # run REQUESTS-arms.jsonl           -> $F/REPLIES-arms.jsonl
+python3 tools/voice4.py translate --folder $F    # run REQUESTS-translate.jsonl      -> $F/REPLIES-translate.jsonl
+python3 tools/voice4.py judge --folder $F        # run REQUESTS-judge.jsonl          -> $F/REPLIES-judge.jsonl
+```
+
+- If round 1's merge leaves no card open, it writes `CARDS.jsonl` itself, and round 2 is skipped.
+- **The re-merge of 24 November.** The first run's merge kept 5 of 43 cards. The rule is changed (`tools/voice4.py`, `fresh_lines`): no new calls are needed. On main with the new rule, run `merge --round 1` and then `merge --round 2` again over the replies already there. It must give 43 cards, and `CARDS.jsonl` with sha256 `3494741055043c817024cbfde1004bfe51e0e04194a3f4f1bcd63bfbdef73b08`; stop if it differs. Then `arms` again: requests whose text is unchanged keep their replies, the others are run.
+- At night the stop is the fast lane's: no new requests file after 07:15 Berlin, the stream stopped by 07:45, 8082 checked after.
+- Push the folder to `codex/voice4-instrument-20261124` and post DONE on PR #1 with the head and the counts of each step.
+- **Do not read the letters, and make no sheet and no key.** The cloud makes the sheets, keeps the keys outside the repository, and seals the judgments before any key is applied.
+
+## What the cloud reads, in the morning
+
+- **The cards:** how many passages kept a card, and how many lines the check added.
+- **The judge's validation** (`voice4.py judge-score`): it gates only if it flags at least 80% of the 17 substantive defects the readers found and at most 10% of the 224 rewrites they passed.
+- **The classifier's qualification** (`voice4.py classify`): on the controls' English, in bundles of 600 words, it must tell his letters from his correspondents' at 75% or better, with the 95% interval's lower end above 60%. Only then are the arms read with it.
+- **Invented particulars** (`voice4.py particulars`): per letter, for each arm, beside the real passages' own count, which is the rule's floor.
+- **Blind pairs:** a sheet per arm and its mirror, for two judge families. Judgments are sealed on main before the keys.
+- **The best of P0, P1 and P2 on the two axes** is the arm Training 4's adapter must beat.
+
+## The read, 25 November
+
+W13 was complete at 02:29 Berlin on 25 November. One call ran past the runner's wait while the night's futures shared the slots; it was sent again unchanged, and nothing was chosen by what it said.
+
+- **The cards.** All 43 passages kept a card. The check added 77 lines to 33 cards in the first round and 20 lines to 10 in the second.
+- **The fixed judge may not gate.** It flagged all 17 substantive defects the readers found; the bar is 80%. It also flagged 179 of the 224 rewrites the readers passed, 80% of them; the bar is 10% at most. By the plan, the rule for invented particulars and a blind reading of 48 letters stand in.
+- **The classifier does not qualify.** On the controls' English, in bundles of 600 words, it told his letters from his correspondents' 72.6% of the time (95% interval 62.3 to 81.0). The bar is 75%, with the interval's lower end above 60%. So it is not read on the arms. On the German originals it stood at 85%.
+- **Invented particulars, a letter:** the real passages against their own cards, 1.95; that is the rule's floor. P0 2.58, P1 2.14, P2 2.19. Letters with any: 28 of 43 real, and 34, 35 and 35.
+- **So the voice bar rests on the blind pairs,** and on Welt's ten minutes.
+
+## The blind pairs, as they are read
+
+- **Six sheets:** each arm and its mirror, 43 pairs each. A pair sets the real passage's English beside the arm's letter's English.
+- **Changed on 25 November, before any sheet was made:** row ids and the way round come from a salt that is kept with the keys. Before, both could be worked out from the repository.
+- **A reader session gets one folder** (`tools/voice4.py packet`, in `packet/`): one sheet as plain text, the instructions, and a script that checks the form of the answers. The folders are named r1 to r6; which sheet each is stays with the keys. The real passage of a card is on every sheet, so a session reads one folder only: six fresh sessions a family.
+- **One question:** which text is Hegel's own, X or Y. A reader is never asked which reads better.
+- **Two families,** each reported apart: fresh Claude sessions, and the second family on the PC (`pc/TASKS.md`, W19).
+- **Sealed before the keys.** `PACKET.json` holds the hashes of the six texts and of the keys, committed before any reading. Each ballot file is written down by its hash in `SEALS.json` (`tools/ceiling_judge.py seal`), and `tools/voice4.py pairs-score` reads nothing else.
+- **The measure** is a family's accuracy by arm over both ways round, 86 judgments, with the passages it got right both ways. 50% would mean no reader can tell.
+- **The Claude family read on 25 November:** six fresh sessions of one model, each started in its own folder and told to stay in it. The record of each session's file and shell use shows that it did. Their answers are `ballots/claude-r1.jsonl` to `claude-r6.jsonl`, sealed in `SEALS.json`. No key has been applied.
+
+## The blind pairs, scored (25 November, after both families were sealed on main)
+
+Both families' twelve files were sealed on main (#167, #171) before the key was applied. The keys and the texts matched the hashes committed before any reading. The keys are now in `keys/`, beside `PAIRS-SCORE.json`.
+
+| Family | P0 | P1 | P2 |
+|---|---|---|---|
+| Claude (six sessions) | 86 of 86 | 86 of 86 | 86 of 86 |
+| The second family (six sessions) | 86 of 86 | 86 of 86 | 86 of 86 |
+
+Every reader named Hegel's own passage every time, both ways round. Each family said X exactly half the time, as the key does. The 95% interval for each cell runs from 95.7% to 100%.
+
+**What the readers had to go on.** Counted after the key, on the English of the 43 cards:
+
+| | real | P0 | P1 | P2 |
+|---|---:|---:|---:|---:|
+| paragraphs | 1.0 | 5.8 | 5.5 | 5.3 |
+| opens with a salutation | 0% | 60% | 33% | 40% |
+| ends with a sign-off | 0% | 86% | 77% | 56% |
+| dashes | 9.3 | 0.1 | 0.0 | 0.0 |
+| words a sentence | 41 | 12 | 13 | 14 |
+
+- **Two of these are the cut, not his voice.** A real passage is a piece cut from inside a letter, one paragraph with no greeting. The arms were asked for a letter and wrote whole ones. A reader can tell them apart without reading a line of either.
+- **Two are his voice.** His long sentences, run on with semicolons and dashes, came through the translation. The arms write short sentences, and three of his letters in front (P1) or twenty (P2) barely move that.
+
+**What follows, read now and not changed after:**
+- The rungs without training cannot be ranked: all three stand at 100%. The arm Training 4's adapter must beat is "100%": any reliable fall in the readers' accuracy is a move towards him.
+- As it stands the measure would credit an adapter for dropping greetings and paragraph breaks. That is form, not voice. So before the adapter is measured, the sheets are made again with the form evened out by rule: the letters' paragraphs joined, an opening salutation or date line and a closing sign-off removed. No new model call. Both families read them again. Declared here before any such sheet exists.
+
+## The pairs again, with the form evened out (26 November, before any reading)
+
+- **The rule** (`tools/voice4.py`, `even_form`), applied to both sides: one paragraph; a short greeting or date-and-place line at the head dropped; a short sign-off at the foot dropped; a greeting or sign-off run into the first or last sentence dropped too. What a letter says is kept. The 43 real passages come through unchanged; the letters keep 96 to 97% of their words.
+- **What it does not touch,** because it is his voice: sentence length (41 words a sentence in his passages, 14 to 15 in the letters), dashes, semicolons.
+- **The sheets:** six, as before, with a new salt kept with their keys outside the repository. `packet-even/r1` to `r6`, and `PACKET-EVEN.json` with the hashes of the texts and the keys, committed before any reading.
+- **Read** by the same two families, six fresh sessions each, one folder a session. Ballots `<family>-even-rN.jsonl`, sealed before the keys.
+- **The Claude family read on 26 November:** six fresh sessions, each kept to its own folder (checked in the record of each session afterwards). `ballots/claude-even-r1` to `r6`, sealed. No key applied.
+- **What it shows:** how far the rungs without training stand from him when only the voice can tell them apart. That is the bar for Training 4's adapter.
+
+## The adapter, measured the night it is trained (declared 29 November, before the run)
+
+Welt, 29 November: "do it now", and "use the night as well" (`DECISIONS.md` 74). His word covers loading the adapter on a trial server for this measurement. It is never loaded for him.
+
+- **The letters:** `tools/voice4.py adapter-requests --scales 0.5,1.0` makes `REQUESTS-adapter.jsonl`, 86 completions. Each of the 43 development cards is put in Training 4's own prompt format (`works.letter4_prompt`, the heading "Hegel an seine Frau, <date line>"). Each runs at adapter scale 0.5 and 1.0, on the final checkpoint, temperature 0.7, seed 1831, at most 700 tokens. Arms `T4@0.5` and `T4@1`.
+- **Their English:** `tools/voice4.py translate-adapter` makes `REQUESTS-translate-adapter.jsonl`, run on plain Qwen like the other arms' translations.
+- **The reading, in the morning, by the cloud:** blind pairs of each arm against his real passages, with the form evened out as declared above. The bar is the one of `pc/TRAINING-4.md`: the readers' accuracy at least 15 points lower than P0 to P2's (100%), with the 95% interval clear. Facts: invented particulars a letter no more than 0.25 above the best plain arm's (P1, 2.14). The smaller scale that meets both is the one carried forward. A failure is reported and the adapter stays off.
+- **The commands, rehearsed on 29 November on stand-in replies:**
+  - `tools/voice4.py sheet --arm T4@0.5 --even` and `--mirror --even`, the same for `T4@1`, with keys outside the repository in a folder of their own;
+  - `packet --even --arms T4@0.5,T4@1`: four reader folders;
+  - `particulars`: it now counts every translated arm;
+  - after sealing, `pairs-score`.
+- **The other checkpoints** (every 50 steps) wait; they are converted only if the final one fails narrowly.
+
+Evaluation only. No card, letter, translation or judgment of this night is ever training data. The cards for the training letters are made later, by the same instructions, in a run of their own.

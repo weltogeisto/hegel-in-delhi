@@ -1,0 +1,52 @@
+{
+ "passages": {
+  "rows": 920,
+  "sha256": "cbd79f8b1799d1a25fb780985ac5468fb6f20e142252761257a3b9b1569ce623"
+ },
+ "dropped_ocr": 2,
+ "train": {
+  "passages": 833,
+  "words": 191065,
+  "by_work": {
+   "aufsaetze": 36,
+   "gita": 80,
+   "goerres": 31,
+   "goeschel": 37,
+   "gutachten": 67,
+   "hamann": 72,
+   "jacobi": 36,
+   "kritiker": 85,
+   "ohlert": 23,
+   "reden": 90,
+   "reformbill": 48,
+   "solger": 77,
+   "wuerttemberg": 151
+  }
+ },
+ "held": {
+  "passages": 87,
+  "words": 19900,
+  "by_work": {
+   "aufsaetze": 4,
+   "gita": 9,
+   "goerres": 3,
+   "goeschel": 4,
+   "gutachten": 7,
+   "hamann": 7,
+   "jacobi": 3,
+   "kritiker": 9,
+   "ohlert": 2,
+   "reden": 10,
+   "reformbill": 5,
+   "solger": 8,
+   "wuerttemberg": 16
+  }
+ },
+ "constants": {
+  "LO": 80,
+  "HI": 350,
+  "HELD_EVERY": 10,
+  "OCR_KNOWN": 3,
+  "OCR_SHARE": 0.3
+ }
+}

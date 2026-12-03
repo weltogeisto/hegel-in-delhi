@@ -90,6 +90,74 @@ Declared in `pc/FAST-LANE-NIGHT1.md` before any run. After the 21:15 merge and `
 ### W11 · PC seat · one live morning against its replay · WAITS for Welt's word for Day 55 (`pc/LIVE-REPLAY.md`)
 Built, off: `HEGEL_RECORD_CALLS` and `tools/replay_morning.py`. On Welt's word, the recording goes on on the Pi before Day 55's waking (Berlin Tuesday 24 November) and off after its fifth accepted decision. Keep the shadow commits before and after, the feed and look-up caches, and the calls file. Run the replay and post the coverage, the hashes and the result on PR #1. The raw records stay on the Pi.
 
+### W12 · PC seat · the fast lane, night 2: his future, two times forty-odd days · DONE, 24 November: 37 and 36 days; in both his money is gone by 7 December and nothing is cooked at home from the 6th (`pc/FAST-LANE-NIGHT2-RESULT.md`)
+Declared in `pc/FAST-LANE-NIGHT2.md` before any run. Once Day 54 is complete: `simulate --days 60` from Day 55's saved morning with every live switch, seeds 1831 and 2718 side by side, one slot each. No new day after 07:30; both are stopped at 07:45, and the days complete stand. Night 1's GPU rule. Push to `codex/fast-lane-night2-20261123` and post DONE on PR #1. The read is Claude's.
+
+### W13 · PC seat · Training 4's instrument run · DONE, 25 November 02:29 Berlin (`codex/voice4-instrument-20261124`); read in `pc/TRAINING-4-INSTRUMENT.md`; the blind pairs are W19
+Declared in `pc/TRAINING-4-INSTRUMENT.md`. **24 November: the first merge kept 5 of 43 cards; the rule is changed on main (#154), and a re-merge with no new calls keeps all 43.** Inference only, plain Qwen, no adapter: about 1,030 calls, by day on 24 November in the spare slot with the latency guard, and on into the night if needed. Push the folder to `codex/voice4-instrument-20261124` and post DONE on PR #1. Make no sheet and no key; the cloud reads.
+
+### W14 · PC seat · Training 4: the cards for the training letters · DONE, 26 November 00:14 Berlin; read and frozen in `pc/TRAINING-4-CARDS.md` (589 passages, 1,177 rows)
+Declared in `pc/TRAINING-4-CARDS.md`. Inference only, after W13 is complete: a card and its symmetry check for each of the 644 passages (596 training, 48 held out), then `voice4_train.py build`. Push to `codex/training4-cards-20261124` and post DONE on PR #1 with the manifest's counts and hashes. Nothing trains from it before the cloud has read the cards.
+
+### W17 · PC seat · the ceiling test · DONE, 24 November: 220 of 220 calls (`codex/ceiling-20261124`); the reading is W18
+Declared in `pc/CEILING-TEST.md` before any run. By day, no GPU: `tools/ceiling.py texts` and `requests` in `pc/exports/ceiling-20261124`, pushed to `codex/ceiling-20261124` so that the cloud can compare the hashes. From his sleep: the three requests files, one a slot, with `tools/run_requests.py --night`. 240 calls. Push the replies and post DONE on PR #1 without reading them. Then W13's rest, then W14.
+
+### W18 · Astra, started on Welt's word; the PC seat prepares · the ceiling test's second reading · PARKED, 26 November: read without it (`DECISIONS.md` 72); may still run
+Declared in `pc/CEILING-TEST.md` ("The reading, as it is done"). No GPU. The Claude family has read and is sealed; the key stays shut until Astra's ballots and Welt's rows are sealed too.
+1. On main at the commit that holds `tools/ceiling_judge.py parts`: `python3 tools/ceiling_judge.py parts --folder pc/exports/ceiling-20261124 --out ~/hegel-eval/ceiling-astra`. It makes 28 folders outside the repository, `s1-01` to `s2-14`.
+2. **One fresh Astra session for each folder**, started in that folder, with the folder's `PROMPT.md` as its whole message. The session must not be able to read the repository, another part's folder or the web. The same model and settings for all 28, written down. Several at a time is fine.
+3. A part is run again only if its session failed or its check could not reach `ALL OK`, never for what it answered. Say which.
+4. `python3 tools/ceiling_judge.py join --out ~/hegel-eval/ceiling-astra --family astra`. It stops if a part is missing or out of form.
+5. Push `astra-1.jsonl` and `astra-2.jsonl` into `pc/exports/ceiling-20261124/ballots/` on `codex/ceiling-astra-20261125`, with `ASTRA.md`: the model and settings, how a session was kept to its folder, and any part run twice. Post DONE on PR #1.
+- **Whoever starts the sessions reads neither the parts nor the ballots.** No `seal`, no `score`: the cloud seals and scores.
+
+### W19 · the second family, started on Welt's word; the PC seat prepares · the instrument's blind pairs · OPEN from 25 November
+Declared in `pc/TRAINING-4-INSTRUMENT.md` ("The blind pairs, as they are read"). No GPU. It can run with W18, by the same means.
+1. Copy the six folders `pc/exports/voice4-instrument-20261124/packet/r1` to `r6` to a place outside the repository, for example `~/hegel-eval/voice4-pairs/`.
+2. **One fresh session of the second family for each folder,** started in that folder, with its `PROMPT.md` as its whole message. A session must not be able to read the repository, another folder or the web. A session reads one folder only: the real passage is on every sheet. The same model and settings for all six, written down.
+3. A folder is run again only if its session failed or its check could not reach `ALL OK`, never for what it answered. Say which.
+4. Push the six answer files as `pc/exports/voice4-instrument-20261124/ballots/<family>-r1.jsonl` to `<family>-r6.jsonl` (each is its folder's `rN.out.jsonl`) on `codex/voice4-pairs-20261125`, with a note of the model and settings. Post DONE on PR #1.
+- **Whoever starts the sessions reads neither the texts nor the answers.** The cloud seals and scores.
+
+### W20 · the second family, on Welt's word; the PC seat prepares · the instrument's pairs with the form evened out · OPEN from 26 November
+As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-even/r1` to `r6`, ballots named `<family>-even-rN.jsonl`, on `codex/voice4-even-20261126`. Declared in `pc/TRAINING-4-INSTRUMENT.md` ("The pairs again, with the form evened out").
+
+### W23 · PC seat · two switches on, at the next day boundary · OPEN, 29 November (`DECISIONS.md` 74)
+`HEGEL_EXITS=1` and `HEGEL_TALK_SCENE=1` on the Pi, with main at the commit that holds `DECISIONS.md` 74 or later. At a day boundary, never mid-day, and before his 1 December. Backup of the env first; report the first day's health.
+
+### W26 · PC seat · two jobs moved from the night to the day · by day from 2 December, in the spare slot (`pc/TRAINING-5.md`, `pc/WRITER-LADDER.md`)
+Welt, 2 December: "make up for it" (two days lost to the Pi). Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot with the latency guard, as the instrument's 1,030 calls ran on 24 November. Nothing reaches his world.
+1. **The ladder's band arm D2:** `pc/exports/writer-ladder-20261202/REQUESTS-ladder-D2.jsonl`, 44 calls. These are D's requests with each seed plus one (sha256 `50aa2a26…`), made by `tools/ceiling.py rearm --seed-offset 1`. Replies go in `REPLIES-ladder-D2.jsonl`. This takes D2 off tonight's list.
+2. **Training 5's cards:** `pc/exports/training5-20261202/REQUESTS-cards.jsonl`, 920 calls at temperature 0, replies in `REPLIES-cards.jsonl`.
+
+Push each folder to `codex/day-jobs-20261202` and post DONE on PR #1. Do not read the replies. If his steps slow past the guard, pause and resume.
+
+### W27 · PC seat · tonight as one chain · from his sleep, the first night after the Pi is back
+W25, then W24's swapped arms (Q5, QN, G4, HM, MG; D2 is W26's), as one script started before the evening's session ends. No session has to be alive for the night to run. It restores 8082 with the saved command and checks the pin by 08:15 Berlin, whatever failed, and writes its own log. In the morning, push the results and the log and post DONE. If the night is too short, the ladder's remaining arms go to the next night.
+
+### W28 · PC seat · so that a dead Pi costs an hour, not days · by day
+1. **Why the Pi went down on Sunday at 18:45:** `journalctl -b -1 -n 200`, `vcgencmd get_throttled` (under-voltage), and the router's log if there is one. Report only.
+2. **The Power Guard:** propose, without applying, a way to renew it that does not need the Pi (a page on the PC itself, or a later deadline while the Pi is down). Welt decides.
+3. **The watchman** now also posts on PR #1 when the world stops. The cloud session wakes on it and tells Welt's phone. Nothing is needed from you.
+
+### W24 · PC seat · the writer's ladder · downloads by day 29 November, arms after W25 (`pc/WRITER-LADDER.md`, `DECISIONS.md` 74)
+The four files of `pc/LOCAL-MIND.md` ladder 2, each checked against its hash; the sealed box built and proven with the trusted Qwen file first. Then the arms D2, Q5, QN, G4, HM, MG as declared, while he sleeps, after Training 4 has the card back. Push to `codex/writer-ladder-20261129` and post DONE. Do not read the replies.
+
+### W25 · PC seat · Training 4, run now · tonight from his sleep (`pc/TRAINING-4.md`, `DECISIONS.md` 74)
+The rehearsal of the launcher first (`pc/run_training4.py --rehearsal`), then the run on the frozen set of main (`TRAIN.jsonl` `271cef9f…`, 589 passages, 1,177 rows), the power cap at about 75%, restore by 08:15 Berlin at the latest. Checkpoints kept, none loaded for him. **Then, the same night** (`pc/TRAINING-4-INSTRUMENT.md`, "The adapter, measured the night it is trained"): a trial server, the new llama.cpp build, plain Qwen with the final adapter loaded (`--lora <adapter-f16.gguf> --lora-init-without-apply`), runs `pc/exports/voice4-instrument-20261124/REQUESTS-adapter.jsonl` on `/completion`, each request's `lora` field as given, 86 calls, replies as `REPLIES-adapter.jsonl` ({id, reply}). Then `tools/voice4.py translate-adapter`, and its requests on plain Qwen as `REPLIES-translate-adapter.jsonl`. Then the writer's ladder (W24). Push to `codex/training4-run-20261129` and post DONE with the losses, the checkpoints and the counts. Do not read the letters.
+
+### W22 · PC seat · Inkling 2 Mini against Qwen · DONE, run on the morning of 28 November; read in `pc/INKLING-BAKEOFF.md`: Inkling does not beat Qwen
+Declared in `pc/INKLING-BAKEOFF.md`. By day: a newer llama.cpp in a folder of its own, and `Inkling-2-Mini-UD-Q4_K_M.gguf`. At night, in a window with no call of his due: swap 8082 to Inkling, run `REQUESTS-inkling-A.jsonl` and `-D.jsonl` (88 calls), restore Qwen with the exact saved command and check the pin. Push to `codex/inkling-20261127` and post DONE on PR #1. Do not read the replies.
+
+### W21 · PC seat · the fast lane, night 4: the paid work, waiting for the problem · DONE, run on the night of Friday 27 November; read in `pc/FAST-LANE-NIGHT4.md`: not clean, nothing switched on
+Declared in `pc/FAST-LANE-NIGHT4.md` before any run. From the newest saved morning, `simulate --days 14`: seeds 1831 and 2718 with `HEGEL_EXITS` off and on, then 4242; beside them from the start, a third arm `think`: seed 1831, on, with `HEGEL_WRITE_REASONING_TOKENS=2048`. Engine: main at the commit that holds `when.after_dues`. Push to `codex/fast-lane-night4-20261126` and post DONE on PR #1. If the cloud's read is clean, `HEGEL_EXITS` goes on for the Pi before Berlin's Monday 30 November.
+
+### W15 · PC seat · the fast lane, night 3: the paid work and the money, off and on · DONE, 26 November; read in `pc/FAST-LANE-NIGHT3.md` (`DECISIONS.md` 67, 68, 70)
+Declared in `pc/FAST-LANE-NIGHT3.md` before any run. From Day 57's saved morning, `simulate --days 14`: seeds 1831 and 2718, each with `HEGEL_EXITS` off and on, the two arms of a seed side by side; then seed 1831 once more with `HEGEL_EXITS` and `HEGEL_BORROWED_LOOKUP`; seed 4242 if the night allows. The engine is main at `27e90f6f` or later in the rehearsal's own checkout (it holds the three repairs of 25 November); nothing is merged into shadow. Push to `codex/fast-lane-night3-20261125` and post DONE on PR #1. The read is Claude's, by the rule declared there.
+
+### W16 · PC seat · the day's papers, collected each evening · OPEN from 24 November
+`python3 tools/collect_papers.py --state ~/hegel-eval/papers-archive --body`, once an evening after his day is complete (`--body` since 24 November: it also keeps the text of each piece the paper marks free to read). It writes one file a day into a folder of its own and changes nothing of his. The folder stays on the PC and is not pushed. It is the archive for the papers' own night (`pc/PAPERS.md`, `HEGEL_PAPERS_ARCHIVE`).
+
 ## The order, day by day (Claude in the cloud, 18 November)
 
 One change goes on at a time, each after the previous one's first full day (`DECISIONS.md` 31, 34, 47, 50). The PC is on from about 09:00 to 21:00 Berlin, so each switch is set on the Pi in the morning, after the PC starts and before he wakes at about 09:15. Day numbers are his. His calendar runs a day ahead of Berlin's: Day 49 is lived on Berlin's Wednesday 18 November.

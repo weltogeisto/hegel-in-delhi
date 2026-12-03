@@ -18,7 +18,7 @@ Hegel, knowledge cut off in November 1831, rediscovering the world in 2026 Delhi
 ## How the world behaves
 
 7. **Technology reaches him through the people he meets,** over time. What he reads online counts as met, like any book or paper.
-8. **Discovery is emergent.** No planted scenes for Marx or anything else. The Hegde file stays as the bureaucratic frame.
+8. **Discovery is emergent.** No planted scenes for Marx or anything else. The Hegde file stays as the bureaucratic frame. *(Amended on 24 November 2026: see 69.)*
 9. **He writes whatever he is inclined to:** diary and Depesche, and any essay, letter or book he starts.
 10. **The people he meets answer him,** voiced by the model from their cards.
 11. **The mind:** Bonsai first, untrained, with his shelf. If Qwen, trained or not, is considerably better on the Hegel test, Qwen it is. Hegel's own mind is trained on Qwen3.8-27B and runs on it; no Bonsai is trained or adapted (Welt, 4 October). Hegel's writings were written in plain-text mode under a header in the style of his books from 6 October; real samples kept to their subject but lost his thinking, so from 10 October they are written by the chat call again, and the plain-text path stays behind HEGEL_WRITE_MODE=plain until a blind test shows it better.
@@ -178,12 +178,56 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
 
 63. **The file's next act goes on as written, on Day 54** (Welt, 22 November, about 08:10 Berlin, answering "go as written or hold for an edit": "1", go as written). Night 1 rehearsed it on 24 days (`pc/FAST-LANE-NIGHT1-RESULT.md`): Shri Hegde's letter opens, and he agrees every time. Welt takes the act as it is. `HEGEL_FILE_ACT=1` before Day 54's waking, if Day 53 is a whole day, as 59 ordered.
 
+64. **Keeping time goes on with the file's next act, for Day 54** (Welt, 23 November, about 08:45 Berlin, in the PC session: "merge"). On Day 53 he walked to the IIC for a talk that is on Day 54, having read Tuesday's line as Monday's. And no rest ended for an appointment elsewhere. `HEGEL_KEEP_TIME` (#140) ends what he does in time to walk there, says Today or Tomorrow and the minutes left, and offers a missed IIC talk once more the next day. It went on beside `HEGEL_FILE_ACT` (63) at 08:52 Berlin, shadow `307b9cd`. That is two switches in one night, against the one-at-a-time rule, on the cloud's advice: the talk is on Day 54, and the two touch different things. Day 53 was whole: 38 decisions, 37 from the mind.
+
+65. **Training, round four: go on all seven points** (Welt, 23 November, about 22:00 Berlin: "go on the seven"; the plan is `pc/TRAINING-4.md`).
+    1. **His letters are written in German** and shown with a translation by the fixed instruction.
+    2. **Training 4 may train at night, watched by the PC seat.** This lifts 30 for Training 4's runs. The launcher restores the live server before he wakes.
+    3. **His two diaries are training targets** beside the letters: the journey through the Bernese Alps and the school diary, German paragraphs only.
+    4. **Training 3 is reopened with a data night** (it had closed at 23). Whether a doctrine-terms rule may choose among his answers stays open.
+    5. **A power cap of about 75% on training nights.**
+    6. **Go for the instrument run:** inference only, no adapter.
+    7. **The Netherlands journey joins the training letters.** This amends 26: Vienna is the development journey and Paris stays sealed.
+    - Each training run, and each night an adapter is loaded, still takes Welt's word on the day.
+    - The implementation is written by worker agents; Claude in the cloud reviews and merges it, and the PC seat runs every GPU step.
+
+66. **The world, phase three** (Welt, 24 November, in the PC session, relayed by the PC seat on PR #1: "so basically we need to do serious world building", and to the PC seat's list: "yes, do it, all of the worldbuilding points"; on the papers: "I also don't think he is properly reading the papers and they don't seem to change any long-term behaviour"). The order is `WORLD-3.md`: what he does comes back to him. Seven packets, each built off, rehearsed on a night of futures and scored (`tools/world_score.py`) before it is put to Welt. Each packet's go stays Welt's.
+
+67. **He is not to starve; the shortage stays, and the ways out cost him work** (Welt, 24 November, about 10:20 Berlin, relayed by the PC seat: "I don't want him to starve, I want him to see this as a problem and the world offers options for him to solve it, but he has to work for it"). This answers the question night 2 left open (`pc/FAST-LANE-NIGHT2-RESULT.md`). The weeks without a meal are a fault. Packet 3 of `WORLD-3.md` (`HEGEL_EXITS`) carries the answer: the week's dues said once at waking, a plain kitchen as the floor, a second pupil and a course of lectures as paid work, Ramesh speaking first about the wage, a small sum on Sunil's slate once, and Shri Hegde noticing. No gift pays his debts. Which way out he takes stays his own choice. Its night comes before Training 4's measures, because his 1 December is Berlin's Monday 30 November.
+
+68. **The task, and gifts that ask for the next piece** (Welt, 24 November, about 10:30 Berlin, relayed by the PC seat: "yes and gifts of secret admirers may occur, but they need to remind him of the continuous value he needs to bring to this world. You know, the entire ousia of this simulation is to have Hegel resurrected and his mind to contribute in this century original thought that would have been impossible with Hegel permanently dead. That's the true task and that is the way we need to pursue to the utmost"). This amends 67: a gift may come, and each one names the piece that moved its sender and asks for the next. `WORLD-3.md` is rewritten around the task: he thinks about what the world puts in front of him, so phase three puts the century there. The record behind it: in 54 days, and in two rehearsed futures of five weeks, not one name or term from after 1831 stands in anything he wrote; and his one thesis that moved, moved where the world had substance, at the Directorate. Four things follow as packets: matter (the papers, then a library of public-domain texts written after him), room (a work with a plan), an opponent (the scholar), a public (paid work, the Review, the gift). His works are counted by `tools/works_score.py` and then read; Welt's reading is the last word.
+
+69. **Decision 8 is kept for invented people and loosened for real documents** (Welt, 24 November, in the PC session, relayed by the PC seat. He had asked for the reasons on both sides; to the PC seat's synthesis he said "good synthesis, do with it that", and then, to its five points set out: "i confirm").
+    1. **Kept: no invented person argues at him.** No staged scholar, no planted critic, no scene written to confront him with Marx or anyone else. What he says stays an answer to Delhi, not to a prompt of ours (7: "if he changes his mind, Delhi changed it, or he did").
+    2. **Loosened: real documents he comes upon himself.** A bookshop that stocks real books, newspapers with their text, and the like. They are offers, and he may pass them by. When he picks one up, its content is the real text and not a summary of ours.
+    3. **Balanced.** Half of what he can find flatters this century and half indicts it. No set of documents is tilted towards the century correcting him.
+    4. **Emergence gets its fair try first.** It fails today for mechanical reasons, and these are fixed before anyone reaches for staging: he has no phone, so no look-up; the headlines have no text; Nidhi keeps hours at which he never meets her; offers come only once.
+    5. **The ceiling test bears on it.** If a real text in front of him does not lift his writing, documents matter less than we think. Its arm B is read against arm A before the bookshop is built.
+    - The public page shows only the titles and links of real texts, never their bodies.
+    - This strikes from `WORLD-3.md` the invented Sanskrit scholar, the hall's set question and the editor's confronting question, and it holds the library and the long work until the test is read.
+
+70. **The ceiling test runs first, and the paid work his world already offers is unlocked before his 1 December** (Welt, 24 November, about 13:40 Berlin, relayed by the PC seat: "ceiling test tonight. yes before first of december"). The test is the evidence reviewer's, from the adversarial pass Welt ordered on the PC seat's own proposals; it is declared in `pc/CEILING-TEST.md` and runs on the night of 24 November, ahead of Training 4's instrument and cards. The paid work: the Yamuna Review's essay may be asked for again, its column becomes reachable, the fee is bound to the commissioned piece, and Nidhi keeps hours at which he is out. It is part of `HEGEL_EXITS` and takes Wednesday's night, so Training 4's run moves to Thursday at the earliest, on Welt's word.
+
 ## Still open
 
 - The ten calls under "What Welt decides" in `WORLD-2.md`, beyond week 0.
 - Whether the two rules of 38 also bind the PC seat.
 - **Whether an adapter gets a day of its own.** No adapter has run a day in his world: each stopped at its gate first (T29, the forty-case re-audit, Training 3's data gate). Since week 0 a fair day is possible: one saved morning, two forks, plain Qwen against the adapter, the same seeds, read by state and by text (`tools/fork_diff.py`, `world report --health`). It needs T67 first, because today an adapter that is set reaches the owl, the letters and the yes-or-no as well. Claude's advice, 16 November: not for the Training 1 adapter, which changed facts in 12 of 40 rewrites; make the fork day the entry test of the next adapter. Loading an adapter is a hard limit either way.
 - **The file's next act, parts 2 and 3** (`pc/FILE-NEXT-ACT.md`): the hearing and the orders, with calls 3 to 6. Part 1 is decided (59).
+
+71. **The paid-work packet goes live once one more night reads clean, and the public's first offers wait until he is short** (Welt, 26 November, about 07:50 Berlin, typed in the cloud session: "improved", read as "approved", for the cloud's recommendation of that morning). Night 3's repaired packet (`pc/FAST-LANE-NIGHT3.md`, "The read") was held back by one day on which he ate nothing with money in hand; Welt takes it as it is, (a), and adds option 1: the Yamuna Review's second asking and the IIC's course are offered only after the dues line has told him at waking that the fortnight's dues exceed his cash (`when.after_dues`). The envelope and the column follow a piece of his and are not gated. Night 4 tests the packet so changed; if it reads clean by the rule of night 3, the PC seat switches `HEGEL_EXITS` on for the Pi before his 1 December (Berlin's Monday 30 November).
+
+72. **The ceiling test is read without the second family** (Welt, 26 November, about 12:30 Berlin, in the cloud session: "astra - kannst du vergessen. ist heute tokendepleted"). The key was used after the Claude family's ballots and Welt's 24 rows were sealed. The Claude family failed the calibration pairs (4 of 8), so by the declared rule no verdict is declared; the ballots are shown, and an exploratory rescoring is reported as such (`pc/CEILING-TEST-RESULT.md`). Astra's packet stays; if it reads later, its ballots are added beside these.
+
+73. **Inkling 2 Mini is tried against Qwen on the ceiling test's messages** (Welt, 26 November, about 22:10 Berlin, in the cloud session: "nee, ist qwen wirklich so lobotomiert? sollten wir inkling mini ausprobieren" and then "ja" to the cloud's plan). Not a cloud model as his writer: Welt said no to that. The PC seat installs a newer llama.cpp beside the live one and downloads Inkling 2 Mini (Q4_K_M, about 16.6 GB); on the night of Friday 27 November the live server is swapped for about an hour, then restored with the exact saved command and checked. Declared in `pc/INKLING-BAKEOFF.md`.
+
+74. **Welt's answers of 29 November, by the cloud's decision page** (about 11:15 Berlin, in the cloud session):
+    - **The paid-work packet goes on, with the offers early, as in night 3:** the Review's second asking and the course no longer wait for the dues line (the gate stays in the code, unused). Night 4's read was not clean; Welt takes the packet as night 3 showed it. Switched on at the next day boundary, before his 1 December.
+    - **The talk scene goes on** (`pc/TALK-SCENE.md`, its rehearsal clean).
+    - **The essay corpus (ladder 3.2) is prepared:** cleaned and counted by the cloud, nothing trained.
+    - **All four candidate files may be downloaded and tested** in the sealed box (`pc/WRITER-LADDER.md`): Qwen's new file, Gemma 4 31B, Hemmingway-1 and Muse Glimmer 30B.
+    - **Training 4 runs now:** "do it now". The first slot that does not cut a day of his is tonight, from his sleep.
+    - **The fuller writing instructions** (`HEGEL_WRITE_SOUL_FILE`) stay off until the ladder is read.
 
 ## Ideas, not yet decided
 
