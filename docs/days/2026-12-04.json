@@ -292,6 +292,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "10:42",
+   "to": "11:08",
+   "mode": "walk",
+   "a": "home",
+   "b": "estates"
   }
  ],
  "entries": [
@@ -436,6 +443,45 @@
    "to": "Hegel",
    "text": "Yes, sir. Careful, the chai is still hot.",
    "t": "10:12",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The heat of the chai is a small, manageable truth in a day of haze and bureaucratic uncertainty. I have no time for a long morning; the Directorate waits, and the query regarding my identity must be answered before the afternoon heat settles over the city. I will finish this cup and move.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§251"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§188"
+    }
+   ],
+   "t": "10:42",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. I must go to the Directorate now.",
+   "to": "Ramesh",
+   "t": "10:42",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes, sir. Take your time. I will clear the table after you leave.",
+   "t": "10:42",
+   "place": "home"
+  },
+  {
+   "k": "wear",
+   "item": "Bandhgala, charcoal",
+   "status": "Worn from 10:42.",
+   "sprite": "bandhgala",
+   "t": "10:42",
    "place": "home"
   }
  ],
@@ -652,6 +698,72 @@
      "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
     }
    ]
+  },
+  {
+   "t": "10:42",
+   "end": "11:08",
+   "event": "Ramesh says: “Yes, sir. Careful, the chai is still hot.” He sets the steel tumbler down gently on the table and steps back.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The heat of the chai is a small, manageable truth in a day of haze and bureaucratic uncertainty. I have no time for a long morning; the Directorate waits, and the query regarding my identity must be answered before the afternoon heat settles over the city. I will finish this cup and move.",
+    "action": "walk",
+    "place": "estates",
+    "minutes": 45,
+    "says": "Thank you, Ramesh. I must go to the Directorate now.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "estates",
+   "observations": [
+    "Weather: 18 °C, a brown haze. Air quality index: 313."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes, sir. Take your time. I will clear the table after you leave.",
+    "does": "He nods slightly and turns to wipe the table."
+   },
+   "left": "home",
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.5,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§251",
+     "id": "dyde-right:571"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§188",
+     "id": "rechts:432"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§251",
+     "text": "In general it must stand to its members as a second family, a position which remains more indefinite than the family relation, because the general civic community is at a farther remove from indi viduals and their special needs."
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§188",
+     "text": "Die bürgerliche Gesellschaft enthält die drei Momente: A. Die Vermittel ung des Bedürfnisses und die Befriedigung des Einzelnen durch seine Arbeit und durch die Arbeit und Befriedigung der Bedürfnisse aller Übrigen, — das System der Bedürfnisse. B. Die Wirklichkeit des darin enthaltenen Allgemeinen der Freiheit, der Schutz des Eigentums durch die Rechtspflege."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -680,11 +792,11 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "home",
-  "until": "2026-12-04T10:42+05:30",
+  "place": "estates",
+  "until": "2026-12-04T11:08+05:30",
   "asleep": false,
   "imprest": 5356,
-  "wearing": "kurta",
+  "wearing": "bandhgala",
   "wardrobe": [
    {
     "id": "frock",
@@ -704,12 +816,12 @@
    {
     "id": "kurta",
     "item": "White cotton kurta",
-    "status": "Worn from 09:10."
+    "status": "Taken off at 10:42."
    },
    {
     "id": "bandhgala",
     "item": "Bandhgala, charcoal",
-    "status": "Taken off at 09:10."
+    "status": "Worn from 10:42."
    }
   ],
   "people": [
@@ -772,7 +884,9 @@
     ]
    },
    "breakfast": true,
-   "bad_air": true
+   "bad_air": true,
+   "walked": 1950,
+   "strain": 1950
   },
   "account": {
    "advance": 15000,
@@ -1246,7 +1360,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "2630dc8cd25c385569b619a669363609b08f29aef7666431a3242d9097808452",
+  "source_sha256": "bbd00987f56c7cf2aa567d4b17c809a7f839ddb5514bc8a3939b5b9863499dbb",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1379,6 +1493,51 @@
     "words": "Yes, sir. Careful, the chai is still hot.",
     "verified": false,
     "time": "10:12",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:d79520aa6649a1f8:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 14,
+     "sha256": "d79520aa6649a1f8464dea6162cc3c3f506266dab3884271fb0c6e4a83562d77"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. I must go to the Directorate now.",
+    "verified": false,
+    "time": "10:42",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:3bc958fe60a748d4:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 15,
+     "sha256": "3bc958fe60a748d4d2fc406adc0119412305a767879db20525f932251a16fe3a"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes, sir. Take your time. I will clear the table after you leave.",
+    "verified": false,
+    "time": "10:42",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:d6d0b23b887d6ce8:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 16,
+     "sha256": "d6d0b23b887d6ce835333b48898a081474ab989c881cc71eecad41a009a12617"
+    },
+    "type": "wear",
+    "item": "Bandhgala, charcoal",
+    "status": "Worn from 10:42.",
+    "gone": false,
+    "time": "10:42",
     "place": "home"
    },
    {
@@ -1642,68 +1801,100 @@
     "text": "Weather: 18 °C, a brown haze. Air quality index: 313."
    },
    {
-    "id": "2026-12-04:event:88b4ccd08f1c8138:1",
+    "id": "2026-12-04:event:0cd032821b0769a9:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 3,
+     "sha256": "0cd032821b0769a93cbdd0c0974d990f703a18d1cb8409068528e070e273fbb3"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "10:42",
+    "end": "11:08",
+    "place": null,
+    "origin": "home",
+    "destination": "estates"
+   },
+   {
+    "id": "2026-12-04:event:7cb65acb1118f00f:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      3,
+      0
+     ],
+     "sha256": "7cb65acb1118f00fc8bed6088e3c7bfa92be916a2f494a2c29d000a9b50992a7"
+    },
+    "type": "observation",
+    "time": "10:42",
+    "place": "home",
+    "text": "Weather: 18 °C, a brown haze. Air quality index: 313."
+   },
+   {
+    "id": "2026-12-04:event:b7f6a1047da60d30:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "88b4ccd08f1c8138a9ac46d2651bde38ba16ec3cb98a217d8cf71a4f9e01cc8f"
+     "sha256": "b7f6a1047da60d303bfdc5fdbb222d7c0cef4fe015c698f73bfa446cb572ae97"
     },
     "type": "cash",
-    "time": "10:42",
+    "time": "11:08",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:ee8c77f9ffb83cf4:1",
+    "id": "2026-12-04:event:71506542d6a37c64:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "ee8c77f9ffb83cf448346bf32f9549a5bbd0d11d8f537d60ed0bde44acba1cf4"
+     "sha256": "71506542d6a37c6422dfe3012e6db936b4cbba0b4010255d79cd186aeb274e6f"
     },
     "type": "location",
-    "time": "10:42",
-    "place": "home",
+    "time": "11:08",
+    "place": "estates",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:9ee07bb5cb66f56d:1",
+    "id": "2026-12-04:event:127c6de82ffb8dab:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "9ee07bb5cb66f56d2851724194b8bb81e1abc49e73cc431568bf1f25d9b27d79"
+     "sha256": "127c6de82ffb8dabfb6083f6dc21efa7fb81c37321c10dbcee50729fb972c0e7"
     },
     "type": "inventory",
-    "time": "10:42",
+    "time": "11:08",
     "place": null,
-    "text": "Recorded wearing at this horizon only: \"kurta\""
+    "text": "Recorded wearing at this horizon only: \"bandhgala\""
    },
    {
-    "id": "2026-12-04:event:892cd19e59fc647e:1",
+    "id": "2026-12-04:event:8c6a08007435d5f2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "892cd19e59fc647e4ee4eaae7769985a548ad5e58d036181645057f5db3f3601"
+     "sha256": "8c6a08007435d5f275fb6c303944803530f34346ad5c2c399d7fb333bdfeb297"
     },
     "type": "inventory",
-    "time": "10:42",
+    "time": "11:08",
     "place": null,
-    "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
+    "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 10:42.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 10:42.\"}]"
    },
    {
-    "id": "2026-12-04:event:4ad64ea324e06b92:1",
+    "id": "2026-12-04:event:b45d27732c68eff2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "4ad64ea324e06b924a7b6f21250dc914725e13f0805e8176d8894293c4f93d98"
+     "sha256": "b45d27732c68eff2fd2c0a50a0f84008e890a63588b88b556ade3b7d6f9bfc73"
     },
     "type": "inventory",
-    "time": "10:42",
+    "time": "11:08",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
