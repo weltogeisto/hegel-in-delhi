@@ -376,6 +376,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Writing at home."
+  },
+  {
+   "from": "16:29",
+   "to": "16:59",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -923,6 +930,37 @@
    "words": 456,
    "mode": "chat",
    "t": "15:59",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The brown haze thickens as the light dies, a curtain drawn over the city. I have finished my notes; the room is quiet, save for the hum of the fan. Ramesh stands by, waiting. In thirty minutes, Ananya will arrive to learn a language that belongs to the summit of history, while I sit in the dawn of it, misidentified by a clerk's pen.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289"
+    }
+   ],
+   "t": "16:29",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, please prepare a small tray with water and a few biscuits. I shall be receiving a student shortly, and I wish the house to be orderly.",
+   "to": "Ramesh",
+   "t": "16:29",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes sir, just a moment. I will bring the biscuits and fresh water to the drawing room in five minutes.",
+   "t": "16:29",
    "place": "home"
   }
  ],
@@ -1906,6 +1944,70 @@
      "text": "The feeling of absolute power, however, reahsed both in general and in the particular form of service, is only dissolution implicitly, and albeit the fear of his lord is the beginning of wisdom, consciousness is not therein aware of being self-existent. Through work and labour, however, this consciousness of the bondsman comes to itself."
     }
    ]
+  },
+  {
+   "t": "16:29",
+   "end": "16:59",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The brown haze thickens as the light dies, a curtain drawn over the city. I have finished my notes; the room is quiet, save for the hum of the fan. Ramesh stands by, waiting. In thirty minutes, Ananya will arrive to learn a language that belongs to the summit of history, while I sit in the dawn of it, misidentified by a clerk's pen.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 30,
+    "says": "Ramesh, please prepare a small tray with water and a few biscuits. I shall be receiving a student shortly, and I wish the house to be orderly.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, a brown haze. Air quality index: 307.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes sir, just a moment. I will bring the biscuits and fresh water to the drawing room in five minutes.",
+    "does": "Ramesh turns and walks briskly towards the kitchen corridor."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy",
+     "id": "haldane-1:347"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289",
+     "id": "dyde-right:740"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy",
+     "text": "What Frederick von Schlegel says about the wisdom of the Indians is taken from their religious ideas only. He is one of the first Germans who took up his attention with Indian philosophy, yet his work bore little fruit because he himself read no more than the index to the Ramayana."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289",
+     "text": "This may all the more easily happen, the more trivial from the universal side of the state is the mismanaged affair, especially when the mismanagement stands of itself in direct relation to the satisfaction and opinion, which are derived from it. In the business of the executive also there is a division of labour (§ 198)."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1935,7 +2037,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T16:29+05:30",
+  "until": "2026-12-04T16:59+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2502,7 +2604,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "d6fa6e0b6fc59fbba222b8ba4c4cf9a9cce12e3d8d6e973e46584ae6f7a71b5d",
+  "source_sha256": "8871de7aff3a4c9e15c7eba5fac2c7b6f450efe354b575a1ef03204430b9df4a",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3021,6 +3123,36 @@
     "status": "draft",
     "sitting": 4,
     "time": "15:59",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:f1dceeaaf5ebeffb:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 50,
+     "sha256": "f1dceeaaf5ebeffb0731e58cbdb130301d8a30482625d730ceb8ccfbea0c6f78"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, please prepare a small tray with water and a few biscuits. I shall be receiving a student shortly, and I wish the house to be orderly.",
+    "verified": false,
+    "time": "16:29",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:7f9b43c8a7e99d2f:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 51,
+     "sha256": "7f9b43c8a7e99d2fc1d38f5e678fa78cc1c2810317ed46da36ea57ef2001e100"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes sir, just a moment. I will bring the biscuits and fresh water to the drawing room in five minutes.",
+    "verified": false,
+    "time": "16:29",
     "place": "home"
    },
    {
@@ -3760,68 +3892,114 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-04:event:c65bb92e65db588f:1",
+    "id": "2026-12-04:event:256d70d6c1d332c2:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 15,
+     "sha256": "256d70d6c1d332c24e2968c4712e44d2e586b43c038f8e2b8eb77a64e8cfdd66"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "16:29",
+    "end": "16:59",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:f1ea86aa3f8d3016:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      0
+     ],
+     "sha256": "f1ea86aa3f8d3016ca3b8cc4b5999042ec4d63463f536a0e3266a443fce39f7b"
+    },
+    "type": "observation",
+    "time": "16:29",
+    "place": "home",
+    "text": "Weather: 21 °C, a brown haze. Air quality index: 307."
+   },
+   {
+    "id": "2026-12-04:event:a77f13cd004dc58e:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "16:29",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-12-04:event:5c0964782a0b6642:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "c65bb92e65db588fbed52f0270025b453af0016106813a57d61aa17c89f4caf4"
+     "sha256": "5c0964782a0b66422ba3d83ae0e3042121c38561e717667c1c274d0481b6546d"
     },
     "type": "cash",
-    "time": "16:29",
+    "time": "16:59",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:cb1c00bd7a6e36ea:1",
+    "id": "2026-12-04:event:ba9b2fca56a9e7d1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "cb1c00bd7a6e36ead16d627cbac044331f68f4a67cdcf839cc48ea563aa74820"
+     "sha256": "ba9b2fca56a9e7d18ff32da131ed72b412091e18cf80e7826972c35601700aed"
     },
     "type": "location",
-    "time": "16:29",
+    "time": "16:59",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:8fc1244886fb7e2c:1",
+    "id": "2026-12-04:event:2478982a83b7936b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "8fc1244886fb7e2c8b974896d842068ef980d24c82064834f2215a0d1c7802de"
+     "sha256": "2478982a83b7936b9e9708b595c8819b9ee7fd22f4c2799dafd4d0b4deb8fee6"
     },
     "type": "inventory",
-    "time": "16:29",
+    "time": "16:59",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:a4c74e5f4362acce:1",
+    "id": "2026-12-04:event:6ce70f17618bf671:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "a4c74e5f4362accee89ae0c96d0516621803310199514a153c83e616661c85c3"
+     "sha256": "6ce70f17618bf6714a4de1dfb364b5cda2b4662694cc671f9376b3a8bdc910b3"
     },
     "type": "inventory",
-    "time": "16:29",
+    "time": "16:59",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:28e6666c221c7a1b:1",
+    "id": "2026-12-04:event:fb76f30d8095fbf1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "28e6666c221c7a1b6a737af1c34a1063868489dfb85257255f625c61d0e7e1ac"
+     "sha256": "fb76f30d8095fbf1b4963ae0155088b371da6091804166cc924c42c2d416fdbb"
     },
     "type": "inventory",
-    "time": "16:29",
+    "time": "16:59",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -3840,7 +4018,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "16:29",
+    "time": "16:59",
     "place": null
    }
   ]
