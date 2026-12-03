@@ -327,6 +327,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "12:09",
+   "to": "12:39",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -665,6 +672,22 @@
    "status": "Worn from 11:54.",
    "sprite": "kurta",
    "t": "11:54",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The water returns. There is a certain satisfaction in the restoration of the natural order, even if the administrative one remains stalled. The clerk's stamp is a trivial detail in the grand mechanism, yet it holds my identity hostage. I shall sit with the tea and the papers; the heat is manageable on the verandah, and I have a lesson to prepare in a few hours.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans"
+    }
+   ],
+   "t": "12:09",
    "place": "home"
   }
  ],
@@ -1214,6 +1237,66 @@
      "text": "In this way, mind is either white or not-white, yellow or not-yellow, &c, ad infinitum. It was forgotten that Identity and Opposition are themselves opposed, and the maxim of Opposition was taken even for that of Identity, in the shape of the principle of Contradiction."
     }
    ]
+  },
+  {
+   "t": "12:09",
+   "end": "12:39",
+   "event": "Ramesh says: “Yes, sir. Water is coming. Don't worry about the clerk, they always need the right stamp.” He sets down the tea tray and moves to the tap.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The water returns. There is a certain satisfaction in the restoration of the natural order, even if the administrative one remains stalled. The clerk's stamp is a trivial detail in the grand mechanism, yet it holds my identity hostage. I shall sit with the tea and the papers; the heat is manageable on the verandah, and I have a lesson to prepare in a few hours.",
+    "action": "read",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, a brown haze. Air quality index: 312."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "id": "haldane-3:507"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "id": "haldane-1:586"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "text": "In the Quæstionibus theosophicis Boehme makes particular use of the form of Yes and No for the separator, for this opposition. He says: “The reader must know that in Yes and No all things consist, whether divine, devilish, earthly, or what they may be called. The One as the Yes is pure power and life, and it is the truth of God or God Himself."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "text": "Aristotle says, in reference to the specially physical character of these spheres (De cœlo II. 13 and 9), “Fire was by the Pythagoreans placed in the middle, but the Earth was made a star that moved around this central body in a circle.” This circle is, then, a sphere, which, as the most perfect of figures, corresponds to the dekad."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1243,7 +1326,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T12:09+05:30",
+  "until": "2026-12-04T12:39+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1798,7 +1881,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "ca2b95ea3cc7afb87fe38f7132e6132cb71b52e3235a5dc37bb6538a6abbf2cc",
+  "source_sha256": "0c7b2d27dd59e3e85888f8eb09dcd5bc3743e078dbd869fb538f7e26a2947096",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2636,68 +2719,98 @@
     "text": "Pansies, petunias and phlox fill the beds along the verandah in purple, white and yellow, each bed edged with a row of whitewashed bricks set at a slant."
    },
    {
-    "id": "2026-12-04:event:662ae83d07017b33:1",
+    "id": "2026-12-04:event:4f26a9143359b1d8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 8,
+     "sha256": "4f26a9143359b1d85e002888c45a9d01a81635ac490b8bf6415f0edefb1b0925"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "12:09",
+    "end": "12:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:b0246cff34243c00:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      8,
+      0
+     ],
+     "sha256": "b0246cff34243c00b722d58f457c6949db1a2c8548413f07adca23b59c80e2d2"
+    },
+    "type": "observation",
+    "time": "12:09",
+    "place": "home",
+    "text": "Weather: 21 °C, a brown haze. Air quality index: 312."
+   },
+   {
+    "id": "2026-12-04:event:96deb260edcb8b73:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "662ae83d07017b334ef1b67069ba0ee619c6b9db43ca1e483e990b2dfea95fef"
+     "sha256": "96deb260edcb8b73862d813556249064fb92a89c7a6fca220a8e38dfffafb02c"
     },
     "type": "cash",
-    "time": "12:09",
+    "time": "12:39",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:6df53ed61219aab6:1",
+    "id": "2026-12-04:event:d7066cd7237fa7c0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "6df53ed61219aab60e7eb1821101d88f20cc0cdf50c257317d5c560348595c05"
+     "sha256": "d7066cd7237fa7c0be5a645d3cf676a12d2e0234265975f669baa9d1630eb44d"
     },
     "type": "location",
-    "time": "12:09",
+    "time": "12:39",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:7df0e110293bc8e9:1",
+    "id": "2026-12-04:event:f027672a8c294b44:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "7df0e110293bc8e9d0c0e584bfcf8378d325a0f3907fd01ed9e84d015fccd040"
+     "sha256": "f027672a8c294b44e1e1344854fb8693964deb6bed26b2cf86c4c0af6ccef5e4"
     },
     "type": "inventory",
-    "time": "12:09",
+    "time": "12:39",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:3851002ee7973bfa:1",
+    "id": "2026-12-04:event:5b11f5834d15f435:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "3851002ee7973bfa511f62110ecd53e515ac3d0c6495ad983c3ed882a0db81fc"
+     "sha256": "5b11f5834d15f435ef33799098e1d6c8fef5216fd60b207ad6bd7afde7c2dd41"
     },
     "type": "inventory",
-    "time": "12:09",
+    "time": "12:39",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:b93e1b23bb0f962e:1",
+    "id": "2026-12-04:event:c1282fa330d1beb0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "b93e1b23bb0f962e5e1950d8444e8967d3a513eab01f7330a8893508f649f5fb"
+     "sha256": "c1282fa330d1beb015e101543ae21259fd907923761ea3f1ec0fbea43021959b"
     },
     "type": "inventory",
-    "time": "12:09",
+    "time": "12:39",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -2716,7 +2829,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "12:09",
+    "time": "12:39",
     "place": null
    }
   ]
