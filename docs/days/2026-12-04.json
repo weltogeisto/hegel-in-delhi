@@ -299,6 +299,13 @@
    "mode": "walk",
    "a": "home",
    "b": "estates"
+  },
+  {
+   "from": "11:08",
+   "to": "11:23",
+   "mode": "inside",
+   "at": "estates",
+   "now": "Talking with Mr. Saxena at the Directorate of Estates."
   }
  ],
  "entries": [
@@ -483,6 +490,54 @@
    "sprite": "bandhgala",
    "t": "10:42",
    "place": "home"
+  },
+  {
+   "k": "file",
+   "text": "Mr. Saxena queries ₹1,010 of personal expenditure on the imprest: recovery from the allottee.",
+   "owe": {
+    "to": "the Directorate of Estates",
+    "amount": 1010,
+    "why": "queried vouchers",
+    "since": "2026-12-04",
+    "charge_id": "charge:15"
+   },
+   "recoup": {
+    "admitted": 0,
+    "queried": 1010
+   },
+   "t": "11:08",
+   "place": "estates"
+  },
+  {
+   "k": "diary",
+   "text": "The machine has spat out my vouchers, and the state has decided that my personal expenses are a debt I owe it. It is a cold, mechanical application of the ethical idea: the particular is subsumed by the universal, and I am the particular here. I have no choice but to accept the penalty, for the state must be obeyed, even when its logic is as rigid as a stone wall.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§306"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Modern Time, The Reformation"
+    }
+   ],
+   "t": "11:08",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "text": "Mr. Saxena, I see the vouchers have been queried. I will arrange the payment of the ₹1,010 as required. Please ensure this is noted in my file so that the query is closed. I would prefer not to return here again for this specific matter.",
+   "to": "Mr. Saxena",
+   "t": "11:08",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "by": "Mr. Saxena",
+   "to": "Hegel",
+   "text": "I don't note things that haven't happened, Sir. Bring the receipt when the money is actually in the account, and I'll close the query then. Until then, it stays open.",
+   "t": "11:08",
+   "place": "estates"
   }
  ],
  "steps": [
@@ -764,6 +819,76 @@
      "text": "Die bürgerliche Gesellschaft enthält die drei Momente: A. Die Vermittel ung des Bedürfnisses und die Befriedigung des Einzelnen durch seine Arbeit und durch die Arbeit und Befriedigung der Bedürfnisse aller Übrigen, — das System der Bedürfnisse. B. Die Wirklichkeit des darin enthaltenen Allgemeinen der Freiheit, der Schutz des Eigentums durch die Rechtspflege."
     }
    ]
+  },
+  {
+   "t": "11:08",
+   "end": "11:23",
+   "event": "You arrive at Directorate of Estates, Nirman Bhawan. It closes at 17:30. Mr. Saxena goes through your vouchers: nothing is admitted; ₹1,010 is queried as personal and will be recovered from you. Mr. Saxena is here.",
+   "present": [
+    "Mr. Saxena, a section officer"
+   ],
+   "decision": {
+    "thought": "The machine has spat out my vouchers, and the state has decided that my personal expenses are a debt I owe it. It is a cold, mechanical application of the ethical idea: the particular is subsumed by the universal, and I am the particular here. I have no choice but to accept the penalty, for the state must be obeyed, even when its logic is as rigid as a stone wall.",
+    "action": "talk",
+    "place": "estates",
+    "minutes": 15,
+    "says": "Mr. Saxena, I see the vouchers have been queried. I will arrange the payment of the ₹1,010 as required. Please ensure this is noted in my file so that the query is closed. I would prefer not to return here again for this specific matter.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, a brown haze. Air quality index: 313.",
+    "You arrive at Directorate of Estates, Nirman Bhawan. It closes at 17:30.",
+    "Mr. Saxena goes through your vouchers: nothing is admitted; ₹1,010 is queried as personal and will be recovered from you.",
+    "Mr. Saxena is here."
+   ],
+   "observed_at": "estates",
+   "opened": [
+    "arrive",
+    "purse",
+    "here"
+   ],
+   "voice": {
+    "by": "Mr. Saxena",
+    "says": "I don't note things that haven't happened, Sir. Bring the receipt when the money is actually in the account, and I'll close the query then. Until then, it stays open.",
+    "does": "He taps the file folder with two fingers and pushes it slightly away from the edge of the desk."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§306",
+     "id": "dyde-right:776"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Modern Time, The Reformation",
+     "id": "sibree-history:1340"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§306",
+     "text": "In its political position and significance this class becomes more clearly defined, when its means are made as independent of the wealth of the state as they are of the uncertainty of trade, the desire for gain, and the fluctuations of property. It is secure from the favour at once of the executive and of the multitude."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Modern Time, The Reformation",
+     "text": "Thus, then, royal possession no longer denotes a kind of private property, private possession of estates, demesnes, jurisdiction, &c., but has become a State-property — a function pertaining to and involved with the State."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -793,7 +918,7 @@
  "complete": false,
  "state": {
   "place": "estates",
-  "until": "2026-12-04T11:08+05:30",
+  "until": "2026-12-04T11:23+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "bandhgala",
@@ -881,47 +1006,22 @@
    "seen": {
     "home": [
      "ramesh"
+    ],
+    "estates": [
+     "saxena"
     ]
    },
    "breakfast": true,
    "bad_air": true,
    "walked": 1950,
-   "strain": 1950
+   "strain": 1950,
+   "recouped": true
   },
   "account": {
    "advance": 15000,
-   "vouchers": [
-    {
-     "date": "2026-11-25",
-     "t": "17:36",
-     "item": "Roasted corn on the cob",
-     "price": 40,
-     "office": false
-    },
-    {
-     "date": "2026-11-25",
-     "t": "17:36",
-     "item": "Bottle of water",
-     "price": 20,
-     "office": false
-    },
-    {
-     "date": "2026-11-26",
-     "t": "15:12",
-     "item": "Entry ticket, foreign visitors",
-     "price": 300,
-     "office": false
-    },
-    {
-     "date": "2026-11-28",
-     "t": "10:45",
-     "item": "Entry ticket, foreign visitors",
-     "price": 650,
-     "office": false
-    }
-   ],
+   "vouchers": [],
    "admitted": 820,
-   "queried": 10814
+   "queried": 11824
   },
   "visits": {
    "home": [
@@ -1033,13 +1133,25 @@
     "2026-11-18",
     "2026-11-20",
     "2026-11-23",
-    "2026-11-25"
+    "2026-11-25",
+    "2026-12-04"
    ],
    "national_museum": [
     "2026-11-28"
    ]
   },
-  "owed": [],
+  "owed": [
+   {
+    "to": "the Directorate of Estates",
+    "amount": 1010,
+    "why": "queried vouchers",
+    "since": "2026-12-04",
+    "at": "estates",
+    "with": "saxena",
+    "after": "2026-12-05",
+    "charge_id": "charge:15"
+   }
+  ],
   "cheques": [
    {
     "from": "the India International Centre",
@@ -1204,7 +1316,8 @@
     "2026-11-18",
     "2026-11-20",
     "2026-11-23",
-    "2026-11-25"
+    "2026-11-25",
+    "2026-12-04"
    ]
   },
   "refused": {
@@ -1339,7 +1452,7 @@
    "cost:groceries:2026-11-29",
    "cost:wage:2026-12-01"
   ],
-  "charge_seq": 14,
+  "charge_seq": 15,
   "street": {
    "home_vegetable_cart": "2026-11-20",
    "estates_bench": "2026-11-20",
@@ -1360,7 +1473,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "bbd00987f56c7cf2aa567d4b17c809a7f839ddb5514bc8a3939b5b9863499dbb",
+  "source_sha256": "d6b2cf1acf632d3f71c8662863257438ff42daf4c1ed459af08f1c794378a87f",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1539,6 +1652,67 @@
     "gone": false,
     "time": "10:42",
     "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:7dd3fa0bdaed8c41:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 17,
+     "sha256": "7dd3fa0bdaed8c41ce1bc56f405a8c8cb135849406e7c80994b62b2f9bebf04f"
+    },
+    "type": "file",
+    "text": "Mr. Saxena queries ₹1,010 of personal expenditure on the imprest: recovery from the allottee.",
+    "time": "11:08",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-04:payment:7dd3fa0bdaed8c41:1",
+    "kind": "payment",
+    "source": {
+     "collection": "entries",
+     "index": 17,
+     "sha256": "7dd3fa0bdaed8c41ce1bc56f405a8c8cb135849406e7c80994b62b2f9bebf04f"
+    },
+    "canonical_id": "charge:15",
+    "item": "queried vouchers",
+    "amount": 1010,
+    "direction": "out",
+    "settled": false,
+    "creditor": "the Directorate of Estates",
+    "obligation": true,
+    "time": "11:08",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-04:statement:85ca2a1dfeec9499:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 19,
+     "sha256": "85ca2a1dfeec9499957e2960b4fa76242a714e1117b8fe0437727ad340c476ef"
+    },
+    "speaker": "Hegel",
+    "recipient": "Mr. Saxena",
+    "words": "Mr. Saxena, I see the vouchers have been queried. I will arrange the payment of the ₹1,010 as required. Please ensure this is noted in my file so that the query is closed. I would prefer not to return here again for this specific matter.",
+    "verified": false,
+    "time": "11:08",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-04:statement:3c1baace90bf11ed:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 20,
+     "sha256": "3c1baace90bf11ed45e00efe47c68d940521bb7ac1b27ddbeb95e5cb831a2a25"
+    },
+    "speaker": "Mr. Saxena",
+    "recipient": "Hegel",
+    "words": "I don't note things that haven't happened, Sir. Bring the receipt when the money is actually in the account, and I'll close the query then. Until then, it stays open.",
+    "verified": false,
+    "time": "11:08",
+    "place": "estates"
    },
    {
     "id": "2026-12-04:event:7591625554abbc9e:1",
@@ -1833,70 +2007,166 @@
     "text": "Weather: 18 °C, a brown haze. Air quality index: 313."
    },
    {
-    "id": "2026-12-04:event:b7f6a1047da60d30:1",
+    "id": "2026-12-04:event:2091164e4d8fc2d6:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 4,
+     "sha256": "2091164e4d8fc2d666abe1d6f57b7e79598630427cdb34f91e784ae2ba0432b8"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "11:08",
+    "end": "11:23",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-04:event:eddb7a12b54b7213:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      4,
+      0
+     ],
+     "sha256": "eddb7a12b54b7213235b825d85167120dbfbeb72d29a180bf45365f3e006b7c2"
+    },
+    "type": "observation",
+    "time": "11:08",
+    "place": "estates",
+    "text": "Weather: 20 °C, a brown haze. Air quality index: 313."
+   },
+   {
+    "id": "2026-12-04:event:1c82d6777161a098:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      4,
+      1
+     ],
+     "sha256": "1c82d6777161a09889a6fe55607ccfeb4086f0f4dd03802887833c0e6c4d2ea2"
+    },
+    "type": "observation",
+    "time": "11:08",
+    "place": "estates",
+    "text": "You arrive at Directorate of Estates, Nirman Bhawan. It closes at 17:30."
+   },
+   {
+    "id": "2026-12-04:event:b672deeae8c3ed99:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      4,
+      2
+     ],
+     "sha256": "b672deeae8c3ed9945c261a8163eae6a607c7edeb7700a1a2f91843ef6969f75"
+    },
+    "type": "observation",
+    "time": "11:08",
+    "place": "estates",
+    "text": "Mr. Saxena goes through your vouchers: nothing is admitted; ₹1,010 is queried as personal and will be recovered from you."
+   },
+   {
+    "id": "2026-12-04:event:b6f4865dfa31f5ff:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      4,
+      3
+     ],
+     "sha256": "b6f4865dfa31f5ffa6451eae12b37ffb0f68c9b515f4863f9dbac08db152365d"
+    },
+    "type": "observation",
+    "time": "11:08",
+    "place": "estates",
+    "text": "Mr. Saxena is here."
+   },
+   {
+    "id": "2026-12-04:event:324b6808914bb5cf:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "b7f6a1047da60d303bfdc5fdbb222d7c0cef4fe015c698f73bfa446cb572ae97"
+     "sha256": "324b6808914bb5cf33c059ec6f9e104ab000d525ae867f254330cafbe9f3a085"
     },
     "type": "cash",
-    "time": "11:08",
+    "time": "11:23",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:71506542d6a37c64:1",
+    "id": "2026-12-04:event:72f7c5dca279dda0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "71506542d6a37c6422dfe3012e6db936b4cbba0b4010255d79cd186aeb274e6f"
+     "sha256": "72f7c5dca279dda0b60851e2b4e15a452a7f77da02839963a7bd3bcae4056657"
     },
     "type": "location",
-    "time": "11:08",
+    "time": "11:23",
     "place": "estates",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:127c6de82ffb8dab:1",
+    "id": "2026-12-04:event:755e922567e4e04d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "127c6de82ffb8dabfb6083f6dc21efa7fb81c37321c10dbcee50729fb972c0e7"
+     "sha256": "755e922567e4e04d5fc1515ea782264b6d6cb0beaf2fe931f6555ee7dfb0075f"
     },
     "type": "inventory",
-    "time": "11:08",
+    "time": "11:23",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"bandhgala\""
    },
    {
-    "id": "2026-12-04:event:8c6a08007435d5f2:1",
+    "id": "2026-12-04:event:56500a8c435f7a81:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "8c6a08007435d5f275fb6c303944803530f34346ad5c2c399d7fb333bdfeb297"
+     "sha256": "56500a8c435f7a812f6b82d003ef7e394379fcaa750333daff6d98502253e252"
     },
     "type": "inventory",
-    "time": "11:08",
+    "time": "11:23",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 10:42.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 10:42.\"}]"
    },
    {
-    "id": "2026-12-04:event:b45d27732c68eff2:1",
+    "id": "2026-12-04:event:30783186e22be66e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "b45d27732c68eff2fd2c0a50a0f84008e890a63588b88b556ade3b7d6f9bfc73"
+     "sha256": "30783186e22be66e2a91cd28ae3af01947aada96321f74d71fb8197e248b5c6d"
     },
     "type": "inventory",
-    "time": "11:08",
+    "time": "11:23",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
+   },
+   {
+    "id": "2026-12-04:payment:d16def922788ed94:1",
+    "kind": "payment",
+    "source": {
+     "collection": "state.owed",
+     "index": 0,
+     "sha256": "d16def922788ed94185f05f9fde1ee5fcee39bd335a5197da2547be1e8afd997"
+    },
+    "canonical_id": "charge:15",
+    "item": "queried vouchers",
+    "amount": 1010,
+    "direction": "out",
+    "settled": false,
+    "creditor": "the Directorate of Estates",
+    "obligation": true,
+    "time": "11:23",
+    "place": null
    }
   ]
  },
