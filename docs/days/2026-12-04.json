@@ -432,6 +432,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "20:15",
+   "to": "20:35",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -1234,6 +1241,43 @@
    "to": "Hegel",
    "text": "Ji, main aapke saath baith jaata hoon. Khana simple hai, par ghee ke saath hi toh asli maza aata hai.",
    "t": "19:30",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "A power cut. The fan stops.",
+   "t": "20:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The light dies, and with it the modern pretence of order. Ramesh lights the candles, and we sit in the old way, the ghee on the plate catching the flame. Hegde is silent, his presence a heavy, unexplained weight in the room. It is a small, strange intimacy, this sharing of a meal by candlelight with a man whose name is mine and whose face I do not know.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Greek World, The Wars with the Persians"
+    }
+   ],
+   "t": "20:15",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "The ghee is indeed the soul of the dish, Ramesh. And you, Shri Hegde, you eat as if you belong to this house. Perhaps you do, in a way that I do not yet understand.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "20:15",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, ghee ki baat aap ne sahi kahi. Shri Hegde ji ko khana pasand hai, yeh toh dikhta hai.",
+   "t": "20:15",
    "place": "home"
   }
  ],
@@ -2751,6 +2795,74 @@
      "text": "Thus a sufferer from indigestion feels pressure on the stomach, after partaking of certain food in slight quantity; whereas those whose digestive organs are sound remain free from the sensation, although they have eaten as much."
     }
    ]
+  },
+  {
+   "t": "20:15",
+   "end": "20:35",
+   "event": "Ramesh says: “Ji, main aapke saath baith jaata hoon. Khana simple hai, par ghee ke saath hi toh asli maza aata hai.” He pulls up a chair near the dining table and sits down quietly. The power goes. The fan stops. Ramesh lights two candles.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The light dies, and with it the modern pretence of order. Ramesh lights the candles, and we sit in the old way, the ghee on the plate catching the flame. Hegde is silent, his presence a heavy, unexplained weight in the room. It is a small, strange intimacy, this sharing of a meal by candlelight with a man whose name is mine and whose face I do not know.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 20,
+    "says": "The ghee is indeed the soul of the dish, Ramesh. And you, Shri Hegde, you eat as if you belong to this house. Perhaps you do, in a way that I do not yet understand.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, overcast. Air quality index: 311.",
+    "The power goes. The fan stops. Ramesh lights two candles."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "power"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, ghee ki baat aap ne sahi kahi. Shri Hegde ji ko khana pasand hai, yeh toh dikhta hai.",
+    "does": "Ramesh pours a little ghee over his khichdi and eats quietly."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.5,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato",
+     "id": "haldane-2:56"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Greek World, The Wars with the Persians",
+     "id": "sibree-history:811"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato",
+     "text": "As to this demand, it may seem a piece of great presumption to say that philosophers should have the government of states accorded to them, for the territory or ground of history is different from that of Philosophy. In history, the Idea, as the absolute power, has certainly to realize itself; in other words, God rules in the world."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Greek World, The Wars with the Persians",
+     "text": "The antagonism of Athens and Sparta now commences— a favourite theme for historical treatment. It may be asserted that it is an idle inquiry, which of these two states justly claims the superiority, and that the endeavour should rather be, to exhibit each as in its own department a necessary and worthy phase of the Greek Spirit."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2780,7 +2892,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T20:15+05:30",
+  "until": "2026-12-04T20:35+05:30",
   "asleep": false,
   "imprest": 6356,
   "wearing": "kurta",
@@ -2882,7 +2994,8 @@
    "strain": 3900,
    "lunch": true,
    "tea": true,
-   "dinner": true
+   "dinner": true,
+   "power": true
   },
   "account": {
    "advance": 15000,
@@ -3353,7 +3466,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "3e3f797242cb497110f72d047a600e81d2474aad50cb47bd4fec1f88427ac5d2",
+  "source_sha256": "c307ee66f1d1cfe2432c9740ee1177345ffa91576e758fc67de1b4cc93666b6a",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4127,6 +4240,49 @@
     "words": "Ji, main aapke saath baith jaata hoon. Khana simple hai, par ghee ke saath hi toh asli maza aata hai.",
     "verified": false,
     "time": "19:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:890bef8bcd580d8a:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 74,
+     "sha256": "890bef8bcd580d8ab1fb481079f9a47fec76523e7bf3e9ee18adffa602993a2e"
+    },
+    "type": "world",
+    "text": "A power cut. The fan stops.",
+    "time": "20:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:18a64df08b7b3503:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 76,
+     "sha256": "18a64df08b7b350326a55c511d115cad5f0042e5f612407804a011a76dab3ad9"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "The ghee is indeed the soul of the dish, Ramesh. And you, Shri Hegde, you eat as if you belong to this house. Perhaps you do, in a way that I do not yet understand.",
+    "verified": false,
+    "time": "20:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:80f7048544f4ae98:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 77,
+     "sha256": "80f7048544f4ae987e24621aff28714aa63b47b16b646d5d15763c00d3f762be"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, ghee ki baat aap ne sahi kahi. Shri Hegde ji ko khana pasand hai, yeh toh dikhta hai.",
+    "verified": false,
+    "time": "20:15",
     "place": "home"
    },
    {
@@ -5202,68 +5358,114 @@
     "text": "Ramesh serves dinner before he goes home: rotis, palak paneer and dal."
    },
    {
-    "id": "2026-12-04:event:dbf79d154da71efc:1",
+    "id": "2026-12-04:event:2b2cc3a0af43b207:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 23,
+     "sha256": "2b2cc3a0af43b2072be61cd1f40076d845266bd771831bbaa41731415ddb7fc2"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "20:15",
+    "end": "20:35",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:0befe657ed2eba09:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      23,
+      0
+     ],
+     "sha256": "0befe657ed2eba09ea227c04afc4b2e847dc5b885f69e4e7c52336e6de41624b"
+    },
+    "type": "observation",
+    "time": "20:15",
+    "place": "home",
+    "text": "Weather: 18 °C, overcast. Air quality index: 311."
+   },
+   {
+    "id": "2026-12-04:event:51404e69dfe2a816:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      23,
+      1
+     ],
+     "sha256": "51404e69dfe2a8163da63d033a26a963eaa6753b37700cae3c76b815a40f642c"
+    },
+    "type": "observation",
+    "time": "20:15",
+    "place": "home",
+    "text": "The power goes. The fan stops. Ramesh lights two candles."
+   },
+   {
+    "id": "2026-12-04:event:ea56fb1acccb23f1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "dbf79d154da71efcd6352e4c353b8d1648416b91599ac31a4a9b7b3882559104"
+     "sha256": "ea56fb1acccb23f1d28a2f2be3be3d70c602b574816b16400d8fd4e1ed4ed278"
     },
     "type": "cash",
-    "time": "20:15",
+    "time": "20:35",
     "amount": 6356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:67bed72ca00cce73:1",
+    "id": "2026-12-04:event:b07b46cf79c10174:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "67bed72ca00cce737e5c0409f022a70070a79dec8f0b7cbc0397ca5c37570929"
+     "sha256": "b07b46cf79c101749ddc475ed6f1bcfbda9ceac5785d324f061202d2b25e4217"
     },
     "type": "location",
-    "time": "20:15",
+    "time": "20:35",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:164bf4cfd16c1795:1",
+    "id": "2026-12-04:event:b1133915b436e7c9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "164bf4cfd16c17953b6a7a2b7d8f2b7095b84d7cb66a72aca4e557cd7471d5cf"
+     "sha256": "b1133915b436e7c90979c01b332537cd5857bcc3182857654374a57bcc894b30"
     },
     "type": "inventory",
-    "time": "20:15",
+    "time": "20:35",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:7109960682f7c47d:1",
+    "id": "2026-12-04:event:898f06cdff6ad8e9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "7109960682f7c47dda2031c404ab5020fd87c03df646c8cf5f5f00ba346bb429"
+     "sha256": "898f06cdff6ad8e954858fe5c5e63214efa8c727c396c1b9d8232185202c6347"
     },
     "type": "inventory",
-    "time": "20:15",
+    "time": "20:35",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:8ca375e1745e83d2:1",
+    "id": "2026-12-04:event:ac78a9354e7dbe38:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "8ca375e1745e83d28bcaf89551e6156712d1f7a4e57168c9dc9c2353f1dccc6c"
+     "sha256": "ac78a9354e7dbe380eaa5301231205312a56dff53d32eac85ea708fdb0af4287"
     },
     "type": "inventory",
-    "time": "20:15",
+    "time": "20:35",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -5282,7 +5484,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "20:15",
+    "time": "20:35",
     "place": null
    }
   ]
