@@ -404,6 +404,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "19:00",
+   "to": "19:15",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -1082,6 +1089,37 @@
     }
    ],
    "t": "18:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Hegde stands in the doorway, the man whose name is on the deed and the one who has not yet spoken a word to me. The air is thick with the dust of the day and the unspoken tension of two men claiming one identity. I must look him in the eye and see if his face holds the truth of the file or the confusion of the clerk.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition"
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810"
+    }
+   ],
+   "t": "19:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Shri Hegde, you are late. I have been expecting you. Please, come in. We must speak of this matter before the evening settles.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "19:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Sir, I am not late, I am just arriving. And I already told you yesterday that I will not entertain your 'Hegel' joke before I eat. Ramesh, please, bring the food.",
+   "t": "19:00",
    "place": "home"
   }
  ],
@@ -2332,6 +2370,73 @@
      "text": "There is in the forests of Ceylon a tribe, which in trading puts down its property and waits patiently for the arrival of those who will place their property over against it; the dumb declaration of the will is not separated from performanoje. As stipulation involves the will, it contains, from the standpoint of right, the substance of contract."
     }
    ]
+  },
+  {
+   "t": "19:00",
+   "end": "19:15",
+   "event": "Shri G. Hegde is here.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Hegde stands in the doorway, the man whose name is on the deed and the one who has not yet spoken a word to me. The air is thick with the dust of the day and the unspoken tension of two men claiming one identity. I must look him in the eye and see if his face holds the truth of the file or the confusion of the clerk.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Shri Hegde, you are late. I have been expecting you. Please, come in. We must speak of this matter before the evening settles.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, overcast. Air quality index: 309.",
+    "Shri G. Hegde is here."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "here"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Sir, I am not late, I am just arriving. And I already told you yesterday that I will not entertain your 'Hegel' joke before I eat. Ramesh, please, bring the food.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "id": "dyde-right:763"
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810",
+     "id": "reden:58"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810",
+     "text": "Nach dem Geiste der Sitten unserer Zeit ist ohnehin die unmittelbare Zucht nicht, etwa wie bei den Spartanern, eine öffentliche Sache, eine Veranstaltung des Staats, sondern Geschäft und Pflicht der Eltern; — außer in Waisenhäusern oder Seminarien, überhäupt in solchen Anstalten, welche die ganze Existenz eines jungen Menschen umfassen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2361,7 +2466,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T19:00+05:30",
+  "until": "2026-12-04T19:15+05:30",
   "asleep": false,
   "imprest": 6356,
   "wearing": "kurta",
@@ -2450,6 +2555,7 @@
    "seen": {
     "home": [
      "ananya",
+     "hegde",
      "ramesh"
     ],
     "estates": [
@@ -2748,7 +2854,8 @@
     "2026-11-27",
     "2026-11-28",
     "2026-11-29",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-04"
    ],
    "kapoor": [
     "2026-10-28",
@@ -2932,7 +3039,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "79d3eb89202f5c6e643f32376934c33fb2cafa2f79872ba871c6bf956aeba92b",
+  "source_sha256": "4aca7dbec266179e0329b94442b72252dd8eb70f4948ee5f2e47dac33b59e253",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3586,6 +3693,36 @@
     "creditor": null,
     "payer": "Ananya",
     "time": "18:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:02fda98b19b05b66:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 63,
+     "sha256": "02fda98b19b05b66f8b95c6f06c7c83f7f834d67af08c15eeaf603a902da88b2"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Shri Hegde, you are late. I have been expecting you. Please, come in. We must speak of this matter before the evening settles.",
+    "verified": false,
+    "time": "19:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:de7a9bd4d30b9a95:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 64,
+     "sha256": "de7a9bd4d30b9a9531716c37648317866e8187bb42987ad1ce9c5e59ebbf98c7"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Sir, I am not late, I am just arriving. And I already told you yesterday that I will not entertain your 'Hegel' joke before I eat. Ramesh, please, bring the food.",
+    "verified": false,
+    "time": "19:00",
     "place": "home"
    },
    {
@@ -4509,68 +4646,114 @@
     "text": "Ananya pays you ₹1,000 in cash."
    },
    {
-    "id": "2026-12-04:event:4a2da1a8961b18d8:1",
+    "id": "2026-12-04:event:3e0843579eb27a37:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 19,
+     "sha256": "3e0843579eb27a37897b0590a8b971f4ed067e16835335fcfcf2981bd889cd94"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "19:00",
+    "end": "19:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:4a2678ba85fb1aca:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      19,
+      0
+     ],
+     "sha256": "4a2678ba85fb1acaf79ee77b095fa703b591bd12fcc5849e022bcd27ef91343e"
+    },
+    "type": "observation",
+    "time": "19:00",
+    "place": "home",
+    "text": "Weather: 18 °C, overcast. Air quality index: 309."
+   },
+   {
+    "id": "2026-12-04:event:62bb1c36d0c7c817:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      19,
+      1
+     ],
+     "sha256": "62bb1c36d0c7c81705f4b6b26667224595edeaced7771eb5f38e8f57651b3a25"
+    },
+    "type": "observation",
+    "time": "19:00",
+    "place": "home",
+    "text": "Shri G. Hegde is here."
+   },
+   {
+    "id": "2026-12-04:event:e4c4576382d2c7b9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "4a2da1a8961b18d8ab8ab48ceba4ea2e2c4214a2b5997f602b0b0cd162801ca5"
+     "sha256": "e4c4576382d2c7b9460524f2f80004734e789cc95becf11d9fa3d76e36ec7e58"
     },
     "type": "cash",
-    "time": "19:00",
+    "time": "19:15",
     "amount": 6356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:5f41568648e75987:1",
+    "id": "2026-12-04:event:81413358d45c84e8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "5f41568648e75987ce0e24e110b965f89b74736c459495e941c5f335459ff5dc"
+     "sha256": "81413358d45c84e8767f7c74954a669e5c08341f4b0a753763be1f346f5fcdd8"
     },
     "type": "location",
-    "time": "19:00",
+    "time": "19:15",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:e95ae00e0884197e:1",
+    "id": "2026-12-04:event:a36c17049ffcea9b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "e95ae00e0884197ed1133aa69514638c5245b1817b65326d38ba7e42e2512e59"
+     "sha256": "a36c17049ffcea9b7c408cc2926602edecbf6df25c4c1237b19d0046541ee7d5"
     },
     "type": "inventory",
-    "time": "19:00",
+    "time": "19:15",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:a55fb387cab1967b:1",
+    "id": "2026-12-04:event:51322549f46f7d3d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "a55fb387cab1967b04b974a277bcc76f30316de6273618ad8bad9171b37fb5c6"
+     "sha256": "51322549f46f7d3d0d715f4e5a2483da7feea7ebcd04332ba517ba4be570843a"
     },
     "type": "inventory",
-    "time": "19:00",
+    "time": "19:15",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:7a848c37130cb72c:1",
+    "id": "2026-12-04:event:4547fce3c14f320e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "7a848c37130cb72c5340d32094d0723f74aec28d01cd92117f3e8577ec0953a1"
+     "sha256": "4547fce3c14f320e410fe421fe6bb8358cf0915a30ad85df788f321230203a68"
     },
     "type": "inventory",
-    "time": "19:00",
+    "time": "19:15",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -4589,7 +4772,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "19:00",
+    "time": "19:15",
     "place": null
    }
   ]
