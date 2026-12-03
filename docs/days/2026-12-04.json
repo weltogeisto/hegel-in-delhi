@@ -397,6 +397,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "18:00",
+   "to": "19:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -1049,6 +1056,32 @@
    "to": "Hegel",
    "text": "Okay, fine, but please keep it practical. I have a lot of material to cover before I fly out.",
    "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "income",
+   "item": "German lesson",
+   "amount": 1000,
+   "from": "Ananya",
+   "charge_id": "charge:16",
+   "text": "Ananya pays you ₹1,000 in cash.",
+   "t": "18:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The lesson is done, and the money is in my pocket, though it feels odd to be paid for teaching a language to a girl who treats it as a tool for departure rather than a vessel for thought. She is gone, leaving the silence of the bungalow to settle back in. The haze outside is thick, but the air inside is cool; I will not walk tonight. I need to be at the Habitat Centre for the talk on Kalidasa, so I shall spend the next hour preparing my mind and perhaps a light snack, for dinner is an hour away.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§80"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§78 Addition"
+    }
+   ],
+   "t": "18:00",
    "place": "home"
   }
  ],
@@ -2237,6 +2270,68 @@
     }
    ],
    "beat": "tutoring_german@2026-12-04"
+  },
+  {
+   "t": "18:00",
+   "end": "19:00",
+   "event": "Ananya says: “Okay, fine, but please keep it practical. I have a lot of material to cover before I fly out.” She slides a notebook onto the table and waits for him to start. Ananya has gone. Ananya pays you ₹1,000 in cash.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The lesson is done, and the money is in my pocket, though it feels odd to be paid for teaching a language to a girl who treats it as a tool for departure rather than a vessel for thought. She is gone, leaving the silence of the bungalow to settle back in. The haze outside is thick, but the air inside is cool; I will not walk tonight. I need to be at the Habitat Centre for the talk on Kalidasa, so I shall spend the next hour preparing my mind and perhaps a light snack, for dinner is an hour away.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 60,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, overcast. Air quality index: 308.",
+    "Ananya pays you ₹1,000 in cash."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "purse"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 6.2,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§80",
+     "id": "dyde-right:221"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§78 Addition",
+     "id": "dyde-right:216"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§80",
+     "text": "Indeed, in every contract, except such as are directly on a cash basis, this separation is to be found. Security or pledge is concerned with an object which I give up, or an object which is to be mine. It either keeps or puts me in actual possession of the value, although in neither case am I in possession of the specific thing."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§78 Addition",
+     "text": "There is in the forests of Ceylon a tribe, which in trading puts down its property and waits patiently for the arrival of those who will place their property over against it; the dumb declaration of the will is not separated from performanoje. As stipulation involves the will, it contains, from the standpoint of right, the substance of contract."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2266,9 +2361,9 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T18:00+05:30",
+  "until": "2026-12-04T19:00+05:30",
   "asleep": false,
-  "imprest": 5356,
+  "imprest": 6356,
   "wearing": "kurta",
   "wardrobe": [
    {
@@ -2510,17 +2605,7 @@
     "since": "2026-11-24"
    }
   ],
-  "receipts": [
-   {
-    "from": "Ananya",
-    "amount": 1000,
-    "item": "German lesson",
-    "cheque": false,
-    "after": "2026-12-04T18:00+05:30",
-    "charge_id": "charge:16",
-    "at": "home"
-   }
-  ],
+  "receipts": [],
   "engagements": [
    {
     "id": "tutoring_german",
@@ -2533,7 +2618,7 @@
     "pay": 1000,
     "cancel_after": 2,
     "from": "2026-11-26",
-    "checked": "2026-12-03",
+    "checked": "2026-12-04",
     "missed": 0
    }
   ],
@@ -2847,7 +2932,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "6a5843a66d7049658f5c567db3f03c5d0c903ebd7449d7cb651cd2f1c2a65346",
+  "source_sha256": "79d3eb89202f5c6e643f32376934c33fb2cafa2f79872ba871c6bf956aeba92b",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3482,6 +3567,25 @@
     "words": "Okay, fine, but please keep it practical. I have a lot of material to cover before I fly out.",
     "verified": false,
     "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:payment:e67abfa977c574b9:1",
+    "kind": "payment",
+    "source": {
+     "collection": "entries",
+     "index": 60,
+     "sha256": "e67abfa977c574b962c7f0197d882664e10814ad31849c59b963954b9c951f7a"
+    },
+    "canonical_id": "charge:16",
+    "item": "German lesson",
+    "amount": 1000,
+    "direction": "in",
+    "settled": true,
+    "medium": "cash",
+    "creditor": null,
+    "payer": "Ananya",
+    "time": "18:00",
     "place": "home"
    },
    {
@@ -4359,68 +4463,114 @@
     "text": "Ananya, Nidhi's cousin, arrives for the German lesson. It runs until 18:00."
    },
    {
-    "id": "2026-12-04:event:a0b4e0e21e78a0fd:1",
+    "id": "2026-12-04:event:85d99d23b0afa274:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 18,
+     "sha256": "85d99d23b0afa2744366e964a83e1a31bc1c1aba3820e983b5720ce400c7c391"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "18:00",
+    "end": "19:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:7f8e902ed9952297:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      18,
+      0
+     ],
+     "sha256": "7f8e902ed9952297b7f3880a9368d155dcc46f4ec32604562562f0ff2de1ba1d"
+    },
+    "type": "observation",
+    "time": "18:00",
+    "place": "home",
+    "text": "Weather: 18 °C, overcast. Air quality index: 308."
+   },
+   {
+    "id": "2026-12-04:event:b4658a35f8430657:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      18,
+      1
+     ],
+     "sha256": "b4658a35f8430657782dc36cbe5b1d5b0fdc65cf947745e7ff2870e98dbba4fd"
+    },
+    "type": "observation",
+    "time": "18:00",
+    "place": "home",
+    "text": "Ananya pays you ₹1,000 in cash."
+   },
+   {
+    "id": "2026-12-04:event:4a2da1a8961b18d8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a0b4e0e21e78a0fd6eed480863f6e3e4506ef35f87dd5968458e2f32b1339c9a"
+     "sha256": "4a2da1a8961b18d8ab8ab48ceba4ea2e2c4214a2b5997f602b0b0cd162801ca5"
     },
     "type": "cash",
-    "time": "18:00",
-    "amount": 5356,
+    "time": "19:00",
+    "amount": 6356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:0e93528455a795a7:1",
+    "id": "2026-12-04:event:5f41568648e75987:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "0e93528455a795a732882144c55d642a3f8e1db16fd6b6501b6fed96cfee6c3b"
+     "sha256": "5f41568648e75987ce0e24e110b965f89b74736c459495e941c5f335459ff5dc"
     },
     "type": "location",
-    "time": "18:00",
+    "time": "19:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:859afdf120051f9b:1",
+    "id": "2026-12-04:event:e95ae00e0884197e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "859afdf120051f9bfc320164c09d7f9764077ec59bcd85eb6339d74e8b6cd359"
+     "sha256": "e95ae00e0884197ed1133aa69514638c5245b1817b65326d38ba7e42e2512e59"
     },
     "type": "inventory",
-    "time": "18:00",
+    "time": "19:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:0c4db97c0f1bf401:1",
+    "id": "2026-12-04:event:a55fb387cab1967b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "0c4db97c0f1bf401fb9f6703bc6fe0c48f57fb84d9bf4e01b3b9205558c9ac78"
+     "sha256": "a55fb387cab1967b04b974a277bcc76f30316de6273618ad8bad9171b37fb5c6"
     },
     "type": "inventory",
-    "time": "18:00",
+    "time": "19:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:db210022cae2e3e5:1",
+    "id": "2026-12-04:event:7a848c37130cb72c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "db210022cae2e3e53f581005dd1865aad934df8440ae6eace551120de55de2ed"
+     "sha256": "7a848c37130cb72c5340d32094d0723f74aec28d01cd92117f3e8577ec0953a1"
     },
     "type": "inventory",
-    "time": "18:00",
+    "time": "19:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -4439,7 +4589,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "18:00",
+    "time": "19:00",
     "place": null
    }
   ]
