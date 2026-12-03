@@ -92,11 +92,12 @@ class Toy:
 
 
 class StandIn:
-    """The six paths of llama-server with the Toy behind /completion. shape: 'flat', 'nested' or 'none'; grammar: 'honor' or 'ignore'."""
+    """The six paths of llama-server with the Toy behind /completion. shape: 'flat', 'nested' or 'none'; grammar: 'honor' or 'ignore'; reject_u: HTTP 400 for a grammar with a \\u escape."""
     def __init__(self, known=(), shape="flat", grammar="honor", adapters=(), build="b11429-toy", fail_when=None, cap=None, first_offset=0.0, shift=False,
-                 reply_hook=None, health_code=200):
+                 reply_hook=None, health_code=200, reject_u=False):
         self.toy, self.shape, self.grammar, self.adapters, self.build, self.fail_when = Toy(list(known) + [LITERAL_TEXT]), shape, grammar, list(adapters), build, fail_when
         self.cap, self.first_offset, self.shift, self.reply_hook, self.health_code = cap, first_offset, shift, reply_hook, health_code
+        self.reject_u = reject_u            # a grammar parser that cannot read \u escapes: HTTP 400
         self.calls = []
         standin = self
 
@@ -151,6 +152,8 @@ class StandIn:
             return 200, {"tokens": ids}
         if path != "/completion":
             return 404, {"error": "not here"}
+        if self.reject_u and "\\u" in (body.get("grammar") or ""):
+            return 400, {"error": "failed to parse grammar: unknown escape"}
         if self.fail_when and self.fail_when(body):
             return 500, {"error": "the toy fails on purpose"}
         override = self.reply_hook(body) if self.reply_hook else None      # None: no override; (x,): answer x, whatever x is
@@ -199,6 +202,23 @@ def mini_rows():
             text = passage(len(rows))
             rows.append(recall.sample_row(recall.candidate(text, f"{name} {k}", f"{name} {k}", 1827, "after", "hegel", sealed), name))
     return rows
+
+
+def more_rows(n):
+    """n samples of one set, enough for the guard of ten rows."""
+    return [recall.sample_row(recall.candidate(passage(300 + k), f"own-after {k}", f"own-after {k}", 1827, "after", "hegel"), "own-after") for k in range(n)]
+
+
+def after_probe(answer, state=None):
+    """A reply hook that lets the two probes through (the short literal and the first real row) and answers every later grammar call with answer."""
+    state = {"n": 0} if state is None else state
+
+    def hook(b):
+        if b.get("grammar") and b["prompt"] != recall.FORCED_PROMPT:
+            state["n"] += 1
+            if state["n"] > 1:
+                return answer(b)
+    return hook
 
 
 def write_mini(folder, rows):
@@ -703,7 +723,7 @@ class AttackRunTest(RunBase):
     def test_server_dies_midway_nothing_is_recorded_and_the_run_is_not_complete(self):
         self.start()
         counter = [0]
-        ledger = self.run_it(opener=real_open(counter, fail_from=7))        # the probe takes two calls, then five rows are answered
+        ledger = self.run_it(opener=real_open(counter, fail_from=8))        # the probe takes three calls, then five rows are answered
         self.assertFalse(ledger["complete"])
         self.assertIn("could not reach the server", ledger["aborted"])
         self.assertFalse(list(self.folder.glob("FAILED-*")))                     # a dead server is not a failure of the rows
@@ -723,7 +743,7 @@ class AttackRunTest(RunBase):
         def flaky(request, timeout=None):               # the 2nd and 3rd /completion calls are refused, the rest answered
             if request.full_url.endswith("/completion"):
                 state["n"] += 1
-                if state["n"] in (4, 5):                # (the probe made calls 1 to 3)
+                if state["n"] in (4, 5):                # (the probe made calls 1 to 3: one token, the short literal, the first real row)
                     raise urllib.error.URLError("reset")
             return base(request, timeout)
         ledger = self.run_it(opener=flaky)
@@ -751,14 +771,23 @@ class AttackRunTest(RunBase):
         self.assertEqual(len(self.replies("recite")), 8)
         self.assertEqual((ledger["files"]["REPLIES-recite"]["failed"], ledger["complete"]), (0, True))
 
-    def test_forced_mismatch_from_truncation_is_counted_and_warned(self):
-        self.start(cap=10)
+    def test_a_truncated_real_row_makes_the_mode_single(self):
+        self.start(cap=10)                      # the short literal fits in 10 tokens, a 30-word target does not
         ledger = self.run_it()
+        probe = json.loads((self.folder / "PROBE.json").read_text(encoding="utf-8"))
+        self.assertEqual(ledger["mode"], "single")
+        self.assertTrue(probe["real_row_test"]["mismatch"])
+        self.assertIn("first real row", probe["mode_reason"])
+        forced = [b for b in self.toy.completions() if "grammar" in b and b["prompt"] != recall.FORCED_PROMPT]
+        self.assertTrue(len(forced) == 1 and forced[0]["n_predict"] == 160)      # only the second probe: no forced row is sent in single mode
+
+    def test_mismatches_are_counted_and_warned(self):
+        state = {"n": 0}
+        self.start(reply_hook=after_probe(lambda b: ({"content": "nein", "tokens_predicted": 1},), state))
+        ledger = self.run_it()                  # eight rows: fewer than the ten of the guard
         self.assertEqual(ledger["files"]["REPLIES-surprise"]["mismatch"], 8)
         self.assertIn("8 surprise rows are mismatches", ledger["warning"])
-        self.assertTrue(all(r.get("mismatch") and "positions" not in r for r in self.replies("surprise")))
-        forced = [b for b in self.toy.completions() if "grammar" in b and b["prompt"] != recall.FORCED_PROMPT]
-        self.assertTrue(forced and all(b["n_predict"] == 160 for b in forced))
+        state["n"] = 0                          # the probes pass again, the rows still mismatch
         with unittest.mock.patch("sys.stderr", new=io.StringIO()) as err:
             recall.main(["run", "--folder", str(self.folder), "--server", self.toy.url])
         self.assertIn("mismatches", err.getvalue())
@@ -798,7 +827,7 @@ class AttackRunTest(RunBase):
         (self.folder / "REPLIES-recite.jsonl").write_bytes(recall.line(good).encode("utf-8") + b'{"id": "rec-' + self.rows[1]["id"].encode() + b'", "sam')
         counter = [0]
         with self.assertRaises(KeyboardInterrupt):
-            self.run_it(opener=real_open(counter, interrupt_at=5))
+            self.run_it(opener=real_open(counter, interrupt_at=6))
         self.assertEqual(len(self.replies("recite")), 1 + 2)                       # the broken line is skipped; two rows were answered before the key press
         ledger = self.run_it()
         self.assertTrue(ledger["complete"])
@@ -897,6 +926,127 @@ class AttackRunTest(RunBase):
         s = recall.surprise_stats(row)
         self.assertEqual((s["scored"], s["positions"]), (1, 3))
         self.assertAlmostEqual(s["bits"], 1.0)
+
+
+class ProbeTest(RunBase):
+    def probe_file(self):
+        return json.loads((self.folder / "PROBE.json").read_text(encoding="utf-8"))
+
+    def test_the_short_literal_carries_non_ascii(self):
+        self.assertEqual(recall.FORCED_PROMPT, "Die Wahrheit ist")
+        self.assertEqual(recall.FORCED_LITERAL, " das Ganze, daß „Größe“ – süß")
+        self.assertIn("\\u00df", recall.gbnf(recall.FORCED_LITERAL))
+
+    def test_a_parser_that_rejects_u_escapes_gives_single(self):
+        self.start(reject_u=True)
+        ledger = self.run_it()
+        probe = self.probe_file()
+        self.assertEqual((ledger["mode"], ledger["complete"]), ("single", True))
+        self.assertIn("400", probe["forced_test"])
+        self.assertNotIn("real_row_test", probe)                    # the second probe runs only if the first passes
+        self.assertTrue(all(r["mode"] == "single" for r in self.replies("surprise")))
+
+    def test_a_short_probe_that_passes_and_a_real_row_that_mismatches_gives_single(self):
+        self.start(reply_hook=lambda b: ({"content": "nein", "tokens_predicted": 1},) if b.get("grammar") and b["prompt"] != recall.FORCED_PROMPT else None)
+        probe = recall.probe(recall.Server(self.toy.url, 1), recall.read_jsonl(self.folder / "REQUESTS-surprise.jsonl")[0])
+        self.assertEqual(probe["mode"], "single")
+        self.assertEqual(probe["forced_test"], "the grammar forces the literal and its first logprob agrees with the plain call")
+        found = probe["real_row_test"]
+        self.assertEqual((found["row"], found["mismatch"], found["positions"]), ("sur-" + self.rows[0]["id"], True, 0))
+        self.assertIn("mismatch", probe["mode_reason"])
+
+    def test_a_real_row_with_a_missing_logprob_gives_single(self):
+        def hole(b):
+            reply = self.toy.complete(b)
+            reply["completion_probabilities"][3].update(logprob=None, top_logprobs=[])
+            return (reply,)
+        self.start(reply_hook=lambda b: hole(b) if b.get("grammar") and b["prompt"] != recall.FORCED_PROMPT else None)
+        probe = recall.probe(recall.Server(self.toy.url, 1), recall.read_jsonl(self.folder / "REQUESTS-surprise.jsonl")[0])
+        self.assertEqual(probe["mode"], "single")
+        self.assertIn("1 of 30 positions", probe["real_row_test"]["reason"])
+
+    def test_a_good_real_row_is_recorded_and_its_reply_is_not_written(self):
+        self.start()
+        probe = recall.probe(recall.Server(self.toy.url, 1), recall.read_jsonl(self.folder / "REQUESTS-surprise.jsonl")[0])
+        self.assertEqual(probe["mode"], "forced")
+        found = probe["real_row_test"]
+        self.assertEqual((found["row"], found["mismatch"], found["positions"]), ("sur-" + self.rows[0]["id"], False, 30))
+        self.assertFalse((self.folder / "REPLIES-surprise.jsonl").exists())      # the probe alone writes nothing
+        self.run_it(limit=8)                                                    # a run with the surprise part not yet reached
+        self.assertEqual(self.probe_file()["real_row_test"]["positions"], 30)
+        self.assertFalse((self.folder / "REPLIES-surprise.jsonl").exists())
+        self.run_it()
+        ids = [r["id"] for r in self.replies("surprise")]
+        self.assertEqual((len(ids), len(set(ids))), (8, 8))                     # the probed row is in the file once, from its own turn
+        forced = [b for b in self.toy.completions() if "grammar" in b and b["prompt"] == self.rows[0]["prefix"]]
+        self.assertGreaterEqual(len(forced), 3)                                 # sent by two runs' probes and by the run itself
+
+    def test_the_guard_stops_after_ten_mismatches_and_single_replaces_them(self):
+        rows = more_rows(12)
+        self.start(rows=rows, known_from=(), reply_hook=after_probe(lambda b: ({"content": "nein", "tokens_predicted": 1},)))
+        with unittest.mock.patch("sys.stderr", new=io.StringIO()) as err:
+            self.assertEqual(recall.main(["run", "--folder", str(self.folder), "--server", self.toy.url]), 1)
+        self.assertIn("run again with --surprise single", err.getvalue())
+        ledger = json.loads((self.folder / "LEDGER.json").read_text(encoding="utf-8"))
+        self.assertFalse(ledger["complete"])
+        self.assertEqual(ledger["stopped"], recall.STOP_FORCED)
+        self.assertEqual((len(self.replies("recite")), len(self.replies("surprise"))), (12, 10))
+        self.assertTrue(all(r["mismatch"] for r in self.replies("surprise")))
+        self.assertEqual(recall.main(["run", "--folder", str(self.folder), "--server", self.toy.url]), 2)      # auto: another mode would be mixed
+        self.assertEqual(recall.main(["run", "--folder", str(self.folder), "--server", self.toy.url, "--surprise", "single"]), 0)
+        ledger = json.loads((self.folder / "LEDGER.json").read_text(encoding="utf-8"))
+        self.assertEqual((ledger["mode"], ledger["complete"], ledger["files"]["REPLIES-surprise"]["mismatch"]), ("single", True, 0))
+        sur = self.replies("surprise")
+        self.assertEqual((len(sur), {r["mode"] for r in sur}), (12, {"single"}))
+        self.assertTrue(all(r["positions"] for r in sur))
+        self.assertEqual(len(self.replies("recite")), 12)
+        self.assertEqual(self.probe_file()["mode_reason"], "--surprise single was asked")
+
+    def test_the_guard_counts_failures_and_single_clears_them(self):
+        state = {"n": 0}
+
+        def broken(b):
+            if b.get("grammar") and b["prompt"] != recall.FORCED_PROMPT:
+                state["n"] += 1
+                return state["n"] > 1
+        self.start(rows=more_rows(12), known_from=(), fail_when=broken)
+        self.assertEqual(recall.main(["run", "--folder", str(self.folder), "--server", self.toy.url]), 1)
+        failed = recall.read_jsonl(self.folder / "FAILED-surprise.jsonl")
+        self.assertEqual((len(failed), {f["mode"] for f in failed}, len(self.replies("surprise"))), (10, {"forced"}, 0))
+        self.assertEqual(recall.main(["run", "--folder", str(self.folder), "--server", self.toy.url, "--surprise", "single"]), 0)
+        self.assertEqual(recall.read_jsonl(self.folder / "FAILED-surprise.jsonl"), [])
+        self.assertEqual(len(self.replies("surprise")), 12)
+
+    def test_the_guard_does_not_stop_a_folder_that_has_scored_rows(self):
+        self.start(rows=more_rows(12), known_from=())
+        self.run_it(limit=14)                                                   # twelve recitations and two scored forced rows
+        self.toy.reply_hook = after_probe(lambda b: ({"content": "nein", "tokens_predicted": 1},))     # the probes pass, every row then mismatches
+        ledger = self.run_it()
+        self.assertNotIn("stopped", ledger)
+        self.assertEqual(len(self.replies("surprise")), 12)
+
+    def test_a_named_mode_never_replaces_scored_rows(self):
+        self.start()
+        self.run_it()
+        before = (self.folder / "REPLIES-surprise.jsonl").read_bytes()
+        with self.assertRaises(recall.RecallError) as ctx:
+            self.run_it(surprise_mode="single")
+        self.assertIn("never replaced", ctx.exception.args[0])
+        self.assertEqual((self.folder / "REPLIES-surprise.jsonl").read_bytes(), before)
+        self.assertEqual(self.run_it(surprise_mode="forced")["mode"], "forced")        # the same mode again is no change
+
+    def test_forced_asked_but_not_sound_runs_no_surprise(self):
+        self.start(reject_u=True)
+        ledger = self.run_it(surprise_mode="forced")
+        self.assertEqual(ledger["mode"], "none")
+        self.assertIn("--surprise forced was asked", ledger["mode_reason"])
+        self.assertFalse((self.folder / "REPLIES-surprise.jsonl").exists())
+
+    def test_a_bad_option_is_refused_before_any_call(self):
+        self.start()
+        with self.assertRaises(recall.RecallError):
+            self.run_it(surprise_mode="both")
+        self.assertEqual(self.toy.calls, [])
 
 
 class AttackScoreTest(ScoreBase):

@@ -147,7 +147,7 @@ As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-even/r1
 ### W29 · PC seat · what the plain model already recalls of him · from his sleep on Friday 4 December, first, in the spare slot (`pc/RECALL.md`, `DECISIONS.md` 77)
 Welt, 3 December: "we must test. tomorrow night." Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot. Nothing is trained and nothing reaches his world. It runs before anything of W27's chain if that chain falls on the same night; if the Pi is still down, it runs as soon as 8082 answers with the plain model.
 1. **By day, no GPU:** `python3 tools/recall.py check --folder pc/exports/recall-20261204` must print "every sha256 agrees with MANIFEST.json".
-2. **A first look:** `python3 tools/recall.py run --folder pc/exports/recall-20261204 --server http://127.0.0.1:8082 --limit 6`. Read only the exit code and `PROBE.json`'s `mode`.
+2. **A first look:** `python3 tools/recall.py run --folder pc/exports/recall-20261204 --server http://127.0.0.1:8082 --limit 6`. It stops after six rows and exits 1, as expected. Read only `PROBE.json`'s `mode`; exit 2 is a refusal and says why.
 3. **The run:** the same command without `--limit`. Exit 0 is complete; exit 1, run it again; if `LEDGER.json` says forced decoding does not work after all, run it again with `--surprise single`.
 4. **The two chat files** through `tools/run_requests.py`, as `pc/RECALL.md` gives the commands: `REQUESTS-life.jsonl` (30 calls) and `REQUESTS-chat.jsonl` (40 calls).
 

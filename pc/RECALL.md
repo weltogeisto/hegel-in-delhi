@@ -46,7 +46,7 @@ All are 80 to 350 words, cut by Training 4's own cutter (`tools/voice4.py`). Ger
 
 1. A first look, six rows:
    `python3 tools/recall.py run --folder pc/exports/recall-20261204 --server http://127.0.0.1:8082 --limit 6`
-   Read only the exit code and `PROBE.json`'s `mode` and `mode_reason`. A refusal (exit 2) says why: an adapter is listed, or the server does not answer.
+   It stops after six rows and exits 1, which is expected. Read only `PROBE.json`'s `mode` and `mode_reason`. A refusal (exit 2) says why: an adapter is listed, or the server does not answer.
 2. The run:
    `python3 tools/recall.py run --folder pc/exports/recall-20261204 --server http://127.0.0.1:8082`
    - Exit 0: complete.
@@ -93,6 +93,10 @@ Step 0 did the same on 15 November for six Paris paragraphs, under the same deci
 
 ## What it leaves open
 
-- **Forced decoding has never met this server.** The tool tests it on its first calls, with German characters and with one real passage, and falls back to one-token calls if it fails. Which way was used is in `PROBE.json`, and the result names it.
+- **Forced decoding has never met this server.** The tool tests it on its first calls, with German characters and with one real passage, and falls back to one-token calls if it fails. If the first ten real rows still score nothing, it stops and says so. Which way was used is in `PROBE.json`, and the result names it.
 - **In the fallback, near-recitation cannot be seen.** It looks at 8 positions a passage, and the rule needs 20. The sealed key then rests on recitation alone, and the result says so.
 - **The key is small.** Seventy-one passages, of which his later letters give only 21, because he wrote few letters after 1827 that survive in this edition.
+
+## Rehearsed
+
+On 3 December the whole run was rehearsed by the cloud on a copy of the frozen folder, against a stand-in server that answers the six paths and knows six of the 524 passages by heart (three of Paris, two of the books, one letter to him). The tool chose forced decoding, completed 524 recitation and 434 surprise rows, and the score named exactly those six as recited and no other. Nothing of the rehearsal is in the folder. The stand-in is not the server: what the real one does is what the first calls of the night find out.

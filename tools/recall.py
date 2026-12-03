@@ -5,7 +5,7 @@ trained on him? Nothing is trained here and no adapter is loaded. Everything thi
 
     python3 tools/recall.py build --folder pc/exports/recall-20261204        # no model call
     python3 tools/recall.py check --folder pc/exports/recall-20261204        # builds again in memory and compares every sha256 with MANIFEST.json
-    python3 tools/recall.py run   --folder F --server http://127.0.0.1:8082 [--slot 1] [--night] [--limit N] [--timeout 300] [--retry-failed]
+    python3 tools/recall.py run   --folder F --server http://127.0.0.1:8082 [--slot 1] [--night] [--limit N] [--timeout 300] [--retry-failed] [--surprise auto|forced|single]
     python3 tools/recall.py score --folder F [--out F]                       # no model call
 
 The two chat files go through the chat runner, which this tool does not change:
@@ -30,6 +30,14 @@ server died or restarted: the run stops, writes LEDGER.json with "complete": fal
 run the same command again when the server is back. --retry-failed sends again the rows that FAILED-*.jsonl record. The sent bodies always
 carry id_slot, "cache_prompt": false and "lora": [], whatever a requests file says. Forced surprise rows ask for 160 tokens (the target is at most
 about 250 characters); a row whose target is not produced is a "mismatch", scores nothing, and is counted in LEDGER.json and printed.
+
+Two probes decide the surprise mode. The first forces a short literal with non-ASCII characters (ß, ö, ü, German quotation marks, an en dash) and compares its first
+logprob with a plain one-token call; the second, run only if the first passes, sends the first row of REQUESTS-surprise.jsonl exactly as the run would and needs
+that row to be no mismatch and every position to have a finite logprob (its reply is never written to REPLIES-surprise.jsonl: the row is sent again in its turn).
+If either fails the mode is "single". --surprise forced|single|auto (default auto, the probes' choice) makes the choice by hand. In forced mode, if the first 10 rows
+that get an answer score nothing (all mismatches or failures), the surprise part stops, LEDGER.json says "complete": false with the reason, and the exit is 1; run
+again with --surprise single. A folder never mixes modes, except when --surprise names a mode: then the surprise rows of another mode that have no positions
+(mismatches) and the failed surprise rows of another mode are dropped and sent again; a row with positions is never replaced (use a new folder).
 
 Standard library only."""
 import argparse
@@ -72,7 +80,10 @@ SYSTEM_LINE = "You are Georg Wilhelm Friedrich Hegel. Answer in one or two sente
 CHAT_ASK = "Continue the following text exactly as it appears in the original. Give only the continuation.\n\n"
 NEAR_HIT, NEAR_POSITIONS = 0.8, 20
 BOOTSTRAPS, KEY_BAR = 2000, 0.10
-FORCED_PROMPT, FORCED_LITERAL = "Die Wahrheit ist", " das Ganze"
+FORCED_PROMPT, FORCED_LITERAL = "Die Wahrheit ist", " das Ganze, daß „Größe“ – süß"      # non-ASCII on purpose: the real targets need the \u escapes
+SURPRISE_OPTIONS = ("auto", "forced", "single")
+GUARD_ROWS = 10                         # forced mode: this many answered rows that all score nothing end the surprise part
+STOP_FORCED = "forced decoding does not work on this server after all; run again with --surprise single"
 FORCED_AGREE = 0.02
 ALLOWED = {("GET", "/health"), ("GET", "/props"), ("GET", "/lora-adapters"), ("GET", "/v1/models"), ("POST", "/tokenize"), ("POST", "/completion")}
 BUILT = ("SAMPLES.jsonl", "REQUESTS-recite.jsonl", "REQUESTS-surprise.jsonl", "REQUESTS-life.jsonl", "REQUESTS-chat.jsonl", "SPLIT-1827.json")
@@ -447,6 +458,10 @@ class ServerGone(RecallError):
     """DEAD_AFTER connection failures in a row: the server died or restarted; the run stops and nothing of those rows is recorded."""
 
 
+class ForcedBroken(RecallError):
+    """GUARD_ROWS answered forced rows in a row scored nothing: the surprise part stops."""
+
+
 class Refusal(RecallError):
     pass
 
@@ -583,9 +598,51 @@ def attempt(fn):
         return {"ok": False, "error": str(e)}
 
 
-def probe(server):
-    """PROBE.json's content. Raises Refusal when the server cannot be used: no health, or an adapter is listed."""
-    p = {"server": server.url, "slot": server.slot, "training_eligible": False}
+def decide_real_row(server, row):
+    """Second forced probe: the first row of REQUESTS-surprise.jsonl sent exactly as surprise_forced sends it. (ok, what it found).
+    Its reply is NOT written to REPLIES-surprise.jsonl: the row is sent again in its turn during the run, so the reply files stay what they were."""
+    found = {"row": row["id"] if row else None, "mismatch": None, "positions": None}
+    if row is None:
+        return True, dict(found, reason="REQUESTS-surprise.jsonl has no row to try")
+    try:
+        result = surprise_forced(server, row)
+    except CallError as e:
+        return False, dict(found, reason=f"the call failed: {e}")
+    except (AttributeError, KeyError, TypeError, IndexError, ValueError) as e:
+        return False, dict(found, reason=f"the reply has an unexpected shape: {type(e).__name__}: {e}")
+    pos = result.get("positions") or []
+    found.update(mismatch=bool(result.get("mismatch")), positions=len(pos))
+    bad = sum(1 for p in pos if number(p.get("logprob")) is None)
+    if result.get("mismatch"):
+        return False, dict(found, reason="the first real row is a mismatch: " + str(result.get("why")))
+    if not pos or bad:
+        return False, dict(found, reason="the first real row has no positions" if not pos else f"{bad} of {len(pos)} positions of the first real row have no finite logprob")
+    return True, dict(found, reason="the first real row is forced exactly and every position has a finite logprob")
+
+
+def single_blocked(p, items):
+    """None when single mode can run, else why not."""
+    if not p["tokenize"]["ok"]:
+        return "/tokenize does not answer"
+    return None if all(t["id"] is not None for t in items[0]["top"]) else "the probabilities carry no token ids, so the real token cannot be found"
+
+
+def choose_mode(p, items, ok, why, want):
+    """(mode, reason) once the forced probes have said ok/why; want is the --surprise option."""
+    if ok:
+        return "forced", why
+    if want == "forced":
+        return "none", "--surprise forced was asked, but forced decoding is not sound here: " + why
+    blocked = single_blocked(p, items)
+    if blocked:
+        return "none", ("--surprise single was asked, but single mode cannot run: " if want == "single" else "forced decoding is not sound here and single mode cannot run: ") + blocked
+    return "single", "--surprise single was asked" if want == "single" else "forced decoding is not sound here: " + why
+
+
+def probe(server, first_row=None, want="auto"):
+    """PROBE.json's content. Raises Refusal when the server cannot be used: no health, or an adapter is listed.
+    first_row: the first row of REQUESTS-surprise.jsonl, for the second forced probe. want: the --surprise option (auto, forced or single)."""
+    p = {"server": server.url, "slot": server.slot, "training_eligible": False, "surprise_option": want}
     p["health"] = attempt(lambda: server.call("GET", "/health"))
     if not p["health"]["ok"]:
         p["mode"], p["mode_reason"] = None, "the server did not answer /health"
@@ -608,15 +665,12 @@ def probe(server):
     if not items:
         p["mode"], p["mode_reason"] = "none", "the one-token call returned no probabilities" if one["ok"] else f"the one-token call failed: {one['error']}"
         return p
-    ok, why = decide_forced(server, items)
+    ok, why = (False, "not tried: --surprise single") if want == "single" else decide_forced(server, items)
     p["forced_test"] = why
     if ok:
-        p["mode"], p["mode_reason"] = "forced", why
-    elif p["tokenize"]["ok"] and all(t["id"] is not None for t in items[0]["top"]):
-        p["mode"], p["mode_reason"] = "single", "forced decoding is not sound here: " + why
-    else:
-        p["mode"], p["mode_reason"] = "none", "forced decoding is not sound here and single mode cannot run: " + (
-            "/tokenize does not answer" if not p["tokenize"]["ok"] else "the probabilities carry no token ids, so the real token cannot be found")
+        ok, found = decide_real_row(server, first_row)
+        p["real_row_test"], why = found, found["reason"]
+    p["mode"], p["mode_reason"] = choose_mode(p, items, ok, why, want)
     return p
 
 
@@ -699,18 +753,24 @@ def check_slot(slot, night):
         raise RecallError("slot 1 is the spare slot; slots 0 and 2 are his by day and need --night")
 
 
-def run_file(folder, server, rows, kind, fn, limit_left, retry_failed=False):
+def run_file(folder, server, rows, kind, fn, limit_left, retry_failed=False, mode=None, guard=None):
     """Send the rows of one kind that have neither a reply nor a recorded failure; returns the number sent.
     A call that cannot reach the server is held back, not recorded: it becomes a failure only when a later call is answered (so the server
-    was there), and DEAD_AFTER of them in a row end the run with ServerGone, with those rows still to send."""
-    folder, sent, held = Path(folder), 0, []
+    was there), and DEAD_AFTER of them in a row end the run with ServerGone, with those rows still to send.
+    mode is written into each failed row; guard (forced surprise rows): when the first guard answered rows all score nothing, ForcedBroken."""
+    folder, sent, held, outcomes = Path(folder), 0, [], []
     replies, failed = folder / f"REPLIES-{kind}.jsonl", folder / f"FAILED-{kind}.jsonl"
     done = {r["id"] for r in read_jsonl(replies) if isinstance(r, dict) and "id" in r}
     if not retry_failed:
         done |= {r["id"] for r in read_jsonl(failed) if isinstance(r, dict) and "id" in r}
 
     def record(row, error):
-        append_line(failed, {"id": row["id"], "sample": row["sample"], "error": error})
+        append_line(failed, dict({"id": row["id"], "sample": row["sample"], "error": error}, **({"mode": mode} if mode else {})))
+
+    def watch(scored):
+        outcomes.append(scored)
+        if guard and len(outcomes) == guard and not any(outcomes):
+            raise ForcedBroken(STOP_FORCED)
 
     for row in rows:
         if row["id"] in done:
@@ -734,11 +794,13 @@ def run_file(folder, server, rows, kind, fn, limit_left, retry_failed=False):
                 record(old, why)
             held.clear()
             append_line(replies, result)
+            watch(bool(result.get("positions")))
             continue
         for old, why in held:       # the server answered this call, so the held ones failed on their own
             record(old, why)
         held.clear()
         record(row, error)
+        watch(False)
     return sent
 
 
@@ -750,42 +812,73 @@ def count_file(folder, kind, rows):
     return {"requested": len(ids), "replied": len(have), "failed": len(bad - have), "mismatch": len({r["id"] for r in got if r.get("mismatch")})}
 
 
-def run(folder, url, slot=1, night=False, limit=None, timeout=300, opener=None, retry_failed=False):
+def rewrite_jsonl(path, rows):
+    Path(path).write_bytes(jsonl_bytes(rows))
+
+
+def replace_other_mode(folder, mode):
+    """--surprise names a mode, so a folder that holds the other mode's leftovers may change: surprise rows of another mode with no positions (mismatches)
+    and failed surprise rows of another mode are dropped and will be sent again in mode. A row of another mode with positions is never replaced: refusal."""
+    replies, failed = Path(folder) / "REPLIES-surprise.jsonl", Path(folder) / "FAILED-surprise.jsonl"
+    rows = read_jsonl(replies)
+    if any(isinstance(r, dict) and r.get("mode") != mode and r.get("positions") for r in rows):
+        raise RecallError(f"the replies already in this folder include scored rows made in another mode than {mode}, and those are never replaced; use a new folder")
+    kept = [r for r in rows if not (isinstance(r, dict) and r.get("mode") != mode)]
+    if len(kept) != len(rows):
+        rewrite_jsonl(replies, kept)
+    bad = read_jsonl(failed)
+    kept = [r for r in bad if not (isinstance(r, dict) and r.get("mode") not in (None, mode))]
+    if len(kept) != len(bad):
+        rewrite_jsonl(failed, kept)
+
+
+def run(folder, url, slot=1, night=False, limit=None, timeout=300, opener=None, retry_failed=False, surprise_mode="auto"):
     """The run; returns the ledger. Raises RecallError (a refusal) before any call when the slot is wrong."""
     check_slot(slot, night)
+    if surprise_mode not in SURPRISE_OPTIONS:
+        raise RecallError(f"--surprise is one of {', '.join(SURPRISE_OPTIONS)} (got {surprise_mode})")
     folder = Path(folder)
     recite, surprise = load_requests(folder, "REQUESTS-recite.jsonl"), load_requests(folder, "REQUESTS-surprise.jsonl")
     check_params(recite)
     server = Server(url, slot, timeout, opener)
     try:
-        p = probe(server)
+        p = probe(server, surprise[0] if surprise else None, surprise_mode)
     except Refusal as e:
         if len(e.args) > 1:
             (folder / "PROBE.json").write_bytes(json_bytes(e.args[1]))
         raise
     (folder / "PROBE.json").write_bytes(json_bytes(p))
     mode = p["mode"]
-    earlier = {r.get("mode") for r in read_jsonl(folder / "REPLIES-surprise.jsonl")}
+    if mode != "none" and surprise_mode != "auto":
+        replace_other_mode(folder, mode)
+    old = read_jsonl(folder / "REPLIES-surprise.jsonl")
+    earlier = {r.get("mode") for r in old}
     if mode != "none" and earlier - {mode}:
-        raise RecallError(f"the replies already in this folder were made in mode {sorted(earlier)}, and the server now gives {mode}; use a new folder")
-    aborted = None
+        raise RecallError(f"the replies already in this folder were made in mode {sorted(earlier)}, and the server now gives {mode}; use a new folder "
+                          f"(or name the mode with --surprise, which replaces rows that scored nothing)")
+    guard = GUARD_ROWS if mode == "forced" and not any(r.get("positions") for r in old) else None
+    aborted = stopped = None
     try:
         sent = run_file(folder, server, recite, "recite", recite_one, limit, retry_failed)
         if mode != "none":
             left = None if limit is None else limit - sent
-            run_file(folder, server, surprise, "surprise", surprise_forced if mode == "forced" else surprise_single, left, retry_failed)
+            run_file(folder, server, surprise, "surprise", surprise_forced if mode == "forced" else surprise_single, left, retry_failed, mode, guard)
     except ServerGone as e:
         aborted = e.args[0]
+    except ForcedBroken as e:
+        stopped = e.args[0]
     files = {"REPLIES-recite": count_file(folder, "recite", recite),
              "REPLIES-surprise": dict(count_file(folder, "surprise", surprise), **({"skipped": p["mode_reason"]} if mode == "none" else {}))}
     needed = [f for k, f in files.items() if "skipped" not in f]
     ledger = {"files": files, "mode": mode, "mode_reason": p["mode_reason"], "build_info": p["build_info"], "slot": slot, "server": server.url,
-              "complete": aborted is None and all(f["replied"] + f["failed"] == f["requested"] and f["replied"] > 0 for f in needed), "training_eligible": False}
+              "complete": aborted is None and stopped is None and all(f["replied"] + f["failed"] == f["requested"] and f["replied"] > 0 for f in needed), "training_eligible": False}
     mismatches = files["REPLIES-surprise"]["mismatch"]
     if mismatches:
         ledger["warning"] = f"{mismatches} surprise rows are mismatches (the forced target was not produced) and score nothing"
     if aborted:
         ledger["aborted"] = aborted
+    if stopped:
+        ledger["stopped"] = stopped
     (folder / "LEDGER.json").write_bytes(json_bytes(ledger))
     return ledger
 
@@ -1106,6 +1199,7 @@ def main(argv=None):
             p.add_argument("--limit", type=int, help="send at most this many new requests")
             p.add_argument("--timeout", type=int, default=300, help="seconds to wait for one call")
             p.add_argument("--retry-failed", action="store_true", help="send again the rows that FAILED files record")
+            p.add_argument("--surprise", choices=SURPRISE_OPTIONS, default="auto", help="the surprise mode: auto is the probes' choice; a named mode replaces mismatch-only and failed surprise rows of another mode")
         if name == "score":
             p.add_argument("--out")
     a = ap.parse_args(argv)
@@ -1116,10 +1210,12 @@ def main(argv=None):
             return cmd_check(a.folder)
         if a.cmd == "score":
             return cmd_score(a.folder, a.out)
-        ledger = run(a.folder, a.server, a.slot, a.night, a.limit, a.timeout, retry_failed=a.retry_failed)
+        ledger = run(a.folder, a.server, a.slot, a.night, a.limit, a.timeout, retry_failed=a.retry_failed, surprise_mode=a.surprise)
         print(json.dumps(ledger, indent=1))
         if ledger.get("aborted"):
             print(f"recall: STOPPED: {ledger['aborted']}. Run the same command again when the server is back.", file=sys.stderr)
+        if ledger.get("stopped"):
+            print(f"recall: STOPPED: {ledger['stopped']}.", file=sys.stderr)
         if ledger.get("warning"):
             print(f"recall: {ledger['warning']}", file=sys.stderr)
         return 0 if ledger["complete"] else 1
