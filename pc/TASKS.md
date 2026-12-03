@@ -144,6 +144,21 @@ As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-even/r1
 ### W23 · PC seat · two switches on, at the next day boundary · OPEN, 29 November (`DECISIONS.md` 74)
 `HEGEL_EXITS=1` and `HEGEL_TALK_SCENE=1` on the Pi, with main at the commit that holds `DECISIONS.md` 74 or later. At a day boundary, never mid-day, and before his 1 December. Backup of the env first; report the first day's health.
 
+### W26 · PC seat · two jobs moved from the night to the day · by day from 2 December, in the spare slot (`pc/TRAINING-5.md`, `pc/WRITER-LADDER.md`)
+Welt, 2 December: "make up for it" (two days lost to the Pi). Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot with the latency guard, as the instrument's 1,030 calls ran on 24 November. Nothing reaches his world.
+1. **The ladder's band arm D2:** `pc/exports/writer-ladder-20261202/REQUESTS-ladder-D2.jsonl`, 44 calls. These are D's requests with each seed plus one (sha256 `50aa2a26…`), made by `tools/ceiling.py rearm --seed-offset 1`. Replies go in `REPLIES-ladder-D2.jsonl`. This takes D2 off tonight's list.
+2. **Training 5's cards:** `pc/exports/training5-20261202/REQUESTS-cards.jsonl`, 920 calls at temperature 0, replies in `REPLIES-cards.jsonl`.
+
+Push each folder to `codex/day-jobs-20261202` and post DONE on PR #1. Do not read the replies. If his steps slow past the guard, pause and resume.
+
+### W27 · PC seat · tonight as one chain · from his sleep, the first night after the Pi is back
+W25, then W24's swapped arms (Q5, QN, G4, HM, MG; D2 is W26's), as one script started before the evening's session ends. No session has to be alive for the night to run. It restores 8082 with the saved command and checks the pin by 08:15 Berlin, whatever failed, and writes its own log. In the morning, push the results and the log and post DONE. If the night is too short, the ladder's remaining arms go to the next night.
+
+### W28 · PC seat · so that a dead Pi costs an hour, not days · by day
+1. **Why the Pi went down on Sunday at 18:45:** `journalctl -b -1 -n 200`, `vcgencmd get_throttled` (under-voltage), and the router's log if there is one. Report only.
+2. **The Power Guard:** propose, without applying, a way to renew it that does not need the Pi (a page on the PC itself, or a later deadline while the Pi is down). Welt decides.
+3. **The watchman** now also posts on PR #1 when the world stops. The cloud session wakes on it and tells Welt's phone. Nothing is needed from you.
+
 ### W24 · PC seat · the writer's ladder · downloads by day 29 November, arms after W25 (`pc/WRITER-LADDER.md`, `DECISIONS.md` 74)
 The four files of `pc/LOCAL-MIND.md` ladder 2, each checked against its hash; the sealed box built and proven with the trusted Qwen file first. Then the arms D2, Q5, QN, G4, HM, MG as declared, while he sleeps, after Training 4 has the card back. Push to `codex/writer-ladder-20261129` and post DONE. Do not read the replies.
 
