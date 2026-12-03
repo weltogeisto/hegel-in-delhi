@@ -417,9 +417,9 @@ def cmd_check(cfg, args):
             if x and x not in {y["id"] for y in w.beats}:
                 problems.append(f"beat {b['id']}: unknown beat {x}")
     problems += economy_problems(w)
+    every = {**w.places, **json.loads((street.DATA / "culture.json").read_text(encoding="utf-8"))["places"]}   # a day lived with the culture on visits its places
     deck = Path(getattr(cfg, "street_file", None) or street.DECK)
     if deck.exists():                                 # the street deck, when there is one: the linter's own rules (tools/street_lint.py)
-        every = {**w.places, **json.loads((street.DATA / "culture.json").read_text(encoding="utf-8"))["places"]}
         bad, _ = street.check_file(deck, every)       # its warnings (a name to look at) are for tools/street_lint.py, not for this check
         problems += [f"street: {x}" for x in bad]
     days = Days(cfg.docs)
@@ -435,7 +435,7 @@ def cmd_check(cfg, args):
                 problems.append(f"{r['date']}: segment {s['from']}–{s['to']} out of order")
             last = b
             for p in (s.get("at"), s.get("a"), s.get("b")):
-                if p and p not in w.places:
+                if p and p not in every:
                     problems.append(f"{r['date']}: unknown place {p}")
         if day["segments"] and day["segments"][0]["from"] != "00:00":
             problems.append(f"{r['date']}: first segment does not start at 00:00")
