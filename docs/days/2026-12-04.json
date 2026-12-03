@@ -13,24 +13,24 @@
   "hours": [
    {
     "temp": 15,
-    "sky": "a brown haze",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 325
    },
    {
-    "temp": 14,
+    "temp": 15,
     "sky": "overcast",
     "rain": 0,
     "aqi": 324
    },
    {
     "temp": 14,
-    "sky": "a brown haze",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 322
    },
    {
-    "temp": 13,
+    "temp": 14,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 321
@@ -49,7 +49,7 @@
    },
    {
     "temp": 12,
-    "sky": "overcast",
+    "sky": "a brown haze",
     "rain": 0,
     "aqi": 318
    },
@@ -61,30 +61,30 @@
    },
    {
     "temp": 14,
-    "sky": "overcast",
+    "sky": "a brown haze",
     "rain": 0,
     "aqi": 315
    },
    {
-    "temp": 16,
-    "sky": "overcast",
-    "rain": 0,
-    "aqi": 314
-   },
-   {
-    "temp": 18,
+    "temp": 17,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 314
    },
    {
-    "temp": 20,
+    "temp": 19,
+    "sky": "a brown haze",
+    "rain": 0,
+    "aqi": 314
+   },
+   {
+    "temp": 21,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 313
    },
    {
-    "temp": 21,
+    "temp": 22,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 311
@@ -115,7 +115,7 @@
    },
    {
     "temp": 19,
-    "sky": "a brown haze",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 307
    },
@@ -126,19 +126,19 @@
     "aqi": 308
    },
    {
-    "temp": 17,
+    "temp": 18,
     "sky": "overcast",
     "rain": 0,
     "aqi": 309
    },
    {
-    "temp": 17,
+    "temp": 18,
     "sky": "overcast",
     "rain": 0,
     "aqi": 311
    },
    {
-    "temp": 16,
+    "temp": 17,
     "sky": "overcast",
     "rain": 0,
     "aqi": 314
@@ -366,6 +366,13 @@
   {
    "from": "15:24",
    "to": "15:59",
+   "mode": "inside",
+   "at": "home",
+   "now": "Writing at home."
+  },
+  {
+   "from": "15:59",
+   "to": "16:29",
    "mode": "inside",
    "at": "home",
    "now": "Writing at home."
@@ -887,6 +894,35 @@
    "words": 393,
    "mode": "chat",
    "t": "15:24",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The afternoon light is failing behind the brown haze, and I have thirty minutes to prepare for Ananya. I must gather my notes and the text we are to read, ensuring my German is precise enough for a pupil of her age. The identity query remains a thorn in my side, but for the next hour, the only state that matters is the one in this room.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness"
+    }
+   ],
+   "t": "15:59",
+   "place": "home"
+  },
+  {
+   "k": "writing",
+   "title": "Notes for the German Lesson with Ananya",
+   "kind": "notes",
+   "to": null,
+   "sitting": 4,
+   "text": "4 December 2026, 15:59, home. Sitting 4.\n\nThe brown haze is still at the shutters; the air quality index is 308, and the light has the colour of old tea. Ramesh is in the room, and has not spoken since he cleared the table. I let him be; a servant who has done his work should not be made to fill silence with conversation. The white kurta is brown at the collar. I will not change. The hour is small, and the lesson must not be postponed for the sake of appearances.\n\nFinal additions, not more theory:\n\n1. Greeting. She enters, I stand only a little. Not too much. “Guten Tag, Ananya.” She answers. If she hesitates, I do not rush her. A word learned in a hurry is a word borrowed, not owned.\n\n2. First exercise. Three sentences, repeated until they are clean: Ich wohne in einem Haus. Das Haus ist nicht ganz in Ordnung. Ich lerne Hindi. For her, the last sentence becomes: Ich lerne Deutsch. We are both in the same brown city, trying to make a foreign order of things usable.\n\n3. The bhindi. Ramesh says the market was crowded and the smoke makes vegetables perishable. We will use that. “Die Okras sind frisch.” “Der Markt war voll.” “Das Gemüse ist schnell schlecht.” Not because she needs to know these facts, but because a language without concrete things is a skeleton. Let her say the words while the object is still warm in the memory of the day.\n\n4. Discipline. I will not make the lesson a game. A child who is flattered into thinking she already knows is soon proud of her ignorance. Attention first. Repetition before invention. She must learn to follow the form before she can use it freely. Freedom is the end of learning, not its beginning.\n\n5. If she asks about the Directorate, I will say: Es ist ein Haus. Es ist nicht ganz in Ordnung. The file is mine; it is not her burden. If she asks why I am here, I will not answer with philosophy. I will answer with the day: the heat, the haze, the bungalow, the clerk who wants the right stamp. The particular must be borne before the universal can be spoken.\n\n6. The fee. At the end, the thousand rupees will pass from her hand to mine. It is not a gift. It is the price of the hour, the book, the order of the room. I will take it plainly and thank her. A teacher who hides the payment makes a mystery of what is a simple exchange.\n\nThe notes end here. There is nothing more to write. The next thing is silence, and then her name, said correctly.",
+   "work": "notes-for-the-german-lesson-with-ananya",
+   "words": 456,
+   "mode": "chat",
+   "t": "15:59",
    "place": "home"
   }
  ],
@@ -1811,6 +1847,65 @@
      "text": "When, on one occasion, the last English embassy to China was conducted home from the palace by the princes and their retinue, the Master of the Ceremonies, in order to make room, without any ceremony cleared the way among the princes and nobles with a whip."
     }
    ]
+  },
+  {
+   "t": "15:59",
+   "end": "16:29",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The afternoon light is failing behind the brown haze, and I have thirty minutes to prepare for Ananya. I must gather my notes and the text we are to read, ensuring my German is precise enough for a pupil of her age. The identity query remains a thorn in my side, but for the next hour, the only state that matters is the one in this room.",
+    "action": "write",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 308.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 75.2,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "id": "baillie-1:223"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
+    },
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "text": "The feeling of absolute power, however, reahsed both in general and in the particular form of service, is only dissolution implicitly, and albeit the fear of his lord is the beginning of wisdom, consciousness is not therein aware of being self-existent. Through work and labour, however, this consciousness of the bondsman comes to itself."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1840,7 +1935,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T15:59+05:30",
+  "until": "2026-12-04T16:29+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2316,10 +2411,10 @@
     "kind": "notes",
     "to": null,
     "started": "2026-12-04",
-    "words": 1243,
-    "sittings": 3,
+    "words": 1699,
+    "sittings": 4,
     "last": "2026-12-04",
-    "tail": "Gemüse ist frisch. Der Markt war voll. Das ist gut. I will not force a false word for bhindi; the name may remain, and the sentence around it can still be German.\n\n5. The payment. At the end I will count the rupees plainly. Tausend Rupien. Danke. Das war eine gute Stunde. The money is not a gift; it is the end of the circle. I have five thousand three hundred and fifty-six rupees now, but the lesson’s thousand belongs to the work.\n\n6. What I will not do. I will not begin with my own story in Berlin, nor with the Directorate, nor with the query. The file is mine, not hers. If she asks about the bungalow, I will answer briefly: Es ist ein Haus. Es ist nicht ganz in Ordnung. That is enough.\n\nThe room is ready. The next thing is not more notes, but silence, and then her name, said correctly."
+    "tail": "is the end of learning, not its beginning.\n\n5. If she asks about the Directorate, I will say: Es ist ein Haus. Es ist nicht ganz in Ordnung. The file is mine; it is not her burden. If she asks why I am here, I will not answer with philosophy. I will answer with the day: the heat, the haze, the bungalow, the clerk who wants the right stamp. The particular must be borne before the universal can be spoken.\n\n6. The fee. At the end, the thousand rupees will pass from her hand to mine. It is not a gift. It is the price of the hour, the book, the order of the room. I will take it plainly and thank her. A teacher who hides the payment makes a mystery of what is a simple exchange.\n\nThe notes end here. There is nothing more to write. The next thing is silence, and then her name, said correctly."
    }
   ],
   "missed": [
@@ -2407,7 +2502,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "05b4acbd28caa092fd7c1406ffee5311c9f047733f0853f6c03652dd0f4895f0",
+  "source_sha256": "d6fa6e0b6fc59fbba222b8ba4c4cf9a9cce12e3d8d6e973e46584ae6f7a71b5d",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2908,6 +3003,24 @@
     "status": "draft",
     "sitting": 3,
     "time": "15:24",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:work:f8486a1c2d1497d6:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 48,
+     "sha256": "f8486a1c2d1497d6d26c88beee6f0e139e93b62aee3e4a0af407609defc00142"
+    },
+    "work_id": "notes-for-the-german-lesson-with-ananya",
+    "title": "Notes for the German Lesson with Ananya",
+    "genre": "notes",
+    "recipient": null,
+    "text": "4 December 2026, 15:59, home. Sitting 4.\n\nThe brown haze is still at the shutters; the air quality index is 308, and the light has the colour of old tea. Ramesh is in the room, and has not spoken since he cleared the table. I let him be; a servant who has done his work should not be made to fill silence with conversation. The white kurta is brown at the collar. I will not change. The hour is small, and the lesson must not be postponed for the sake of appearances.\n\nFinal additions, not more theory:\n\n1. Greeting. She enters, I stand only a little. Not too much. “Guten Tag, Ananya.” She answers. If she hesitates, I do not rush her. A word learned in a hurry is a word borrowed, not owned.\n\n2. First exercise. Three sentences, repeated until they are clean: Ich wohne in einem Haus. Das Haus ist nicht ganz in Ordnung. Ich lerne Hindi. For her, the last sentence becomes: Ich lerne Deutsch. We are both in the same brown city, trying to make a foreign order of things usable.\n\n3. The bhindi. Ramesh says the market was crowded and the smoke makes vegetables perishable. We will use that. “Die Okras sind frisch.” “Der Markt war voll.” “Das Gemüse ist schnell schlecht.” Not because she needs to know these facts, but because a language without concrete things is a skeleton. Let her say the words while the object is still warm in the memory of the day.\n\n4. Discipline. I will not make the lesson a game. A child who is flattered into thinking she already knows is soon proud of her ignorance. Attention first. Repetition before invention. She must learn to follow the form before she can use it freely. Freedom is the end of learning, not its beginning.\n\n5. If she asks about the Directorate, I will say: Es ist ein Haus. Es ist nicht ganz in Ordnung. The file is mine; it is not her burden. If she asks why I am here, I will not answer with philosophy. I will answer with the day: the heat, the haze, the bungalow, the clerk who wants the right stamp. The particular must be borne before the universal can be spoken.\n\n6. The fee. At the end, the thousand rupees will pass from her hand to mine. It is not a gift. It is the price of the hour, the book, the order of the room. I will take it plainly and thank her. A teacher who hides the payment makes a mystery of what is a simple exchange.\n\nThe notes end here. There is nothing more to write. The next thing is silence, and then her name, said correctly.",
+    "status": "draft",
+    "sitting": 4,
+    "time": "15:59",
     "place": "home"
    },
    {
@@ -3601,68 +3714,114 @@
     "text": "Weather: 22 °C, a brown haze. Air quality index: 308."
    },
    {
-    "id": "2026-12-04:event:901de33090f12fbc:1",
+    "id": "2026-12-04:event:8bdc675d6f6f187d:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 14,
+     "sha256": "8bdc675d6f6f187deff7800434b6f9ff0ef1681816d9cb69d5af0c918dd40169"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "15:59",
+    "end": "16:29",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:439d70c5cd82fddb:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      14,
+      0
+     ],
+     "sha256": "439d70c5cd82fddbb6414fa076a510e5e30fe0c0a4549e1fc554e36fd7fc1bf4"
+    },
+    "type": "observation",
+    "time": "15:59",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 308."
+   },
+   {
+    "id": "2026-12-04:event:a77f13cd004dc58e:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      14,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "15:59",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-12-04:event:c65bb92e65db588f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "901de33090f12fbccee540bcc3424c71176e0bfc1bb1975a23492c51b8fac1f8"
+     "sha256": "c65bb92e65db588fbed52f0270025b453af0016106813a57d61aa17c89f4caf4"
     },
     "type": "cash",
-    "time": "15:59",
+    "time": "16:29",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:84e953a2fbbad23f:1",
+    "id": "2026-12-04:event:cb1c00bd7a6e36ea:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "84e953a2fbbad23f33f924163263ac9a17713f82a98d7316f6d436ff073ebade"
+     "sha256": "cb1c00bd7a6e36ead16d627cbac044331f68f4a67cdcf839cc48ea563aa74820"
     },
     "type": "location",
-    "time": "15:59",
+    "time": "16:29",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:491e6873cdeab9c5:1",
+    "id": "2026-12-04:event:8fc1244886fb7e2c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "491e6873cdeab9c54aa8ecbdfb80c13d241540d141d479ef764fa2587302d042"
+     "sha256": "8fc1244886fb7e2c8b974896d842068ef980d24c82064834f2215a0d1c7802de"
     },
     "type": "inventory",
-    "time": "15:59",
+    "time": "16:29",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:6b31f4b28e438713:1",
+    "id": "2026-12-04:event:a4c74e5f4362acce:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "6b31f4b28e4387134d727f93aa17f93c96f46575c7216104bb260497a1b909b6"
+     "sha256": "a4c74e5f4362accee89ae0c96d0516621803310199514a153c83e616661c85c3"
     },
     "type": "inventory",
-    "time": "15:59",
+    "time": "16:29",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:a74c41845ef18f8c:1",
+    "id": "2026-12-04:event:28e6666c221c7a1b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "a74c41845ef18f8c9656471bc7029bedee5a3b29196c0726fff3715d02b7a0cb"
+     "sha256": "28e6666c221c7a1b6a737af1c34a1063868489dfb85257255f625c61d0e7e1ac"
     },
     "type": "inventory",
-    "time": "15:59",
+    "time": "16:29",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -3681,7 +3840,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "15:59",
+    "time": "16:29",
     "place": null
    }
   ]
