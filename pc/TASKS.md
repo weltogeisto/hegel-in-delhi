@@ -16,8 +16,8 @@ The room is specified in `haeresiarch/README.md`; this repository's order for it
 | H5 · Training 3's tools for the room | Claude, reviewed | NOT STARTED: the sampler builds the world with the attempt's switches; candidate seeds from the life's seed; a third source `room`; an id that carries the life | Only if a resident's cycle is to train, after step 0 is read |
 | H6 · the open book | Claude, reviewed | NOT STARTED: the exam asked with his morning's prompt in place. It needs that prompt rebuilt from a room life's state; `tools/decision_situations.py` does it for a recorded decision and refuses the room's dates | After step 0 is allowed |
 | H7 · the unloaded fork | Claude, reviewed | NOT STARTED: one switch in the engine, off in his world, that withholds his memory from the prompt, so that a fork with and without it differs in the load alone | Welt's answer 8 in `HAERESIARCH.md` |
-| H8 · the machine, step A: what the plain model knows of him | the PC seat, on Welt's word | NOT DECLARED (`HAERESIARCH.md`, "The machine", `DECISIONS.md` 76). The plain model only, nothing trained: how far it continues his real passages word for word; how little his texts surprise it against other authors of his decades; what it says of his life with nothing in the prompt | Welt's answer 10. Then the cloud writes the request file |
-| H9 · the date-locked split | Claude, reviewed | NOT STARTED: a second split of his letters at August 1827, beside Training 4's, so that a rehearsal death can be run. It touches no trained adapter and no frozen set | Welt's answer 11 |
+| H8 · the machine, step A: what the plain model knows of him | the PC seat | DECLARED, 3 December, for the night of Friday 4 December: `pc/RECALL.md`, task W29 below (`DECISIONS.md` 77). The plain model only, the spare slot, nothing trained. 524 passages frozen in `pc/exports/recall-20261204/`; the tool is `tools/recall.py`, rehearsed on a stand-in server | The PC seat runs W29. The cloud scores the replies and reads them into `pc/RECALL.md` |
+| H9 · the date-locked split | Claude | DONE as a list, 3 December (`DECISIONS.md` 77): `pc/exports/recall-20261204/SPLIT-1827.json`. Of his letters 148 stand before the Paris journey of August 1827 and 12 after; of the letters to him, 83 and 27. No training set is built from it | A training set from the "before" side only when the core is declared (H10) |
 | H10 · the rehearsal death | the PC seat, on Welt's word | NOT DECLARED: the core and its rival built from before the cut, the plain model beside them, scored against what he then wrote | After H8 and H9 |
 | H11 · one dream | the PC seat, on Welt's word for that run | NOT DECLARED: ten days lived with the core on, distilled once, one generation, weighed against the core alone. It crosses the standing rule of `pc/TRAINING-4.md` | Welt's answer 12, after H10 is read |
 
@@ -143,6 +143,15 @@ As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-even/r1
 
 ### W23 · PC seat · two switches on, at the next day boundary · OPEN, 29 November (`DECISIONS.md` 74)
 `HEGEL_EXITS=1` and `HEGEL_TALK_SCENE=1` on the Pi, with main at the commit that holds `DECISIONS.md` 74 or later. At a day boundary, never mid-day, and before his 1 December. Backup of the env first; report the first day's health.
+
+### W29 · PC seat · what the plain model already recalls of him · from his sleep on Friday 4 December, first, in the spare slot (`pc/RECALL.md`, `DECISIONS.md` 77)
+Welt, 3 December: "we must test. tomorrow night." Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot. Nothing is trained and nothing reaches his world. It runs before anything of W27's chain if that chain falls on the same night; if the Pi is still down, it runs as soon as 8082 answers with the plain model.
+1. **By day, no GPU:** `python3 tools/recall.py check --folder pc/exports/recall-20261204` must print "every sha256 agrees with MANIFEST.json".
+2. **A first look:** `python3 tools/recall.py run --folder pc/exports/recall-20261204 --server http://127.0.0.1:8082 --limit 6`. Read only the exit code and `PROBE.json`'s `mode`.
+3. **The run:** the same command without `--limit`. Exit 0 is complete; exit 1, run it again; if `LEDGER.json` says forced decoding does not work after all, run it again with `--surprise single`.
+4. **The two chat files** through `tools/run_requests.py`, as `pc/RECALL.md` gives the commands: `REQUESTS-life.jsonl` (30 calls) and `REQUESTS-chat.jsonl` (40 calls).
+
+One run at a time, about an hour, stop by 07:45 Berlin, 8082 checked after. Push the folder to `codex/recall-20261204` and post DONE on PR #1 with the mode and the ledger's counts. Do not read the replies.
 
 ### W26 · PC seat · two jobs moved from the night to the day · by day from 2 December, in the spare slot (`pc/TRAINING-5.md`, `pc/WRITER-LADDER.md`)
 Welt, 2 December: "make up for it" (two days lost to the Pi). Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot with the latency guard, as the instrument's 1,030 calls ran on 24 November. Nothing reaches his world.

@@ -70,7 +70,7 @@ His writings are free, so the machine is proved on him.
 
 Each step opens on Welt's word. The first three need no simulated life at all.
 
-**A. What the plain model already knows of him.** Before anything is trained: how far it continues his real passages word for word; how little his texts surprise it, against other authors of his decades; what it says of his life with nothing in the prompt. What it recites counts as recall and never as skill. One evening of calls on the home card.
+**A. What the plain model already knows of him.** Before anything is trained: how far it continues his real passages word for word; how little his texts surprise it, against other authors of his decades; what it says of his life with nothing in the prompt. What it recites counts as recall and never as skill. One evening of calls on the home card. Declared for the night of 4 December in `pc/RECALL.md`.
 
 **B. The core, and its rival.** The core is trained from his writings in order. The same adapter with no life behind it is the rival every later step must beat. Training 4's letters adapter is the nearest thing that exists.
 
@@ -272,8 +272,8 @@ Two passes. On 29 November six searchers found 86 papers of 2023 to 2026. On 2 D
 7. **The reports of him:** whether the search is finished and the kept ones fetched, held as the essays are. Recommended; it needs two more evenings of small batches.
 8. **The unloaded fork.** A switch in the engine that withholds his memory from the prompt, off in his world and used only in the room. A fork run with it and without it from the same morning differs in the load alone, with the date and the story held still. It is the clean control in a world whose calendar carries the story, and it turns "load" from a word into a number. Recommended. It is a change to the engine, so it is his to allow.
 9. **The world past November.** The third and fourth ranks need a story that goes on. Nothing to decide now. It is said so that Goku is not promised on a thin world.
-10. **Step A of the machine:** one evening of calls on the home card, the plain model only, to measure what it already knows of him. Recommended first. Nothing is trained.
-11. **The date-locked split:** a second split of his letters at August 1827, beside Training 4's. It touches no trained adapter and no frozen set. Recommended.
+10. **Step A of the machine:** one evening of calls on the home card, the plain model only, to measure what it already knows of him. **Answered on 3 December: yes, for the night of 4 December** (`DECISIONS.md` 77). Declared in `pc/RECALL.md`.
+11. **The date-locked split:** a second split of his letters at August 1827, beside Training 4's. It touches no trained adapter and no frozen set. **Written as a list on 3 December** (`pc/exports/recall-20261204/SPLIT-1827.json`): 148 of his letters before, 12 after. A training set from it waits for the core.
 12. **The first dream:** one run that crosses the standing rule, after A and C have been read. His word, for that run.
 13. **Tolkien:** which texts may be used and how his engine may be shown. For Welt and a lawyer.
 
