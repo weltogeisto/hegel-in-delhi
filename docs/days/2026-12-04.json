@@ -285,6 +285,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "10:12",
+   "to": "10:42",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -398,6 +405,37 @@
    "to": "Hegel",
    "text": "Yes, sir. The poha is ready with the peanuts. I will bring it to the verandah so you do not have to stand in the smog.",
    "t": "09:42",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The household service is not yet ready for a full meal, but the poha and chai Ramesh has brought are sufficient for this moment. I will sit on the verandah, take the food, and review the papers. The air is too thick for a walk, so I remain at home for now.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt"
+    }
+   ],
+   "t": "10:12",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. You may set it down there.",
+   "to": "Ramesh",
+   "t": "10:12",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes, sir. Careful, the chai is still hot.",
+   "t": "10:12",
    "place": "home"
   }
  ],
@@ -541,6 +579,79 @@
      "text": "Somit entsteht im Pöbel das Böse, daß er die Ehre nicht hat, seine Subsistenz durch seine Arbeit zu finden, und doch, seine Subsistenz zu finden, als sein Recht anspricht. Gegen die Natur kann kein Mensch ein Recht behaupten; aber im Zustande der Gesellschaft gewinnt der Mangel sogleich die Form eines Unrechts, was dieser oder jener Klasse angetan wird."
     }
    ]
+  },
+  {
+   "t": "10:12",
+   "end": "10:42",
+   "event": "Ramesh says: “Yes, sir. The poha is ready with the peanuts. I will bring it to the verandah so you do not have to stand in the smog.” He picks up the plate of poha and the steel tumbler of chai, carrying them carefully to the verandah table.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The household service is not yet ready for a full meal, but the poha and chai Ramesh has brought are sufficient for this moment. I will sit on the verandah, take the food, and review the papers. The air is too thick for a walk, so I remain at home for now.",
+    "action": "read",
+    "place": "home",
+    "minutes": 30,
+    "says": "Thank you, Ramesh. You may set it down there.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, a brown haze. Air quality index: 313."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes, sir. Careful, the chai is still hot.",
+    "does": "He sets the steel tumbler down gently on the table and steps back."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 6,
+    "latency_s": 25.2,
+    "draws": {
+     "n": 4,
+     "refused": 4,
+     "echo": 0,
+     "picked": 0
+    },
+    "refused": [
+     [
+      "No household meal is available now; the next service is lunch from 13:00. Choose an available activity; a request for food is not a completed meal."
+     ],
+     [
+      "No household meal is available now; the next service is lunch from 13:00. Choose an available activity; a request for food is not a completed meal."
+     ]
+    ]
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "id": "dyde-right:396"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "id": "welt-1:528"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -570,7 +681,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T10:12+05:30",
+  "until": "2026-12-04T10:42+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1135,7 +1246,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "ad38fb901c4bbc79fe8123df41366f9a8e444f789802ef36b4daf76f8077d865",
+  "source_sha256": "2630dc8cd25c385569b619a669363609b08f29aef7666431a3242d9097808452",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1238,6 +1349,36 @@
     "words": "Yes, sir. The poha is ready with the peanuts. I will bring it to the verandah so you do not have to stand in the smog.",
     "verified": false,
     "time": "09:42",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:916486a317b079f1:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 11,
+     "sha256": "916486a317b079f1465fd37f3a3b2f56b602267d485f72132153893c107e07d9"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. You may set it down there.",
+    "verified": false,
+    "time": "10:12",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:ee6733ac42822bdd:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 12,
+     "sha256": "ee6733ac42822bddad2ab5e8ecfceaf23f14cd3f0f3d779394e6017f65cdc96d"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes, sir. Careful, the chai is still hot.",
+    "verified": false,
+    "time": "10:12",
     "place": "home"
    },
    {
@@ -1471,68 +1612,98 @@
     "text": "The air is very poor today: the index stands at 314."
    },
    {
-    "id": "2026-12-04:event:06330b43c880a8ce:1",
+    "id": "2026-12-04:event:6f6fbea77b8e7ce8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 2,
+     "sha256": "6f6fbea77b8e7ce8be819818f02f859a7675a8bab925c1b4de0de1c93ff90ae7"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "10:12",
+    "end": "10:42",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:7cb65acb1118f00f:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      0
+     ],
+     "sha256": "7cb65acb1118f00fc8bed6088e3c7bfa92be916a2f494a2c29d000a9b50992a7"
+    },
+    "type": "observation",
+    "time": "10:12",
+    "place": "home",
+    "text": "Weather: 18 °C, a brown haze. Air quality index: 313."
+   },
+   {
+    "id": "2026-12-04:event:88b4ccd08f1c8138:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "06330b43c880a8ce178f305465424ec705f115c2ecad2741b1f06e969ff7956b"
+     "sha256": "88b4ccd08f1c8138a9ac46d2651bde38ba16ec3cb98a217d8cf71a4f9e01cc8f"
     },
     "type": "cash",
-    "time": "10:12",
+    "time": "10:42",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:db3576af1b237038:1",
+    "id": "2026-12-04:event:ee8c77f9ffb83cf4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "db3576af1b2370383ef5fe055a97570d984b3e887200f6b11133f2bf51fa44c7"
+     "sha256": "ee8c77f9ffb83cf448346bf32f9549a5bbd0d11d8f537d60ed0bde44acba1cf4"
     },
     "type": "location",
-    "time": "10:12",
+    "time": "10:42",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:e458ea55d24104b0:1",
+    "id": "2026-12-04:event:9ee07bb5cb66f56d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "e458ea55d24104b08fc54381c4d5aa8aab2443a69ed5a8cdb7d59b9061d7dbe0"
+     "sha256": "9ee07bb5cb66f56d2851724194b8bb81e1abc49e73cc431568bf1f25d9b27d79"
     },
     "type": "inventory",
-    "time": "10:12",
+    "time": "10:42",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:834e1571326646c0:1",
+    "id": "2026-12-04:event:892cd19e59fc647e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "834e1571326646c03aee86790cfbdba0620442ae4cf73e7a70c5dd37db04506d"
+     "sha256": "892cd19e59fc647e4ee4eaae7769985a548ad5e58d036181645057f5db3f3601"
     },
     "type": "inventory",
-    "time": "10:12",
+    "time": "10:42",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 09:10.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 09:10.\"}]"
    },
    {
-    "id": "2026-12-04:event:00c08b074e109622:1",
+    "id": "2026-12-04:event:4ad64ea324e06b92:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "00c08b074e1096227a0fb962a2f746486e5da6040a93fb807c60a620529606d8"
+     "sha256": "4ad64ea324e06b924a7b6f21250dc914725e13f0805e8176d8894293c4f93d98"
     },
     "type": "inventory",
-    "time": "10:12",
+    "time": "10:42",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    }
