@@ -383,6 +383,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "16:59",
+   "to": "17:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -961,6 +968,43 @@
    "to": "Hegel",
    "text": "Yes sir, just a moment. I will bring the biscuits and fresh water to the drawing room in five minutes.",
    "t": "16:29",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Ramesh brings tea.",
+   "t": "16:59",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The household rules are strict; no meal is served now, only dinner at 19:30. I shall take the tea and toast Ramesh brought as a light refreshment and prepare for Ananya's arrival, which is due at 17:00.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Inaugural Address"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme"
+    }
+   ],
+   "t": "16:59",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. It will do.",
+   "to": "Ramesh",
+   "t": "16:59",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes sir.",
+   "t": "16:59",
    "place": "home"
   }
  ],
@@ -2008,6 +2052,78 @@
      "text": "This may all the more easily happen, the more trivial from the universal side of the state is the mismanaged affair, especially when the mismanagement stands of itself in direct relation to the satisfaction and opinion, which are derived from it. In the business of the executive also there is a division of labour (§ 198)."
     }
    ]
+  },
+  {
+   "t": "16:59",
+   "end": "17:00",
+   "event": "Ramesh says: “Yes sir, just a moment. I will bring the biscuits and fresh water to the drawing room in five minutes.” Ramesh turns and walks briskly towards the kitchen corridor. Ramesh brings tea: tea and toast with butter.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The household rules are strict; no meal is served now, only dinner at 19:30. I shall take the tea and toast Ramesh brought as a light refreshment and prepare for Ananya's arrival, which is due at 17:00.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 5,
+    "says": "Thank you, Ramesh. It will do.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, a brown haze. Air quality index: 307.",
+    "Ramesh brings tea: tea and toast with butter."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "tea"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes sir.",
+    "does": "Ramesh sets the tray down on the table and steps back."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 5,
+    "latency_s": 21.0,
+    "draws": {
+     "n": 4,
+     "refused": 4,
+     "echo": 0,
+     "picked": 0
+    },
+    "refused": [
+     [
+      "No household meal is available now; the next service is dinner from 19:30. Choose an available activity; a request for food is not a completed meal."
+     ]
+    ]
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Inaugural Address",
+     "id": "haldane-1:5"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "id": "haldane-3:507"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Inaugural Address",
+     "text": "Let us together greet the dawn of a better time in which the spirit, hitherto a prey to externalities, may return within itself, come to itself again, and win space and room for a kingdom of its own, where true minds will rise above the interests of the moment, and obtain the power to receive the true, eternal and divine, the power to consider and to grasp the highest."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "text": "In the Quæstionibus theosophicis Boehme makes particular use of the form of Yes and No for the separator, for this opposition. He says: “The reader must know that in Yes and No all things consist, whether divine, devilish, earthly, or what they may be called. The One as the Yes is pure power and life, and it is the truth of God or God Himself."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2037,7 +2153,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T16:59+05:30",
+  "until": "2026-12-04T17:00+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2134,7 +2250,8 @@
    "bad_air": true,
    "walked": 3900,
    "strain": 3900,
-   "lunch": true
+   "lunch": true,
+   "tea": true
   },
   "account": {
    "advance": 15000,
@@ -2450,7 +2567,7 @@
    "sim": false
   },
   "last_meal": "2026-12-04T14:09+05:30",
-  "snacks": 0,
+  "snacks": 1,
   "works": [
    {
     "id": "on-the-ethical-substance-and-the-dream-o",
@@ -2599,12 +2716,13 @@
    "home_wall_ball": "2026-11-29",
    "home_star_lantern": "2026-12-03",
    "home_winter_beds": "2026-12-04"
-  }
+  },
+  "fed_at": "2026-12-04T16:09+05:30"
  },
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "8871de7aff3a4c9e15c7eba5fac2c7b6f450efe354b575a1ef03204430b9df4a",
+  "source_sha256": "792a5e3cafd8067f2f92063bc91181d2bbe3373a3707baa81b09b2dd31d58f4b",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3153,6 +3271,49 @@
     "words": "Yes sir, just a moment. I will bring the biscuits and fresh water to the drawing room in five minutes.",
     "verified": false,
     "time": "16:29",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:28735f6fd5aa46e0:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 52,
+     "sha256": "28735f6fd5aa46e01297fe3f4295c0d3f5c036253197420dce010d6a4c3553ae"
+    },
+    "type": "world",
+    "text": "Ramesh brings tea.",
+    "time": "16:59",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:b2317c5cc974edb8:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 54,
+     "sha256": "b2317c5cc974edb8788ee78b4c6b6caa3440dc58a3ad7c7776f3e9205cb88826"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. It will do.",
+    "verified": false,
+    "time": "16:59",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:5b29f23a977b5e83:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 55,
+     "sha256": "5b29f23a977b5e83cfa43d43e0bf1897144cfbbe6edb99d783ebfa81495903f2"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes sir.",
+    "verified": false,
+    "time": "16:59",
     "place": "home"
    },
    {
@@ -3938,68 +4099,114 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-04:event:5c0964782a0b6642:1",
+    "id": "2026-12-04:event:0c27caec363b16ed:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 16,
+     "sha256": "0c27caec363b16ed3d87c2198ac77f1a0cbe4c59b9cb9ff238d534530ef8879f"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "16:59",
+    "end": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:f1ea86aa3f8d3016:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      0
+     ],
+     "sha256": "f1ea86aa3f8d3016ca3b8cc4b5999042ec4d63463f536a0e3266a443fce39f7b"
+    },
+    "type": "observation",
+    "time": "16:59",
+    "place": "home",
+    "text": "Weather: 21 °C, a brown haze. Air quality index: 307."
+   },
+   {
+    "id": "2026-12-04:event:20c56943d2643254:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      1
+     ],
+     "sha256": "20c56943d2643254067a0847bc18ea810b54e737cfbddf19481659023c1367d0"
+    },
+    "type": "observation",
+    "time": "16:59",
+    "place": "home",
+    "text": "Ramesh brings tea: tea and toast with butter."
+   },
+   {
+    "id": "2026-12-04:event:cd5c4ce1cef286c5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "5c0964782a0b66422ba3d83ae0e3042121c38561e717667c1c274d0481b6546d"
+     "sha256": "cd5c4ce1cef286c588625e8364fb7bd7c7b43e22557b438e282e81aff1f2dbc6"
     },
     "type": "cash",
-    "time": "16:59",
+    "time": "17:00",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:ba9b2fca56a9e7d1:1",
+    "id": "2026-12-04:event:517c06ed016eb040:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "ba9b2fca56a9e7d18ff32da131ed72b412091e18cf80e7826972c35601700aed"
+     "sha256": "517c06ed016eb0400d3893d34120a2b237ce54ba73a12c4e4e4e2443b9d1730c"
     },
     "type": "location",
-    "time": "16:59",
+    "time": "17:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:2478982a83b7936b:1",
+    "id": "2026-12-04:event:f366904e671f0518:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "2478982a83b7936b9e9708b595c8819b9ee7fd22f4c2799dafd4d0b4deb8fee6"
+     "sha256": "f366904e671f0518cccb1ed37cc031daefc2b4015fb31193a16acc01d6c9c9c1"
     },
     "type": "inventory",
-    "time": "16:59",
+    "time": "17:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:6ce70f17618bf671:1",
+    "id": "2026-12-04:event:0595a08a36fc8c70:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "6ce70f17618bf6714a4de1dfb364b5cda2b4662694cc671f9376b3a8bdc910b3"
+     "sha256": "0595a08a36fc8c708995c22d1ba76f8c150f8b43acc09c1aa5969f5fdd6b7d6f"
     },
     "type": "inventory",
-    "time": "16:59",
+    "time": "17:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:fb76f30d8095fbf1:1",
+    "id": "2026-12-04:event:b2c65737237a5c8c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "fb76f30d8095fbf1b4963ae0155088b371da6091804166cc924c42c2d416fdbb"
+     "sha256": "b2c65737237a5c8c0d33f04babe86202bd27c473466f090b7acb483594f29e11"
     },
     "type": "inventory",
-    "time": "16:59",
+    "time": "17:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -4018,7 +4225,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "16:59",
+    "time": "17:00",
     "place": null
    }
   ]
