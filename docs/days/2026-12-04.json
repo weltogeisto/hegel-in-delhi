@@ -362,6 +362,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Writing at home."
+  },
+  {
+   "from": "15:24",
+   "to": "15:59",
+   "mode": "inside",
+   "at": "home",
+   "now": "Writing at home."
   }
  ],
  "entries": [
@@ -851,6 +858,35 @@
    "words": 486,
    "mode": "chat",
    "t": "14:54",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The room is cleared, a small victory of order over the haze. I have thirty-six minutes to prepare, which is enough to arrange my thoughts but not to write them down in full. I will sit and think through the structure of the lesson, ensuring the grammar is precise before she arrives.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, China"
+    }
+   ],
+   "t": "15:24",
+   "place": "home"
+  },
+  {
+   "k": "writing",
+   "title": "Notes for the German Lesson with Ananya",
+   "kind": "notes",
+   "to": null,
+   "sitting": 3,
+   "text": "4 December 2026, 15:24, home. Sitting 3.\n\nRamesh has cleared the room, and Ananya’s things are laid out. The haze outside has not brightened; the index is 308, and the light comes in the colour of weak tea. I will keep the shutters closed, but not the mind. A lesson is a small clearing in a brown day: the table, the two chairs, the book, the hour, the fee.\n\nFinal order for 17:00:\n\n1. Form before content. She enters, I do not sit until she has done so. Guten Tag, Frau Ananya. Wie geht es Ihnen? I will say it slowly, once, and let her repeat it. If she is tired, the tiredness will show in the body first; the body must be corrected before the sentence is praised.\n\n2. The hour. It is 15:24 now. Es ist fünf Uhr vierundzwanzig. In einer Stunde und sechsunddreißig Minuten beginnt die Stunde. The word Stunde means both hour and lesson; a good accident for the day.\n\n3. The room. Das Zimmer ist sauber. Ramesh hat das Zimmer geputzt. Das ist gut. Das Fenster ist zu. Die Luft ist braun. She will ask what braun means; I will say it is the colour of the city today, and also of the collar of my kurta.\n\n4. The bhindi. The market was crowded, and the bhindi was fresh. The particular vegetable enters the universal sentence only when the form is steady. Das Gemüse ist frisch. Der Markt war voll. Das ist gut. I will not force a false word for bhindi; the name may remain, and the sentence around it can still be German.\n\n5. The payment. At the end I will count the rupees plainly. Tausend Rupien. Danke. Das war eine gute Stunde. The money is not a gift; it is the end of the circle. I have five thousand three hundred and fifty-six rupees now, but the lesson’s thousand belongs to the work.\n\n6. What I will not do. I will not begin with my own story in Berlin, nor with the Directorate, nor with the query. The file is mine, not hers. If she asks about the bungalow, I will answer briefly: Es ist ein Haus. Es ist nicht ganz in Ordnung. That is enough.\n\nThe room is ready. The next thing is not more notes, but silence, and then her name, said correctly.",
+   "work": "notes-for-the-german-lesson-with-ananya",
+   "words": 393,
+   "mode": "chat",
+   "t": "15:24",
    "place": "home"
   }
  ],
@@ -1715,6 +1751,66 @@
      "text": "The civic community contains three elements: A. The recasting of want, and the satisfaction of the individual through his work, through the work of all others, and through the satisfaction of their wants. This is a system of wants. B. Actualization of the general freedom required for this, i.e., the protection of property by the administration of justice."
     }
    ]
+  },
+  {
+   "t": "15:24",
+   "end": "15:59",
+   "event": "Ramesh says: “Yes sir, I cleared the room an hour ago. Ananya's things are ready, you can go when you are.” He wipes his hands on his kurta and stands up from the corner chair.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The room is cleared, a small victory of order over the haze. I have thirty-six minutes to prepare, which is enough to arrange my thoughts but not to write them down in full. I will sit and think through the structure of the lesson, ensuring the grammar is precise before she arrives.",
+    "action": "write",
+    "place": "home",
+    "minutes": 35,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 308."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 73.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "id": "haldane-1:1189"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, China",
+     "id": "sibree-history:416"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "text": "For “when Antisthenes turned outside a hole in his cloak, Socrates said to him, I see thy vanity through the hole in thy cloak.” Clothing is not a thing of rational import, but is regulated through needs that arise of themselves. In the North the clothing must be different from that in Central Africa; and in winter we do not wear cotton garments."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, China",
+     "text": "When, on one occasion, the last English embassy to China was conducted home from the palace by the princes and their retinue, the Master of the Ceremonies, in order to make room, without any ceremony cleared the way among the princes and nobles with a whip."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1744,7 +1840,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T15:24+05:30",
+  "until": "2026-12-04T15:59+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2220,10 +2316,10 @@
     "kind": "notes",
     "to": null,
     "started": "2026-12-04",
-    "words": 850,
-    "sittings": 2,
+    "words": 1243,
+    "sittings": 3,
     "last": "2026-12-04",
-    "tail": "Inside, the sentences must be clear. I will ask her to describe the room. Was sehen Sie? (What do you see?). Ich sehe den Tisch. Ich sehe das Buch.\n\n5. The Payment: At the end, the transaction. Danke. Das ist alles. The exchange of money is the closure of the ethical circle of the lesson. I will count the ₹1,000 carefully. It is not just paper; it is the recognition of the work done. The cash in my pocket is my own; this fee is the fruit of the day's labor.\n\n6. Personal Note: My kurta is white, but the collar is brown. I should perhaps change before she arrives? No, the change is a delay. The lesson begins at 17:00. I will sit with the notes until then. The silence of the house is a good preparation. The brown air presses against the shutters, but the words inside must remain distinct."
+    "tail": "Gemüse ist frisch. Der Markt war voll. Das ist gut. I will not force a false word for bhindi; the name may remain, and the sentence around it can still be German.\n\n5. The payment. At the end I will count the rupees plainly. Tausend Rupien. Danke. Das war eine gute Stunde. The money is not a gift; it is the end of the circle. I have five thousand three hundred and fifty-six rupees now, but the lesson’s thousand belongs to the work.\n\n6. What I will not do. I will not begin with my own story in Berlin, nor with the Directorate, nor with the query. The file is mine, not hers. If she asks about the bungalow, I will answer briefly: Es ist ein Haus. Es ist nicht ganz in Ordnung. That is enough.\n\nThe room is ready. The next thing is not more notes, but silence, and then her name, said correctly."
    }
   ],
   "missed": [
@@ -2311,7 +2407,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "7e2abf9fe56287e4a688081ce675db3aa031049453956fb46ed40863610f8f87",
+  "source_sha256": "05b4acbd28caa092fd7c1406ffee5311c9f047733f0853f6c03652dd0f4895f0",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2794,6 +2890,24 @@
     "status": "draft",
     "sitting": 2,
     "time": "14:54",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:work:437a60d38b5d76ab:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 46,
+     "sha256": "437a60d38b5d76ab376f4d20c835735c3e6df0c7e724cf413cfb9ff570313196"
+    },
+    "work_id": "notes-for-the-german-lesson-with-ananya",
+    "title": "Notes for the German Lesson with Ananya",
+    "genre": "notes",
+    "recipient": null,
+    "text": "4 December 2026, 15:24, home. Sitting 3.\n\nRamesh has cleared the room, and Ananya’s things are laid out. The haze outside has not brightened; the index is 308, and the light comes in the colour of weak tea. I will keep the shutters closed, but not the mind. A lesson is a small clearing in a brown day: the table, the two chairs, the book, the hour, the fee.\n\nFinal order for 17:00:\n\n1. Form before content. She enters, I do not sit until she has done so. Guten Tag, Frau Ananya. Wie geht es Ihnen? I will say it slowly, once, and let her repeat it. If she is tired, the tiredness will show in the body first; the body must be corrected before the sentence is praised.\n\n2. The hour. It is 15:24 now. Es ist fünf Uhr vierundzwanzig. In einer Stunde und sechsunddreißig Minuten beginnt die Stunde. The word Stunde means both hour and lesson; a good accident for the day.\n\n3. The room. Das Zimmer ist sauber. Ramesh hat das Zimmer geputzt. Das ist gut. Das Fenster ist zu. Die Luft ist braun. She will ask what braun means; I will say it is the colour of the city today, and also of the collar of my kurta.\n\n4. The bhindi. The market was crowded, and the bhindi was fresh. The particular vegetable enters the universal sentence only when the form is steady. Das Gemüse ist frisch. Der Markt war voll. Das ist gut. I will not force a false word for bhindi; the name may remain, and the sentence around it can still be German.\n\n5. The payment. At the end I will count the rupees plainly. Tausend Rupien. Danke. Das war eine gute Stunde. The money is not a gift; it is the end of the circle. I have five thousand three hundred and fifty-six rupees now, but the lesson’s thousand belongs to the work.\n\n6. What I will not do. I will not begin with my own story in Berlin, nor with the Directorate, nor with the query. The file is mine, not hers. If she asks about the bungalow, I will answer briefly: Es ist ein Haus. Es ist nicht ganz in Ordnung. That is enough.\n\nThe room is ready. The next thing is not more notes, but silence, and then her name, said correctly.",
+    "status": "draft",
+    "sitting": 3,
+    "time": "15:24",
     "place": "home"
    },
    {
@@ -3457,68 +3571,98 @@
     "text": "Weather: 22 °C, a brown haze. Air quality index: 309."
    },
    {
-    "id": "2026-12-04:event:6dfe8017d83c6f38:1",
+    "id": "2026-12-04:event:d7a9218e8817ba3c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 13,
+     "sha256": "d7a9218e8817ba3c2de0fca29fc0c18377b3b46b4564125b4dd1c2dd1febcf54"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "15:24",
+    "end": "15:59",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:439d70c5cd82fddb:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      13,
+      0
+     ],
+     "sha256": "439d70c5cd82fddbb6414fa076a510e5e30fe0c0a4549e1fc554e36fd7fc1bf4"
+    },
+    "type": "observation",
+    "time": "15:24",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 308."
+   },
+   {
+    "id": "2026-12-04:event:901de33090f12fbc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "6dfe8017d83c6f38e2a235dfaaec44e10caafebd5ca91e259d561d74804b4c8f"
+     "sha256": "901de33090f12fbccee540bcc3424c71176e0bfc1bb1975a23492c51b8fac1f8"
     },
     "type": "cash",
-    "time": "15:24",
+    "time": "15:59",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:78342ff05f8f2819:1",
+    "id": "2026-12-04:event:84e953a2fbbad23f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "78342ff05f8f28192a8b78c3a53ddf904da29948a04cad045cc53cf1336d4325"
+     "sha256": "84e953a2fbbad23f33f924163263ac9a17713f82a98d7316f6d436ff073ebade"
     },
     "type": "location",
-    "time": "15:24",
+    "time": "15:59",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:cd7b7eccde4f7383:1",
+    "id": "2026-12-04:event:491e6873cdeab9c5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "cd7b7eccde4f73838105f1c673d1f58494c8387dcf0fd48146b959958af02eaa"
+     "sha256": "491e6873cdeab9c54aa8ecbdfb80c13d241540d141d479ef764fa2587302d042"
     },
     "type": "inventory",
-    "time": "15:24",
+    "time": "15:59",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:ad43914459098970:1",
+    "id": "2026-12-04:event:6b31f4b28e438713:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "ad439144590989705078a7308344f893057c9629b45e2d623873648253f9c411"
+     "sha256": "6b31f4b28e4387134d727f93aa17f93c96f46575c7216104bb260497a1b909b6"
     },
     "type": "inventory",
-    "time": "15:24",
+    "time": "15:59",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:aa368328adfe5c73:1",
+    "id": "2026-12-04:event:a74c41845ef18f8c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "aa368328adfe5c732d3e242d695cbb10a75d73e0d441abb8b35839a157171c6e"
+     "sha256": "a74c41845ef18f8c9656471bc7029bedee5a3b29196c0726fff3715d02b7a0cb"
     },
     "type": "inventory",
-    "time": "15:24",
+    "time": "15:59",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -3537,7 +3681,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "15:24",
+    "time": "15:59",
     "place": null
    }
   ]
