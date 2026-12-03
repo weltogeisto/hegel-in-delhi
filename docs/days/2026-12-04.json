@@ -341,6 +341,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Writing at home."
+  },
+  {
+   "from": "13:39",
+   "to": "14:09",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -724,6 +731,37 @@
    "words": 364,
    "mode": "chat",
    "t": "12:39",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The haze sits heavy in the lungs, but the food is ready and the body demands its maintenance. I shall eat with Ramesh, observing the quiet order of the household before the afternoon's work begins.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810"
+    }
+   ],
+   "t": "13:39",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, please join me. The light is poor today, but the food is good.",
+   "to": "Ramesh",
+   "t": "13:39",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "I will eat in a corner, sir. You take your time; the bhindi is fresh from the market this morning.",
+   "t": "13:39",
    "place": "home"
   }
  ],
@@ -1392,6 +1430,72 @@
      "text": "Dieses muß sich an sich vernünftig sein, auch wenn er von der subjektiv Meinung nicht anerkannt würde; er muß an sich gerecht.gei ' auch mehr und weniger mit Einsicht, so daß sich der Begri darin befriedigen kann. Aus diesen wesentlichen Momenten folgt, daß, indem der Staat sich als diese Natur entwickel alle Momente der Idee selbst entwickelt und herausgeboren sind."
     }
    ]
+  },
+  {
+   "t": "13:39",
+   "end": "14:09",
+   "event": "Ramesh has laid out lunch: dal, rice, bhindi and curd.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The haze sits heavy in the lungs, but the food is ready and the body demands its maintenance. I shall eat with Ramesh, observing the quiet order of the household before the afternoon's work begins.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "Ramesh, please join me. The light is poor today, but the food is good.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 310.",
+    "Ramesh has laid out lunch: dal, rice, bhindi and curd."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "meal"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "I will eat in a corner, sir. You take your time; the bhindi is fresh from the market this morning.",
+    "does": "Ramesh pulls up a wooden chair and sits at the far end of the table, keeping his distance."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:0"
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810",
+     "id": "reden:58"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "But now that these outlines are to be printed and given to the general public, there is an opportunity of explaining points which in lecturing would be commented on orally. Thus the notes are enlarged in order to include cognate or conflicting ideas, further consequences of the theory advocated, and the like."
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810",
+     "text": "Nach dem Geiste der Sitten unserer Zeit ist ohnehin die unmittelbare Zucht nicht, etwa wie bei den Spartanern, eine öffentliche Sache, eine Veranstaltung des Staats, sondern Geschäft und Pflicht der Eltern; — außer in Waisenhäusern oder Seminarien, überhäupt in solchen Anstalten, welche die ganze Existenz eines jungen Menschen umfassen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1421,7 +1525,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T13:39+05:30",
+  "until": "2026-12-04T14:09+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -1517,7 +1621,8 @@
    "breakfast": true,
    "bad_air": true,
    "walked": 3900,
-   "strain": 3900
+   "strain": 3900,
+   "lunch": true
   },
   "account": {
    "advance": 15000,
@@ -1832,7 +1937,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-04T09:42+05:30",
+  "last_meal": "2026-12-04T13:39+05:30",
   "snacks": 0,
   "works": [
    {
@@ -1987,7 +2092,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "70525be49befa9735fffd7577cee3367c72a41b1d07928dfd99ed652333add29",
+  "source_sha256": "f9e8c27feddb51fd255c9c06094b8b8a8f942afdb446777706df84e398d5f3df",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2362,6 +2467,36 @@
     "status": "draft",
     "sitting": 1,
     "time": "12:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:82187203669f8ab6:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 36,
+     "sha256": "82187203669f8ab68bfccf95c4fc68e2d35045b53434bf9429e14e2d405f8d71"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, please join me. The light is poor today, but the food is good.",
+    "verified": false,
+    "time": "13:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:1a847b98bff6dbfd:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 37,
+     "sha256": "1a847b98bff6dbfd514bbb41ffb0f7c2aab8a9629247afbe1ee12389481249ba"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "I will eat in a corner, sir. You take your time; the bhindi is fresh from the market this morning.",
+    "verified": false,
+    "time": "13:39",
     "place": "home"
    },
    {
@@ -2919,68 +3054,114 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-04:event:9592eaea6563cd3f:1",
+    "id": "2026-12-04:event:d203c38b8ddb1e70:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 10,
+     "sha256": "d203c38b8ddb1e70efeee0a2ab02d29cf0cc63200d53425379174ad056b16829"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "13:39",
+    "end": "14:09",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:c9c7435d41c11d19:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      10,
+      0
+     ],
+     "sha256": "c9c7435d41c11d197a166073ea15c6931840d9dae6c46d016f4829a0b17a51bf"
+    },
+    "type": "observation",
+    "time": "13:39",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 310."
+   },
+   {
+    "id": "2026-12-04:event:10dff22c5b53113e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      10,
+      1
+     ],
+     "sha256": "10dff22c5b53113e72c9da91dd8a9861de84e8f11bbd745e75659a0a233d70b6"
+    },
+    "type": "observation",
+    "time": "13:39",
+    "place": "home",
+    "text": "Ramesh has laid out lunch: dal, rice, bhindi and curd."
+   },
+   {
+    "id": "2026-12-04:event:bd69bafefd52a607:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "9592eaea6563cd3f2429523fc433c472af60efd68003540aa5153ab0d8693a23"
+     "sha256": "bd69bafefd52a607d68316e5caefcb32c923e8dadd1361933cd6ed233d1f8cf0"
     },
     "type": "cash",
-    "time": "13:39",
+    "time": "14:09",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:7a369526d84ca828:1",
+    "id": "2026-12-04:event:784582640558d5f4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "7a369526d84ca8282ab5a1a09ddec8b99d361957ad8ccc643cc858acdad2828b"
+     "sha256": "784582640558d5f468949562d243ab8e9f306671707a962275c4e33e3961bd2e"
     },
     "type": "location",
-    "time": "13:39",
+    "time": "14:09",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:203d8017799fb32d:1",
+    "id": "2026-12-04:event:705cdacf6486f48f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "203d8017799fb32de158b553259f39f220f7429a9d8c5511a698d59d27244fd0"
+     "sha256": "705cdacf6486f48f99f80043f8d14d2b4f9d8d6dfd7cba7310325feb892d6d8b"
     },
     "type": "inventory",
-    "time": "13:39",
+    "time": "14:09",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:9b4d465363f6fc94:1",
+    "id": "2026-12-04:event:075a123f082477bc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "9b4d465363f6fc9464fe868621d88af824cf0ae15d3246d2eb22e02df1353a07"
+     "sha256": "075a123f082477bcceedb511bb0e70434afbc2f29115cdb61dce45fc8068668d"
     },
     "type": "inventory",
-    "time": "13:39",
+    "time": "14:09",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:e398c356abebc58a:1",
+    "id": "2026-12-04:event:45f59d59a71505fb:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "e398c356abebc58a29eb4a5bf3e655e5d5e685bb434e7f63102c03d223954844"
+     "sha256": "45f59d59a71505fb1be97a3a29e036f1831956262024e59735fa37683a4846c1"
     },
     "type": "inventory",
-    "time": "13:39",
+    "time": "14:09",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -2999,7 +3180,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:39",
+    "time": "14:09",
     "place": null
    }
   ]
