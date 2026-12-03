@@ -439,6 +439,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "20:35",
+   "to": "21:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -1278,6 +1285,22 @@
    "to": "Hegel",
    "text": "Ji, ghee ki baat aap ne sahi kahi. Shri Hegde ji ko khana pasand hai, yeh toh dikhta hai.",
    "t": "20:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh is gone, leaving the room with a quiet dignity that borders on the sublime, though he is merely a servant. Hegde remains, a silent figure in the dimness, the embodiment of the bureaucratic error that has defined my life here. The air is thick, the AQI a toxic shroud over the city, yet the ghee on the khichdi was a small, sensual truth. I am tired; the day’s walk has spent me, and the query of my identity looms unanswered, a ghost in the machine of the state.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Epicurus, Physics"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans"
+    }
+   ],
+   "t": "20:35",
    "place": "home"
   }
  ],
@@ -2863,6 +2886,66 @@
      "text": "The antagonism of Athens and Sparta now commences— a favourite theme for historical treatment. It may be asserted that it is an idle inquiry, which of these two states justly claims the superiority, and that the endeavour should rather be, to exhibit each as in its own department a necessary and worthy phase of the Greek Spirit."
     }
    ]
+  },
+  {
+   "t": "20:35",
+   "end": "21:00",
+   "event": "Ramesh says: “Ji, ghee ki baat aap ne sahi kahi. Shri Hegde ji ko khana pasand hai, yeh toh dikhta hai.” Ramesh pours a little ghee over his khichdi and eats quietly. Ramesh has gone.",
+   "present": [
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh is gone, leaving the room with a quiet dignity that borders on the sublime, though he is merely a servant. Hegde remains, a silent figure in the dimness, the embodiment of the bureaucratic error that has defined my life here. The air is thick, the AQI a toxic shroud over the city, yet the ghee on the khichdi was a small, sensual truth. I am tired; the day’s walk has spent me, and the query of my identity looms unanswered, a ghost in the machine of the state.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 45,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, overcast. Air quality index: 311."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Epicurus, Physics",
+     "id": "haldane-2:742"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "id": "haldane-1:611"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Epicurus, Physics",
+     "text": "Elsewhere he in the same way makes light of analogy, and when one person accepts this possibility and another that other possibility, he admires the cleverness of the second and troubles himself little about the explanation given by the first; it may be so, or it may not be so."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "text": "It was worth the trouble; it was a rejoicing, a feast of spiritual cognition—at the cost of the oxen. Other ideas which are brought forward by the Pythagoreans casually and without any connection, have no philosophic interest, and need only be mentioned. Aristotle, for instance, says (Phys."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2892,7 +2975,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T20:35+05:30",
+  "until": "2026-12-04T21:00+05:30",
   "asleep": false,
   "imprest": 6356,
   "wearing": "kurta",
@@ -3466,7 +3549,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "c307ee66f1d1cfe2432c9740ee1177345ffa91576e758fc67de1b4cc93666b6a",
+  "source_sha256": "ae97418abf738b2f2793a578f5d49f4569574db580cdd76b9fb895d2e42e4249",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -5404,68 +5487,98 @@
     "text": "The power goes. The fan stops. Ramesh lights two candles."
    },
    {
-    "id": "2026-12-04:event:ea56fb1acccb23f1:1",
+    "id": "2026-12-04:event:cc8f1a3cc1ade33c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 24,
+     "sha256": "cc8f1a3cc1ade33c1dd9bb0f06b75f5a0d150285b07d5455bad031ad039673bb"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "20:35",
+    "end": "21:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:0befe657ed2eba09:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      24,
+      0
+     ],
+     "sha256": "0befe657ed2eba09ea227c04afc4b2e847dc5b885f69e4e7c52336e6de41624b"
+    },
+    "type": "observation",
+    "time": "20:35",
+    "place": "home",
+    "text": "Weather: 18 °C, overcast. Air quality index: 311."
+   },
+   {
+    "id": "2026-12-04:event:741f77f2b2b8e3b1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "ea56fb1acccb23f1d28a2f2be3be3d70c602b574816b16400d8fd4e1ed4ed278"
+     "sha256": "741f77f2b2b8e3b1e16572ccf6f9be81898adc6958445422c8d4ea266d2fde6c"
     },
     "type": "cash",
-    "time": "20:35",
+    "time": "21:00",
     "amount": 6356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:b07b46cf79c10174:1",
+    "id": "2026-12-04:event:91b99838e9383531:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "b07b46cf79c101749ddc475ed6f1bcfbda9ceac5785d324f061202d2b25e4217"
+     "sha256": "91b99838e938353119c1dc91a52101de61ad39e6c124d6afc68362749e6beca4"
     },
     "type": "location",
-    "time": "20:35",
+    "time": "21:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:b1133915b436e7c9:1",
+    "id": "2026-12-04:event:e6ef751c31f36d6f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b1133915b436e7c90979c01b332537cd5857bcc3182857654374a57bcc894b30"
+     "sha256": "e6ef751c31f36d6f6787f091a7044ef951d1917ef9685f6a66d155ad3e1cdaaf"
     },
     "type": "inventory",
-    "time": "20:35",
+    "time": "21:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:898f06cdff6ad8e9:1",
+    "id": "2026-12-04:event:69e84e0493d4b68a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "898f06cdff6ad8e954858fe5c5e63214efa8c727c396c1b9d8232185202c6347"
+     "sha256": "69e84e0493d4b68a4faceb0caaf6b5941365d62390a40a25530260ff47ab407c"
     },
     "type": "inventory",
-    "time": "20:35",
+    "time": "21:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:ac78a9354e7dbe38:1",
+    "id": "2026-12-04:event:a7b7ee2bd850ea42:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "ac78a9354e7dbe380eaa5301231205312a56dff53d32eac85ea708fdb0af4287"
+     "sha256": "a7b7ee2bd850ea4236b3e5414fad113ce243dd0e73d023ce1c3ed58d785caf34"
     },
     "type": "inventory",
-    "time": "20:35",
+    "time": "21:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -5484,7 +5597,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "20:35",
+    "time": "21:00",
     "place": null
    }
   ]
