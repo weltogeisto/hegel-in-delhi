@@ -355,6 +355,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "14:54",
+   "to": "15:24",
+   "mode": "inside",
+   "at": "home",
+   "now": "Writing at home."
   }
  ],
  "entries": [
@@ -800,6 +807,50 @@
    "to": "Hegel",
    "text": "Market is crowded today, sir. Too much smoke in the air, so the bhindi came in fast before it wilted.",
    "t": "14:09",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The bhindi is indeed fresh, a small victory against the smoke that chokes the city. Ramesh eats with the quiet efficiency of a man who knows his master's habits. I have thirty minutes before Ananya arrives for German; I must prepare my notes, for a lesson given without preparation is a lesson given to the wind.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§6"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§188"
+    }
+   ],
+   "t": "14:54",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "The market moves fast today, Ramesh. The haze makes everything perishable. I must prepare for Ananya in a moment. Is the room clear?",
+   "to": "Ramesh",
+   "t": "14:54",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes sir, I cleared the room an hour ago. Ananya's things are ready, you can go when you are.",
+   "t": "14:54",
+   "place": "home"
+  },
+  {
+   "k": "writing",
+   "title": "Notes for the German Lesson with Ananya",
+   "kind": "notes",
+   "to": null,
+   "sitting": 2,
+   "text": "4 December 2026, 14:54, home. Sitting 2.\n\nThe haze has thickened since the first sitting; the air quality index is now 309. Ramesh is in the room, clearing the lunch things. He tells me the market was crowded today, the smoke making the vegetables perishable, so the bhindi was bought quickly. This is a good entry point for the lesson. The particular (the bhindi, the market) must be made universal (the language of needs and satisfaction).\n\nRefinements to the plan:\n\n1. Opening: Keep the formal address. Guten Tag, Frau Ananya. I must ensure she stands when I enter. The form is the first lesson. If she sits, I wait. The body must learn the posture of respect before the mind learns the words.\n\n2. Vocabulary of the House and the Day: We will build a sentence from the immediate surroundings.\n- Das Haus (the house), das Zimmer (the room), der Tisch (the table).\n- Die Luft (the air), der Rauch (the smoke), braun (brown).\n- Das Essen (the food), das Gemüse (the vegetable), frisch (fresh).\n- Der Markt (the market), voll (crowded/full).\n- Ramesh kauft das Gemüse. Das Gemüse ist frisch. Der Markt ist voll. Die Luft ist braun.\n\nLet her repeat these until the mouth knows the shapes. The consonants in 'Markt' and 'braun' are hard; the tongue must strike the roof. It is a discipline of the body.\n\n3. The Hour: Es ist fünf Uhr. (It is five o'clock). Ich habe Zeit. (I have time). Wir lernen. (We learn). The lesson is a bounded time, a state of affairs that has a beginning and an end. We must respect the boundary.\n\n4. Pedagogical Note: Do not let her correct me. The teacher's word is the law in the classroom, just as the law is the law in the state. If she errs, I correct. If she hesitates, I wait. Patience is a virtue, but only for the pupil. The lesson must be a small, self-contained world. Outside, the haze chokes the city. Inside, the sentences must be clear. I will ask her to describe the room. Was sehen Sie? (What do you see?). Ich sehe den Tisch. Ich sehe das Buch.\n\n5. The Payment: At the end, the transaction. Danke. Das ist alles. The exchange of money is the closure of the ethical circle of the lesson. I will count the ₹1,000 carefully. It is not just paper; it is the recognition of the work done. The cash in my pocket is my own; this fee is the fruit of the day's labor.\n\n6. Personal Note: My kurta is white, but the collar is brown. I should perhaps change before she arrives? No, the change is a delay. The lesson begins at 17:00. I will sit with the notes until then. The silence of the house is a good preparation. The brown air presses against the shutters, but the words inside must remain distinct.",
+   "work": "notes-for-the-german-lesson-with-ananya",
+   "words": 486,
+   "mode": "chat",
+   "t": "14:54",
    "place": "home"
   }
  ],
@@ -1599,6 +1650,71 @@
      "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
     }
    ]
+  },
+  {
+   "t": "14:54",
+   "end": "15:24",
+   "event": "Ramesh says: “Market is crowded today, sir. Too much smoke in the air, so the bhindi came in fast before it wilted.” Ramesh nods slightly and takes a small bite of the bhindi.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The bhindi is indeed fresh, a small victory against the smoke that chokes the city. Ramesh eats with the quiet efficiency of a man who knows his master's habits. I have thirty minutes before Ananya arrives for German; I must prepare my notes, for a lesson given without preparation is a lesson given to the wind.",
+    "action": "write",
+    "place": "home",
+    "minutes": 30,
+    "says": "The market moves fast today, Ramesh. The haze makes everything perishable. I must prepare for Ananya in a moment. Is the room clear?",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 309."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes sir, I cleared the room an hour ago. Ananya's things are ready, you can go when you are.",
+    "does": "He wipes his hands on his kurta and stands up from the corner chair."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 80.5,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§6",
+     "id": "dyde-right:72"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§188",
+     "id": "dyde-right:464"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§6",
+     "text": "But classification and objective system attain self consciousness only by destroying negative freedom. Negative freedom is actuated by a mere solitary abstract idea, whose realization is nothing but the fury of desolation."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§188",
+     "text": "The civic community contains three elements: A. The recasting of want, and the satisfaction of the individual through his work, through the work of all others, and through the satisfaction of their wants. This is a system of wants. B. Actualization of the general freedom required for this, i.e., the protection of property by the administration of justice."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1628,7 +1744,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T14:54+05:30",
+  "until": "2026-12-04T15:24+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2104,10 +2220,10 @@
     "kind": "notes",
     "to": null,
     "started": "2026-12-04",
-    "words": 364,
-    "sittings": 1,
+    "words": 850,
+    "sittings": 2,
     "last": "2026-12-04",
-    "tail": "stand as a form. The pupil must first learn to follow the rule, to receive the correction, and to repeat what is required. Freedom in language comes later, when the form is known and can be used without stumbling. A pedagogy that flatters the pupil’s own opinion too early breeds conceit, not speech.\n\nVII. For next time: the past tense, small questions about the day, and a short conversation about the bungalow, the heat, the haze, and the household.\n\nThe lesson is a small state of its own: attendance, order, attention, and the slow coming of understanding. I have no wine this afternoon, and the white cotton kurta is already faintly brown at the collar. The household service brings lunch at 13:00. Until then I will sit with these notes, and let the brown air press against the shutters."
+    "tail": "Inside, the sentences must be clear. I will ask her to describe the room. Was sehen Sie? (What do you see?). Ich sehe den Tisch. Ich sehe das Buch.\n\n5. The Payment: At the end, the transaction. Danke. Das ist alles. The exchange of money is the closure of the ethical circle of the lesson. I will count the ₹1,000 carefully. It is not just paper; it is the recognition of the work done. The cash in my pocket is my own; this fee is the fruit of the day's labor.\n\n6. Personal Note: My kurta is white, but the collar is brown. I should perhaps change before she arrives? No, the change is a delay. The lesson begins at 17:00. I will sit with the notes until then. The silence of the house is a good preparation. The brown air presses against the shutters, but the words inside must remain distinct."
    }
   ],
   "missed": [
@@ -2195,7 +2311,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "da03867cc50ceee9dcacfa6b78f7130fb5d510ae6681a56c289adaae2e6b803d",
+  "source_sha256": "7e2abf9fe56287e4a688081ce675db3aa031049453956fb46ed40863610f8f87",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2630,6 +2746,54 @@
     "words": "Market is crowded today, sir. Too much smoke in the air, so the bhindi came in fast before it wilted.",
     "verified": false,
     "time": "14:09",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:375ae58c3a034554:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 42,
+     "sha256": "375ae58c3a03455460dceec120f26ae50e7ae6e1018402cd86daa551e15b0d7d"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "The market moves fast today, Ramesh. The haze makes everything perishable. I must prepare for Ananya in a moment. Is the room clear?",
+    "verified": false,
+    "time": "14:54",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:d1d5ba6216fa1801:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 43,
+     "sha256": "d1d5ba6216fa18018c0af08db1ed1ba253b14b66aab8a8b4785865613ae93fb9"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes sir, I cleared the room an hour ago. Ananya's things are ready, you can go when you are.",
+    "verified": false,
+    "time": "14:54",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:work:ee63489190847e80:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 44,
+     "sha256": "ee63489190847e809916e0f6b5012017b31807e7a183d3e66de0d87f7fe628c0"
+    },
+    "work_id": "notes-for-the-german-lesson-with-ananya",
+    "title": "Notes for the German Lesson with Ananya",
+    "genre": "notes",
+    "recipient": null,
+    "text": "4 December 2026, 14:54, home. Sitting 2.\n\nThe haze has thickened since the first sitting; the air quality index is now 309. Ramesh is in the room, clearing the lunch things. He tells me the market was crowded today, the smoke making the vegetables perishable, so the bhindi was bought quickly. This is a good entry point for the lesson. The particular (the bhindi, the market) must be made universal (the language of needs and satisfaction).\n\nRefinements to the plan:\n\n1. Opening: Keep the formal address. Guten Tag, Frau Ananya. I must ensure she stands when I enter. The form is the first lesson. If she sits, I wait. The body must learn the posture of respect before the mind learns the words.\n\n2. Vocabulary of the House and the Day: We will build a sentence from the immediate surroundings.\n- Das Haus (the house), das Zimmer (the room), der Tisch (the table).\n- Die Luft (the air), der Rauch (the smoke), braun (brown).\n- Das Essen (the food), das Gemüse (the vegetable), frisch (fresh).\n- Der Markt (the market), voll (crowded/full).\n- Ramesh kauft das Gemüse. Das Gemüse ist frisch. Der Markt ist voll. Die Luft ist braun.\n\nLet her repeat these until the mouth knows the shapes. The consonants in 'Markt' and 'braun' are hard; the tongue must strike the roof. It is a discipline of the body.\n\n3. The Hour: Es ist fünf Uhr. (It is five o'clock). Ich habe Zeit. (I have time). Wir lernen. (We learn). The lesson is a bounded time, a state of affairs that has a beginning and an end. We must respect the boundary.\n\n4. Pedagogical Note: Do not let her correct me. The teacher's word is the law in the classroom, just as the law is the law in the state. If she errs, I correct. If she hesitates, I wait. Patience is a virtue, but only for the pupil. The lesson must be a small, self-contained world. Outside, the haze chokes the city. Inside, the sentences must be clear. I will ask her to describe the room. Was sehen Sie? (What do you see?). Ich sehe den Tisch. Ich sehe das Buch.\n\n5. The Payment: At the end, the transaction. Danke. Das ist alles. The exchange of money is the closure of the ethical circle of the lesson. I will count the ₹1,000 carefully. It is not just paper; it is the recognition of the work done. The cash in my pocket is my own; this fee is the fruit of the day's labor.\n\n6. Personal Note: My kurta is white, but the collar is brown. I should perhaps change before she arrives? No, the change is a delay. The lesson begins at 17:00. I will sit with the notes until then. The silence of the house is a good preparation. The brown air presses against the shutters, but the words inside must remain distinct.",
+    "status": "draft",
+    "sitting": 2,
+    "time": "14:54",
     "place": "home"
    },
    {
@@ -3263,68 +3427,98 @@
     "text": "Weather: 22 °C, a brown haze. Air quality index: 309."
    },
    {
-    "id": "2026-12-04:event:ba828b7e4ac893db:1",
+    "id": "2026-12-04:event:4f11c83dd1d34ad4:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 12,
+     "sha256": "4f11c83dd1d34ad4afb4db5154f7f4f0e631427791140298629a71a8daac1d7e"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "14:54",
+    "end": "15:24",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:497bf1b129cc8c8f:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      0
+     ],
+     "sha256": "497bf1b129cc8c8f98a25362c9553498133c17c403310df2e0365bd442fa14d3"
+    },
+    "type": "observation",
+    "time": "14:54",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 309."
+   },
+   {
+    "id": "2026-12-04:event:6dfe8017d83c6f38:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "ba828b7e4ac893db522c24f08ff9e4b9f667cc9a3c991cd3b5bee592102d43da"
+     "sha256": "6dfe8017d83c6f38e2a235dfaaec44e10caafebd5ca91e259d561d74804b4c8f"
     },
     "type": "cash",
-    "time": "14:54",
+    "time": "15:24",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:727f376b115b5049:1",
+    "id": "2026-12-04:event:78342ff05f8f2819:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "727f376b115b504973429793cab20a39a3b10f5d971c0a387d9b6b4f7b7b9647"
+     "sha256": "78342ff05f8f28192a8b78c3a53ddf904da29948a04cad045cc53cf1336d4325"
     },
     "type": "location",
-    "time": "14:54",
+    "time": "15:24",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:d32d2ffd45d54d20:1",
+    "id": "2026-12-04:event:cd7b7eccde4f7383:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d32d2ffd45d54d20d8f2fe6352fa1d09467598a1930170c5c1c6d29a230cd506"
+     "sha256": "cd7b7eccde4f73838105f1c673d1f58494c8387dcf0fd48146b959958af02eaa"
     },
     "type": "inventory",
-    "time": "14:54",
+    "time": "15:24",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:71756075d36e8a6e:1",
+    "id": "2026-12-04:event:ad43914459098970:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "71756075d36e8a6e14b0d569cd1b64eeb270998edbf0f04fab1599bb1bfb22eb"
+     "sha256": "ad439144590989705078a7308344f893057c9629b45e2d623873648253f9c411"
     },
     "type": "inventory",
-    "time": "14:54",
+    "time": "15:24",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:01d3a9a2f68c9e29:1",
+    "id": "2026-12-04:event:aa368328adfe5c73:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "01d3a9a2f68c9e2910e69920d5749d3d8f0249a6b23a8842ec91e32eae196b52"
+     "sha256": "aa368328adfe5c732d3e242d695cbb10a75d73e0d441abb8b35839a157171c6e"
     },
     "type": "inventory",
-    "time": "14:54",
+    "time": "15:24",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -3343,7 +3537,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "14:54",
+    "time": "15:24",
     "place": null
    }
   ]
