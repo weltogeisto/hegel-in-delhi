@@ -425,6 +425,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "19:30",
+   "to": "20:15",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -1196,6 +1203,37 @@
    "to": "Hegel",
    "text": "Ji, aap log baithiye. Khichdi thodi der mein aa jayegi, ghee ke saath.",
    "t": "19:25",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The body asserts its claim again; Hegde sits, and the meal is brought. I must eat, for the abstract query of identity cannot be resolved on an empty stomach, and the presence of the man who is supposed to be me makes the meal a strange, shared ritual of confusion. I will take the plate Ramesh brings and eat with the quiet dignity of a man who has learned that the physical is the ground of the spiritual.",
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§195"
+    }
+   ],
+   "t": "19:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. Please, sit with us if you wish, or attend to your duties as you see fit. Shri Hegde, I trust the food is to your liking; it is a simple meal, but one that sustains.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "19:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, main aapke saath baith jaata hoon. Khana simple hai, par ghee ke saath hi toh asli maza aata hai.",
+   "t": "19:30",
    "place": "home"
   }
  ],
@@ -2645,6 +2683,74 @@
      "text": "The business of philosophy is only to bring into explicit consciousness what the world in all ages has believed about thought. Philosophy therefore advances nothing new; and our present discussion has led us to a conclusion which agrees with the natural belief of mankind."
     }
    ]
+  },
+  {
+   "t": "19:30",
+   "end": "20:15",
+   "event": "Ramesh says: “Ji, aap log baithiye. Khichdi thodi der mein aa jayegi, ghee ke saath.” He nods slightly and turns away towards the kitchen area. Ramesh serves dinner before he goes home: rotis, palak paneer and dal.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The body asserts its claim again; Hegde sits, and the meal is brought. I must eat, for the abstract query of identity cannot be resolved on an empty stomach, and the presence of the man who is supposed to be me makes the meal a strange, shared ritual of confusion. I will take the plate Ramesh brings and eat with the quiet dignity of a man who has learned that the physical is the ground of the spiritual.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 45,
+    "says": "Thank you, Ramesh. Please, sit with us if you wish, or attend to your duties as you see fit. Shri Hegde, I trust the food is to your liking; it is a simple meal, but one that sustains.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, overcast. Air quality index: 309.",
+    "Ramesh serves dinner before he goes home: rotis, palak paneer and dal."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "meal"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, main aapke saath baith jaata hoon. Khana simple hai, par ghee ke saath hi toh asli maza aata hai.",
+    "does": "He pulls up a chair near the dining table and sits down quietly."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.3,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "id": "baillie-1:223"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§195",
+     "id": "wallace-logic:876"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "text": "Through work and labour, however, this consciousness of the bondsman comes to itself. In the moment which corresponds to desire in the case of the master's consciousness, the aspect of the non-essential relation to the thing seemed to fall to the lot of the servant, since the thing there retained its independence."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§195",
+     "text": "Thus a sufferer from indigestion feels pressure on the stomach, after partaking of certain food in slight quantity; whereas those whose digestive organs are sound remain free from the sensation, although they have eaten as much."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2674,7 +2780,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T19:30+05:30",
+  "until": "2026-12-04T20:15+05:30",
   "asleep": false,
   "imprest": 6356,
   "wearing": "kurta",
@@ -2775,7 +2881,8 @@
    "walked": 3900,
    "strain": 3900,
    "lunch": true,
-   "tea": true
+   "tea": true,
+   "dinner": true
   },
   "account": {
    "advance": 15000,
@@ -3091,8 +3198,8 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-04T14:09+05:30",
-  "snacks": 1,
+  "last_meal": "2026-12-04T19:30+05:30",
+  "snacks": 0,
   "works": [
    {
     "id": "on-the-ethical-substance-and-the-dream-o",
@@ -3241,13 +3348,12 @@
    "home_wall_ball": "2026-11-29",
    "home_star_lantern": "2026-12-03",
    "home_winter_beds": "2026-12-04"
-  },
-  "fed_at": "2026-12-04T16:09+05:30"
+  }
  },
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "69b0e25e774aff0e7d763bb762b096eea67f82780a74f5822b05e0577f92fd34",
+  "source_sha256": "3e3f797242cb497110f72d047a600e81d2474aad50cb47bd4fec1f88427ac5d2",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3991,6 +4097,36 @@
     "words": "Ji, aap log baithiye. Khichdi thodi der mein aa jayegi, ghee ke saath.",
     "verified": false,
     "time": "19:25",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:99ab537bb4bc02eb:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 72,
+     "sha256": "99ab537bb4bc02eb0d40a5e5b3d120fbf7b63923f2f62b039712ba93a3de7326"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Thank you, Ramesh. Please, sit with us if you wish, or attend to your duties as you see fit. Shri Hegde, I trust the food is to your liking; it is a simple meal, but one that sustains.",
+    "verified": false,
+    "time": "19:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:37f20c267ab4a46b:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 73,
+     "sha256": "37f20c267ab4a46b55fcfdb60b7b69bff234d7e640fc9dff5b4b23646b1ae8e5"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, main aapke saath baith jaata hoon. Khana simple hai, par ghee ke saath hi toh asli maza aata hai.",
+    "verified": false,
+    "time": "19:30",
     "place": "home"
    },
    {
@@ -5020,68 +5156,114 @@
     "text": "Weather: 18 °C, overcast. Air quality index: 309."
    },
    {
-    "id": "2026-12-04:event:638a60742fdbf7ff:1",
+    "id": "2026-12-04:event:2c394b7125048c98:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 22,
+     "sha256": "2c394b7125048c983559331c37d327fe233b8e6342dff700f0a8a5fc6afc80e2"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "19:30",
+    "end": "20:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:4a2678ba85fb1aca:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      22,
+      0
+     ],
+     "sha256": "4a2678ba85fb1acaf79ee77b095fa703b591bd12fcc5849e022bcd27ef91343e"
+    },
+    "type": "observation",
+    "time": "19:30",
+    "place": "home",
+    "text": "Weather: 18 °C, overcast. Air quality index: 309."
+   },
+   {
+    "id": "2026-12-04:event:353f8c755f4d1099:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      22,
+      1
+     ],
+     "sha256": "353f8c755f4d109923b92df53ac03994dc8347353aa8af9bf01df591214c3544"
+    },
+    "type": "observation",
+    "time": "19:30",
+    "place": "home",
+    "text": "Ramesh serves dinner before he goes home: rotis, palak paneer and dal."
+   },
+   {
+    "id": "2026-12-04:event:dbf79d154da71efc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "638a60742fdbf7ff7ea452e94f1d75be39e2e3931d0c42b796652b281b31b257"
+     "sha256": "dbf79d154da71efcd6352e4c353b8d1648416b91599ac31a4a9b7b3882559104"
     },
     "type": "cash",
-    "time": "19:30",
+    "time": "20:15",
     "amount": 6356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:9331e8a34bd46b0b:1",
+    "id": "2026-12-04:event:67bed72ca00cce73:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "9331e8a34bd46b0bda2998577d7c34151219597a764cd7271df22aaee6b4912a"
+     "sha256": "67bed72ca00cce737e5c0409f022a70070a79dec8f0b7cbc0397ca5c37570929"
     },
     "type": "location",
-    "time": "19:30",
+    "time": "20:15",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:ce3b3c4e60154911:1",
+    "id": "2026-12-04:event:164bf4cfd16c1795:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "ce3b3c4e60154911c8dd6c01255330491e930ec288e02bb90de67c2a0d93eb5a"
+     "sha256": "164bf4cfd16c17953b6a7a2b7d8f2b7095b84d7cb66a72aca4e557cd7471d5cf"
     },
     "type": "inventory",
-    "time": "19:30",
+    "time": "20:15",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:ac4d24782f0b5064:1",
+    "id": "2026-12-04:event:7109960682f7c47d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "ac4d24782f0b5064e61fe2201525add2e1b67ab8b7f302d29f1380881baacf90"
+     "sha256": "7109960682f7c47dda2031c404ab5020fd87c03df646c8cf5f5f00ba346bb429"
     },
     "type": "inventory",
-    "time": "19:30",
+    "time": "20:15",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:c98b3e8d61e208f9:1",
+    "id": "2026-12-04:event:8ca375e1745e83d2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "c98b3e8d61e208f99ab8c856d6dadd515ceeca8274fb58a65cef7f1495548f2c"
+     "sha256": "8ca375e1745e83d28bcaf89551e6156712d1f7a4e57168c9dc9c2353f1dccc6c"
     },
     "type": "inventory",
-    "time": "19:30",
+    "time": "20:15",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -5100,7 +5282,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "19:30",
+    "time": "20:15",
     "place": null
    }
   ]
