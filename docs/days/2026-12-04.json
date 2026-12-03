@@ -446,6 +446,15 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "21:00",
+   "to": "24:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "Asleep.",
+   "asleep": true,
+   "owl": true
   }
  ],
  "entries": [
@@ -2946,6 +2955,35 @@
      "text": "It was worth the trouble; it was a rejoicing, a feast of spiritual cognition—at the cost of the oxen. Other ideas which are brought forward by the Pythagoreans casually and without any connection, have no philosophic interest, and need only be mentioned. Aristotle, for instance, says (Phys."
     }
    ]
+  },
+  {
+   "t": "21:00",
+   "end": "24:00",
+   "event": "Nothing in particular happens. The night goes on.",
+   "present": [
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": null,
+    "action": "sleep",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "revision": null,
+    "buys": []
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 17 °C, overcast. Air quality index: 314.",
+    "Nothing in particular happens. The night goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "mind": {
+    "source": "bedtime",
+    "attempts": 0,
+    "latency_s": 0.0
+   }
   }
  ],
  "funnel": {
@@ -2975,8 +3013,8 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T21:00+05:30",
-  "asleep": false,
+  "until": "2026-12-05T00:00+05:30",
+  "asleep": true,
   "imprest": 6356,
   "wearing": "kurta",
   "wardrobe": [
@@ -3549,7 +3587,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "ae97418abf738b2f2793a578f5d49f4569574db580cdd76b9fb895d2e42e4249",
+  "source_sha256": "1d4f7dcb60bd356ac42a4102213c3ddc58ab4f3489014845b6882acb00ec5a93",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -5517,68 +5555,114 @@
     "text": "Weather: 18 °C, overcast. Air quality index: 311."
    },
    {
-    "id": "2026-12-04:event:741f77f2b2b8e3b1:1",
+    "id": "2026-12-04:event:c33557c0c51d66dd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 25,
+     "sha256": "c33557c0c51d66ddde3dd247dc924fd92932d6f395101593d525d00a2854e31a"
+    },
+    "type": "action",
+    "action": "sleep",
+    "time": "21:00",
+    "end": "24:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:ed559fe6af94d6db:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      25,
+      0
+     ],
+     "sha256": "ed559fe6af94d6db47892949403eb86cf23938f937be751e68c6be9857eff286"
+    },
+    "type": "observation",
+    "time": "21:00",
+    "place": "home",
+    "text": "Weather: 17 °C, overcast. Air quality index: 314."
+   },
+   {
+    "id": "2026-12-04:event:4346d60c7ea0b928:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      25,
+      1
+     ],
+     "sha256": "4346d60c7ea0b928d548362b7b4aab5c4b1e2d7ec7b66a89d032c4612c537e3c"
+    },
+    "type": "observation",
+    "time": "21:00",
+    "place": "home",
+    "text": "Nothing in particular happens. The night goes on."
+   },
+   {
+    "id": "2026-12-04:event:f2e2eaf228559d68:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "741f77f2b2b8e3b1e16572ccf6f9be81898adc6958445422c8d4ea266d2fde6c"
+     "sha256": "f2e2eaf228559d684aa6e62041cbabb24cedc4fe0d6f3596e92c86a577191f1f"
     },
     "type": "cash",
-    "time": "21:00",
+    "time": "00:00",
     "amount": 6356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:91b99838e9383531:1",
+    "id": "2026-12-04:event:7084cea756524670:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "91b99838e938353119c1dc91a52101de61ad39e6c124d6afc68362749e6beca4"
+     "sha256": "7084cea75652467075b8ba7e96ffbfd061e4ac267c70185ecc9a183ec3acbb68"
     },
     "type": "location",
-    "time": "21:00",
+    "time": "00:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:e6ef751c31f36d6f:1",
+    "id": "2026-12-04:event:469daafaf94fe66d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "e6ef751c31f36d6f6787f091a7044ef951d1917ef9685f6a66d155ad3e1cdaaf"
+     "sha256": "469daafaf94fe66d713da3330ee81b1076009126ae9b55d5665ee8fbbc0b5c29"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:69e84e0493d4b68a:1",
+    "id": "2026-12-04:event:f823e9a1d8083fc8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "69e84e0493d4b68a4faceb0caaf6b5941365d62390a40a25530260ff47ab407c"
+     "sha256": "f823e9a1d8083fc8094fb5a61db987bea1a53c1c5eac8739f17148f216dde5ab"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:a7b7ee2bd850ea42:1",
+    "id": "2026-12-04:event:18ed02790d398396:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "a7b7ee2bd850ea4236b3e5414fad113ce243dd0e73d023ce1c3ed58d785caf34"
+     "sha256": "18ed02790d398396b5a1dc1398078841db24cf8acdf9b0c6a01387554f2b4070"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -5597,7 +5681,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "21:00",
+    "time": "00:00",
     "place": null
    }
   ]
