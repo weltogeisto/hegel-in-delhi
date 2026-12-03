@@ -390,6 +390,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "17:00",
+   "to": "18:00",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -1005,6 +1012,43 @@
    "to": "Hegel",
    "text": "Yes sir.",
    "t": "16:59",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Ananya arrives for the German lesson, 60 minutes at ₹1,000.",
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The lesson begins. I shall not treat this as a mere exchange of currency for hours; I must see if the student has the will to submit to the discipline of language, or if she expects to be entertained. The air is thick, but the mind should be clear. I open the book.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157"
+    },
+    {
+     "work": "Enzyklopädie",
+     "ref": "§17"
+    }
+   ],
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ananya, sit. We begin with the alphabet, but not as a game. You must learn to follow the sound before you can claim it as your own. Ramesh, you may withdraw.",
+   "to": "Ramesh",
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ananya",
+   "to": "Hegel",
+   "text": "Okay, fine, but please keep it practical. I have a lot of material to cover before I fly out.",
+   "t": "17:00",
    "place": "home"
   }
  ],
@@ -2124,6 +2168,75 @@
      "text": "In the Quæstionibus theosophicis Boehme makes particular use of the form of Yes and No for the separator, for this opposition. He says: “The reader must know that in Yes and No all things consist, whether divine, devilish, earthly, or what they may be called. The One as the Yes is pure power and life, and it is the truth of God or God Himself."
     }
    ]
+  },
+  {
+   "t": "17:00",
+   "end": "18:00",
+   "event": "Ramesh says: “Yes sir.” Ramesh sets the tray down on the table and steps back. Ananya, Nidhi's cousin, arrives for the German lesson. It runs until 18:00.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Ananya, Nidhi's cousin"
+   ],
+   "decision": {
+    "thought": "The lesson begins. I shall not treat this as a mere exchange of currency for hours; I must see if the student has the will to submit to the discipline of language, or if she expects to be entertained. The air is thick, but the mind should be clear. I open the book.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 60,
+    "says": "Ananya, sit. We begin with the alphabet, but not as a game. You must learn to follow the sound before you can claim it as your own. Ramesh, you may withdraw.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 307.",
+    "Ananya, Nidhi's cousin, arrives for the German lesson. It runs until 18:00."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "session:tutoring_german"
+   ],
+   "voice": {
+    "by": "Ananya",
+    "says": "Okay, fine, but please keep it practical. I have a lot of material to cover before I fly out.",
+    "does": "She slides a notebook onto the table and waits for him to start."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "id": "dyde-right:396"
+    },
+    {
+     "work": "Enzyklopädie",
+     "ref": "§17",
+     "id": "enzyklopaedie:137"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
+    },
+    {
+     "work": "Enzyklopädie",
+     "ref": "§17",
+     "text": "§ 18. Wie von einer Philosophie nicht eine vorläufige allgemeine Vorstellung gegeben werden kann, denn nur das Ganze der Wissenschaft ist die Darstellung der Idee, so kann auch ihre Eintheilung nur erst aus dieser begriffen werden; sie ist wie diese, aus der sie zu nehmen ist, etwas Anticipirtes."
+    }
+   ],
+   "beat": "tutoring_german@2026-12-04"
   }
  ],
  "funnel": {
@@ -2143,8 +2256,8 @@
   },
   "session:tutoring_german": {
    "live": 1,
-   "eligible": 0,
-   "shown": 0,
+   "eligible": 1,
+   "shown": 1,
    "yes": 0,
    "no": 0
   }
@@ -2153,7 +2266,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T17:00+05:30",
+  "until": "2026-12-04T18:00+05:30",
   "asleep": false,
   "imprest": 5356,
   "wearing": "kurta",
@@ -2213,7 +2326,8 @@
    "hegde_letter",
    "allotment_letter",
    "tutoring_german",
-   "tutoring_german@2026-11-27"
+   "tutoring_german@2026-11-27",
+   "tutoring_german@2026-12-04"
   ],
   "flags": {
    "bandhgala": "collected",
@@ -2240,6 +2354,7 @@
    "woke": "09:12",
    "seen": {
     "home": [
+     "ananya",
      "ramesh"
     ],
     "estates": [
@@ -2395,7 +2510,17 @@
     "since": "2026-11-24"
    }
   ],
-  "receipts": [],
+  "receipts": [
+   {
+    "from": "Ananya",
+    "amount": 1000,
+    "item": "German lesson",
+    "cheque": false,
+    "after": "2026-12-04T18:00+05:30",
+    "charge_id": "charge:16",
+    "at": "home"
+   }
+  ],
   "engagements": [
    {
     "id": "tutoring_german",
@@ -2409,7 +2534,7 @@
     "cancel_after": 2,
     "from": "2026-11-26",
     "checked": "2026-12-03",
-    "missed": 1
+    "missed": 0
    }
   ],
   "costs": {
@@ -2699,7 +2824,7 @@
    "cost:groceries:2026-11-29",
    "cost:wage:2026-12-01"
   ],
-  "charge_seq": 15,
+  "charge_seq": 16,
   "street": {
    "home_vegetable_cart": "2026-11-20",
    "estates_bench": "2026-11-20",
@@ -2722,7 +2847,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "792a5e3cafd8067f2f92063bc91181d2bbe3373a3707baa81b09b2dd31d58f4b",
+  "source_sha256": "6a5843a66d7049658f5c567db3f03c5d0c903ebd7449d7cb651cd2f1c2a65346",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3314,6 +3439,49 @@
     "words": "Yes sir.",
     "verified": false,
     "time": "16:59",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:a0e45e4a5b4b33a1:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 56,
+     "sha256": "a0e45e4a5b4b33a1425a426c78fb0215561297435d21bc460089b8f63b34ee36"
+    },
+    "type": "world",
+    "text": "Ananya arrives for the German lesson, 60 minutes at ₹1,000.",
+    "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:5775422eec1c3c8a:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 58,
+     "sha256": "5775422eec1c3c8acd29dc2ca4ce709755a74d5f37cb957196b3ca06a158eb54"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ananya, sit. We begin with the alphabet, but not as a game. You must learn to follow the sound before you can claim it as your own. Ramesh, you may withdraw.",
+    "verified": false,
+    "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:265bfcbd494b9e18:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 59,
+     "sha256": "265bfcbd494b9e1890dcc06bf0a646d463441e9e13dd127698c0df6d4f0aae1a"
+    },
+    "speaker": "Ananya",
+    "recipient": "Hegel",
+    "words": "Okay, fine, but please keep it practical. I have a lot of material to cover before I fly out.",
+    "verified": false,
+    "time": "17:00",
     "place": "home"
    },
    {
@@ -4145,68 +4313,114 @@
     "text": "Ramesh brings tea: tea and toast with butter."
    },
    {
-    "id": "2026-12-04:event:cd5c4ce1cef286c5:1",
+    "id": "2026-12-04:event:bfa7e4ef3d10ead8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 17,
+     "sha256": "bfa7e4ef3d10ead8f23ce7582e518261efb4669ecf10fa38a1ee93900e4839d3"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "17:00",
+    "end": "18:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:291fa97364b93bb1:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      17,
+      0
+     ],
+     "sha256": "291fa97364b93bb1ea5c0d0cd44b7905fc2646e7cdbf21d5cb3568af0e62053d"
+    },
+    "type": "observation",
+    "time": "17:00",
+    "place": "home",
+    "text": "Weather: 19 °C, overcast. Air quality index: 307."
+   },
+   {
+    "id": "2026-12-04:event:a259e5106232cac7:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      17,
+      1
+     ],
+     "sha256": "a259e5106232cac7ba76e3cebaaaf739f5d9edb84d902d7030917f69ea17186c"
+    },
+    "type": "observation",
+    "time": "17:00",
+    "place": "home",
+    "text": "Ananya, Nidhi's cousin, arrives for the German lesson. It runs until 18:00."
+   },
+   {
+    "id": "2026-12-04:event:a0b4e0e21e78a0fd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "cd5c4ce1cef286c588625e8364fb7bd7c7b43e22557b438e282e81aff1f2dbc6"
+     "sha256": "a0b4e0e21e78a0fd6eed480863f6e3e4506ef35f87dd5968458e2f32b1339c9a"
     },
     "type": "cash",
-    "time": "17:00",
+    "time": "18:00",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:517c06ed016eb040:1",
+    "id": "2026-12-04:event:0e93528455a795a7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "517c06ed016eb0400d3893d34120a2b237ce54ba73a12c4e4e4e2443b9d1730c"
+     "sha256": "0e93528455a795a732882144c55d642a3f8e1db16fd6b6501b6fed96cfee6c3b"
     },
     "type": "location",
-    "time": "17:00",
+    "time": "18:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:f366904e671f0518:1",
+    "id": "2026-12-04:event:859afdf120051f9b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "f366904e671f0518cccb1ed37cc031daefc2b4015fb31193a16acc01d6c9c9c1"
+     "sha256": "859afdf120051f9bfc320164c09d7f9764077ec59bcd85eb6339d74e8b6cd359"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "18:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:0595a08a36fc8c70:1",
+    "id": "2026-12-04:event:0c4db97c0f1bf401:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "0595a08a36fc8c708995c22d1ba76f8c150f8b43acc09c1aa5969f5fdd6b7d6f"
+     "sha256": "0c4db97c0f1bf401fb9f6703bc6fe0c48f57fb84d9bf4e01b3b9205558c9ac78"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "18:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:b2c65737237a5c8c:1",
+    "id": "2026-12-04:event:db210022cae2e3e5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "b2c65737237a5c8c0d33f04babe86202bd27c473466f090b7acb483594f29e11"
+     "sha256": "db210022cae2e3e53f581005dd1865aad934df8440ae6eace551120de55de2ed"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "18:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -4225,7 +4439,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "17:00",
+    "time": "18:00",
     "place": null
    }
   ]
