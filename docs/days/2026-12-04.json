@@ -418,6 +418,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "19:25",
+   "to": "19:30",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -1158,6 +1165,37 @@
    "to": "Hegel",
    "text": "Agreed, Sir. The weather is indeed disagreeable, so let us wait for Ramesh to bring the food before we continue with this discussion.",
    "t": "19:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The man yields to the appetite, and in doing so demonstrates that the body is the immediate reality against which all abstract claims must first stand. I will eat; it is the only honest thing to do in this heat. Ramesh, bring the khichdi.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§22"
+    }
+   ],
+   "t": "19:25",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Quite. The body is the immediate reality, and it must be satisfied before the spirit can proceed. Ramesh, please bring the khichdi.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "19:25",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, aap log baithiye. Khichdi thodi der mein aa jayegi, ghee ke saath.",
+   "t": "19:25",
    "place": "home"
   }
  ],
@@ -2541,6 +2579,72 @@
      "text": "The story does not close with the expulsion from Paradise. We are further told, God said, 'Behold Adam is become as one of us, to know good and evil.' Knowledge is now spoken of as divine, and not, as before, as something wrong and forbidden. Such words contain a confutation of the idle talk that philosophy pertains only to the finitude of the mind."
     }
    ]
+  },
+  {
+   "t": "19:25",
+   "end": "19:30",
+   "event": "Shri G. Hegde says: “Agreed, Sir. The weather is indeed disagreeable, so let us wait for Ramesh to bring the food before we continue with this discussion.”",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The man yields to the appetite, and in doing so demonstrates that the body is the immediate reality against which all abstract claims must first stand. I will eat; it is the only honest thing to do in this heat. Ramesh, bring the khichdi.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 5,
+    "says": "Quite. The body is the immediate reality, and it must be satisfied before the spirit can proceed. Ramesh, please bring the khichdi.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, overcast. Air quality index: 309."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, aap log baithiye. Khichdi thodi der mein aa jayegi, ghee ke saath.",
+    "does": "He nods slightly and turns away towards the kitchen area."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.5,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§22",
+     "id": "wallace-logic:102"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§22",
+     "text": "The business of philosophy is only to bring into explicit consciousness what the world in all ages has believed about thought. Philosophy therefore advances nothing new; and our present discussion has led us to a conclusion which agrees with the natural belief of mankind."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2570,7 +2674,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T19:25+05:30",
+  "until": "2026-12-04T19:30+05:30",
   "asleep": false,
   "imprest": 6356,
   "wearing": "kurta",
@@ -3143,7 +3247,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "d08c6ce79ed0b2a1bbd4cd38f2e402f4a044f0ade0c4831058726e68caaea4b0",
+  "source_sha256": "69b0e25e774aff0e7d763bb762b096eea67f82780a74f5822b05e0577f92fd34",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3857,6 +3961,36 @@
     "words": "Agreed, Sir. The weather is indeed disagreeable, so let us wait for Ramesh to bring the food before we continue with this discussion.",
     "verified": false,
     "time": "19:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:0a6956d02750729a:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 69,
+     "sha256": "0a6956d02750729abbe8d1cb680823a998fb8dd7e8fee2216f9521c0530eff7e"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Quite. The body is the immediate reality, and it must be satisfied before the spirit can proceed. Ramesh, please bring the khichdi.",
+    "verified": false,
+    "time": "19:25",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:777a422978b5cc66:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 70,
+     "sha256": "777a422978b5cc661ee9354cd5fc81c386619bc74239e3c1227008c2595f7f59"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, aap log baithiye. Khichdi thodi der mein aa jayegi, ghee ke saath.",
+    "verified": false,
+    "time": "19:25",
     "place": "home"
    },
    {
@@ -4856,68 +4990,98 @@
     "text": "Weather: 18 °C, overcast. Air quality index: 309."
    },
    {
-    "id": "2026-12-04:event:0979bb00a223f3fd:1",
+    "id": "2026-12-04:event:aedc0176f1604481:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 21,
+     "sha256": "aedc0176f160448154d4dd0c4c87d7cb50b92be1e1af93a6b5a5ee82ccbff83e"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "19:25",
+    "end": "19:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:4a2678ba85fb1aca:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      21,
+      0
+     ],
+     "sha256": "4a2678ba85fb1acaf79ee77b095fa703b591bd12fcc5849e022bcd27ef91343e"
+    },
+    "type": "observation",
+    "time": "19:25",
+    "place": "home",
+    "text": "Weather: 18 °C, overcast. Air quality index: 309."
+   },
+   {
+    "id": "2026-12-04:event:638a60742fdbf7ff:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "0979bb00a223f3fd80c9b969013b9be95059fd44116b1036e05d297a2ae3ba3c"
+     "sha256": "638a60742fdbf7ff7ea452e94f1d75be39e2e3931d0c42b796652b281b31b257"
     },
     "type": "cash",
-    "time": "19:25",
+    "time": "19:30",
     "amount": 6356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:0491d1d7645d1437:1",
+    "id": "2026-12-04:event:9331e8a34bd46b0b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "0491d1d7645d14379629c5e9d2f5c59378edc8dd6894d1e61a6750bb60a8de17"
+     "sha256": "9331e8a34bd46b0bda2998577d7c34151219597a764cd7271df22aaee6b4912a"
     },
     "type": "location",
-    "time": "19:25",
+    "time": "19:30",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:bab4074c7ab10bc9:1",
+    "id": "2026-12-04:event:ce3b3c4e60154911:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "bab4074c7ab10bc9dd33dd02ddadaed9c27cabf46fb9f14d8747610ab09912fe"
+     "sha256": "ce3b3c4e60154911c8dd6c01255330491e930ec288e02bb90de67c2a0d93eb5a"
     },
     "type": "inventory",
-    "time": "19:25",
+    "time": "19:30",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:8c703438d2a2a352:1",
+    "id": "2026-12-04:event:ac4d24782f0b5064:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "8c703438d2a2a3521790d049b8a41c1695002a929c35a0649e226986ddff89f2"
+     "sha256": "ac4d24782f0b5064e61fe2201525add2e1b67ab8b7f302d29f1380881baacf90"
     },
     "type": "inventory",
-    "time": "19:25",
+    "time": "19:30",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:b9a25de16416fa24:1",
+    "id": "2026-12-04:event:c98b3e8d61e208f9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "b9a25de16416fa2455d4095447ffbdea41713cebb541a1cb1d11389dabef9dba"
+     "sha256": "c98b3e8d61e208f99ab8c856d6dadd515ceeca8274fb58a65cef7f1495548f2c"
     },
     "type": "inventory",
-    "time": "19:25",
+    "time": "19:30",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -4936,7 +5100,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "19:25",
+    "time": "19:30",
     "place": null
    }
   ]
