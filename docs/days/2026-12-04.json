@@ -320,6 +320,13 @@
    "mode": "walk",
    "a": "estates",
    "b": "home"
+  },
+  {
+   "from": "11:54",
+   "to": "12:09",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -614,6 +621,51 @@
    "text": "Chalo. The door is that way.",
    "t": "11:28",
    "place": "estates"
+  },
+  {
+   "k": "world",
+   "text": "Pansies, petunias and phlox fill the beds along the verandah in purple, white and yellow, each bed edged with a row of whitewashed bricks set at a slant.",
+   "t": "11:54",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "I am back in the bungalow, the brown haze still thick around me. The impasse at the Directorate of Estates remains; I cannot force the system to recognize a man who does not exist in its ledgers. Ramesh is here, so I shall sit with him on the verandah for a moment before the lesson. The flowers are bright against the grey air, a small defiance of the dust.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "French Philosophy, The Positive Aspect"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§119"
+    }
+   ],
+   "t": "11:54",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, the walk was fruitless. The clerk requires a signature that I cannot give, for I am not the man they expect. Please, bring me a glass of water. I need to clear my head before I meet the child.",
+   "to": "Ramesh",
+   "t": "11:54",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes, sir. Water is coming. Don't worry about the clerk, they always need the right stamp.",
+   "t": "11:54",
+   "place": "home"
+  },
+  {
+   "k": "wear",
+   "item": "White cotton kurta",
+   "status": "Worn from 11:54.",
+   "sprite": "kurta",
+   "t": "11:54",
+   "place": "home"
   }
  ],
  "steps": [
@@ -1096,6 +1148,72 @@
      "text": "When the visible world has become untrue to freedom, the will no longer finds itself in the established morality, and is forced to seek the harmony, which the actual world has lost, in the inner ideal life. Since the right, which self-consciousness acquires in this way, is formal,, everything depends upon the nature of the content, which it gives, itself. ',"
     }
    ]
+  },
+  {
+   "t": "11:54",
+   "end": "12:09",
+   "event": "Pansies, petunias and phlox fill the beds along the verandah in purple, white and yellow, each bed edged with a row of whitewashed bricks set at a slant.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "I am back in the bungalow, the brown haze still thick around me. The impasse at the Directorate of Estates remains; I cannot force the system to recognize a man who does not exist in its ledgers. Ramesh is here, so I shall sit with him on the verandah for a moment before the lesson. The flowers are bright against the grey air, a small defiance of the dust.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Ramesh, the walk was fruitless. The clerk requires a signature that I cannot give, for I am not the man they expect. Please, bring me a glass of water. I need to clear my head before I meet the child.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, a brown haze. Air quality index: 313.",
+    "Pansies, petunias and phlox fill the beds along the verandah in purple, white and yellow, each bed edged with a row of whitewashed bricks set at a slant."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "street:home_winter_beds"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes, sir. Water is coming. Don't worry about the clerk, they always need the right stamp.",
+    "does": "He sets down the tea tray and moves to the tap."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "French Philosophy, The Positive Aspect",
+     "id": "haldane-3:957"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§119",
+     "id": "wallace-logic:558"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "French Philosophy, The Positive Aspect",
+     "text": "These are general phrases, with which one can fill whole books. a. SYSTÈME DE LA NATURE. To this philosophy belongs the Système de la Nature, the leading work on the subject, written in Paris by a German, Baron von Hollbach, who was the central figure of all those philosophers."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§119",
+     "text": "In this way, mind is either white or not-white, yellow or not-yellow, &c, ad infinitum. It was forgotten that Identity and Opposition are themselves opposed, and the maxim of Opposition was taken even for that of Identity, in the shape of the principle of Contradiction."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1125,10 +1243,10 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-04T11:54+05:30",
+  "until": "2026-12-04T12:09+05:30",
   "asleep": false,
   "imprest": 5356,
-  "wearing": "bandhgala",
+  "wearing": "kurta",
   "wardrobe": [
    {
     "id": "frock",
@@ -1148,12 +1266,12 @@
    {
     "id": "kurta",
     "item": "White cotton kurta",
-    "status": "Taken off at 10:42."
+    "status": "Worn from 11:54."
    },
    {
     "id": "bandhgala",
     "item": "Bandhgala, charcoal",
-    "status": "Worn from 10:42."
+    "status": "Taken off at 11:54."
    }
   ],
   "people": [
@@ -1221,8 +1339,7 @@
    "breakfast": true,
    "bad_air": true,
    "walked": 3900,
-   "strain": 3900,
-   "recouped": true
+   "strain": 3900
   },
   "account": {
    "advance": 15000,
@@ -1674,13 +1791,14 @@
    "home_parakeet_roost": "2026-11-26",
    "home_smog_sunset": "2026-11-27",
    "home_wall_ball": "2026-11-29",
-   "home_star_lantern": "2026-12-03"
+   "home_star_lantern": "2026-12-03",
+   "home_winter_beds": "2026-12-04"
   }
  },
  "records": {
   "version": 2,
   "date": "2026-12-04",
-  "source_sha256": "1e392a937b98bb22b36f2362b2e7f6637d4724f9a56babdc25d2e28b58459059",
+  "source_sha256": "ca2b95ea3cc7afb87fe38f7132e6132cb71b52e3235a5dc37bb6538a6abbf2cc",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1980,6 +2098,64 @@
     "verified": false,
     "time": "11:28",
     "place": "estates"
+   },
+   {
+    "id": "2026-12-04:event:ca9799dcd2482a1b:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 27,
+     "sha256": "ca9799dcd2482a1b5f00027b5f448b8b0ff17ccb257ef972548bce7506704693"
+    },
+    "type": "world",
+    "text": "Pansies, petunias and phlox fill the beds along the verandah in purple, white and yellow, each bed edged with a row of whitewashed bricks set at a slant.",
+    "time": "11:54",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:cf42fec60b1e8b77:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 29,
+     "sha256": "cf42fec60b1e8b77b581a333bd2530b01b7395470bd964a3f2c480213b94f65d"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, the walk was fruitless. The clerk requires a signature that I cannot give, for I am not the man they expect. Please, bring me a glass of water. I need to clear my head before I meet the child.",
+    "verified": false,
+    "time": "11:54",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:statement:7fed5871db83a47e:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 30,
+     "sha256": "7fed5871db83a47e385e6296e5f4620b05e6188273de1e2cc98fbcedb3b81668"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes, sir. Water is coming. Don't worry about the clerk, they always need the right stamp.",
+    "verified": false,
+    "time": "11:54",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:8c203417de7213c0:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 31,
+     "sha256": "8c203417de7213c0c2df7610ae42f6fdc74ccb2a30fabce1708395d72fe28d1c"
+    },
+    "type": "wear",
+    "item": "White cotton kurta",
+    "status": "Worn from 11:54.",
+    "gone": false,
+    "time": "11:54",
+    "place": "home"
    },
    {
     "id": "2026-12-04:event:7591625554abbc9e:1",
@@ -2414,68 +2590,114 @@
     "text": "Weather: 20 °C, a brown haze. Air quality index: 313."
    },
    {
-    "id": "2026-12-04:event:6894dd7172b67e71:1",
+    "id": "2026-12-04:event:140621bf49368e93:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 7,
+     "sha256": "140621bf49368e931366f6a3a9fe3daba4493c6ded82f86315cdac9375b59180"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "11:54",
+    "end": "12:09",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-04:event:eddb7a12b54b7213:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      0
+     ],
+     "sha256": "eddb7a12b54b7213235b825d85167120dbfbeb72d29a180bf45365f3e006b7c2"
+    },
+    "type": "observation",
+    "time": "11:54",
+    "place": "home",
+    "text": "Weather: 20 °C, a brown haze. Air quality index: 313."
+   },
+   {
+    "id": "2026-12-04:event:93dc6b9b7eef342e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      1
+     ],
+     "sha256": "93dc6b9b7eef342eea6da8dde188e9c6ca1f220c1434fe71fa5f54a5a552ce4a"
+    },
+    "type": "observation",
+    "time": "11:54",
+    "place": "home",
+    "text": "Pansies, petunias and phlox fill the beds along the verandah in purple, white and yellow, each bed edged with a row of whitewashed bricks set at a slant."
+   },
+   {
+    "id": "2026-12-04:event:662ae83d07017b33:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "6894dd7172b67e7171de77dc87101f66d783d2657d9f0a3bfd09971b6d2fbe4e"
+     "sha256": "662ae83d07017b334ef1b67069ba0ee619c6b9db43ca1e483e990b2dfea95fef"
     },
     "type": "cash",
-    "time": "11:54",
+    "time": "12:09",
     "amount": 5356,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-04:event:950fa6549f188555:1",
+    "id": "2026-12-04:event:6df53ed61219aab6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "950fa6549f188555d1065df7a9a7428f3aec18d2e5aac79a419db6af099e0cea"
+     "sha256": "6df53ed61219aab60e7eb1821101d88f20cc0cdf50c257317d5c560348595c05"
     },
     "type": "location",
-    "time": "11:54",
+    "time": "12:09",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-04:event:c70db5b7e86349a3:1",
+    "id": "2026-12-04:event:7df0e110293bc8e9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "c70db5b7e86349a36f93cc97cfc1dc64207e793ea8be898c5e67b95bce819f02"
+     "sha256": "7df0e110293bc8e9d0c0e584bfcf8378d325a0f3907fd01ed9e84d015fccd040"
     },
     "type": "inventory",
-    "time": "11:54",
+    "time": "12:09",
     "place": null,
-    "text": "Recorded wearing at this horizon only: \"bandhgala\""
+    "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-04:event:5b7a74caf69b878d:1",
+    "id": "2026-12-04:event:3851002ee7973bfa:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "5b7a74caf69b878d6b6142088bf67b9d675e7faff0651b2dab957f8eadb16f24"
+     "sha256": "3851002ee7973bfa511f62110ecd53e515ac3d0c6495ad983c3ed882a0db81fc"
     },
     "type": "inventory",
-    "time": "11:54",
+    "time": "12:09",
     "place": null,
-    "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 10:42.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 10:42.\"}]"
+    "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-04:event:d83c274217513546:1",
+    "id": "2026-12-04:event:b93e1b23bb0f962e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "d83c27421751354675408a1683b0f9bae7b9d2ce95f904363c6b856b5231d144"
+     "sha256": "b93e1b23bb0f962e5e1950d8444e8967d3a513eab01f7330a8893508f649f5fb"
     },
     "type": "inventory",
-    "time": "11:54",
+    "time": "12:09",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -2494,7 +2716,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:54",
+    "time": "12:09",
     "place": null
    }
   ]
