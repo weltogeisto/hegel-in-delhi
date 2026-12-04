@@ -407,6 +407,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "18:10",
+   "to": "18:55",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -1117,6 +1124,22 @@
    "to": "Hegel",
    "text": "Ji sir, the file is right here on the desk. I will watch the gate and keep everyone out until you are finished.",
    "t": "17:55",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh withdraws with the quiet efficiency of a man who knows his place, leaving me alone with the paper. I am not yet hungry, the tea is cold, and the file demands my attention before the light fails entirely. I shall sit and read what Malhotra has written; a retired IAS officer who knows the occupant is a specific kind of trouble, and I prefer to know the shape of it before it moves.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§70 Addition"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi"
+    }
+   ],
+   "t": "18:10",
    "place": "home"
   }
  ],
@@ -2557,6 +2580,66 @@
      "text": "By this we only mean two things: first, that what is immediately at hand has to be passed and left behind; and secondly, that the subject-matter of such speculations, though in the first place only subjective, must not remain so, but be realised or translated into objectivity."
     }
    ]
+  },
+  {
+   "t": "18:10",
+   "end": "18:55",
+   "event": "Ramesh says: “Ji sir, the file is right here on the desk. I will watch the gate and keep everyone out until you are finished.” He nods once and turns to leave, his footsteps quiet on the floorboards.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh withdraws with the quiet efficiency of a man who knows his place, leaving me alone with the paper. I am not yet hungry, the tea is cold, and the file demands my attention before the light fails entirely. I shall sit and read what Malhotra has written; a retired IAS officer who knows the occupant is a specific kind of trouble, and I prefer to know the shape of it before it moves.",
+    "action": "read",
+    "place": "home",
+    "minutes": 45,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, overcast. Air quality index: 336."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§70 Addition",
+     "id": "dyde-right:205"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi",
+     "id": "haldane-3:1037"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§70 Addition",
+     "text": "Have I any right to kill myself? The answer is that I, as this individual am not lord over my life, since the comprehensive totality of one's activity, the life, falls within the direct and present personality. To speak of the right of a person over his life is a contradiction, since it implies a right of a person over himself. But no one can stand above and execute himself."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi",
+     "text": "In Germany the same principle asserted the rights of consciousness on its own account, but it has been worked out in a merely theoretic way. We have commotions of every kind within us and around us, but through them all the German head quietly keeps its nightcap on and silently carries on its operations beneath it."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2607,7 +2690,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T18:10+05:30",
+  "until": "2026-12-05T18:55+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -3216,7 +3299,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "c8dbcea7cf1d79d8a21883554e6de89066dd9e4d6768c56e2b3f56a9638c3912",
+  "source_sha256": "a81c3491cc5b8748385f03eb9f4a941f904fe595410855066bc1264a03add38e",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4903,68 +4986,98 @@
     "text": "Weather: 20 °C, overcast. Air quality index: 335."
    },
    {
-    "id": "2026-12-05:event:6159343092a6da08:1",
+    "id": "2026-12-05:event:407188df9df7a723:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 22,
+     "sha256": "407188df9df7a7233101d6ef7e1d8bf0ca74541e83d359ca4995caa20b76858a"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "18:10",
+    "end": "18:55",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:02cfc5160939d46e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      22,
+      0
+     ],
+     "sha256": "02cfc5160939d46e8a2d53a1e3f1179ac71bc4f885574e986db8c99d0a7bbbee"
+    },
+    "type": "observation",
+    "time": "18:10",
+    "place": "home",
+    "text": "Weather: 20 °C, overcast. Air quality index: 336."
+   },
+   {
+    "id": "2026-12-05:event:489e9cd51f7bddc6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "6159343092a6da089f0958f49efb606364b55f7ffe3735e600709478024d12e3"
+     "sha256": "489e9cd51f7bddc624b741cf5f4bfab9cb468f225056a653493b7bfd13913fbc"
     },
     "type": "cash",
-    "time": "18:10",
+    "time": "18:55",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:05a75cf1a12efb6e:1",
+    "id": "2026-12-05:event:3595a2cf03e34eaa:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "05a75cf1a12efb6e8759ff7ff0f415520222a6c758732bfed101bc37e638dfd3"
+     "sha256": "3595a2cf03e34eaa6f2b2036b90c06e58f4a446dac52f58ba8c4c3d01fc3c2b0"
     },
     "type": "location",
-    "time": "18:10",
+    "time": "18:55",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:5d6730ea2be7f748:1",
+    "id": "2026-12-05:event:fecc4a4dd0760c99:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "5d6730ea2be7f748e18a0fedad35b374801a9166605c88e553386280c16ca291"
+     "sha256": "fecc4a4dd0760c993df5d7eb41510c315acf4bbc89e122d908cdb22eb34b1e02"
     },
     "type": "inventory",
-    "time": "18:10",
+    "time": "18:55",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:1e21b73622320ba4:1",
+    "id": "2026-12-05:event:fe464913decfd380:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "1e21b73622320ba4e11d0cde476bf62dbdb6e65f838e0bd938f0e97ca48103a7"
+     "sha256": "fe464913decfd380d330c4ae8aa7dd05f41d290fe132764f50ee19ef669ac712"
     },
     "type": "inventory",
-    "time": "18:10",
+    "time": "18:55",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:d98fac346e63c281:1",
+    "id": "2026-12-05:event:304fe697f0de505b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "d98fac346e63c281db1e70c9e9aeb0825f0522fdbc22133204ee854c30cc1525"
+     "sha256": "304fe697f0de505b1a3cd236f4cd77dc79a61eb19cf8ae3564c8675787f64a36"
     },
     "type": "inventory",
-    "time": "18:10",
+    "time": "18:55",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -4983,7 +5096,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "18:10",
+    "time": "18:55",
     "place": null
    }
   ]
