@@ -22,4 +22,13 @@ python3 tools/ceiling.py rearm --folder $F --from D --arm G4 --template '{"enabl
 python3 tools/ceiling.py rearm --folder $F --from D --arm MG --template '{"reasoning_strength": "medium"}' --out $O/REQUESTS-ladder-MG.jsonl
 #  Qwen4-35B-A3B (added 4 December, pc/WRITER-LADDER.md): reasoning_effort off/low/high/xhigh; of those that think, high is the middle.
 python3 tools/ceiling.py rearm --folder $F --from D --arm Q4M --template '{"reasoning_effort": "high"}' --out $O/REQUESTS-ladder-Q4M.jsonl
+# HM4k (added 4 December, pc/WRITER-LADDER.md): HM's requests with the thinking budget doubled and max_tokens raised by the same.
+python3 - $O/REQUESTS-ladder-HM.jsonl $O/REQUESTS-ladder-HM4k.jsonl <<'EOF'
+import json, sys
+rows = [json.loads(l) for l in open(sys.argv[1], encoding='utf-8') if l.strip()]
+for r in rows:
+    r['params'].update(reasoning_budget_tokens=4096, max_tokens=5196)
+    r['id'] = r['id'].replace('HM', 'HM4k', 1)
+open(sys.argv[2], 'w', encoding='utf-8', newline='\n').write(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
+EOF
 sha256sum $O/REQUESTS-ladder-*.jsonl

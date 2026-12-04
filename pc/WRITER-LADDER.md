@@ -22,8 +22,12 @@ Declared on 29 November 2026 by Claude in the cloud, before any candidate is dow
 | G4 | c: Gemma 4 31B QAT Q4_0 (Google) | the same |
 | QN | d: Qwen3.8-27B UD Q4_K_M of 11 November (Unsloth) | the same |
 | Q4M | e: Qwen4-35B-A3B UD-Q4_K_M (Unsloth), added 4 December on Welt's pick | the same |
+| HM4k | a, with twice the thinking: HM's 44 requests, `reasoning_budget_tokens` 4,096, `max_tokens` 5,196 | the swap, the box |
 
 - **Q4M, declared 4 December before it is opened.** Welt pasted its listing in the PC session that morning. A new architecture, not a file or fine-tune of Qwen3.8: so it is read as another family. `--template '{"reasoning_effort": "high"}'`: its thinking settings are off, low, high and xhigh; of the three that think, high is the middle (and the template's default). No budget can be set; `max_tokens` 3,148 as D, as the rule says. If more than four of its replies are cut off, it has fewer than 40 eligible briefs and is reported, not read; a run at "low" would then be declared apart. Its requests: `REQUESTS-ladder-Q4M.jsonl` (`56c5b7ca…`), D's 44 messages and seeds byte for byte. It is read in the same sheets as the others if it has run by then, else in sheets of its own against the same D.
+
+- **HM4k, declared 4 December before it runs.** The PC seat found from the receipts' metadata alone, no essay read, that HM's 10 short replies each spent the whole 2,048-token thinking budget and then wrote a stub. Q5 and QN, on the same template and budget, never did. HM thinks longer. So HM4k is HM's 44 requests byte for byte, with the budget doubled and `max_tokens` raised by the same 2,048 (`REQUESTS-ladder-HM4k.jsonl`, `3e33a801…`). HM is still read as declared: 42 eligible briefs.
+  - **One guard, because D thinks with 2,048.** HM4k is also the arm chosen after a reader outside the blind read (Gemini, 4 December) had seen the replies. So if HM4k is better than D by the rule, D runs once more with the same 4,096 budget (D4k, its own seeds). HM4k must lead D4k by the same rule before a fork night.
 
 A candidate whose download is not given a yes is left out. Each runs as W22 ran: the live server swapped while he sleeps, Qwen restored with its pin checked. A new file is opened only by the newest build, in the sealed box (`pc/LOCAL-MIND.md`, Security 5 and 6).
 
@@ -33,7 +37,7 @@ A candidate whose download is not given a yes is left out. Each runs as W22 ran:
 - **Readers:** fresh Claude sessions, one part each, each kept to its own folder (`tools/ceiling_judge.py parts --amended`). The second family reads too, if Welt starts it; each family is reported apart.
 - **A family's reading counts only if it passes the calibration:** 6 of 8.
 - **The commands, rehearsed on 29 November on stand-in replies** (a folder of its own holding the ceiling test's `BRIEFS.json`, `TEXTS.json`, `CONTROLS.jsonl`, its replies for D, and the night's `REPLIES-ladder-<arm>.jsonl`):
-  - `tools/ceiling_judge.py sheet --keys <outside> --pairs D-D2,D-Q5,D-HM,D-MG,D-G4,D-QN,D-Q4M`, with only the arms that ran;
+  - `tools/ceiling_judge.py sheet --keys <outside> --pairs D-D2,D-Q5,D-HM,D-MG,D-G4,D-QN,D-Q4M,D-HM4k`, with only the arms that ran;
   - `parts --amended`, then `join`, then `seal`;
   - `ladder --keys <outside> --pairs ... --family claude <ballots>`. This applies the rule below and writes `LADDER.json`. Tests: `tests/test_ceiling_judge.py` (LadderReadTest).
 
