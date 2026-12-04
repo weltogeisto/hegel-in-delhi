@@ -442,6 +442,15 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "21:00",
+   "to": "24:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "Asleep.",
+   "asleep": true,
+   "owl": true
   }
  ],
  "entries": [
@@ -2993,6 +3002,36 @@
      "text": "In all these respects art is, and remains for us, on the side of its highest destiny, a thing of the past. Herein it has further lost for us its genuine truth and life, and rather is transferred into our ideas than asserts its former necessity, or assumes its former place, in reality."
     }
    ]
+  },
+  {
+   "t": "21:00",
+   "end": "24:00",
+   "event": "Ramesh says: “Ji sir, you are my guest, not my master. I will just sit near the gate and keep the light on until you are ready to sleep.” He adjusts the gate latch and settles onto the low plastic stool by the door. Ramesh has gone.",
+   "present": [
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": null,
+    "action": "sleep",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "revision": null,
+    "buys": []
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, overcast. Air quality index: 338."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "bedtime",
+    "attempts": 0,
+    "latency_s": 0.0
+   }
   }
  ],
  "funnel": {
@@ -3043,8 +3082,8 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T21:00+05:30",
-  "asleep": false,
+  "until": "2026-12-06T00:00+05:30",
+  "asleep": true,
   "imprest": 6036,
   "wearing": "kurta",
   "wardrobe": [
@@ -3653,7 +3692,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "b9b18c5c831c3041471c4300879c327d354fe417c099c3b9aa80c0c7ac7fcf06",
+  "source_sha256": "b33921ece34c099c6fb1bac0e9c3a5a55e697216970f833518ee57b5e397d0ac",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -5584,68 +5623,98 @@
     "text": "Nothing in particular happens. The evening goes on."
    },
    {
-    "id": "2026-12-05:event:fa6e33a53d9e068d:1",
+    "id": "2026-12-05:event:98d607f3404cf2c2:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 27,
+     "sha256": "98d607f3404cf2c2eb7479b2c14545272b2748298fe6e640d747facab9badcf9"
+    },
+    "type": "action",
+    "action": "sleep",
+    "time": "21:00",
+    "end": "24:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:57044e7980aae227:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      27,
+      0
+     ],
+     "sha256": "57044e7980aae227fb04ef477fbedcc1dc59c05ac7cecf7aad746e8dcc878132"
+    },
+    "type": "observation",
+    "time": "21:00",
+    "place": "home",
+    "text": "Weather: 18 °C, overcast. Air quality index: 338."
+   },
+   {
+    "id": "2026-12-05:event:c41c88565b1e5cb7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "fa6e33a53d9e068d346fa9fb52ed4ee5389bfe3723ef6d2a0b4a559d820775ef"
+     "sha256": "c41c88565b1e5cb72614197ae980814dd032c4d3e65f9ab218b7f4e86c708d6a"
     },
     "type": "cash",
-    "time": "21:00",
+    "time": "00:00",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:253c09b38c628cb3:1",
+    "id": "2026-12-05:event:3e3fff582fadd56b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "253c09b38c628cb3d351fcc1f01e05d791af00523c9e15255d7a14d283a73657"
+     "sha256": "3e3fff582fadd56b4a24c20e3996c87cc370ef6a96048f684ef14425f451df9b"
     },
     "type": "location",
-    "time": "21:00",
+    "time": "00:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:2da8cedfee75bf6a:1",
+    "id": "2026-12-05:event:e340a18b0b7468c2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "2da8cedfee75bf6afa7a246fc92db90f4ad6bdd908aeed198125adac507b051b"
+     "sha256": "e340a18b0b7468c233493f531752c5df9ccd43cffb945ed21335fbe2fe0f80bb"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:fb7e78ba33dadbf8:1",
+    "id": "2026-12-05:event:5928d205061d9e84:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "fb7e78ba33dadbf87902017a16b162e02da307d31470d81897d32450989cb226"
+     "sha256": "5928d205061d9e8406830bdf4e1955644935f53f9a0d6b2689b124162482c985"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:74023a4edb53ba9b:1",
+    "id": "2026-12-05:event:ac74cc27490e8d7c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "74023a4edb53ba9b07511f063ea0a9f306164c57368f0a864c94a79db9408aac"
+     "sha256": "ac74cc27490e8d7ce97c3bfc9306077722dee52edaf5c487ca6b6d4af51bed7f"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -5664,7 +5733,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "21:00",
+    "time": "00:00",
     "place": null
    }
   ]
