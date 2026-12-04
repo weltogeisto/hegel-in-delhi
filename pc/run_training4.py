@@ -105,7 +105,7 @@ def load(path, expected=None):
         raise ValueError("adapter uses a separate loopback port")
     if not data["no_automatic_adoption"] or not data["no_restarts"]:
         raise ValueError("restart/adoption are not permitted")
-    if data["adapter_subdir"] != "final" or data["training_argv"] != training_argv(data):
+    if data["adapter_subdir"] not in ("best", "final") or data["training_argv"] != training_argv(data):
         raise ValueError("worker and intent arguments disagree")
     if data["dry_run"]:
         if (data["steps"], data["eval_steps"], data["save_steps"]) != (REHEARSAL_STEPS, REHEARSAL_EVAL_STEPS, 2):
@@ -174,7 +174,7 @@ def create(config, root, restore_by, rehearsal, now=None):
     upper = train_letters.total_steps(len(train), RECIPE["batch"], RECIPE["accum"], RECIPE["epochs"])
     data = dict(config, version=VERSION, source_dir=str(REPO), run_dir=str(root), dry_run=bool(rehearsal), recipe=RECIPE,
                 restore_by=restore_by, phase_b_cap_s=25200, no_restarts=True, no_automatic_adoption=True,
-                written_utc=lifecycle.utc(), adapter_subdir="final", upper_steps=upper, train_rows=len(train), heldout_rows=len(heldout))
+                written_utc=lifecycle.utc(), adapter_subdir="best", upper_steps=upper, train_rows=len(train), heldout_rows=len(heldout))
     previous = None
     if rehearsal:
         data.update(steps=REHEARSAL_STEPS, eval_steps=REHEARSAL_EVAL_STEPS, save_steps=2)
@@ -398,9 +398,11 @@ class Backend(lifecycle.Backend):
         exact = self.data["dry_run"]
         if (report["steps_run"] != self.data["steps"] if exact else not 1 <= report["steps_run"] <= self.data["steps"]):
             raise RuntimeError("training ended outside its frozen schedule")
-        if not (lifecycle.adapter_dir(self.data) / "adapter_model.safetensors").is_file():
-            raise RuntimeError("the final adapter is missing")
-        lifecycle.write_new(self.root / "PHASE-B-END.json", dict(steps=report["steps_run"], stopped=report["stopped"], utc=lifecycle.utc(),
+        selected = lifecycle.adapter_dir(self.data)
+        if not (selected / "adapter_model.safetensors").is_file():
+            raise RuntimeError(f"selected adapter {selected.name!r} is missing")
+        lifecycle.write_new(self.root / "PHASE-B-END.json", dict(steps=report["steps_run"], stopped=report["stopped"],
+                                                                selected_adapter=selected.name, utc=lifecycle.utc(),
                                                                 report_sha256=lifecycle.filehash(self.paths["training"] / "RESULT.json")))
         if self.data["dry_run"]:
             self.sample_memory(force=True)

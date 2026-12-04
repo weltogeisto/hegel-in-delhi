@@ -108,8 +108,20 @@ def intent_paths(intent):
 
 
 def adapter_dir(intent):
-    """Where the finished adapter is: the training folder itself, or (Training 4's intent names a subfolder) a folder inside it."""
-    return intent_paths(intent)["training"] / intent.get("adapter_subdir", "")
+    """Where the finished adapter is: the training folder itself, a named subfolder, or ("best") the lowest-heldout-loss checkpoint from training/RESULT.json."""
+    training = intent_paths(intent)["training"]
+    sub = intent.get("adapter_subdir", "")
+    if sub == "best":
+        report = read(training / "RESULT.json")
+        chosen = report.get("best_checkpoint")
+        if not chosen:
+            if report.get("best_step") is not None and report.get("best_step") != report.get("steps_run"):
+                raise RuntimeError(f"best checkpoint at step {report['best_step']} was not saved; refusing to convert overfit final")
+            chosen = report.get("final_adapter") or "final"
+        if not isinstance(chosen, str) or Path(chosen).name != chosen or chosen in (".", ".."):
+            raise ValueError("invalid selected adapter folder in RESULT.json: " + repr(chosen))
+        return training / chosen
+    return training / sub
 
 
 def start_original(old, root, run=subprocess.run, get=None, wait=240, pause=time.sleep):
@@ -1022,10 +1034,12 @@ def verify_conversion(data):
         raise RuntimeError("adapter metadata mismatch")
     if not adapter.tensors or not all(16 in list(t.shape) for t in adapter.tensors):
         raise RuntimeError("adapter rank mismatch")
+    selected = adapter_dir(data)
     write_new(Path(data["run_dir"]) / "CONVERTED.json",
               dict(utc=utc(), path=str(target), bytes=target.stat().st_size, sha256=filehash(target),
                    metadata=metadata, tensors=len(adapter.tensors),
-                   input_adapter_sha256=filehash(adapter_dir(data) / "adapter_model.safetensors")))
+                   selected_adapter=selected.name,
+                   input_adapter_sha256=filehash(selected / "adapter_model.safetensors")))
 
 
 def rehearsal_cases(plan, guard, client, dest):
