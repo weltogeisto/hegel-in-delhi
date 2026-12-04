@@ -428,6 +428,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "19:40",
+   "to": "20:25",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -1186,6 +1193,22 @@
     }
    ],
    "t": "19:25",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The khichdi is warm and the ghee glistens, a small comfort against the heavy air outside. Hegde sits across from me, still the shadow of the man this house was meant for, and Ramesh stands by, waiting for me to finish before he retires. I eat slowly, savoring the simplicity, while the brown haze presses against the windows, sealing us in this quiet, accidental domesticity.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§169"
+    }
+   ],
+   "t": "19:40",
    "place": "home"
   }
  ],
@@ -2805,6 +2828,68 @@
      "text": "He studied in Geneva and Paris, associating in the former place with Bonnet and in the latter with Diderot. Jacobi was a man of the highest character and culture. He was long occupied with State affairs, and in Düsseldorf he held a public office which was connected with the administration of the finance department in the State."
     }
    ]
+  },
+  {
+   "t": "19:40",
+   "end": "20:25",
+   "event": "Ramesh serves dinner before he goes home: khichdi with ghee and papad.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The khichdi is warm and the ghee glistens, a small comfort against the heavy air outside. Hegde sits across from me, still the shadow of the man this house was meant for, and Ramesh stands by, waiting for me to finish before he retires. I eat slowly, savoring the simplicity, while the brown haze presses against the windows, sealing us in this quiet, accidental domesticity.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 45,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 337.",
+    "Ramesh serves dinner before he goes home: khichdi with ghee and papad."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "meal"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 4.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "id": "dyde-right:396"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§169",
+     "id": "rechts:395"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§169",
+     "text": "B. Das Vermögen der Familie. Die Familie hat nicht nur Eigentum, sondern für sie als allgemeine und fortdauernde Person tritt das Bedürfnis und die Bestimmungeines bleib enden und sicheren Besitzes, eines Vermögens ein."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2855,7 +2940,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T19:40+05:30",
+  "until": "2026-12-05T20:25+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -2960,7 +3045,8 @@
    "strain": 3000,
    "sights": {},
    "lunch": true,
-   "tea": true
+   "tea": true,
+   "dinner": true
   },
   "account": {
    "advance": 15000,
@@ -3291,7 +3377,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-05T16:30+05:30",
+  "last_meal": "2026-12-05T19:40+05:30",
   "snacks": 0,
   "works": [
    {
@@ -3464,7 +3550,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "d5fdfb0646e456a143cab7693e529f46c09001308a59d7d9443484966d42014a",
+  "source_sha256": "29c93098befe36ee1bcb68b58ae077afd3dfc30c7c5102732638807a12990022",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -5273,68 +5359,114 @@
     "text": "Nothing in particular happens. The evening goes on."
    },
    {
-    "id": "2026-12-05:event:92de06f3d481cd88:1",
+    "id": "2026-12-05:event:5d2d6357415ef4c1:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 25,
+     "sha256": "5d2d6357415ef4c113c9e0c87cafcfff0aab6eda2d9afbd54828e45e07739c69"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "19:40",
+    "end": "20:25",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:47387de8e3ebc27b:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      25,
+      0
+     ],
+     "sha256": "47387de8e3ebc27b5df69ba867f40c878bc3d886f58cdf0b22cfab246dbf20e0"
+    },
+    "type": "observation",
+    "time": "19:40",
+    "place": "home",
+    "text": "Weather: 19 °C, overcast. Air quality index: 337."
+   },
+   {
+    "id": "2026-12-05:event:6679124e64f97f42:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      25,
+      1
+     ],
+     "sha256": "6679124e64f97f42164226326730e53b415d714b950266afbbd9cea08eb98056"
+    },
+    "type": "observation",
+    "time": "19:40",
+    "place": "home",
+    "text": "Ramesh serves dinner before he goes home: khichdi with ghee and papad."
+   },
+   {
+    "id": "2026-12-05:event:165bd53d6a0f61b4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "92de06f3d481cd88735dfbc67c1f60fc634c5d4b974a7d5c6a4f283fc1919ece"
+     "sha256": "165bd53d6a0f61b456f52d028922b0e4d2dc503e2cd0f17712b294ccc5805856"
     },
     "type": "cash",
-    "time": "19:40",
+    "time": "20:25",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:4c248e203b3ed98f:1",
+    "id": "2026-12-05:event:1f780346df4a3247:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "4c248e203b3ed98f5713d0326acb84e57a9d54ba20259670ed8001fc92cf1036"
+     "sha256": "1f780346df4a32479232dbfbe36005e6e9e88c66c34b0df3ab3eaa3d8b220599"
     },
     "type": "location",
-    "time": "19:40",
+    "time": "20:25",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:036b60807bc6ffe3:1",
+    "id": "2026-12-05:event:3b2dc140d54e00e6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "036b60807bc6ffe3b6b23c69483c76e4cccbbad71e4a74232efb2706e098f744"
+     "sha256": "3b2dc140d54e00e61a10fed9380082e41ebe40a8b8e31869a819efa46c385bad"
     },
     "type": "inventory",
-    "time": "19:40",
+    "time": "20:25",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:b5f6e763d22dc8ce:1",
+    "id": "2026-12-05:event:8b2bbd2df3ee9a2b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "b5f6e763d22dc8ce7bf371c1a04bf06e4593df81a0dac52e516bbef76e609632"
+     "sha256": "8b2bbd2df3ee9a2b35210245f3e22cef252b35232e7aa78fc82cb8624fa5c92b"
     },
     "type": "inventory",
-    "time": "19:40",
+    "time": "20:25",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:00b220d78017ed22:1",
+    "id": "2026-12-05:event:f9f16f432a075cb0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "00b220d78017ed221e931a34db66214e83536271bbe7d019bbc3067430a12c38"
+     "sha256": "f9f16f432a075cb06d3f2fba9f1e336edaa3680be62fcf2cc25734562980b1c0"
     },
     "type": "inventory",
-    "time": "19:40",
+    "time": "20:25",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -5353,7 +5485,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "19:40",
+    "time": "20:25",
     "place": null
    }
   ]
