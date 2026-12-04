@@ -19,7 +19,8 @@ The room is specified in `haeresiarch/README.md`; this repository's order for it
 | H8 · the machine, step A: what the plain model knows of him | the PC seat | DECLARED, 3 December, for the night of Friday 4 December: `pc/RECALL.md`, task W29 below (`DECISIONS.md` 77). The plain model only, the spare slot, nothing trained. 524 passages frozen in `pc/exports/recall-20261204/`; the tool is `tools/recall.py`, rehearsed on a stand-in server | The PC seat runs W29. The cloud scores the replies and reads them into `pc/RECALL.md` |
 | H9 · the date-locked split | Claude | DONE as a list, 3 December (`DECISIONS.md` 77): `pc/exports/recall-20261204/SPLIT-1827.json`. Of his letters 148 stand before the Paris journey of August 1827 and 12 after; of the letters to him, 83 and 27. No training set is built from it | A training set from the "before" side only when the core is declared (H10) |
 | H10 · the rehearsal death | the PC seat, on Welt's word | NOT DECLARED: the core and its rival built from before the cut, the plain model beside them, scored against what he then wrote | After H8 and H9 |
-| H11 · one dream | the PC seat, on Welt's word for that run | NOT DECLARED: ten days lived with the core on, distilled once, one generation, weighed against the core alone. It crosses the standing rule of `pc/TRAINING-4.md` | Welt's answer 12, after H10 is read |
+| H11 · the first dream | the PC seat, on Welt's word of 4 December for this one run | DECLARED, 4 December, and turned to stand first (`DECISIONS.md` 78): `pc/DREAM-1.md`, tasks W34 to W36 below. The plain model lives two lives in the room. One adapter is trained on the first life's desks, which code compiles from the engine's ledger (`world/page.py`; rows and marker `haeresiarch/dream.py`; the run is `pc/run_training4.py` under the recipe `dream`). It is asked for the last morning's desk with only the date in the prompt, and the plain model beside it. Never loaded for him | The PC seat runs W34 to W36. The cloud builds the rows again from the pushed lives, marks the replies and reads them into `pc/DREAM-1.md` |
+| H12 · the page, and conduct | Claude, reviewed | NOT STARTED: the desk on the page he acts from in room lives, facts taken off it with a record of what each call was shown, the shadow page, conduct as the measure. The design is held in `pc/DREAM-1.md`, "After the first dream" | After the first dream is read; Welt's word |
 
 ## The world, phase two: week 0 · Welt's go, 16 November (`DECISIONS.md` 36)
 
@@ -168,6 +169,33 @@ Declared in `pc/WRITER-LADDER.md` ("Q4M, declared 4 December"). By day: the down
 
 ### W33 · PC seat · the ladder's arm HM4k · after W32, the same night if it fits, else the next
 The PC seat's proposal of 4 December, declared in `pc/WRITER-LADDER.md` ("HM4k"). As HM ran in W27, with `pc/exports/writer-ladder-20261129/REQUESTS-ladder-HM4k.jsonl` (44, sha256 `3e33a801…`) into `REPLIES-ladder-HM4k.jsonl`. Write down the cut-off count. Restore 8082 and check the pin by 08:15 Berlin. Push to `codex/writer-ladder-20261129`, post DONE on PR #1. Do not read the replies.
+
+### W34 · PC seat · the first dream's two lives · from his sleep on Friday 4 December, after W29 and W31, until 05:30 Berlin (`pc/DREAM-1.md`, `DECISIONS.md` 78)
+Welt, 4 December: "yes, yes." Inference only, plain Qwen on 8082 as live, nothing loaded. Two lives of the room, lived side by side from his first waking. They go ahead of W32 and W33 and stop at 05:30 Berlin, so that W32 and W33 still have the rest of the night; what of those two does not fit goes to Saturday night, behind W36.
+1. `python3 -m haeresiarch check pc/exports/dream-1/ATTEMPT.json` must print "The attempt is sound."
+2. `python3 -m haeresiarch declare pc/exports/dream-1/ATTEMPT.json --mind http://127.0.0.1:8082/v1 --out pc/exports/dream-1/room`
+3. From `pc/exports/dream-1/room/PLAN.md`, the trunk commands of `t7101` and `d7102` only, as they stand. No other trunk, no fork, no control, no exam of that plan.
+4. Stop both at 05:30 Berlin, wherever they are: a life is as long as the night allowed. Check 8082 and the pin.
+5. Fewer than 14 complete days in the shorter life: post BLOCKED with the two counts; the lives are lived again whole on the next night, in a new room folder.
+
+Do not read the days. If tonight has no room after W29 and W31, W34 is first on Saturday night and W35 and W36 move a day.
+
+### W35 · PC seat · the first dream's rows · by day on Saturday 5 December, no GPU (`pc/DREAM-1.md`)
+1. `N` is the number of complete days of the shorter life.
+2. `python3 -m haeresiarch.dream build --binding hegel_delhi --attempt pc/exports/dream-1/ATTEMPT.json --trunk pc/exports/dream-1/room/lives/t7101 --sibling pc/exports/dream-1/room/lives/d7102 --from 1 --to N --out pc/exports/dream-1/build`. Exit 2 is a refusal and says why: post BLOCKED with its sentence.
+3. Commit `pc/exports/dream-1/build` and the two lives' day files, push to `codex/dream-1-20261205`, post DONE on PR #1 with `N` and the counts of `MANIFEST.json`.
+
+The cloud builds the folder again from the pushed lives and compares the hashes. If this file on main says HOLD under W36 at the evening's pull, W36 does not run.
+
+### W36 · PC seat · the first dream: one training run, then the asking · from his sleep on Saturday 5 December, first (`pc/DREAM-1.md`, `DECISIONS.md` 78)
+Welt's word of 4 December covers this one run. As W25 and W27 ran Training 4, with the differences `pc/DREAM-1.md` lists under "For the PC seat":
+1. A clean checkout at W35's pushed commit. W27's machine configuration with `"recipe_name": "dream"`, `train` and `heldout` from that checkout's `pc/exports/dream-1/build`, new `pi_receipts` folders, the day's power receipt. The power cap at about 75%.
+2. The rehearsal (`--rehearsal`) must end `LETTERS_REHEARSAL_PASSED` and its `training/RESULT.json` must list no excluded example. Else no run: BLOCKED.
+3. The run must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run; a failed run is not tried again.
+4. The asking, on the trial server as W27's letters: `REQUESTS-recollect.jsonl` through `complete.py` (one worker); then `REQUESTS-exam.jsonl` through `tools/run_requests.py` twice, with the adapter set on and then off by `POST /lora-adapters`, into `REPLIES-exam-1.jsonl` and `REPLIES-exam-0.jsonl`.
+5. Restore 8082 with the saved command and check the pin by 08:15 Berlin, whatever failed.
+
+Push the intents, both `RUN-END.json`, `training/RESULT.json`, `CONVERTED.json`, the timing files and the three reply files with their ledgers to `codex/dream-1-20261205`; not the adapter. Post DONE on PR #1. Do not read the replies. Never loaded for him.
 
 ### W26 · PC seat · two jobs moved from the night to the day · by day from 2 December, in the spare slot (`pc/TRAINING-5.md`, `pc/WRITER-LADDER.md`)
 Welt, 2 December: "make up for it" (two days lost to the Pi). Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot with the latency guard, as the instrument's 1,030 calls ran on 24 November. Nothing reaches his world.

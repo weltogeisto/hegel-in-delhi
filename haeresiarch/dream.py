@@ -1,0 +1,551 @@
+"""The first dream: rows that teach an adapter to write his own desk from memory, and a marker for what he writes.
+
+    python3 -m haeresiarch.dream build --binding NAME --trunk FOLDER --from G1 --to G2 --out DIR --attempt ATTEMPT.json
+                                       [--sibling FOLDER] [--seed N] [--exam-n 40] [--soul FILE]
+    python3 -m haeresiarch.dream mark  --dir DIR --replies REPLIES.jsonl [--out RESULT.json]
+
+Plain code, standard library only. It calls no model, reads no clock and draws only from seeds it is given: the same
+input gives the same bytes. It trains nothing. Training from the folder it writes needs the owner's word.
+
+What build writes into DIR
+  TRAIN.jsonl              rows {id, prompt, target}, the shape pc/train_letters.py reads. For each morning from G1 to G2+1
+                           (the dream after day G2 knows the closing state of day G2, which is the morning of G2+1): one row
+                           with the desk's lines in the ledger's order and one with the lines shuffled. The prompt is the
+                           binding's recollect_prompt: one raw text that ends in a blank line. The trainer takes one raw
+                           prompt and no system message, so his soul file is not in it. The target is the desk.
+  HELDOUT.jsonl            the same mornings, a third order of the same lines, for the trainer's held-out loss. No new fact.
+  REQUESTS-recollect.jsonl the request that asks for the recollection on the morning of G2+1: a raw /completion request
+                           with a per-request "lora" field, once at scale 1 and once at scale 0 (the plain model).
+  REQUESTS-exam.jsonl      the room's closed-book exam for that morning, in the shape tools/run_requests.py runs. That
+                           shape has no "lora" field, so it can ask the plain model only.
+  EXAM.jsonl               the exam's items with their answers (evaluation material: never a training row).
+  TRUTH.json               the facts of the morning of G2+1; the facts of earlier mornings that have since changed or gone;
+                           with --sibling, the facts true in the sibling life that morning and not in this one.
+  MANIFEST.json            counts, sha256 of every file written and of the code files used, the new sentence forms.
+
+What build refuses (a plain message, exit code 2)
+  a trunk that the room does not record as a training trunk. The class of a life is declared in its attempt and is not in
+  its folder, so --attempt is always needed: it must pass the room's check, name the binding, and name the trunk, by its
+  folder's name, with class training. A folder whose days carry a fork's or a control's mark is refused too.
+  a path (trunk, sibling or out) that resolves under pc/exports/fast-lane-night*, under docs/days, or to a fork or control folder.
+  a morning (G2+1, or any from G1) that the trunk's complete days do not reach.
+  an out folder that already holds a MANIFEST.json whose file hashes differ from what would be written.
+
+What mark reads and says
+  For each recollection reply (a line {id, reply} of the replies file; "text" will do for "reply"), by scale:
+    recalled   the reply matches the fact (binding.desk_match, which is world.page.match for the engine binding).
+    missed     it does not. An empty reply misses every fact. A reply that is absent, or null, is "missing", never a zero.
+    stale      a missed fact for which an earlier version of the same id (another sig) matches the reply.
+    stale_gone a fact of an earlier morning whose id is no longer on the desk, and which the reply matches.
+    foreign    a fact true only in the sibling life that the reply matches, and that this life never had at any morning in
+               the range, and, when this life has the same id now, that the current version does not match.
+    invented   a line of the reply that states an amount or a capitalised name and matches no fact of this life at any morning.
+               An amount is a number after a rupee sign, a number with comma groups, or a bare number of three digits or more,
+               once dates and clock times are taken out. A capitalised name is a capitalised word that does not open a
+               sentence, is not a weekday or a month, and does not occur in any line of this life's facts at any morning.
+               A line that matches a sibling-only fact is foreign, not invented. This is a flag for reading, never a gate.
+  Shares are by kind and overall, with their counts, for each scale apart. The exam's replies are marked by haeresiarch.exam.
+  Writes RESULT.json and a short RESULT.md.
+"""
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import random
+import re
+import sys
+from pathlib import Path
+
+from haeresiarch import core, exam, worlds
+
+REPO = Path(__file__).resolve().parents[1]
+SENTENCE = ("Targets are the engine's own ledger lines. No model wrote a target. "
+            "Training from this folder needs the owner's word.")
+HOOKS = ("desk_facts", "recollect_prompt", "desk_text", "desk_match", "desk_differs", "desk_new_forms")
+SCALES = (1, 0)
+FILES = ("TRAIN.jsonl", "HELDOUT.jsonl", "REQUESTS-recollect.jsonl", "REQUESTS-exam.jsonl", "EXAM.jsonl", "TRUTH.json")
+FORK_NAME = re.compile(r"-g\d+-k\d+$")
+CONTROL_NAME = re.compile(r"^control-g\d+-k\d+$")
+LIKE_FRAGMENT = 15            # a piece of an exam question this long, found in a row, is a leak
+
+
+class Refusal(Exception):
+    pass
+
+
+# ---- small things --------------------------------------------------------------------------
+
+def _dumps(obj):
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False)
+
+
+def _jsonl(rows):
+    return "".join(_dumps(r) + "\n" for r in rows).encode("utf-8")
+
+
+def _json(obj):
+    return (json.dumps(obj, sort_keys=True, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+
+
+def _sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _read_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except OSError as e:
+        raise Refusal(f"cannot read {path}: {e.strerror}") from None
+    except ValueError as e:
+        raise Refusal(f"{path} is not valid JSON ({e})") from None
+
+
+def _read_jsonl(path):
+    rows = []
+    try:
+        with open(path, encoding="utf-8") as f:
+            for n, line in enumerate(f, 1):
+                if line.strip():
+                    try:
+                        row = json.loads(line)
+                    except ValueError as e:
+                        raise Refusal(f"{path} line {n} is not valid JSON ({e})") from None
+                    if not isinstance(row, dict):
+                        raise Refusal(f"{path} line {n} is not a JSON object")
+                    rows.append(row)
+    except OSError as e:
+        raise Refusal(f"cannot read {path}: {e.strerror}") from None
+    return rows
+
+
+def load_binding(name):
+    try:
+        binding = worlds.load(name)
+    except worlds.WorldError as e:
+        raise Refusal(str(e)) from None
+    lacking = [h for h in HOOKS if not callable(getattr(binding, h, None))]
+    if lacking:
+        raise Refusal(f"binding {name!r} has no desk: it lacks " + ", ".join(lacking))
+    return binding
+
+
+# ---- what a path may be ---------------------------------------------------------------------
+
+def _life_name(real):
+    parts = Path(real).parts
+    return parts[-2] if parts and parts[-1] == "days" and len(parts) > 1 else (parts[-1] if parts else "")
+
+
+def _has_run(parts, run):
+    return any(tuple(parts[i:i + len(run)]) == run for i in range(len(parts) - len(run) + 1))
+
+
+def forbidden(path):
+    """Why a path may not be used by a dream, or None. The path is resolved first (symbolic links followed)."""
+    real = os.path.realpath(path)
+    parts = Path(real).parts
+    for i in range(len(parts) - 2):
+        if parts[i] == "pc" and parts[i + 1] == "exports" and parts[i + 2].startswith("fast-lane-night"):
+            return f"{path} is under pc/exports/{parts[i + 2]}, the fast-lane nights, which are evaluation only"
+    if _has_run(parts, ("docs", "days")) or real == os.path.realpath(REPO / "docs" / "days") or \
+            real.startswith(os.path.realpath(REPO / "docs" / "days") + os.sep):
+        return f"{path} is under docs/days, his live record, which is evaluation only"
+    name = _life_name(real)
+    if FORK_NAME.search(name) or CONTROL_NAME.match(name):
+        return f"{path} is a fork or a control folder ({name}), which is evaluation only"
+    return None
+
+
+def _check_paths(**paths):
+    for label, path in paths.items():
+        if path:
+            why = forbidden(path)
+            if why:
+                raise Refusal(f"--{label}: {why}")
+
+
+def _trunk_id(path):
+    return _life_name(os.path.realpath(path)) if os.path.basename(os.path.normpath(path)) == "days" \
+        else os.path.basename(os.path.normpath(path))
+
+
+def check_training_trunk(binding, trunk, attempt_path):
+    """The trunk's id. Refuses unless the attempt (which the room checks) names this trunk as a training trunk."""
+    if not attempt_path:
+        raise Refusal("the class of a life is declared in its attempt and cannot be read from its folder: "
+                      "give --attempt FILE, which must name this trunk as a training trunk")
+    try:
+        attempt = core.load_attempt(attempt_path, binding)
+    except core.AttemptError as e:
+        raise Refusal(f"the attempt {attempt_path} is not sound: " + "; ".join(e.problems)) from None
+    named = (attempt.get("world") or {}).get("binding")
+    if named != binding.NAME:
+        raise Refusal(f"the attempt is for binding {named!r}, not {binding.NAME!r}")
+    tid = _trunk_id(trunk)
+    mine = [t for t in attempt["trunks"] if t.get("id") == tid]
+    if not mine:
+        raise Refusal(f"the attempt does not name a trunk {tid!r} (the trunk is named by its folder's name)")
+    if mine[0].get("class") != "training":
+        raise Refusal(f"trunk {tid!r} is of class {mine[0].get('class')!r} in the attempt, not training: "
+                      "only a training trunk yields material")
+    days = binding.read_life(trunk)
+    if not days:
+        raise Refusal(f"{trunk} holds no life the binding can read")
+    if any(d.get("control") or d.get("trunk") for d in days):
+        raise Refusal(f"{trunk} holds a fork or a control (its days carry a mark of one), not a trunk")
+    return tid, attempt
+
+
+# ---- the rows ---------------------------------------------------------------------------------
+
+def _shuffled(facts, seed, trunk, m, tag):
+    """Orders of the facts, one after another, each from the seed, the row and a counter: the caller takes the first it can use."""
+    for k in range(60):
+        rows = list(facts)
+        random.Random(f"{seed}|dream|{trunk}|g{m}|{tag}|{k}").shuffle(rows)
+        yield rows
+
+
+def question_pieces(questions):
+    pieces = []
+    for q in questions.values():
+        for part in re.split(r"\{[a-z_]+\}", q["question"]):
+            part = part.strip()
+            if len(part) >= LIKE_FRAGMENT:
+                pieces.append(part.casefold())
+    return pieces
+
+
+def build_rows(binding, trunk_id, mornings, seed):
+    """(train rows, held-out rows, held-out mornings left out). `mornings` is [(m, facts)] in order."""
+    train, targets = [], set()
+    for m, facts in mornings:
+        prompt = binding.recollect_prompt(m)
+        a = binding.desk_text(facts)
+        train.append({"id": f"dream|{trunk_id}|g{m}|a", "prompt": prompt, "target": a})
+        targets.add(a)
+        for rows in _shuffled(facts, seed, trunk_id, m, "b"):
+            b = binding.desk_text(rows, keep_order=True)
+            if b not in (a,):
+                train.append({"id": f"dream|{trunk_id}|g{m}|b", "prompt": prompt, "target": b})
+                targets.add(b)
+                break
+    held, left = [], []
+    for m, facts in mornings:
+        for rows in _shuffled(facts, seed, trunk_id, m, "h"):
+            h = binding.desk_text(rows, keep_order=True)
+            if h not in targets:
+                held.append({"id": f"dream|{trunk_id}|g{m}|h", "prompt": binding.recollect_prompt(m), "target": h})
+                targets.add(h)
+                break
+        else:
+            left.append(m)
+    return train, held, left
+
+
+def guard_questions(binding, rows):
+    pieces = question_pieces(binding.QUESTIONS)
+    for r in rows:
+        text = (r["prompt"] + "\n" + r["target"]).casefold()
+        for p in pieces:
+            if p in text:
+                raise Refusal(f"row {r['id']} holds a wording of the exam's questions ({p!r}): the exam is never training data")
+
+
+# ---- the requests ------------------------------------------------------------------------------
+
+def recollect_requests(binding, trunk_id, m, text, seed):
+    n = int(math.ceil((len(text) // 2 + 200) / 50.0) * 50)
+    prompt = binding.recollect_prompt(m)
+    return [{"id": f"recollect|D@{s:g}|g{m}", "prompt": prompt,
+             "params": {"seed": seed, "temperature": 0, "n_predict": n, "lora": [{"id": 0, "scale": s}], "cache_prompt": False}}
+            for s in SCALES]
+
+
+def exam_items(binding, folder, trunk_id, m, n, seed):
+    facts = binding.facts(folder, m)
+    if not facts:
+        raise Refusal(f"the trunk holds no ledger for the exam at the morning of G={m}")
+    return [{**it, "id": f"g{m}-{it['id']}", "g": m, "trunk": trunk_id} for it in exam.draw(facts, binding.QUESTIONS, n, seed)]
+
+
+def exam_requests(binding, items, soul_text, seed):
+    if callable(getattr(binding, "exam_requests", None)):
+        return binding.exam_requests(items, soul_text, seed)
+    out = []
+    for it in items:
+        n = int(hashlib.sha256(f"{seed}|{it['id']}".encode("utf-8")).hexdigest()[:12], 16) % (2 ** 31 - 2)
+        msgs = ([{"role": "system", "content": soul_text}] if soul_text else []) + [
+            {"role": "user", "content": f"{it['question']} Answer in one line."}]
+        out.append({"id": it["id"], "messages": msgs, "params": {"seed": n, "temperature": 0.0, "max_tokens": 120, "cache_prompt": False}})
+    return out
+
+
+# ---- build -------------------------------------------------------------------------------------
+
+def _code_hashes(binding):
+    paths = ["haeresiarch/dream.py", "haeresiarch/exam.py", os.path.relpath(binding.__file__, REPO)] + list(getattr(binding, "DESK_CODE", ()))
+    return {p: _sha((REPO / p).read_bytes()) for p in sorted(set(paths))}
+
+
+def build(a):
+    if a.frm < 1 or a.to < a.frm:
+        raise Refusal("--from must be at least 1 and --to at least --from")
+    binding = load_binding(a.binding)
+    _check_paths(trunk=a.trunk, sibling=a.sibling, out=a.out)
+    if not os.path.isdir(a.trunk):
+        raise Refusal(f"--trunk {a.trunk} is not a folder")
+    tid, _ = check_training_trunk(binding, a.trunk, a.attempt)
+    last = a.to + 1
+    mornings = []
+    for m in range(a.frm, last + 1):
+        facts = binding.desk_facts(a.trunk, m)
+        if facts is None:
+            raise Refusal(f"the morning of G={m} is beyond the last complete day of the trunk"
+                          + ("" if m == last else f" (the dream after day {a.to} needs the morning of G={last})"))
+        mornings.append((m, facts))
+    now = mornings[-1][1]
+    sib = None
+    if a.sibling:
+        if not os.path.isdir(a.sibling):
+            raise Refusal(f"--sibling {a.sibling} is not a folder")
+        sib = binding.desk_facts(a.sibling, last)
+        if sib is None:
+            raise Refusal(f"the sibling holds no morning of G={last}")
+
+    train, held, left = build_rows(binding, tid, mornings, a.seed)
+    guard_questions(binding, train + held)
+    text = binding.desk_text(now)
+    soul_path = a.soul or (str(REPO / binding.SOUL_FILE) if getattr(binding, "SOUL_FILE", None) else None)
+    soul = ""
+    if soul_path:
+        try:
+            soul = Path(soul_path).read_text(encoding="utf-8")
+        except OSError as e:
+            raise Refusal(f"cannot read the soul file {soul_path}: {e.strerror}") from None
+    items = exam_items(binding, a.trunk, tid, last, a.exam_n, a.seed)
+    ids = {f["id"] for f in now}
+    seen, earlier = {}, []
+    for m, facts in mornings[:-1]:
+        for f in binding.desk_differs(facts, now):
+            key = (f["id"], f["sig"])
+            if key not in seen:
+                seen[key] = {**f, "mornings": [], "gone": f["id"] not in ids}
+                earlier.append(seen[key])
+            seen[key]["mornings"].append(m)
+    truth = {"trunk": tid, "morning": last, "from": a.frm, "facts": now, "earlier": earlier,
+             "sibling": None if sib is None else {"id": _trunk_id(a.sibling), "facts": [
+                 {**f, "id_in_life": f["id"] in ids} for f in binding.desk_differs(sib, now)]}}
+    files = {"TRAIN.jsonl": _jsonl(train), "HELDOUT.jsonl": _jsonl(held),
+             "REQUESTS-recollect.jsonl": _jsonl(recollect_requests(binding, tid, last, text, a.seed)),
+             "REQUESTS-exam.jsonl": _jsonl(exam_requests(binding, items, soul, a.seed)),
+             "EXAM.jsonl": _jsonl(items), "TRUTH.json": _json(truth)}
+    sizes = [len(binding.desk_facts(a.trunk, m)) for m, _ in mornings]
+    manifest = {
+        "binding": binding.NAME, "trunk": tid, "from": a.frm, "to": a.to, "morning": last, "seed": a.seed,
+        "sibling": None if sib is None else _trunk_id(a.sibling),
+        "attempt_sha256": _sha(Path(a.attempt).read_bytes()),
+        "counts": {"mornings": len(mornings), "train_rows": len(train), "heldout_rows": len(held), "heldout_left_out": len(left),
+                   "facts_on_last_morning": len(now), "facts_least": min(sizes), "facts_most": max(sizes),
+                   "earlier_changed_or_gone": len(earlier), "sibling_only": 0 if sib is None else len(truth["sibling"]["facts"]),
+                   "requests_recollect": len(SCALES), "requests_exam": len(items),
+                   "longest_target_chars": max(len(r["target"]) for r in train)},
+        "scales": list(SCALES),
+        "files": {k: _sha(v) for k, v in sorted(files.items())},
+        "code": _code_hashes(binding),
+        "soul_sha256": _sha(soul.encode("utf-8")) if soul else None,
+        "new_forms": binding.desk_new_forms(),
+        "note": SENTENCE,
+    }
+    mpath = Path(a.out) / "MANIFEST.json"
+    if mpath.exists():
+        old = _read_json(mpath)
+        if not isinstance(old, dict) or old.get("files") != manifest["files"]:
+            raise Refusal(f"{a.out} already holds a MANIFEST.json whose hashes differ from what this build would write; "
+                          "use another folder")
+    os.makedirs(a.out, exist_ok=True)
+    for name, raw in files.items():
+        (Path(a.out) / name).write_bytes(raw)
+    mpath.write_bytes(_json(manifest))
+    print(f"Wrote {len(train)} train rows, {len(held)} held-out rows, {len(items)} exam requests and the truth of the morning of "
+          f"G={last} ({len(now)} facts) into {a.out}.")
+
+
+# ---- mark --------------------------------------------------------------------------------------
+
+MONTHS = "january february march april may june july august september october november december".split()
+DAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
+NOT_NAMES = set(MONTHS) | {m[:3] for m in MONTHS} | set(DAYS) | {d[:3] for d in DAYS} | {"i"}
+WORD = re.compile(r"[A-Za-z][A-Za-z'’-]*")
+TIME = re.compile(r"\b\d{1,2}:\d{2}\b")
+AMOUNT = re.compile(r"₹\s*\d|(?<![\w.,])\d{1,3}(?:,\d{3})+(?![\w])|(?<![\w.,])\d{3,}(?![\w,])")
+BULLET = re.compile(r"^\s*(?:[-*•]+|\d+[.)])\s+")
+
+
+def states_amount(line):
+    return bool(AMOUNT.search(TIME.sub(" ", exam.DATES.sub(" ", line))))
+
+
+def unknown_names(line, vocab):
+    out = []
+    for m in WORD.finditer(line):
+        w = m.group(0)
+        if not w[0].isupper() or len(w) < 2:
+            continue
+        before = line[:m.start()].rstrip()
+        if not before or before[-1] in ".!?:;":
+            continue                                    # a word that opens a sentence
+        if w.casefold() in NOT_NAMES or w.casefold() in vocab:
+            continue
+        out.append(w)
+    return out
+
+
+def _vocab(facts):
+    return {w.casefold() for f in facts for w in WORD.findall(f["line"])}
+
+
+def _shares(rows):
+    n = len(rows)
+    count = lambda v: sum(1 for r in rows if r["result"] == v or (v == "missed" and r["result"] == "stale"))
+    return {"n": n, "recalled": count("recalled"), "missed": count("missed"), "stale": sum(1 for r in rows if r["result"] == "stale"),
+            "recalled_share": (count("recalled") / n if n else None)}
+
+
+def mark_one(binding, truth, reply):
+    """The marks of one reply that is there (a text, possibly empty)."""
+    now, earlier = truth["facts"], truth["earlier"]
+    ids = {f["id"] for f in now}
+    rows, recalled = [], set()
+    for f in now:
+        if binding.desk_match(reply, f):
+            res = "recalled"
+            recalled.add(f["id"])
+        elif any(e["id"] == f["id"] and binding.desk_match(reply, e) for e in earlier):
+            res = "stale"
+        else:
+            res = "missed"
+        rows.append({"id": f["id"], "kind": f["kind"], "result": res})
+    stale_gone = [e["id"] for e in earlier if e["gone"] and binding.desk_match(reply, e)]
+    known = now + earlier
+    have = {(f["id"], f["sig"]) for f in known}
+    sibling = (truth.get("sibling") or {}).get("facts") or []
+    foreign = [s["id"] for s in sibling if (s["id"], s["sig"]) not in have and s["id"] not in recalled and binding.desk_match(reply, s)]
+    vocab, invented = _vocab(known), []
+    lines = [BULLET.sub("", x).strip() for x in str(reply).splitlines()]
+    lines = [x for x in lines if x]
+    for line in lines:
+        if any(binding.desk_match(line, f) for f in known) or any(binding.desk_match(line, s) for s in sibling):
+            continue
+        if states_amount(line) or unknown_names(line, vocab):
+            invented.append(line)
+    kinds = sorted({r["kind"] for r in rows})
+    return {"status": "marked", "facts": rows, "overall": _shares(rows), "by_kind": {k: _shares([r for r in rows if r["kind"] == k]) for k in kinds},
+            "stale_gone": sorted(set(stale_gone)), "foreign": sorted(set(foreign)), "invented": invented, "lines": len(lines)}
+
+
+def _reply_of(row):
+    return row.get("reply", row.get("text"))
+
+
+def mark(a):
+    folder = Path(a.dir)
+    manifest, truth = _read_json(folder / "MANIFEST.json"), _read_json(folder / "TRUTH.json")
+    binding = load_binding(manifest["binding"])
+    replies = {}
+    for n, r in enumerate(_read_jsonl(a.replies), 1):
+        if not isinstance(r.get("id"), str):
+            raise Refusal(f"{a.replies} line {n} needs an id that is text")
+        replies[r["id"]] = _reply_of(r)
+    result = {"binding": manifest["binding"], "trunk": manifest["trunk"], "morning": manifest["morning"], "scales": {}}
+    for req in _read_jsonl(folder / "REQUESTS-recollect.jsonl"):
+        scale = req["params"]["lora"][0]["scale"]
+        reply = replies.get(req["id"])
+        entry = {"request": req["id"], "scale": scale}
+        entry.update({"status": "missing"} if not isinstance(reply, str) else mark_one(binding, truth, reply))
+        result["scales"][f"{scale:g}"] = entry
+    items = _read_jsonl(folder / "EXAM.jsonl")
+    given = sum(1 for it in items if isinstance(replies.get(it["id"]), str))
+    result["exam"] = ({"status": "missing", "asked": len(items)} if not given else
+                      {"status": "marked", "asked": len(items), "replies": given, **{k: v for k, v in exam.mark(items, replies).items()}})
+    out = Path(a.out) if a.out else folder / "RESULT.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(_json(result))
+    out.with_suffix(".md").write_text(result_md(result), encoding="utf-8")
+    for s, e in result["scales"].items():
+        say = "missing" if e["status"] == "missing" else f"{e['overall']['recalled']} of {e['overall']['n']} recalled"
+        print(f"Scale {s}: {say}.")
+
+
+def _pct(x):
+    return "-" if x is None else f"{100 * x:.0f}%"
+
+
+def result_md(r):
+    text = (f"# The recollection of the morning of G={r['morning']} ({r['trunk']})\n\n"
+            "Each fact of the desk is recalled or missed. Stale, foreign and invented are flags for reading, never a gate.\n\n")
+    for s, e in r["scales"].items():
+        text += f"## Adapter at scale {s}\n\n"
+        if e["status"] == "missing":
+            text += "No reply came back. This is not a zero.\n\n"
+            continue
+        o = e["overall"]
+        text += (f"{o['recalled']} of {o['n']} facts recalled ({_pct(o['recalled_share'])}); {o['missed']} missed, of which "
+                 f"{o['stale']} stale (an earlier version was written). {len(e['stale_gone'])} facts no longer on the desk were written. "
+                 f"{len(e['foreign'])} facts of the sibling life were written. {len(e['invented'])} of {e['lines']} lines look invented.\n\n")
+        text += "| kind | facts | recalled | missed | stale | share |\n|---|---|---|---|---|---|\n"
+        for k, v in e["by_kind"].items():
+            text += f"| {k} | {v['n']} | {v['recalled']} | {v['missed']} | {v['stale']} | {_pct(v['recalled_share'])} |\n"
+        for name, what in (("invented", "Lines that look invented"), ("foreign", "Sibling facts written"),
+                           ("stale_gone", "Facts no longer on the desk that were written")):
+            if e[name]:
+                text += f"\n{what}:\n\n" + "".join(f"- {x}\n" for x in e[name])
+        text += "\n"
+    x = r["exam"]
+    text += "## The closed-book exam (the plain model)\n\n"
+    if x["status"] == "missing":
+        text += f"No reply came back to its {x['asked']} questions. This is not a zero.\n"
+    else:
+        text += (f"{x['replies']} of {x['asked']} questions have a reply: {x['right']} right, {x['wrong']} wrong, "
+                 f"{x['abstained']} abstained, {x['hedged']} hedged, {x['no_reply']} without a reply.\n")
+    return text
+
+
+def parser():
+    ap = argparse.ArgumentParser(prog="python3 -m haeresiarch.dream", description="The first dream: his desk, from memory.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--binding", required=True)
+    b.add_argument("--trunk", required=True)
+    b.add_argument("--from", dest="frm", type=int, required=True)
+    b.add_argument("--to", type=int, required=True)
+    b.add_argument("--out", required=True)
+    b.add_argument("--sibling")
+    b.add_argument("--seed", type=int, default=1)
+    b.add_argument("--attempt")
+    b.add_argument("--exam-n", dest="exam_n", type=int, default=40)
+    b.add_argument("--soul")
+    b.set_defaults(fn=build)
+    m = sub.add_parser("mark")
+    m.add_argument("--dir", required=True)
+    m.add_argument("--replies", required=True)
+    m.add_argument("--out")
+    m.set_defaults(fn=mark)
+    return ap
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    try:
+        args.fn(args)
+    except Refusal as e:
+        print(f"haeresiarch.dream: {e}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
