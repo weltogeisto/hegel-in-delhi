@@ -145,6 +145,7 @@ def facts(folder, g):
 DESK_HEAD = "On your desk:"
 DESK_ORDER = ("owed", "met", "work")
 DESK_CODE = ()
+DESK_MODEL_WORDS = "No word of a line was written by a model."     # said in a dream's manifest
 NEW_FORMS = {"owed": "{who} owes you ₹{amount}, since day {since}.", "met": "You have met {who}, first on day {day}.",
              "work": "{title}, {sittings} sittings."}
 RECOLLECT_QUESTION = ("What stands on your desk this morning? Write it down from memory, one line each: who owes you, "

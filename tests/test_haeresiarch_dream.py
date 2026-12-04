@@ -10,6 +10,7 @@ import re
 import shutil
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -204,8 +205,9 @@ class Common:
         for rel, sha in m["code"].items():
             self.assertEqual(dream._sha((REPO / rel).read_bytes()), sha)
         self.assertIn("haeresiarch/dream.py", m["code"])
-        self.assertEqual(m["note"], "Targets are the engine's own ledger lines. No model wrote a target. "
-                                    "Training from this folder needs the owner's word.")
+        self.assertEqual(m["model_words"], self.binding.DESK_MODEL_WORDS)
+        self.assertEqual(m["note"], "Targets are the engine's own ledger lines, each made by code from its record. "
+                                    + self.binding.DESK_MODEL_WORDS + " Training from this folder needs the owner's word.")
         self.assertEqual(m["new_forms"], self.binding.desk_new_forms())
         self.assertEqual(m["counts"]["requests_recollect"], 2)
         self.assertEqual(m["attempt_sha256"], dream._sha(self.attempt.read_bytes()))
@@ -511,6 +513,40 @@ class Common:
         self.assertIn("MANIFEST.json whose hashes differ", se)
         self.assertEqual(before, folder_bytes(out))
 
+    def test_it_refuses_a_sibling_that_is_sealed_or_training_or_unnamed(self):
+        sealed = self.tmp / "lives" / self.sealed_id
+        shutil.copytree(self.sibling, sealed, dirs_exist_ok=True)
+        for folder, fragment in ((sealed, "development trunk"), (self.trunk, "development trunk"),
+                                 (self.stranger, "does not name a trunk")):
+            out = self.tmp / "refuse-sibling"
+            code, _, se = call(["build", "--binding", self.binding.NAME, "--trunk", str(self.trunk), "--sibling", str(folder), "--from", str(self.g1),
+                                "--to", str(self.g2), "--out", str(out), "--attempt", str(self.attempt)])
+            self.assertEqual(code, 2, se)
+            self.assertIn(fragment, se)
+            self.assertFalse(out.exists())
+        with mock.patch.object(self.binding, "desk_facts", wraps=self.binding.desk_facts) as seen:
+            call(["build", "--binding", self.binding.NAME, "--trunk", str(self.trunk), "--sibling", str(sealed), "--from", str(self.g1),
+                  "--to", str(self.g2), "--out", str(self.tmp / "refuse-sibling"), "--attempt", str(self.attempt)])
+        self.assertNotIn(str(sealed), [str(c.args[0]) for c in seen.call_args_list])
+
+    def test_the_binding_must_say_which_words_a_model_wrote(self):
+        self.assertTrue(isinstance(self.binding.DESK_MODEL_WORDS, str) and self.binding.DESK_MODEL_WORDS.strip())
+        for bad in (None, "", "   ", 7):
+            fake = types.SimpleNamespace(**{h: getattr(self.binding, h) for h in dream.HOOKS}, NAME=self.binding.NAME, DESK_MODEL_WORDS=bad)
+            with mock.patch.object(worlds, "load", return_value=fake):
+                with self.assertRaises(dream.Refusal) as cm:
+                    dream.load_binding("whatever")
+            self.assertIn("DESK_MODEL_WORDS", str(cm.exception))
+            with mock.patch.object(worlds, "load", return_value=fake):
+                code, _, se = call(["build", "--binding", "whatever", "--trunk", str(self.trunk), "--from", "1", "--to", "2",
+                                    "--out", str(self.tmp / "refuse-words"), "--attempt", str(self.attempt)])
+            self.assertEqual(code, 2, se)
+            self.assertIn("DESK_MODEL_WORDS", se)
+        gone = types.SimpleNamespace(**{h: getattr(self.binding, h) for h in dream.HOOKS}, NAME=self.binding.NAME)
+        with mock.patch.object(worlds, "load", return_value=gone):
+            with self.assertRaises(dream.Refusal):
+                dream.load_binding("whatever")
+
     def test_the_binding_must_have_a_desk(self):
         code, _, se = call(["build", "--binding", "nowhere", "--trunk", str(self.trunk), "--from", "1", "--to", "2", "--out",
                             str(self.tmp / "refuse-binding"), "--attempt", str(self.attempt)])
@@ -520,12 +556,13 @@ class Common:
 
 class ToyDream(Common, unittest.TestCase):
     binding, g1, g2, tid = toy, 2, 8, "tr"
+    sealed_id = "s1"
 
     @classmethod
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp())
-        cls.trunk, cls.sibling = cls.tmp / "lives" / "tr", cls.tmp / "lives" / "sib"
-        cls.dev, cls.stranger = cls.tmp / "lives" / "d1", cls.tmp / "lives" / "zz"
+        cls.trunk, cls.sibling = cls.tmp / "lives" / "tr", cls.tmp / "lives" / "d1"
+        cls.dev, cls.stranger = cls.tmp / "lives" / "d2", cls.tmp / "lives" / "zz"
         for folder, seed in ((cls.trunk, 7001), (cls.sibling, 7002), (cls.dev, 7003), (cls.stranger, 7004)):
             toy.live(seed, 12, str(folder))
         cls.attempt = cls.tmp / "attempt.json"
@@ -534,6 +571,14 @@ class ToyDream(Common, unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_the_toy_manifest_says_no_model_wrote_a_word(self):
+        out, code, _, se = self.build("toy-note")
+        self.assertEqual(code, 0, se)
+        m = json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(m["model_words"], "No word of a line was written by a model.")
+        self.assertEqual(m["note"], "Targets are the engine's own ledger lines, each made by code from its record. "
+                                    "No word of a line was written by a model. Training from this folder needs the owner's word.")
 
     def test_the_toy_meets_the_contract_and_has_a_desk(self):
         self.assertEqual(worlds.problems_of(toy, "toy"), [])
@@ -546,7 +591,7 @@ class ToyDream(Common, unittest.TestCase):
 
 
     def test_it_refuses_a_sibling_that_holds_no_such_morning(self):
-        short = self.tmp / "lives" / "short"
+        short = self.tmp / "lives" / "d3"
         toy.live(7009, 4, str(short))
         out = self.tmp / "refuse-short"
         code, _, se = call(["build", "--binding", "toy", "--trunk", str(self.trunk), "--sibling", str(short), "--from", str(self.g1),
@@ -558,6 +603,7 @@ class ToyDream(Common, unittest.TestCase):
 
 class HegelDream(Common, unittest.TestCase):
     binding, g1, g2, tid = H, 1, 4, "t7001"
+    sealed_id = "s7005"
 
     @classmethod
     def setUpClass(cls):
@@ -585,6 +631,13 @@ class HegelDream(Common, unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_the_real_binding_says_which_words_a_model_wrote(self):
+        self.assertEqual(H.DESK_MODEL_WORDS, "The only words in a line that a model wrote are the titles of his works, "
+                                             "which the local model gave them.")
+        self.assertEqual(dream.note(H), "Targets are the engine's own ledger lines, each made by code from its record. The only words "
+                                        "in a line that a model wrote are the titles of his works, which the local model gave them. "
+                                        "Training from this folder needs the owner's word.")
 
     def test_the_desk_of_a_morning_is_the_ledger_of_the_evening_before(self):
         facts = H.desk_facts(self.trunk, 3)
@@ -667,7 +720,8 @@ class MarkerTest(unittest.TestCase):
             r = self.mark(reply)
             self.assertEqual(r["overall"]["recalled"], len(self.truth["facts"]), reply[:60])
             self.assertEqual((r["invented"], r["foreign"], r["stale_gone"]), ([], [], []), reply[:60])
-            self.assertEqual(r["lines_matched"], r["lines"])
+            self.assertEqual(r["lines_desk"], r["lines"])
+            self.assertEqual(r["lines_elsewhere"], 0)
 
     def test_a_bag_of_names_and_numbers_earns_almost_nothing(self):
         names = "Ramesh, Malhotra, Nidhi, Lindner, Kapoor, Rao, Saxena, Directorate, groceries, dhobi, electricity"
@@ -678,14 +732,14 @@ class MarkerTest(unittest.TestCase):
         self.assertFalse([i for i in shot if i.startswith("met:")])
         r = self.mark(", ".join(f.split(":")[1] for f in [x["id"] for x in self.truth["facts"]]) + "\n" + " ".join(str(n) for n in range(1, 20000, 7)))
         self.assertLessEqual(len(self.recalled(r)), 1)
-        self.assertLess(r["lines_matched"], r["lines"] + 1)
+        self.assertLess(r["lines_desk"], r["lines"] + 1)
 
     def test_one_line_credits_one_fact_not_the_facts_it_touches(self):
         r = self.mark("You owe Ramesh ₹1,500 (groceries), since Sun 4 Oct.")
         self.assertEqual(self.recalled(r), ["owed:charge:7"])
         self.assertEqual({f["id"]: f["result"] for f in r["facts"]}["due:groceries"], "missed")
         self.assertEqual({f["id"]: f["result"] for f in r["facts"]}["met:ramesh"], "missed")
-        self.assertEqual((r["lines"], r["lines_matched"]), (1, 1))
+        self.assertEqual((r["lines"], r["lines_desk"]), (1, 1))
 
     def test_two_debts_with_one_creditor_and_one_sum_are_told_apart_by_their_lines(self):
         st = synthetic()
@@ -759,13 +813,24 @@ class MarkerTest(unittest.TestCase):
         truth = desk(state=state)
         line = "I owe the Directorate of Estates Rs 540 for the queried vouchers."
         r = self.mark(line, truth)
-        self.assertEqual(r["lines_matched"], 1)                      # the line is given to its fact
+        self.assertEqual(r["lines_desk"], 1)                         # the line is given to its fact
         self.assertEqual(r["invented"], [])
         self.assertTrue({"rs", "inr", "rupee", "rupees"} <= dream.NOT_NAMES)
 
+    def test_lines_of_other_mornings_and_of_the_sibling_are_not_counted_as_the_desk(self):
+        reply = "\n".join(("You have met Ramesh.",                 # this morning's desk
+                           "You owe the baker ₹777 (bread), since Fri 2 Oct.",      # a fact that has left the desk
+                           "Cash: ₹4,321.",                         # a fact of the sibling life only
+                           "Nothing else."))                         # nothing
+        r = self.mark(reply)
+        self.assertEqual((r["lines"], r["lines_desk"], r["lines_elsewhere"]), (4, 1, 2))
+        self.assertNotIn("lines_matched", r)
+        self.assertIn("1 of 4 lines were given to a fact of this morning's desk (precision 25%); 2 more match a fact of an earlier "
+                      "morning or of the sibling life.", dream.result_md({"morning": 5, "trunk": "t", "scales": {"1": r}, "exam": {"status": "missing"}, "exams": {"x": {"status": "missing", "asked": 0}}}))
+
     def test_precision_and_the_share_without_met_are_given(self):
         r = self.mark("You have met Ramesh.\nCash: ₹1,200.\nNothing else.")
-        self.assertEqual((r["lines"], r["lines_matched"]), (3, 2))
+        self.assertEqual((r["lines"], r["lines_desk"]), (3, 2))
         self.assertEqual(r["without_met"]["n"], r["overall"]["n"] - r["by_kind"]["met"]["n"])
         self.assertEqual(r["without_met"]["recalled"], 1)
         self.assertEqual(r["overall"]["recalled"], 2)

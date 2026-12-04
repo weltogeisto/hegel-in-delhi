@@ -22,13 +22,18 @@ What build writes into DIR
   EXAM.jsonl               the exam's items with their answers (evaluation material: never a training row).
   TRUTH.json               the facts of the morning of G2+1; the facts of earlier mornings that have since changed or gone;
                            with --sibling, the facts true in the sibling life that morning and not in this one.
-  MANIFEST.json            counts, sha256 of every file written and of the code files used, the new sentence forms.
+  MANIFEST.json            counts, sha256 of every file written and of the code files used, the new sentence forms, and a note.
+                           The note says the targets are the engine's own ledger lines, made by code from its record, and which
+                           words of them a model wrote (the binding's DESK_MODEL_WORDS, also kept apart as model_words).
 
 What build refuses (a plain message, exit code 2)
   a trunk that the room does not record as a training trunk. The class of a life is declared in its attempt and is not in
   its folder, so --attempt is always needed: it must pass the room's check, name the binding, and name the trunk, by its
   folder's name, with class training. A folder whose days carry a fork's or a control's mark is refused too.
   a path (trunk, sibling or out) that resolves under pc/exports/fast-lane-night*, under docs/days, or to a fork or control folder;
+  a sibling that the attempt does not name, by its folder's name, or names with any class but development: a sealed life
+  is not opened for a dream, and a training life is no control. This is checked before the sibling's days are read.
+  a binding that does not say, in DESK_MODEL_WORDS, which words of its desk lines a model wrote.
   a trunk or sibling that holds a link (a file or a folder) whose target is outside the folder.
   a morning (G2+1, or any from G1) that the trunk's complete days do not reach.
   an out folder that already holds a MANIFEST.json whose file hashes differ from what would be written.
@@ -57,7 +62,8 @@ What mark reads and says
                word that does not open a sentence, is not a weekday or a month, and is not among the words allowed. This is a flag
                for reading, never a gate. It sees ordinary prose as invented now and then (a name outside the desk's words).
   Shares are by kind and overall, with their counts, for each scale apart, and overall without the kind met (a name alone is a
-  weak fact). Beside them is precision: how many lines of the reply were given to a fact of the desk. The exam's replies are marked
+  weak fact). Beside them is precision: how many lines of the reply were given to a fact of this morning's desk (lines_desk, over
+  all lines), and, apart, how many more match a fact of an earlier morning or of the sibling life (lines_elsewhere). The exam's replies are marked
   by haeresiarch.exam: those found in --replies itself, and, for each --exam LABEL=FILE (a label of letters, digits, - or _, given
   once), those of that file, under result["exams"][LABEL] with the ids marked right. RESULT.md has a section for each label. The exam, and the recollection itself, ask about the morning of G2+1, whose desk the rows teach: they test
   memory of trained rows, not a held-out morning. RESULT.md says so.
@@ -77,8 +83,6 @@ from pathlib import Path
 from haeresiarch import core, exam, worlds
 
 REPO = Path(__file__).resolve().parents[1]
-SENTENCE = ("Targets are the engine's own ledger lines. No model wrote a target. "
-            "Training from this folder needs the owner's word.")
 HOOKS = ("desk_facts", "recollect_prompt", "desk_text", "desk_match", "desk_differs", "desk_new_forms")
 SCALES = (1, 0)
 FILES = ("TRAIN.jsonl", "HELDOUT.jsonl", "REQUESTS-recollect.jsonl", "REQUESTS-exam.jsonl", "EXAM.jsonl", "TRUTH.json")
@@ -140,6 +144,12 @@ def _read_jsonl(path):
     return rows
 
 
+def note(binding):
+    """The sentence of the manifest: what the targets are, and which of their words a model wrote."""
+    return ("Targets are the engine's own ledger lines, each made by code from its record. " + binding.DESK_MODEL_WORDS
+            + " Training from this folder needs the owner's word.")
+
+
 def load_binding(name):
     try:
         binding = worlds.load(name)
@@ -148,6 +158,10 @@ def load_binding(name):
     lacking = [h for h in HOOKS if not callable(getattr(binding, h, None))]
     if lacking:
         raise Refusal(f"binding {name!r} has no desk: it lacks " + ", ".join(lacking))
+    words = getattr(binding, "DESK_MODEL_WORDS", None)
+    if not isinstance(words, str) or not words.strip():
+        raise Refusal(f"the binding {name!r} does not say which words of its desk lines a model wrote (DESK_MODEL_WORDS, one sentence): "
+                      "a dream is not built without it")
     return binding
 
 
@@ -332,7 +346,7 @@ def build(a):
     if not os.path.isdir(a.trunk):
         raise Refusal(f"--trunk {a.trunk} is not a folder")
     _check_tree("trunk", a.trunk)
-    tid, _ = check_training_trunk(binding, a.trunk, a.attempt)
+    tid, attempt = check_training_trunk(binding, a.trunk, a.attempt)
     last = a.to + 1
     mornings = []
     for m in range(a.frm, last + 1):
@@ -347,6 +361,13 @@ def build(a):
         if not os.path.isdir(a.sibling):
             raise Refusal(f"--sibling {a.sibling} is not a folder")
         _check_tree("sibling", a.sibling)
+        sid = _trunk_id(a.sibling)
+        mine = [t for t in attempt["trunks"] if t.get("id") == sid]
+        if not mine:
+            raise Refusal(f"the attempt does not name a trunk {sid!r} (the sibling is named by its folder's name)")
+        if mine[0].get("class") != "development":
+            raise Refusal(f"sibling {sid!r} is of class {mine[0].get('class')!r} in the attempt: a sibling must be a development trunk, "
+                          "for a sealed life is not opened for a dream and a training life is no control")
         sib = binding.desk_facts(a.sibling, last)
         if sib is None:
             raise Refusal(f"the sibling holds no morning of G={last}")
@@ -407,7 +428,8 @@ def build(a):
         "code": _code_hashes(binding),
         "soul_sha256": _sha(soul.encode("utf-8")) if soul else None,
         "new_forms": binding.desk_new_forms(),
-        "note": SENTENCE,
+        "model_words": binding.DESK_MODEL_WORDS,
+        "note": note(binding),
     }
     mpath = Path(a.out) / "MANIFEST.json"
     if mpath.exists():
@@ -547,7 +569,7 @@ def mark_one(binding, truth, reply):
     sibling = sibling_of(truth)
     foreign = [s["id"] for s in sibling if (s["id"], s["sig"]) not in have and s["id"] not in recalled
                and any(binding.desk_match(l, s) for l in free)]
-    vocab, invented, matched = _vocab(known), [], len(taken)
+    vocab, invented, elsewhere = _vocab(known), [], 0
     by_line = {i: j for j, i in given.items()}
     for i, line in enumerate(lines):
         if i in by_line:
@@ -557,7 +579,7 @@ def mark_one(binding, truth, reply):
             near = sorted(((-_like(line, g), k) for k, g in enumerate(others) if binding.desk_match(line, g)))
             if near:
                 g = others[near[0][1]]
-                matched += 1
+                elsewhere += 1
                 nums, words = _allowed([g] + [e for e in earlier if e["id"] == g["id"]])
             else:
                 nums, words = None, vocab
@@ -571,7 +593,7 @@ def mark_one(binding, truth, reply):
     return {"status": "marked", "facts": rows, "overall": _shares(rows), "without_met": _shares([r for r in rows if r["kind"] != "met"]),
             "by_kind": {k: _shares([r for r in rows if r["kind"] == k]) for k in kinds},
             "stale_gone": sorted(set(stale_gone)), "foreign": sorted(set(foreign)), "invented": invented, "lines": len(lines),
-            "lines_matched": matched}
+            "lines_desk": len(taken), "lines_elsewhere": elsewhere}
 
 
 def _reply_of(row):
@@ -663,7 +685,8 @@ def result_md(r):
         text += (f"{o['recalled']} of {o['n']} facts recalled ({_pct(o['recalled_share'])}); {o['missed']} missed, of which "
                  f"{o['stale']} stale (an earlier version was written). {len(e['stale_gone'])} facts no longer on the desk were written. "
                  f"{len(e['foreign'])} facts of the sibling life were written. {len(e['invented'])} of {e['lines']} lines look invented. "
-                 f"{e['lines_matched']} of {e['lines']} lines were given to a fact (precision {_pct(e['lines_matched'] / e['lines'] if e['lines'] else None)}).\n\n")
+                 f"{e['lines_desk']} of {e['lines']} lines were given to a fact of this morning's desk (precision {_pct(e['lines_desk'] / e['lines'] if e['lines'] else None)}); "
+                 f"{e['lines_elsewhere']} more match a fact of an earlier morning or of the sibling life.\n\n")
         w = e["without_met"]
         text += f"Without the kind met (a name alone is a weak fact): {w['recalled']} of {w['n']} recalled ({_pct(w['recalled_share'])}).\n\n"
         text += "| kind | facts | recalled | missed | stale | share |\n|---|---|---|---|---|---|\n"
