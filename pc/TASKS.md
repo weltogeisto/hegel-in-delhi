@@ -151,27 +151,45 @@ Welt, 4 December, about 22:55 Berlin: "use the entire nifht now and the entire d
 **Tonight**
 1. **W35, the lives,** run until their thirtieth day or 07:30 Berlin, whichever comes first, no longer only to 05:30. If they were already stopped at 05:30, that stands.
 2. **W36, the rows,** at once after W35's count, no GPU. Push to `codex/dream-1-20261205` and post DONE on PR #1 with `N` and the counts of `MANIFEST.json` as soon as it is pushed. The cloud compares the hashes when the DONE comes and writes GO or HOLD under W37.
-3. **W37's rehearsal** in the night, if its intent can be written by 07:30 Berlin and a power receipt with status VERIFIED shows the Guard's cutoff at 08:30 Berlin or later. Its deadline is `--restore-by 2026-12-05T07:15:00Z`. If either fails, the rehearsal goes first on Saturday (step 7). That is not BLOCKED.
+3. **W37's rehearsal** in the night, if its intent can be written by 06:30 Berlin and a power receipt with status VERIFIED shows the Guard's cutoff at 08:30 Berlin or later. It takes about 30 minutes, and the launcher keeps 30 minutes in reserve before the deadline. Its deadline is `--restore-by 2026-12-05T07:15:00Z`. If either condition fails, the rehearsal goes first on Saturday (step 7). That is not BLOCKED.
 4. **W32, then W33,** in what is left of the night, as declared. What does not fit goes to Saturday (step 9).
 5. 8082 back with its pin by 08:15 Berlin, as after every night. He wakes on it, and the owl writes Friday up with it.
 
 **Saturday 5 December**
 
 6. **Hegel waits.** When `Day 65: nightly report` is on `shadow` (about 09:10 Berlin), hold his world on the Pi, as user `faqts`:
-   `cd ~/hegel-in-delhi && S=$(python3 -c "from world.config import Config; print(Config().state)") && systemd-run --user --unit=hegel-hold --collect flock -F "$S/tick.lock" sleep infinity`
-   `flock` waits for a running tick to end, then holds the tick's own lock. Every tick after it ends at once, and nothing of his world runs. Check that `systemctl --user is-active hegel-hold` prints `active` and that `flock -n "$S/tick.lock" true` exits 1. **Leave `hegel-world.timer` as it is, active and enabled:** the launcher pauses and restores it itself and refuses one that is already stopped. Saturday is a cut day, as in T37. The watchman's issue "the world has stopped publishing" is expected.
+
+       mkdir -p ~/.config/systemd/user/hegel-world.service.d
+       printf '[Unit]\nConditionPathExists=!%s/.config/hegel/HOLD\n' "$HOME" > ~/.config/systemd/user/hegel-world.service.d/hold.conf
+       systemctl --user daemon-reload
+       touch ~/.config/hegel/HOLD
+
+   From the next minute on, the service skips every tick the timer starts, before any code runs. Nothing of his world runs. A tick that is already running finishes its step first.
+   - **Check it** two minutes later. `systemctl --user show hegel-world.service -p DropInPaths -p ConditionResult -p ActiveState` must name `hold.conf` and show `ConditionResult=no` and `ActiveState=inactive`, and `shadow` must get no new step.
+   - **If the check fails,** remove both files, run `systemctl --user daemon-reload` and post BLOCKED. He then lives Saturday, and the run goes to Saturday night (step 8).
+   - **Leave `hegel-world.timer` and `tick.lock` alone.** The launcher takes the lock itself, pauses and restores the timer, and refuses a timer that is already stopped.
+   - **What survives a restart:** the flag file and the drop-in, so the hold survives a restart of the Pi.
+
+   Saturday is a cut day, as in T37. The watchman's issue "the world has stopped publishing" is expected.
 7. **W37's rehearsal,** if it did not pass in the night, with `--restore-by 2026-12-05T19:00:00Z` (20:00 Berlin).
 8. **W37's run, then the asking.**
    - The run starts when `pc/TASKS.md` on main says **GO** under W37, or from 12:00 Berlin if it says neither GO nor HOLD. If it says HOLD, there is no run.
    - Its deadline is `--restore-by 2026-12-05T19:00:00Z`. The launcher's day window is a start from 09:00 and his server back by 20:00.
-   - The power receipt: Welt renews the Guard on Saturday morning, before the run, so that its cutoff is 20:15 Berlin or later. Without a VERIFIED receipt there is no run by day. Post BLOCKED; the run goes to Saturday night, as first declared, with `--restore-by 2026-12-06T07:15:00Z`.
+   - The power receipt: Welt renews the Guard on Saturday morning, before the run, so that its cutoff is 20:15 Berlin or later. Without a VERIFIED receipt there is no run by day.
+   - The run's intent is written by 15:00 Berlin at the latest. If it cannot be, post BLOCKED. The run then goes to Saturday night, as first declared, with `--restore-by 2026-12-06T07:15:00Z` and the Guard renewed to 08:30 Berlin on Sunday or later.
    - The ten minutes after the rehearsal's restoration hold as written. Then the asking, W37's steps 4 and 5. Push and post DONE, as W37 says, as soon as the three reply files are pushed.
-9. **W32 and W33** by day, if they are left, after the asking. 8082 back with its pin when the card is free.
+9. **W32 and W33** by day, if they are left, after the asking. Then 8082 back with its pin; he needs it again only on Sunday morning.
 10. **The hold stays** through Saturday and the night to Sunday, even when the card is free.
 
 **Sunday 6 December**
 
-11. By 08:30 Berlin: 8082 with its pin. Then release the hold with `systemctl --user stop hegel-hold`; `flock -n "$S/tick.lock" true` must exit 0. Check that the first tick after it uses the mind, and post one line on PR #1 with the times the hold began and ended.
+11. By 08:30 Berlin: 8082 with its pin. Then release the hold on the Pi:
+
+        rm ~/.config/hegel/HOLD ~/.config/systemd/user/hegel-world.service.d/hold.conf
+        rmdir --ignore-fail-on-non-empty ~/.config/systemd/user/hegel-world.service.d
+        systemctl --user daemon-reload
+
+    `systemctl --user show hegel-world.service -p DropInPaths` must no longer name `hold.conf`. Check that the next tick runs and that his first step uses the mind. Post one line on PR #1 with the times the hold began and ended.
 
 ### W29 · PC seat · what the plain model already recalls of him · from his sleep on Friday 4 December, first, in the spare slot (`pc/RECALL.md`, `DECISIONS.md` 77)
 Welt, 3 December: "we must test. tomorrow night." Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot. Nothing is trained and nothing reaches his world. It runs before anything of W27's chain if that chain falls on the same night; if the Pi is still down, it runs as soon as 8082 answers with the plain model.

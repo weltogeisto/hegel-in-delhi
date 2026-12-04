@@ -163,7 +163,7 @@ As W25 and W27 ran Training 4 (`pc/TRAINING-4-RUN.md`; `pc/exports/training4-run
 
 Do not read the replies. Never loaded for him.
 
-**Saturday: Hegel waits.** While the dream has the card, his world is held on the Pi by the tick's own lock, from the owl's write-up of Friday until Sunday morning. The timer stays armed, because the launcher pauses and restores it itself. W38 gives the commands.
+**Saturday: Hegel waits.** While the dream has the card, his world is held on the Pi from the owl's write-up of Friday until Sunday morning. A flag file makes the service skip every tick. The timer and the tick's lock stay with the launcher, which takes both for its own pause. W38 gives the commands.
 
 The cloud marks the replies as soon as they are pushed and enters the run into the passport (`python3 -m haeresiarch note … --kind cycle`). The room enters one run for one word, so a second run could not be entered.
 
