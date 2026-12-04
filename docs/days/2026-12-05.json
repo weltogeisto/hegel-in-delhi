@@ -330,6 +330,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Writing at home."
+  },
+  {
+   "from": "13:00",
+   "to": "13:30",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -732,6 +739,37 @@
    "words": 511,
    "mode": "chat",
    "t": "12:30",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh has set the table with chhole and rotis, the simple sustenance of the afternoon. I will eat first, for the body must be satisfied before the mind can properly weigh the file of Shri Malhotra. The air is thick with dust, but the food is warm and honest.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Greek World, The Peloponnesian War"
+    }
+   ],
+   "t": "13:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. Please, sit with me for a moment before you attend to the rest of the house; I wish to ask you a question about the file.",
+   "to": "Ramesh",
+   "t": "13:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, I can stand right here. My legs are tired from the garden, but I will listen.",
+   "t": "13:00",
    "place": "home"
   }
  ],
@@ -1471,6 +1509,73 @@
      "text": "At the same time, this world which is outside him has its threads in him to such a degree that it is these threads which make him what he really is: he too would become extinct if these externalities were to disappear, unless by the aid of religion, subjective reason, and character, he is in a remarkable degree self-supporting and independent of them."
     }
    ]
+  },
+  {
+   "t": "13:00",
+   "end": "13:30",
+   "event": "Ramesh says: “Ji, sir. They are already in the folder on the left side; I kept them ready just in case you needed them early.” He nods slightly and turns back to the desk. Ramesh has laid out lunch: chhole, rotis and onions in lemon.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh has set the table with chhole and rotis, the simple sustenance of the afternoon. I will eat first, for the body must be satisfied before the mind can properly weigh the file of Shri Malhotra. The air is thick with dust, but the food is warm and honest.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "Thank you, Ramesh. Please, sit with me for a moment before you attend to the rest of the house; I wish to ask you a question about the file.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 330.",
+    "Ramesh has laid out lunch: chhole, rotis and onions in lemon."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "meal"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, I can stand right here. My legs are tired from the garden, but I will listen.",
+    "does": "He remains standing by the desk, hands clasped behind his back, not moving to sit."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "id": "haldane-3:30"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Greek World, The Peloponnesian War",
+     "id": "sibree-history:835"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "text": "It is well known that Luther in his Reformation made his aim the bringing of the Church back to the purity of its first estate in the early centuries, but this first condition already shows the fabric of an extensive and closely interwoven system, an elaborate tissue of doctrines regarding what God is and what is man’s relation to Him."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Greek World, The Peloponnesian War",
+     "text": "Xenophon says: \" Who does not stand in need of Athens? Is she not indispensable to all lands that are rich in corn and herds, in oil and wine — to all who wish to traffic either in money or in mind? — to craftsmen, sophists, philosophers, poets, and all who desire what is worth seeing or hearing in sacred and public matters?\""
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1521,7 +1626,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T13:00+05:30",
+  "until": "2026-12-05T13:30+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -1624,7 +1729,8 @@
    "bad_air": true,
    "walked": 3000,
    "strain": 3000,
-   "sights": {}
+   "sights": {},
+   "lunch": true
   },
   "account": {
    "advance": 15000,
@@ -1955,7 +2061,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-05T09:50+05:30",
+  "last_meal": "2026-12-05T13:00+05:30",
   "snacks": 0,
   "works": [
    {
@@ -2128,7 +2234,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "dad1c293729f446d7d9bee4aae3f459af131c6863b9377fb9ac5014624e14ebf",
+  "source_sha256": "60f09fe5434a383ec352e625c1652d700ffc55c39ca952c7924a953429f6ec8f",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2519,6 +2625,36 @@
     "status": "draft",
     "sitting": 1,
     "time": "12:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:5585be7e20430860:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 39,
+     "sha256": "5585be7e2043086056c15f3dead2e3e4cb18b95cb74294fa74ce7cd90abaec6c"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. Please, sit with me for a moment before you attend to the rest of the house; I wish to ask you a question about the file.",
+    "verified": false,
+    "time": "13:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:ee9b0b1470df4d1f:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 40,
+     "sha256": "ee9b0b1470df4d1ff404df202bfb7bb7b37b34f9f5b2ac7fe2d2f001bf892eb1"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, I can stand right here. My legs are tired from the garden, but I will listen.",
+    "verified": false,
+    "time": "13:00",
     "place": "home"
    },
    {
@@ -3155,68 +3291,114 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-05:event:5841484bca71e40f:1",
+    "id": "2026-12-05:event:e4448fc067276248:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 11,
+     "sha256": "e4448fc0672762485f51e11b9dfefd437f8647e7d197fccfaeb2005181df4bb5"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "13:00",
+    "end": "13:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:4de55c30378dca2e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      11,
+      0
+     ],
+     "sha256": "4de55c30378dca2e311c54e982fa045c3ce6ac123f0e6a8fb7118088b703cf31"
+    },
+    "type": "observation",
+    "time": "13:00",
+    "place": "home",
+    "text": "Weather: 22 °C, overcast. Air quality index: 330."
+   },
+   {
+    "id": "2026-12-05:event:b198d9aaf353665a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      11,
+      1
+     ],
+     "sha256": "b198d9aaf353665ad8bbfed0e8dc924b8a982dc062ad20c30da596282dd3fae6"
+    },
+    "type": "observation",
+    "time": "13:00",
+    "place": "home",
+    "text": "Ramesh has laid out lunch: chhole, rotis and onions in lemon."
+   },
+   {
+    "id": "2026-12-05:event:2b371ffc6930960f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "5841484bca71e40f89cb5e4b56545fd0b43aeaf02ba811e3c5505cf74d91d86b"
+     "sha256": "2b371ffc6930960f15b96897c34ef56336d47ef1e19b9f6147b48757a83e8b5f"
     },
     "type": "cash",
-    "time": "13:00",
+    "time": "13:30",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:17244a7f0f18554c:1",
+    "id": "2026-12-05:event:b6389fc03b2e5dbd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "17244a7f0f18554c143db88c895e3da7846d2787fee0b3d066343b385b5f5920"
+     "sha256": "b6389fc03b2e5dbde2508a4189ccebff604f51c23ed5858667772a4d3012f62c"
     },
     "type": "location",
-    "time": "13:00",
+    "time": "13:30",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:8c75a141657f158e:1",
+    "id": "2026-12-05:event:ed512688de7a1b03:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "8c75a141657f158e654c1ea01857f15d6b380f39adeec1a626fcf5589024ebec"
+     "sha256": "ed512688de7a1b03031fe6ea87c977f3868ca3156890e2e27237da242ce0f2c7"
     },
     "type": "inventory",
-    "time": "13:00",
+    "time": "13:30",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:d3924711fd129d0b:1",
+    "id": "2026-12-05:event:35b9181d21681a0d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "d3924711fd129d0b088816a9ad0693da31ae0a25c8c98d88ea87f448b0bfa987"
+     "sha256": "35b9181d21681a0d61b9d7e9ffe945097c72d019125a8c9ccf244081c0a50850"
     },
     "type": "inventory",
-    "time": "13:00",
+    "time": "13:30",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:a14db0e2b2235ba0:1",
+    "id": "2026-12-05:event:a89247ac1e225de9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "a14db0e2b2235ba0e8baa2ab67ccdc778a4e907718d04a21858a946b2d1e5ed4"
+     "sha256": "a89247ac1e225de97b4db8adbea292662dbf12e91a0ef9fb940afce31c85adbb"
     },
     "type": "inventory",
-    "time": "13:00",
+    "time": "13:30",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -3235,7 +3417,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:00",
+    "time": "13:30",
     "place": null
    }
   ]
