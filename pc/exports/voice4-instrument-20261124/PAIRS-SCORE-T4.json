@@ -1,0 +1,87 @@
+{
+ "scored": "2026-12-04, after the ballots were sealed on main (#196; the even ballots on 26 November)",
+ "claude-even": {
+  "arms": {
+   "P0": {
+    "judgments": 86,
+    "right": 86,
+    "accuracy": 1.0,
+    "interval": [
+     0.957,
+     1.0
+    ],
+    "passages_read_both_ways": 43,
+    "right_both_ways": 43,
+    "wrong_both_ways": 0,
+    "right_one_way": 0
+   },
+   "P1": {
+    "judgments": 86,
+    "right": 86,
+    "accuracy": 1.0,
+    "interval": [
+     0.957,
+     1.0
+    ],
+    "passages_read_both_ways": 43,
+    "right_both_ways": 43,
+    "wrong_both_ways": 0,
+    "right_one_way": 0
+   },
+   "P2": {
+    "judgments": 86,
+    "right": 86,
+    "accuracy": 1.0,
+    "interval": [
+     0.957,
+     1.0
+    ],
+    "passages_read_both_ways": 43,
+    "right_both_ways": 43,
+    "wrong_both_ways": 0,
+    "right_one_way": 0
+   }
+  },
+  "said_X": 0.5
+ },
+ "claude-t4": {
+  "arms": {
+   "T4@0.5": {
+    "judgments": 86,
+    "right": 86,
+    "accuracy": 1.0,
+    "interval": [
+     0.957,
+     1.0
+    ],
+    "passages_read_both_ways": 43,
+    "right_both_ways": 43,
+    "wrong_both_ways": 0,
+    "right_one_way": 0
+   },
+   "T4@1": {
+    "judgments": 86,
+    "right": 79,
+    "accuracy": 0.919,
+    "interval": [
+     0.841,
+     0.96
+    ],
+    "passages_read_both_ways": 43,
+    "right_both_ways": 38,
+    "wrong_both_ways": 2,
+    "right_one_way": 3
+   }
+  },
+  "said_X": 0.494
+ },
+ "difference_T4@1_vs_plain_even": {
+  "points": 8.1,
+  "interval_95": [
+   2.2,
+   15.9
+  ],
+  "method": "Newcombe, against P0's 86 of 86"
+ },
+ "keys": "kept outside the repository until the second family has read (W30, W20); then committed beside this file"
+}

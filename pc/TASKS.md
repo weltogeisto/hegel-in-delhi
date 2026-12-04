@@ -153,6 +153,16 @@ Welt, 3 December: "we must test. tomorrow night." Inference only, plain Qwen on 
 
 One run at a time, about an hour, stop by 07:45 Berlin, 8082 checked after. Push the folder to `codex/recall-20261204` and post DONE on PR #1 with the mode and the ledger's counts. Do not read the replies.
 
+### W30 · the second family, on Welt's "full freedom" of 3 December · Training 4's adapter letters · OPEN from 4 December
+As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-t4/r1` to `r4`, ballots named `<family>-t4-rN.jsonl`, on `codex/voice4-t4-20261204`. If W20 is still open, run its six folders in the same sitting. Declared in `pc/TRAINING-4-INSTRUMENT.md` ("The adapter's letters, packed 4 December").
+
+### W31 · PC seat · Training 4's checkpoint 100, its letters · after W29, the same night if it fits, else the next
+Declared in `pc/TRAINING-4-INSTRUMENT.md` ("Checkpoint 100, declared 4 December"). As W27's letters in every step, with these differences:
+1. Convert `/home/ai/w27/jobs/t4-night/training/checkpoint-100` with the same converter and base as `final` (`CONVERTED.json`). Record its sha256.
+2. Serve it on the same trial server build with `--lora … --lora-init-without-apply`; run `pc/exports/voice4-instrument-20261124/REQUESTS-adapter-c100.jsonl` (86, sha256 `16287319…`) into `REPLIES-adapter-c100.jsonl`.
+3. On plain Qwen: `python3 tools/voice4.py translate-adapter --folder pc/exports/voice4-instrument-20261124 --tag c100`, then run `REQUESTS-translate-adapter-c100.jsonl` (86) into `REPLIES-translate-adapter-c100.jsonl`.
+Restore 8082 with the saved command and check the pin by 08:15 Berlin, whatever failed. Push to `codex/training4-c100-20261204`, post DONE on PR #1. Do not read the replies. Never loaded for him.
+
 ### W26 · PC seat · two jobs moved from the night to the day · by day from 2 December, in the spare slot (`pc/TRAINING-5.md`, `pc/WRITER-LADDER.md`)
 Welt, 2 December: "make up for it" (two days lost to the Pi). Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot with the latency guard, as the instrument's 1,030 calls ran on 24 November. Nothing reaches his world.
 1. **The ladder's band arm D2:** `pc/exports/writer-ladder-20261202/REQUESTS-ladder-D2.jsonl`, 44 calls. These are D's requests with each seed plus one (sha256 `50aa2a26…`), made by `tools/ceiling.py rearm --seed-offset 1`. Replies go in `REPLIES-ladder-D2.jsonl`. This takes D2 off tonight's list.
