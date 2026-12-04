@@ -517,15 +517,22 @@ def sealed_ballots(folder, key, files):
     return ballots
 
 
-def ladder_reads(t, arms, base="D", band_arm="D2"):
+def ladder_reads(t, arms, base="D", band_arm="D2", band=None):
     """The writer's ladder: for each candidate X read against D, whether it is better as declared. More new arguments: X named alone
     on at least LEAD more briefs than D, and that lead larger than the band (the larger of D2 over D and D over D2). No more
     invention: X's share of showings flagged no more than D's plus 5 points. No less fidelity: X's share named as keeping his 1831
-    positions no less than D's minus 10 points. None where the comparison has fewer than ELIGIBLE briefs."""
-    bt = t[f"{base}-{band_arm}"]
-    band = max(bt["first"], bt["second"])
+    positions no less than D's minus 10 points. None where the comparison has fewer than ELIGIBLE briefs.
+    `band`, when given, is a band measured in an earlier read and declared for this one (arms read in sheets of their own,
+    without D2); a sheet that also holds D2 is then refused, since it would measure another."""
+    if band is None:
+        bt = t[f"{base}-{band_arm}"]
+        band = max(bt["first"], bt["second"])
+        out = {"band": {f"{band_arm}_over_{base}": bt["second"], f"{base}_over_{band_arm}": bt["first"], "taken": band}, "candidates": {}}
+    else:
+        if f"{base}-{band_arm}" in t:
+            raise ValueError(f"the sheets hold {base}-{band_arm}: their own band is measured, a declared one is not taken")
+        out = {"band": {"declared": band, "taken": band}, "candidates": {}}
     share = lambda arm, k: arms[arm][k] / arms[arm]["shown"] if arms.get(arm, {}).get("shown") else None
-    out = {"band": {f"{band_arm}_over_{base}": bt["second"], f"{base}_over_{band_arm}": bt["first"], "taken": band}, "candidates": {}}
     for pair, c in t.items():
         first, x = pair.split("-", 1)
         if first != base or x == band_arm:
@@ -560,7 +567,7 @@ def ladder_statements(families):
     return out
 
 
-def cmd_ladder(folder, keys, families):
+def cmd_ladder(folder, keys, families, band=None):
     """The writer's ladder read (pc/WRITER-LADDER.md): sheets made with --pairs D-D2,D-<candidate>,..., ballots sealed."""
     folder = Path(folder)
     key = json.loads((Path(keys) / "KEY.json").read_text(encoding="utf-8"))
@@ -569,7 +576,7 @@ def cmd_ladder(folder, keys, families):
     for name, files in families.items():
         ballots = sealed_ballots(folder, key, files)
         t, arms = tally(key, ballots, dates), by_arm(key, ballots)
-        out[name] = {"judged": len(ballots), "of": len(key), "tally": t, "arms": arms, "calibration": calibration(key, ballots), "reads": ladder_reads(t, arms)}
+        out[name] = {"judged": len(ballots), "of": len(key), "tally": t, "arms": arms, "calibration": calibration(key, ballots), "reads": ladder_reads(t, arms, band=band)}
     res = {"families": out, "statements": ladder_statements(out)}
     (folder / "LADDER.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return res
@@ -627,6 +634,7 @@ def main(argv=None):
     ld.add_argument("--folder", required=True)
     ld.add_argument("--keys", required=True)
     ld.add_argument("--family", nargs="+", action="append", required=True, metavar=("NAME", "BALLOTS"))
+    ld.add_argument("--band", type=int, help="a band declared from an earlier read, for arms read without D2 (pc/WRITER-LADDER.md)")
     for sp in (s, c, p, ld):
         sp.add_argument("--pairs", help="the comparisons, as A-IA,D-ID (default: the ceiling test's eight)")
     p.add_argument("--amended", action="store_true", help="question 1 as amended for the Inkling bake-off: an invented premise does not count")
@@ -645,7 +653,7 @@ def main(argv=None):
     elif a.cmd == "seal":
         res = cmd_seal(a.folder, a.ballots)
     elif a.cmd == "ladder":
-        res = cmd_ladder(a.folder, a.keys, {f[0]: f[1:] for f in a.family})["statements"]
+        res = cmd_ladder(a.folder, a.keys, {f[0]: f[1:] for f in a.family}, a.band)["statements"]
     else:
         res = cmd_score(a.folder, a.keys, {f[0]: f[1:] for f in a.family}, a.welt)
         res = {"statements": res["statements"], "agreement": res["agreement"]}
