@@ -288,6 +288,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "10:20",
+   "to": "10:40",
+   "mode": "walk",
+   "a": "home",
+   "b": "lodhi"
   }
  ],
  "entries": [
@@ -508,6 +515,37 @@
    "to": "Hegel",
    "text": "Sir, you are making a mountain out of a file error. I am just a man in a kurta trying to find my tea before it gets cold. The 'weight' you feel is just the humidity, I think.",
    "t": "10:10",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Hegde is right about the tea, and perhaps about the file; I have been treating a clerical slip as an ontological crisis. The overcast light is settling in, and my plan calls for the tombs. I will leave the file to its own inertia for a moment and go see what the mud is doing under the grey sky.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School"
+    }
+   ],
+   "t": "10:20",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "The tea, indeed. I had forgotten that the body requires its small consolations before it can contemplate the state. I shall take a walk.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "10:20",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, the tea is getting cold, sir. You can walk inside first; the gate is locked anyway.",
+   "t": "10:20",
    "place": "home"
   }
  ],
@@ -858,6 +896,74 @@
      "text": "Diogenes Laertius says that he first gave himself the name φιλόσοφος, instead of σοφός; and men called this modesty, as if he thereby expressed, not the possession of wisdom, but only the struggle towards it, as towards an end which cannot be attained."
     }
    ]
+  },
+  {
+   "t": "10:20",
+   "end": "10:40",
+   "event": "Shri G. Hegde says: “Sir, you are making a mountain out of a file error. I am just a man in a kurta trying to find my tea before it gets cold. The 'weight' you feel is just the humidity, I think.”",
+   "present": [
+    "Ramesh, the caretaker",
+    "the dhobi",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Hegde is right about the tea, and perhaps about the file; I have been treating a clerical slip as an ontological crisis. The overcast light is settling in, and my plan calls for the tombs. I will leave the file to its own inertia for a moment and go see what the mud is doing under the grey sky.",
+    "action": "walk",
+    "place": "lodhi",
+    "minutes": 45,
+    "says": "The tea, indeed. I had forgotten that the body requires its small consolations before it can contemplate the state. I shall take a walk.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "lodhi",
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 325."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, the tea is getting cold, sir. You can walk inside first; the gate is locked anyway.",
+    "does": "Ramesh gestures towards the tea cup with a nod."
+   },
+   "left": "home",
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 14.5,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "id": "haldane-1:1189"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "text": "For “when Antisthenes turned outside a hole in his cloak, Socrates said to him, I see thy vanity through the hole in thy cloak.” Clothing is not a thing of rational import, but is regulated through needs that arise of themselves. In the North the clothing must be different from that in Central Africa; and in winter we do not wear cotton garments."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -907,8 +1013,8 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "home",
-  "until": "2026-12-05T10:20+05:30",
+  "place": "lodhi",
+  "until": "2026-12-05T10:40+05:30",
   "asleep": false,
   "imprest": 6056,
   "wearing": "kurta",
@@ -1002,7 +1108,9 @@
     ]
    },
    "breakfast": true,
-   "bad_air": true
+   "bad_air": true,
+   "walked": 1500,
+   "strain": 1500
   },
   "account": {
    "advance": 15000,
@@ -1483,7 +1591,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "b2fbe7e863183a577af0b5792f82a7fde391d54845fb422fe1bdc42947253601",
+  "source_sha256": "53521716cf9b80e82809b2087fe09ac7ef494b7aa796980a462440f8e840cfe1",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1706,6 +1814,36 @@
     "words": "Sir, you are making a mountain out of a file error. I am just a man in a kurta trying to find my tea before it gets cold. The 'weight' you feel is just the humidity, I think.",
     "verified": false,
     "time": "10:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:842cf6d7df78e72f:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 22,
+     "sha256": "842cf6d7df78e72fc0100ec091c6f046168e634f0487eca2db24aeb75e4b57a1"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "The tea, indeed. I had forgotten that the body requires its small consolations before it can contemplate the state. I shall take a walk.",
+    "verified": false,
+    "time": "10:20",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:0634d3c595d71eab:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 23,
+     "sha256": "0634d3c595d71eabcce5f60323e1ee1aacc70fbbe7058d3d266436cb30c56d48"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, the tea is getting cold, sir. You can walk inside first; the gate is locked anyway.",
+    "verified": false,
+    "time": "10:20",
     "place": "home"
    },
    {
@@ -2062,68 +2200,100 @@
     "text": "Weather: 19 °C, overcast. Air quality index: 325."
    },
    {
-    "id": "2026-12-05:event:f3cb2840eaf3fe96:1",
+    "id": "2026-12-05:event:92d6f4cfc1b7a3e2:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 5,
+     "sha256": "92d6f4cfc1b7a3e2feb605de01e07a095561225e265ebaf60622c1e82696d30e"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "10:20",
+    "end": "10:40",
+    "place": null,
+    "origin": "home",
+    "destination": "lodhi"
+   },
+   {
+    "id": "2026-12-05:event:c52621fe19f56084:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      5,
+      0
+     ],
+     "sha256": "c52621fe19f5608431b4678c5c36dcf01795a3c5e3ec8c84f0ba5a8916cecf73"
+    },
+    "type": "observation",
+    "time": "10:20",
+    "place": "home",
+    "text": "Weather: 19 °C, overcast. Air quality index: 325."
+   },
+   {
+    "id": "2026-12-05:event:0034d1ca488bc54d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "f3cb2840eaf3fe962674b2e6f5f5b2bce8ed472fdf06ea5069259eede9fcd283"
+     "sha256": "0034d1ca488bc54da78acf834f65cadd3ae32e0df2c2142d652c82bb07f9a76e"
     },
     "type": "cash",
-    "time": "10:20",
+    "time": "10:40",
     "amount": 6056,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:3faf701526762e44:1",
+    "id": "2026-12-05:event:054d01aeadca5ab0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "3faf701526762e44007cd9fbdefe22af8e27a59dd15b7c8272dba3baf4b3d280"
+     "sha256": "054d01aeadca5ab075c1b242641c4369b0aa62fb212d5d9381d79d0117da073c"
     },
     "type": "location",
-    "time": "10:20",
-    "place": "home",
+    "time": "10:40",
+    "place": "lodhi",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:bfc051181f75c146:1",
+    "id": "2026-12-05:event:e095328342446dbd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "bfc051181f75c1462f792e095600ad97d9a73d74feec605be6a9045495fcf7ef"
+     "sha256": "e095328342446dbd678dcc16221e61ac844fb4fdf6533acb56af9c92321e1891"
     },
     "type": "inventory",
-    "time": "10:20",
+    "time": "10:40",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:0e2ef3422f13e7af:1",
+    "id": "2026-12-05:event:b6362e3eb8e2f45b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "0e2ef3422f13e7afc420f36cdaab0599b3b371f57687af17c21df432bb83e09b"
+     "sha256": "b6362e3eb8e2f45b43a8164b77471703a0ee9ac5598b97d8f2634df520591a0a"
     },
     "type": "inventory",
-    "time": "10:20",
+    "time": "10:40",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:6a3ee74934ff1bf6:1",
+    "id": "2026-12-05:event:5141fd7925b903f8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "6a3ee74934ff1bf60dcb628cf70eaaf3f9cd92e0b69fe0cb2f2a16d669260f64"
+     "sha256": "5141fd7925b903f8ad2ed325fa956b5c5dc4185ea32b3c518d52037b5df34035"
     },
     "type": "inventory",
-    "time": "10:20",
+    "time": "10:40",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -2142,7 +2312,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "10:20",
+    "time": "10:40",
     "place": null
    }
   ]
