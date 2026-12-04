@@ -400,6 +400,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "17:55",
+   "to": "18:10",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -1079,6 +1086,37 @@
    "to": "Hegel",
    "text": "Sir, I do not read the letters, only file them. Shri Malhotra was here last Tuesday, but he did not speak to me; he only looked at the gate and left.",
    "t": "17:45",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh’s account is precise: Malhotra came, looked, and left. The retired IAS officer knows the occupant, which confirms the mix-up is known but perhaps not yet corrected. I need to see the letter myself to understand what Malhotra knows or implies. Ramesh is a faithful servant, but his hands are tied by protocol; I must handle the correspondence directly.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato, Philosophy of Mind"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§82"
+    }
+   ],
+   "t": "17:55",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, bring me the file with Shri Malhotra’s letter. I will read it now. And please, do not let any other visitors in until I have finished my work.",
+   "to": "Ramesh",
+   "t": "17:55",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, the file is right here on the desk. I will watch the gate and keep everyone out until you are finished.",
+   "t": "17:55",
    "place": "home"
   }
  ],
@@ -2454,6 +2492,71 @@
      "text": "And again, the matter of a small body and a large is the same, because at one time a greater proceeds from a smaller, and at another time a smaller from a greater."
     }
    ]
+  },
+  {
+   "t": "17:55",
+   "end": "18:10",
+   "event": "Ramesh says: “Sir, I do not read the letters, only file them. Shri Malhotra was here last Tuesday, but he did not speak to me; he only looked at the gate and left.” Ramesh stands straight, hands clasped behind his back, waiting for the next instruction.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh’s account is precise: Malhotra came, looked, and left. The retired IAS officer knows the occupant, which confirms the mix-up is known but perhaps not yet corrected. I need to see the letter myself to understand what Malhotra knows or implies. Ramesh is a faithful servant, but his hands are tied by protocol; I must handle the correspondence directly.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Ramesh, bring me the file with Shri Malhotra’s letter. I will read it now. And please, do not let any other visitors in until I have finished my work.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, overcast. Air quality index: 335."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, the file is right here on the desk. I will watch the gate and keep everyone out until you are finished.",
+    "does": "He nods once and turns to leave, his footsteps quiet on the floorboards."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato, Philosophy of Mind",
+     "id": "haldane-2:223"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§82",
+     "id": "wallace-logic:380"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato, Philosophy of Mind",
+     "text": "After much discussion has taken place, and several definitions of justice have been taken into consideration only to be rejected, Plato at last says in his simple way: “The present investigation is very like the case of a man who is required to read small handwriting at a distance…"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§82",
+     "text": "By this we only mean two things: first, that what is immediately at hand has to be passed and left behind; and secondly, that the subject-matter of such speculations, though in the first place only subjective, must not remain so, but be realised or translated into objectivity."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2504,7 +2607,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T17:55+05:30",
+  "until": "2026-12-05T18:10+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -3113,7 +3216,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "5aa66ffb6afff4f435956c7d9f8f5ea01a7632eb04e4ce16e997afeea66602a9",
+  "source_sha256": "c8dbcea7cf1d79d8a21883554e6de89066dd9e4d6768c56e2b3f56a9638c3912",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3740,6 +3843,36 @@
     "words": "Sir, I do not read the letters, only file them. Shri Malhotra was here last Tuesday, but he did not speak to me; he only looked at the gate and left.",
     "verified": false,
     "time": "17:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:7abb6638df559698:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 65,
+     "sha256": "7abb6638df5596986dd786b5175c403229c0b5fc5af36ade1615f69c99ae1dc2"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, bring me the file with Shri Malhotra’s letter. I will read it now. And please, do not let any other visitors in until I have finished my work.",
+    "verified": false,
+    "time": "17:55",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:baa3156479ea636b:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 66,
+     "sha256": "baa3156479ea636b4e0c3568e3ccab0963f17fb0b734012a0d16a040e131a39e"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, the file is right here on the desk. I will watch the gate and keep everyone out until you are finished.",
+    "verified": false,
+    "time": "17:55",
     "place": "home"
    },
    {
@@ -4740,68 +4873,98 @@
     "text": "Weather: 20 °C, overcast. Air quality index: 335."
    },
    {
-    "id": "2026-12-05:event:e9a5b5bf283883f6:1",
+    "id": "2026-12-05:event:229c7054db6507f4:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 21,
+     "sha256": "229c7054db6507f4e3a8d56ff50da78fc9cdfcf8e16f755154f50bdeb83e7e2d"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "17:55",
+    "end": "18:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:c91637e16ba2b9dd:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      21,
+      0
+     ],
+     "sha256": "c91637e16ba2b9dd3403d956add29b113eb6a40458d37dd656fa558cfcbbf344"
+    },
+    "type": "observation",
+    "time": "17:55",
+    "place": "home",
+    "text": "Weather: 20 °C, overcast. Air quality index: 335."
+   },
+   {
+    "id": "2026-12-05:event:6159343092a6da08:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "e9a5b5bf283883f6f3db947ae9c4ba4fad27e08b89920335b1837f1e13a22230"
+     "sha256": "6159343092a6da089f0958f49efb606364b55f7ffe3735e600709478024d12e3"
     },
     "type": "cash",
-    "time": "17:55",
+    "time": "18:10",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:a079d2ca72690c36:1",
+    "id": "2026-12-05:event:05a75cf1a12efb6e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "a079d2ca72690c36c77f98a4be56ff6c0d27eb4eda6864e8482536934f608897"
+     "sha256": "05a75cf1a12efb6e8759ff7ff0f415520222a6c758732bfed101bc37e638dfd3"
     },
     "type": "location",
-    "time": "17:55",
+    "time": "18:10",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:82184281cc153125:1",
+    "id": "2026-12-05:event:5d6730ea2be7f748:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "82184281cc153125d53d2f0084da07e0fdacc421f4c26050a66c506fb57e0c77"
+     "sha256": "5d6730ea2be7f748e18a0fedad35b374801a9166605c88e553386280c16ca291"
     },
     "type": "inventory",
-    "time": "17:55",
+    "time": "18:10",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:974c969ac5ef5519:1",
+    "id": "2026-12-05:event:1e21b73622320ba4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "974c969ac5ef5519f37c6918ffd8a370b0f40a20e59b7c71eb73db056b80b439"
+     "sha256": "1e21b73622320ba4e11d0cde476bf62dbdb6e65f838e0bd938f0e97ca48103a7"
     },
     "type": "inventory",
-    "time": "17:55",
+    "time": "18:10",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:499d61e1e6367fad:1",
+    "id": "2026-12-05:event:d98fac346e63c281:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "499d61e1e6367fadc6a4b307a0fca9741194bf24f353a22d903e3cec15f22ebd"
+     "sha256": "d98fac346e63c281db1e70c9e9aeb0825f0522fdbc22133204ee854c30cc1525"
     },
     "type": "inventory",
-    "time": "17:55",
+    "time": "18:10",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -4820,7 +4983,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "17:55",
+    "time": "18:10",
     "place": null
    }
   ]
