@@ -260,6 +260,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "09:20",
+   "to": "09:30",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -357,6 +364,37 @@
    "text": "Ji, Tughlak Road se IIC tak subah ki bheed mein ghanta lagta hai, par shaam ko bus aaram se milega. Cash at the door matlab ticket kharid kar hi andar jaana hai, koi advance booking nahi hai.",
    "t": "09:10",
    "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The air quality index of 324 is a physical manifestation of the spirit's confusion; to walk in such a haze is to breathe in the unprocessed chaos of the many. I shall not risk my lungs for the sake of a morning stroll when the IIC course and the Directorate query demand my full, clear faculties. Ramesh's warning about the morning crowd is merely an excuse for my prudence; I will wait until the heat and the dust settle, or perhaps simply stay within these walls where the air, though stale, is at least contained.",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Roman World, Rome to the Second Punic War"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy"
+    }
+   ],
+   "t": "09:20",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, the air is too thick for a morning walk. The spirit requires clarity, and I will not fill my lungs with the city's confusion. I will review the IIC proposal here. See that the tea is strong.",
+   "to": "Ramesh",
+   "t": "09:20",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, the windows are shut tight, so the smog stays outside. I'm just finishing the tea now, I'll bring it strong.",
+   "t": "09:20",
+   "place": "home"
   }
  ],
  "steps": [
@@ -434,6 +472,75 @@
     }
    ],
    "beat": "exits_course"
+  },
+  {
+   "t": "09:20",
+   "end": "09:30",
+   "event": "Ramesh says: “Ji, Tughlak Road se IIC tak subah ki bheed mein ghanta lagta hai, par shaam ko bus aaram se milega. Cash at the door matlab ticket kharid kar hi andar jaana hai, koi advance booking nahi hai.” Ramesh has laid out breakfast: aloo parathas, curd and pickle. The air is very poor today: the index stands at 324.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The air quality index of 324 is a physical manifestation of the spirit's confusion; to walk in such a haze is to breathe in the unprocessed chaos of the many. I shall not risk my lungs for the sake of a morning stroll when the IIC course and the Directorate query demand my full, clear faculties. Ramesh's warning about the morning crowd is merely an excuse for my prudence; I will wait until the heat and the dust settle, or perhaps simply stay within these walls where the air, though stale, is at least contained.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Ramesh, the air is too thick for a morning walk. The spirit requires clarity, and I will not fill my lungs with the city's confusion. I will review the IIC proposal here. See that the tea is strong.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 17 °C, overcast. Air quality index: 324.",
+    "Ramesh has laid out breakfast: aloo parathas, curd and pickle.",
+    "The air is very poor today: the index stands at 324."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "meal",
+    "air"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, the windows are shut tight, so the smog stays outside. I'm just finishing the tea now, I'll bring it strong.",
+    "does": "He pours a second cup of tea into the glass tumbler."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 11.2,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Roman World, Rome to the Second Punic War",
+     "id": "sibree-history:925"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy",
+     "id": "haldane-1:347"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Roman World, Rome to the Second Punic War",
+     "text": "Livy says that as Numa established all divine matters, so Servius Tullius introduced the different Classes, and the Census, according to which the share of each citizen in the administration of public affairs was determined."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy",
+     "text": "What Frederick von Schlegel says about the wisdom of the Indians is taken from their religious ideas only. He is one of the first Germans who took up his attention with Indian philosophy, yet his work bore little fruit because he himself read no more than the index to the Ramayana."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -484,7 +591,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T09:20+05:30",
+  "until": "2026-12-05T09:30+05:30",
   "asleep": false,
   "imprest": 6056,
   "wearing": "kurta",
@@ -574,7 +681,9 @@
     "home": [
      "ramesh"
     ]
-   }
+   },
+   "breakfast": true,
+   "bad_air": true
   },
   "account": {
    "advance": 15000,
@@ -1054,7 +1163,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "dccbf9f390cc3681c2525e474ffc01bb9ee783e18f034ad609d4a3c24607c761",
+  "source_sha256": "c04004b510169d1f9134c7a2a4b993e48577ceeb307d8c0e3a6eceb41472e3c6",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1157,6 +1266,36 @@
     "words": "Ji, Tughlak Road se IIC tak subah ki bheed mein ghanta lagta hai, par shaam ko bus aaram se milega. Cash at the door matlab ticket kharid kar hi andar jaana hai, koi advance booking nahi hai.",
     "verified": false,
     "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:ee047167d023f5bf:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 10,
+     "sha256": "ee047167d023f5bf5023155758e70748b0e7006a33a1190ea45baba983b7002f"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, the air is too thick for a morning walk. The spirit requires clarity, and I will not fill my lungs with the city's confusion. I will review the IIC proposal here. See that the tea is strong.",
+    "verified": false,
+    "time": "09:20",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:51c34342bc61a1ed:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 11,
+     "sha256": "51c34342bc61a1edbe0a28df08490cc94f203c19e282d9320b4518d06aa9c6de"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, the windows are shut tight, so the smog stays outside. I'm just finishing the tea now, I'll bring it strong.",
+    "verified": false,
+    "time": "09:20",
     "place": "home"
    },
    {
@@ -1345,68 +1484,130 @@
     "text": "Ramesh is here."
    },
    {
-    "id": "2026-12-05:event:4eb03294a4098bc1:1",
+    "id": "2026-12-05:event:7dcb656579d12bf9:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 1,
+     "sha256": "7dcb656579d12bf962475364f15ae8d0e11814b31e0237a9aaffacbfe1ac2248"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "09:20",
+    "end": "09:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:dbc127416db8da7e:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      0
+     ],
+     "sha256": "dbc127416db8da7ef96f0a4504d5b614548a44f337eb177adf6ff95a33271d9f"
+    },
+    "type": "observation",
+    "time": "09:20",
+    "place": "home",
+    "text": "Weather: 17 °C, overcast. Air quality index: 324."
+   },
+   {
+    "id": "2026-12-05:event:a62119608a7735bc:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      1
+     ],
+     "sha256": "a62119608a7735bc4ad71f07cec85552d003c8537cfc4558ed97c6f0ed8131ae"
+    },
+    "type": "observation",
+    "time": "09:20",
+    "place": "home",
+    "text": "Ramesh has laid out breakfast: aloo parathas, curd and pickle."
+   },
+   {
+    "id": "2026-12-05:event:8f1956726c5e2784:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      2
+     ],
+     "sha256": "8f1956726c5e27844cd078ce4bed024a252df136a4c9b26b5634b161dc9e393f"
+    },
+    "type": "observation",
+    "time": "09:20",
+    "place": "home",
+    "text": "The air is very poor today: the index stands at 324."
+   },
+   {
+    "id": "2026-12-05:event:61eb4677857d408f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "4eb03294a4098bc1de5e5d04ff086dec82d866308a8bf3b058fbe841179b5ca6"
+     "sha256": "61eb4677857d408fadff4367705b6f8f0424877b9f440c5e294fb5008088f3a3"
     },
     "type": "cash",
-    "time": "09:20",
+    "time": "09:30",
     "amount": 6056,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:410f2c2e266edc3b:1",
+    "id": "2026-12-05:event:1b399a1bae483c1a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "410f2c2e266edc3bff0bc4f296c80af193549e809b293d3f4126cd38a98bdef1"
+     "sha256": "1b399a1bae483c1a365bb1c827eb05cf9da86ed1e1b2df2293ad47e8ba574054"
     },
     "type": "location",
-    "time": "09:20",
+    "time": "09:30",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:d88efec757b0ae2d:1",
+    "id": "2026-12-05:event:d828d6b8b0307ddb:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d88efec757b0ae2d22c06fe4e4d617772d37cd7ac6ac5f9d9217ce88e2520fbf"
+     "sha256": "d828d6b8b0307ddb85e21398a4db9f2a3464028f36acf2853b56d60104a206aa"
     },
     "type": "inventory",
-    "time": "09:20",
+    "time": "09:30",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:11bb8174abf2f0b7:1",
+    "id": "2026-12-05:event:9bf99b681168bdaf:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "11bb8174abf2f0b77d0f71f670ec4156a1349a36d5bfff8284b1b5f6dfef708e"
+     "sha256": "9bf99b681168bdaf307096e98755bd480fcff5d1f839a098c364db2d920fbb7f"
     },
     "type": "inventory",
-    "time": "09:20",
+    "time": "09:30",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:574f998b677d4c3d:1",
+    "id": "2026-12-05:event:649725bd91f98c61:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "574f998b677d4c3d987c5de4516930aabcc5d79e07222e2b6970505c913428bb"
+     "sha256": "649725bd91f98c617cc0405bc70bf17ba2360beccf1c141c2efa836883bfc40a"
     },
     "type": "inventory",
-    "time": "09:20",
+    "time": "09:30",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -1425,7 +1626,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "09:20",
+    "time": "09:30",
     "place": null
    }
   ]
