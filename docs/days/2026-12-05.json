@@ -435,6 +435,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "20:25",
+   "to": "21:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -1209,6 +1216,37 @@
     }
    ],
    "t": "19:40",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The air is thick with dust and the overcast sky presses down, a heavy lid on the day. Ramesh and Hegde stand by, waiting for my word, the former with quiet deference, the latter with that bureaucratic silence that defines his existence. I am tired, and the walk has taken its toll on my legs, so I shall not linger in the living room with them.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates"
+    },
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Range of Aesthetic"
+    }
+   ],
+   "t": "20:25",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. I think I shall retire to my study to rest my eyes and mind. Please, do not wait up, Shri Hegde.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "20:25",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, you are my guest, not my master. I will just sit near the gate and keep the light on until you are ready to sleep.",
+   "t": "20:25",
    "place": "home"
   }
  ],
@@ -2890,6 +2928,71 @@
      "text": "B. Das Vermögen der Familie. Die Familie hat nicht nur Eigentum, sondern für sie als allgemeine und fortdauernde Person tritt das Bedürfnis und die Bestimmungeines bleib enden und sicheren Besitzes, eines Vermögens ein."
     }
    ]
+  },
+  {
+   "t": "20:25",
+   "end": "21:00",
+   "event": "Nothing in particular happens. The evening goes on.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The air is thick with dust and the overcast sky presses down, a heavy lid on the day. Ramesh and Hegde stand by, waiting for my word, the former with quiet deference, the latter with that bureaucratic silence that defines his existence. I am tired, and the walk has taken its toll on my legs, so I shall not linger in the living room with them.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 60,
+    "says": "Thank you, Ramesh. I think I shall retire to my study to rest my eyes and mind. Please, do not wait up, Shri Hegde.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, overcast. Air quality index: 337.",
+    "Nothing in particular happens. The evening goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, you are my guest, not my master. I will just sit near the gate and keep the light on until you are ready to sleep.",
+    "does": "He adjusts the gate latch and settles onto the low plastic stool by the door."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.5,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "id": "haldane-1:959"
+    },
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Range of Aesthetic",
+     "id": "bosanquet-art:35"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "text": "Along with these to him more accidental relationships to the State, in which he acted only from the ordinary sense of citizenship, without spontaneously making the affairs of the State his real business, or pressing on to the head of public affairs, the real business of his life was to discuss moral philosophy with any who came in his way."
+    },
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Range of Aesthetic",
+     "text": "In all these respects art is, and remains for us, on the side of its highest destiny, a thing of the past. Herein it has further lost for us its genuine truth and life, and rather is transferred into our ideas than asserts its former necessity, or assumes its former place, in reality."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2940,7 +3043,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T20:25+05:30",
+  "until": "2026-12-05T21:00+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -3550,7 +3653,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "29c93098befe36ee1bcb68b58ae077afd3dfc30c7c5102732638807a12990022",
+  "source_sha256": "b9b18c5c831c3041471c4300879c327d354fe417c099c3b9aa80c0c7ac7fcf06",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4207,6 +4310,36 @@
     "words": "Ji sir, the file is right here on the desk. I will watch the gate and keep everyone out until you are finished.",
     "verified": false,
     "time": "17:55",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:ec470e2715d69938:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 72,
+     "sha256": "ec470e2715d69938b077c2e484d0f99a667ce2b935c91a8f82192e10b3261434"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Thank you, Ramesh. I think I shall retire to my study to rest my eyes and mind. Please, do not wait up, Shri Hegde.",
+    "verified": false,
+    "time": "20:25",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:a6ff9ceb572757ba:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 73,
+     "sha256": "a6ff9ceb572757baabce1bb1cdbcad50b4f3cee192e5af9228d510da233bbe27"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, you are my guest, not my master. I will just sit near the gate and keep the light on until you are ready to sleep.",
+    "verified": false,
+    "time": "20:25",
     "place": "home"
    },
    {
@@ -5405,68 +5538,114 @@
     "text": "Ramesh serves dinner before he goes home: khichdi with ghee and papad."
    },
    {
-    "id": "2026-12-05:event:165bd53d6a0f61b4:1",
+    "id": "2026-12-05:event:77e738146cfdfe4a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 26,
+     "sha256": "77e738146cfdfe4a5f1691d2ed6d5950794a94b3bba4e0b6d5a2c8bbb38fd8c7"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "20:25",
+    "end": "21:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:b09fecab481230cc:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      26,
+      0
+     ],
+     "sha256": "b09fecab481230ccea0cb29f3eef731f4fecbacfafd020d36547f53b1974eadb"
+    },
+    "type": "observation",
+    "time": "20:25",
+    "place": "home",
+    "text": "Weather: 18 °C, overcast. Air quality index: 337."
+   },
+   {
+    "id": "2026-12-05:event:f0883d583a8f0cb4:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      26,
+      1
+     ],
+     "sha256": "f0883d583a8f0cb4f513e9e7918f61a4da92f5f5c5ffd125af87394140064d60"
+    },
+    "type": "observation",
+    "time": "20:25",
+    "place": "home",
+    "text": "Nothing in particular happens. The evening goes on."
+   },
+   {
+    "id": "2026-12-05:event:fa6e33a53d9e068d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "165bd53d6a0f61b456f52d028922b0e4d2dc503e2cd0f17712b294ccc5805856"
+     "sha256": "fa6e33a53d9e068d346fa9fb52ed4ee5389bfe3723ef6d2a0b4a559d820775ef"
     },
     "type": "cash",
-    "time": "20:25",
+    "time": "21:00",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:1f780346df4a3247:1",
+    "id": "2026-12-05:event:253c09b38c628cb3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "1f780346df4a32479232dbfbe36005e6e9e88c66c34b0df3ab3eaa3d8b220599"
+     "sha256": "253c09b38c628cb3d351fcc1f01e05d791af00523c9e15255d7a14d283a73657"
     },
     "type": "location",
-    "time": "20:25",
+    "time": "21:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:3b2dc140d54e00e6:1",
+    "id": "2026-12-05:event:2da8cedfee75bf6a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "3b2dc140d54e00e61a10fed9380082e41ebe40a8b8e31869a819efa46c385bad"
+     "sha256": "2da8cedfee75bf6afa7a246fc92db90f4ad6bdd908aeed198125adac507b051b"
     },
     "type": "inventory",
-    "time": "20:25",
+    "time": "21:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:8b2bbd2df3ee9a2b:1",
+    "id": "2026-12-05:event:fb7e78ba33dadbf8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "8b2bbd2df3ee9a2b35210245f3e22cef252b35232e7aa78fc82cb8624fa5c92b"
+     "sha256": "fb7e78ba33dadbf87902017a16b162e02da307d31470d81897d32450989cb226"
     },
     "type": "inventory",
-    "time": "20:25",
+    "time": "21:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:f9f16f432a075cb0:1",
+    "id": "2026-12-05:event:74023a4edb53ba9b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "f9f16f432a075cb06d3f2fba9f1e336edaa3680be62fcf2cc25734562980b1c0"
+     "sha256": "74023a4edb53ba9b07511f063ea0a9f306164c57368f0a864c94a79db9408aac"
     },
     "type": "inventory",
-    "time": "20:25",
+    "time": "21:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -5485,7 +5664,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "20:25",
+    "time": "21:00",
     "place": null
    }
   ]
