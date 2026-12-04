@@ -28,6 +28,7 @@ ATOM = {"a": "http://www.w3.org/2005/Atom"}
 AGENT = "hegel-in-delhi literature watch (https://github.com/weltogeisto/hegel-in-delhi)"
 ID = re.compile(r"(?<![\d.])\d{4}\.\d{4,5}(?![\d])")   # new-style arXiv IDs, without the version
 PAUSE = 3.0           # seconds between queries, as arXiv's API terms ask
+RETRY_WAITS = (6, 20, 60)   # seconds before each retry; a refusal for too many requests (HTTP 429) passes within a minute
 PER_QUERY = 50        # newest results per query; a week's matches fit with room to spare
 ABSTRACT_CAP = 600    # characters of abstract shown per candidate
 
@@ -100,18 +101,20 @@ TOPICS = {
 }
 
 
-def fetch(query, n=PER_QUERY, tries=3):
-    """arXiv's Atom answer to one query, newest first. Retries twice, waiting longer each time."""
+def fetch(query, n=PER_QUERY, waits=RETRY_WAITS, sleep=time.sleep):
+    """arXiv's Atom answer to one query, newest first. On a failure it waits and tries again, once per entry of
+    `waits`; when arXiv names a wait (Retry-After), it waits at least that long, up to two minutes."""
     url = API + "?" + urllib.parse.urlencode({"search_query": query, "sortBy": "submittedDate",
                                               "sortOrder": "descending", "max_results": n})
-    for i in range(tries):
+    for i in range(len(waits) + 1):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=60) as r:
                 return r.read()
-        except OSError:
-            if i == tries - 1:
+        except OSError as e:
+            if i == len(waits):
                 raise
-            time.sleep(PAUSE * 2 ** (i + 1))
+            asked = (getattr(e, "headers", None) or {}).get("Retry-After", "")
+            sleep(max(waits[i], min(int(asked), 120)) if str(asked).isdigit() else waits[i])
 
 
 def parse(atom):

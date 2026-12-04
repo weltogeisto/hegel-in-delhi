@@ -96,5 +96,40 @@ class ArxivWatchTest(unittest.TestCase):
             watch.TOPICS = real
 
 
+    def test_fetch_waits_longer_when_arxiv_refuses(self):
+        """HTTP 429: its own wait first, a longer one when arXiv names it, and the error after the last retry."""
+        import io
+        import urllib.error
+        from email.message import Message
+        from unittest import mock
+
+        def refusal(after=None):
+            headers = Message()
+            if after:
+                headers["Retry-After"] = after
+            return urllib.error.HTTPError("https://export.arxiv.org/api/query", 429, "Too Many Requests", headers, io.BytesIO())
+
+        script = [refusal(), refusal("45"), io.BytesIO(ANSWERS["q-belief"])]
+
+        def fake(request, timeout):
+            x = script.pop(0)
+            if isinstance(x, Exception):
+                raise x
+            return x
+
+        slept = []
+        with mock.patch.object(watch.urllib.request, "urlopen", fake):
+            self.assertEqual(watch.fetch("q-belief", sleep=slept.append), ANSWERS["q-belief"])
+        self.assertEqual(slept, [6, 45])
+
+        def always(request, timeout):
+            raise refusal("999")                                         # an absurd wait is capped at two minutes
+
+        slept.clear()
+        with mock.patch.object(watch.urllib.request, "urlopen", always):
+            with self.assertRaises(urllib.error.HTTPError):
+                watch.fetch("q-belief", sleep=slept.append)
+        self.assertEqual(slept, [120, 120, 120])
+
 if __name__ == "__main__":
     unittest.main()
