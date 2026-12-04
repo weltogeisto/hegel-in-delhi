@@ -74,7 +74,7 @@ Bold: above D's share plus 5 points. Every arm keeps his 1831 positions within t
 - **HM has no stance in 20 of its 84 showings,** D in 7 of 524. HM4k, the arm with twice the thinking budget, tests whether that is the budget.
 - **A second family cannot change this.** "Better" needs every family that passed the calibration, and here none is better in the first.
 
-What follows, by the rule: Qwen stays his mind, and the levers are the adapters (ladder 3) and how he is asked (ladder 1). Q4M (W32) and HM4k (W33) run tonight. Each is read in sheets of its own against the same D, by the same rule and the same band of 8; HM4k's guard (D4k) stands.
+What follows, by the rule: Qwen stays his mind, and the levers are the adapters (ladder 3) and how he is asked (ladder 1). Q4M (W32) and HM4k (W33) run tonight. Each is read in sheets of its own against the same D, by the same rule and the same band of 8, for every family; HM4k's guard (D4k) stands. The band is declared, not measured again: `sheet --pairs D-Q4M,D-HM4k` (with only the arms that ran, a new salt, keys outside), `parts --amended`, `join`, `seal`, then `ladder --band 8`, which refuses sheets that also hold D2. Rehearsed end to end on stand-in replies, 4 December: 96 rows a sheet, four parts a sheet.
 
 ## Ladder 1.3: the fuller instructions for his writing calls only
 

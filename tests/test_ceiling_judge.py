@@ -329,3 +329,14 @@ class LadderReadTest(unittest.TestCase):
         said = cj.ladder_statements({"a": fam(good, True), "b": fam(bad, False)})
         self.assertIn("failed the calibration", said[0])
         self.assertIn("X is better", said[1])                               # a family that failed is not used
+
+    def test_arms_read_in_sheets_of_their_own_take_the_declared_band(self):
+        t = {"D-X": self.pair(44, 2, 10)}                                    # no D2 on these sheets
+        got = cj.ladder_reads(t, self.arms, band=8)
+        self.assertEqual(got["band"], {"declared": 8, "taken": 8})
+        self.assertFalse(got["candidates"]["X"]["more_new_arguments"])     # a lead of 8 is not above a band of 8
+        self.assertTrue(cj.ladder_reads({"D-X": self.pair(44, 1, 10)}, self.arms, band=8)["candidates"]["X"]["better"])
+        with self.assertRaises(KeyError):
+            cj.ladder_reads(t, self.arms)                                    # no band at all is no read
+        with self.assertRaises(ValueError):
+            cj.ladder_reads({"D-D2": self.pair(44, 0, 0), **t}, self.arms, band=8)
