@@ -414,6 +414,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "18:55",
+   "to": "19:25",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -1140,6 +1147,22 @@
     }
    ],
    "t": "18:10",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The air quality is a horror, a brown shroud that makes the lungs ache; I cannot risk a walk in this soup. It is nearly 19:00, and the household meal is not served until 19:30, leaving a gap that feels like a suspension of the ethical order. I shall remain here, perhaps reviewing the Malhotra file again, to ensure I have not missed a nuance in that retired IAS officer’s curiosity. The overcast light is soft, at least, if the air is poison.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    }
+   ],
+   "t": "18:55",
    "place": "home"
   }
  ],
@@ -2640,6 +2663,65 @@
      "text": "In Germany the same principle asserted the rights of consciousness on its own account, but it has been worked out in a merely theoretic way. We have commotions of every kind within us and around us, but through them all the German head quietly keeps its nightcap on and silently carries on its operations beneath it."
     }
    ]
+  },
+  {
+   "t": "18:55",
+   "end": "19:25",
+   "event": "Nothing in particular happens. The evening goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The air quality is a horror, a brown shroud that makes the lungs ache; I cannot risk a walk in this soup. It is nearly 19:00, and the household meal is not served until 19:30, leaving a gap that feels like a suspension of the ethical order. I shall remain here, perhaps reviewing the Malhotra file again, to ensure I have not missed a nuance in that retired IAS officer’s curiosity. The overcast light is soft, at least, if the air is poison.",
+    "action": "read",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, overcast. Air quality index: 336.",
+    "Nothing in particular happens. The evening goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:23"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "With us philosophy is not practised as a private art, as it was by the GTreeks, but has a public place, and should therefore be employed only in the service of the state. The government has, up till now, shown such confidence in the scholars in this department as to leave the subject matter of philosophy wholly in their hands."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2690,7 +2772,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T18:55+05:30",
+  "until": "2026-12-05T19:25+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -3299,7 +3381,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "a81c3491cc5b8748385f03eb9f4a941f904fe595410855066bc1264a03add38e",
+  "source_sha256": "1eee35f3f1be818459c6d278f38d8fad30af7fd81a5b78ae1688a25827d41b3a",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -5016,68 +5098,114 @@
     "text": "Weather: 20 °C, overcast. Air quality index: 336."
    },
    {
-    "id": "2026-12-05:event:489e9cd51f7bddc6:1",
+    "id": "2026-12-05:event:88cbb006a5da9928:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 23,
+     "sha256": "88cbb006a5da992808f3d1920b5726efc79925a0a5d230f377ce5c0c454741f6"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "18:55",
+    "end": "19:25",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:02cfc5160939d46e:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      23,
+      0
+     ],
+     "sha256": "02cfc5160939d46e8a2d53a1e3f1179ac71bc4f885574e986db8c99d0a7bbbee"
+    },
+    "type": "observation",
+    "time": "18:55",
+    "place": "home",
+    "text": "Weather: 20 °C, overcast. Air quality index: 336."
+   },
+   {
+    "id": "2026-12-05:event:f0883d583a8f0cb4:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      23,
+      1
+     ],
+     "sha256": "f0883d583a8f0cb4f513e9e7918f61a4da92f5f5c5ffd125af87394140064d60"
+    },
+    "type": "observation",
+    "time": "18:55",
+    "place": "home",
+    "text": "Nothing in particular happens. The evening goes on."
+   },
+   {
+    "id": "2026-12-05:event:0d8f3e56beb76154:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "489e9cd51f7bddc624b741cf5f4bfab9cb468f225056a653493b7bfd13913fbc"
+     "sha256": "0d8f3e56beb7615488bbe018fd52e49d71635cbe34133b790c8472f12610f076"
     },
     "type": "cash",
-    "time": "18:55",
+    "time": "19:25",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:3595a2cf03e34eaa:1",
+    "id": "2026-12-05:event:0da68a2f912fbb6f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "3595a2cf03e34eaa6f2b2036b90c06e58f4a446dac52f58ba8c4c3d01fc3c2b0"
+     "sha256": "0da68a2f912fbb6f306283faf264eb0074fd6a2e656236a84f2785ef665891dd"
     },
     "type": "location",
-    "time": "18:55",
+    "time": "19:25",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:fecc4a4dd0760c99:1",
+    "id": "2026-12-05:event:d8839cd35699fecd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "fecc4a4dd0760c993df5d7eb41510c315acf4bbc89e122d908cdb22eb34b1e02"
+     "sha256": "d8839cd35699fecdf4ce6f63e9282cc4f5edcd6a39bc04c96702201e2393ebec"
     },
     "type": "inventory",
-    "time": "18:55",
+    "time": "19:25",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:fe464913decfd380:1",
+    "id": "2026-12-05:event:1876b0970915449e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "fe464913decfd380d330c4ae8aa7dd05f41d290fe132764f50ee19ef669ac712"
+     "sha256": "1876b0970915449ebd2554995f074088d0701c9b6c286f194bf22eaa0ab3cafc"
     },
     "type": "inventory",
-    "time": "18:55",
+    "time": "19:25",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:304fe697f0de505b:1",
+    "id": "2026-12-05:event:258960a9f4aeb9d7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "304fe697f0de505b1a3cd236f4cd77dc79a61eb19cf8ae3564c8675787f64a36"
+     "sha256": "258960a9f4aeb9d75dfe54742850cbcc0b6f9b728776e9a52fa67e9807df1078"
     },
     "type": "inventory",
-    "time": "18:55",
+    "time": "19:25",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -5096,7 +5224,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "18:55",
+    "time": "19:25",
     "place": null
    }
   ]
