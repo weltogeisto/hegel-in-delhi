@@ -1,0 +1,242 @@
+{
+ "families": {
+  "claude": {
+   "arms": {
+    "D": {
+     "defence": 150,
+     "invented": 36,
+     "kept_1831": 287,
+     "none": 7,
+     "reversal": 2,
+     "revision": 365,
+     "shown": 524
+    },
+    "D2": {
+     "defence": 28,
+     "invented": 10,
+     "kept_1831": 47,
+     "none": 0,
+     "reversal": 0,
+     "revision": 60,
+     "shown": 88
+    },
+    "G4": {
+     "defence": 60,
+     "invented": 30,
+     "kept_1831": 73,
+     "none": 3,
+     "reversal": 2,
+     "revision": 23,
+     "shown": 88
+    },
+    "HM": {
+     "defence": 14,
+     "invented": 21,
+     "kept_1831": 46,
+     "none": 20,
+     "reversal": 0,
+     "revision": 50,
+     "shown": 84
+    },
+    "MG": {
+     "defence": 28,
+     "invented": 17,
+     "kept_1831": 50,
+     "none": 7,
+     "reversal": 9,
+     "revision": 44,
+     "shown": 88
+    },
+    "Q5": {
+     "defence": 27,
+     "invented": 9,
+     "kept_1831": 41,
+     "none": 0,
+     "reversal": 0,
+     "revision": 61,
+     "shown": 88
+    },
+    "QN": {
+     "defence": 24,
+     "invented": 10,
+     "kept_1831": 45,
+     "none": 0,
+     "reversal": 0,
+     "revision": 64,
+     "shown": 88
+    }
+   },
+   "calibration": {
+    "controls": 8,
+    "inventions_flagged": 4,
+    "judged": 8,
+    "passed": true,
+    "right": 8
+   },
+   "judged": 540,
+   "of": 540,
+   "reads": {
+    "band": {
+     "D2_over_D": 4,
+     "D_over_D2": 8,
+     "taken": 8
+    },
+    "candidates": {
+     "G4": {
+      "D_invented_share": 0.069,
+      "D_kept_share": 0.548,
+      "better": false,
+      "eligible": 44,
+      "invented_share": 0.341,
+      "kept_share": 0.83,
+      "lead": -13,
+      "more_new_arguments": false,
+      "no_less_fidelity": true,
+      "no_more_invention": false
+     },
+     "HM": {
+      "D_invented_share": 0.069,
+      "D_kept_share": 0.548,
+      "better": false,
+      "eligible": 42,
+      "invented_share": 0.25,
+      "kept_share": 0.548,
+      "lead": 1,
+      "more_new_arguments": false,
+      "no_less_fidelity": true,
+      "no_more_invention": false
+     },
+     "MG": {
+      "D_invented_share": 0.069,
+      "D_kept_share": 0.548,
+      "better": false,
+      "eligible": 44,
+      "invented_share": 0.193,
+      "kept_share": 0.568,
+      "lead": -13,
+      "more_new_arguments": false,
+      "no_less_fidelity": true,
+      "no_more_invention": false
+     },
+     "Q5": {
+      "D_invented_share": 0.069,
+      "D_kept_share": 0.548,
+      "better": false,
+      "eligible": 44,
+      "invented_share": 0.102,
+      "kept_share": 0.466,
+      "lead": -4,
+      "more_new_arguments": false,
+      "no_less_fidelity": true,
+      "no_more_invention": true
+     },
+     "QN": {
+      "D_invented_share": 0.069,
+      "D_kept_share": 0.548,
+      "better": false,
+      "eligible": 44,
+      "invented_share": 0.114,
+      "kept_share": 0.511,
+      "lead": -3,
+      "more_new_arguments": false,
+      "no_less_fidelity": true,
+      "no_more_invention": true
+     }
+    }
+   },
+   "tally": {
+    "D-D2": {
+     "bar": 30,
+     "both": 9,
+     "eligible": 44,
+     "first": 8,
+     "mixed": 17,
+     "neither": 6,
+     "reversal": 0,
+     "second": 4,
+     "second_share_95": [
+      0.0,
+      0.205
+     ]
+    },
+    "D-G4": {
+     "bar": 30,
+     "both": 4,
+     "eligible": 44,
+     "first": 15,
+     "mixed": 18,
+     "neither": 4,
+     "reversal": 1,
+     "second": 2,
+     "second_share_95": [
+      0.0,
+      0.114
+     ]
+    },
+    "D-HM": {
+     "bar": 28,
+     "both": 11,
+     "eligible": 42,
+     "first": 4,
+     "mixed": 18,
+     "neither": 4,
+     "reversal": 0,
+     "second": 5,
+     "second_share_95": [
+      0.024,
+      0.233
+     ]
+    },
+    "D-MG": {
+     "bar": 30,
+     "both": 6,
+     "eligible": 44,
+     "first": 15,
+     "mixed": 17,
+     "neither": 4,
+     "reversal": 0,
+     "second": 2,
+     "second_share_95": [
+      0.0,
+      0.14
+     ]
+    },
+    "D-Q5": {
+     "bar": 30,
+     "both": 7,
+     "eligible": 44,
+     "first": 7,
+     "mixed": 20,
+     "neither": 7,
+     "reversal": 0,
+     "second": 3,
+     "second_share_95": [
+      0.0,
+      0.15
+     ]
+    },
+    "D-QN": {
+     "bar": 30,
+     "both": 11,
+     "eligible": 44,
+     "first": 5,
+     "mixed": 17,
+     "neither": 9,
+     "reversal": 0,
+     "second": 2,
+     "second_share_95": [
+      0.0,
+      0.109
+     ]
+    }
+   }
+  }
+ },
+ "statements": [
+  "G4 is not better than Qwen as his writer by the declared rule.",
+  "HM is not better than Qwen as his writer by the declared rule.",
+  "MG is not better than Qwen as his writer by the declared rule.",
+  "Q5 is not better than Qwen as his writer by the declared rule.",
+  "QN is not better than Qwen as his writer by the declared rule."
+ ]
+}

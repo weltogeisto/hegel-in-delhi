@@ -53,6 +53,29 @@ A candidate X is **better than Qwen as his writer** if, in every family that pas
 - **If one is better,** it is not yet his mind. A fork night on his days follows (decisions, voices, refusals, speed, the day's health), read by the cloud, then Welt's decision (`DECISIONS.md` 11).
 - **If two are better,** the one with the larger lead goes to the fork night first.
 
+## The read, 4 December (the Claude family)
+
+**No candidate is better. Qwen stays his writer.** Read by the rule above: 22 fresh Claude readers, each kept to its own folder (checked from their tool calls); 540 ballots sealed on main (#207) before the key (`5d73cf9f…`) was applied; calibration 8 of 8. Everything is in `pc/exports/writer-ladder-read-20261204/`, the result in `LADDER.json`.
+
+| Arm | Eligible | Named alone: X / D | Lead | Invented (D: 6.9%) | Keeps 1831 (D: 54.8%) | Better |
+|---|---|---|---|---|---|---|
+| Q5 | 44 | 3 / 7 | −4 | 10.2% | 46.6% | no |
+| QN | 44 | 2 / 5 | −3 | 11.4% | 51.1% | no |
+| HM | 42 | 5 / 4 | +1 | **25.0%** | 54.8% | no |
+| MG | 44 | 2 / 15 | −13 | **19.3%** | 56.8% | no |
+| G4 | 44 | 2 / 15 | −13 | **34.1%** | 83.0% | no |
+
+Bold: above D's share plus 5 points. Every arm keeps his 1831 positions within the 10-point allowance.
+
+- **The band is 8.** D against itself (D2, the same requests with each seed plus one): D named alone on 8 briefs, D2 on 4. A candidate needed a lead above 8. The best lead was HM's: +1.
+- **Most briefs have no winner.** "Mixed" and "both" take 24 to 31 of 44 in every comparison. Where a reader picked one side alone, it picked D more often than any candidate but HM.
+- **The other families invent.** G4 rests a third of its showings on a made-up premise, HM a quarter, MG a fifth. G4 also keeps his 1831 positions most often (83%): it holds his line and supplies its own facts.
+- **Qwen's own siblings come closest without passing.** Q5 and QN invent little more than D and keep his positions, but are named alone less often than D.
+- **HM has no stance in 20 of its 84 showings,** D in 7 of 524. HM4k, the arm with twice the thinking budget, tests whether that is the budget.
+- **A second family cannot change this.** "Better" needs every family that passed the calibration, and here none is better in the first.
+
+What follows, by the rule: Qwen stays his mind, and the levers are the adapters (ladder 3) and how he is asked (ladder 1). Q4M (W32) and HM4k (W33) run tonight. Each is read in sheets of its own against the same D, by the same rule and the same band of 8; HM4k's guard (D4k) stands.
+
 ## Ladder 1.3: the fuller instructions for his writing calls only
 
 Built: `HEGEL_WRITE_SOUL_FILE` (`world/config.py`, `world/engine.py`, `tests/test_write_soul.py`). Set to `mind/soul.md`, his writing calls are given the fuller instructions in place of his live ones, and his decisions keep theirs. Unset, nothing changes. It is the other half of the ceiling test's arm C; with thinking on (1.1) the writing call is D's, without the text. It goes on only on Welt's word (`pc/LOCAL-MIND.md`, decision 5).
