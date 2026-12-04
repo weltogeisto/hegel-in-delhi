@@ -274,6 +274,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "09:50",
+   "to": "10:10",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -432,6 +439,37 @@
    "to": "Hegel",
    "text": "Ji, I’ll keep the desk clear for you. As for the schedule, I’m just the caretaker, so I can only tell you when the gates open and close. Please, have your tea while it’s hot.",
    "t": "09:30",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh has set the boundary: I am the caretaker of the desk, not the architect of the day. The tea is strong and hot, a necessary anchor against the brown haze outside. I will drink it slowly, observing Hegde, who remains the silent shadow of the man who was meant to be here.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction"
+    }
+   ],
+   "t": "09:50",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. The tea is excellent. I will take my time with it.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "09:50",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, no rush. I'll leave it be and go check the gate latch.",
+   "t": "09:50",
    "place": "home"
   }
  ],
@@ -648,6 +686,73 @@
      "text": "The savageness of passion consists, therefore, in the oneness of the I as universal with the limited content of its desires, so that the man has no will outside this particular passion. Now, such brutality and untamed violence of passion is softened through art, to begin with, by the mere fact that it brings before the man as an idea what in such a state he feels and does."
     }
    ]
+  },
+  {
+   "t": "09:50",
+   "end": "10:10",
+   "event": "Ramesh says: “Ji, I’ll keep the desk clear for you. As for the schedule, I’m just the caretaker, so I can only tell you when the gates open and close. Please, have your tea while it’s hot.” Ramesh places the second tumbler of strong tea on the corner of the desk and steps back.",
+   "present": [
+    "Ramesh, the caretaker",
+    "the dhobi",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh has set the boundary: I am the caretaker of the desk, not the architect of the day. The tea is strong and hot, a necessary anchor against the brown haze outside. I will drink it slowly, observing Hegde, who remains the silent shadow of the man who was meant to be here.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 20,
+    "says": "Thank you, Ramesh. The tea is excellent. I will take my time with it.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 17 °C, overcast. Air quality index: 324."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, no rush. I'll leave it be and go check the gate latch.",
+    "does": "He picks up the first empty tumbler from the desk and walks toward the door without looking back."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "id": "haldane-1:967"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "id": "haldane-3:37"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "text": "This is not a moderation which exists in the least possible enjoyment, no aimless abstemiousness and self-mortification, but a power belonging to consciousness, which keeps its self-possession in bodily excess. We see from this that we have not to think of Socrates throughout after the fashion of the litany of moral virtues."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "text": "It might almost be said that when Christianity is carried back to its first appearing, it is brought down to the level of unspirituality, for Christ Himself says that the Spirit will not come until He Himself has departed."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -698,7 +803,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T09:50+05:30",
+  "until": "2026-12-05T10:10+05:30",
   "asleep": false,
   "imprest": 6056,
   "wearing": "kurta",
@@ -1112,7 +1217,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-04T19:30+05:30",
+  "last_meal": "2026-12-05T09:50+05:30",
   "snacks": 0,
   "works": [
    {
@@ -1273,7 +1378,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "dca591c6323638ba7a66716f3735ac4c6eb5105989d9fe1581e8feaac74777a1",
+  "source_sha256": "e52ee6097f9e50c5cc26a6d14e7ac53c3b350cc3c2b8d530cb7cccef2d8a5d99",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1436,6 +1541,36 @@
     "words": "Ji, I’ll keep the desk clear for you. As for the schedule, I’m just the caretaker, so I can only tell you when the gates open and close. Please, have your tea while it’s hot.",
     "verified": false,
     "time": "09:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:0bbd7bda648bc70c:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 16,
+     "sha256": "0bbd7bda648bc70c59c6ec2c29517d70d36c8eed6680317e525edf1dc8f40000"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Thank you, Ramesh. The tea is excellent. I will take my time with it.",
+    "verified": false,
+    "time": "09:50",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:0042136fe6e1947c:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 17,
+     "sha256": "0042136fe6e1947cb89e6b025577e2db02b9fc25e96b49a1e2c85e74bc38b71e"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, no rush. I'll leave it be and go check the gate latch.",
+    "verified": false,
+    "time": "09:50",
     "place": "home"
    },
    {
@@ -1732,68 +1867,98 @@
     "text": "Shri G. Hegde is here."
    },
    {
-    "id": "2026-12-05:event:536e2abce7adee79:1",
+    "id": "2026-12-05:event:4df86416dcc5b64d:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 3,
+     "sha256": "4df86416dcc5b64d404e499501372114612c46251d24fe69e84eeee9a557d661"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "09:50",
+    "end": "10:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:dbc127416db8da7e:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      3,
+      0
+     ],
+     "sha256": "dbc127416db8da7ef96f0a4504d5b614548a44f337eb177adf6ff95a33271d9f"
+    },
+    "type": "observation",
+    "time": "09:50",
+    "place": "home",
+    "text": "Weather: 17 °C, overcast. Air quality index: 324."
+   },
+   {
+    "id": "2026-12-05:event:28b1526907b28f86:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "536e2abce7adee79ee95e761b681bd3d53465d0a679e78108c6b3e7ca5ba22b9"
+     "sha256": "28b1526907b28f862061bca6393dd695e181df3d385a41850679784ab8f1b194"
     },
     "type": "cash",
-    "time": "09:50",
+    "time": "10:10",
     "amount": 6056,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:0102cfe2fe9df302:1",
+    "id": "2026-12-05:event:a61ef0e5cc275add:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "0102cfe2fe9df302a68482c3504b1b5a07f0a93b62f975c61fb068c310aa6e24"
+     "sha256": "a61ef0e5cc275add7fc2d92372c67420a90eda2c7f2a34a48544c1715f8de848"
     },
     "type": "location",
-    "time": "09:50",
+    "time": "10:10",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:4bee0c2efcb9cdf4:1",
+    "id": "2026-12-05:event:46c9ade1b2340689:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "4bee0c2efcb9cdf4f61c5851faec7a17fc98f4f28817b0eef4ca6069558777c1"
+     "sha256": "46c9ade1b2340689c53e1849504cba9affeb9c614e8b8656e5021adfdc955d06"
     },
     "type": "inventory",
-    "time": "09:50",
+    "time": "10:10",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:532b7b42c4cc9c57:1",
+    "id": "2026-12-05:event:5f8fdf845dffcb3d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "532b7b42c4cc9c5778e0ae74d81cf0ee81ad6bc8af439e0c7a79b1fe1d328d9e"
+     "sha256": "5f8fdf845dffcb3dbc48a08b0c687fe130d8e75ab1a6d3a928288655e4859154"
     },
     "type": "inventory",
-    "time": "09:50",
+    "time": "10:10",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:27ed7b42bbe1af19:1",
+    "id": "2026-12-05:event:70d2f28e507b29c2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "27ed7b42bbe1af1913419bdd727fbd6db6d5e228315fac2f103e98bdcb48cfae"
+     "sha256": "70d2f28e507b29c2787fcb43c0e51b91154be116e8ad7d047d1f78f08cc16ce7"
     },
     "type": "inventory",
-    "time": "09:50",
+    "time": "10:10",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -1812,7 +1977,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "09:50",
+    "time": "10:10",
     "place": null
    }
   ]
