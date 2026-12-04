@@ -351,6 +351,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "13:45",
+   "to": "14:30",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -846,6 +853,22 @@
    "to": "Hegel",
    "text": "Ji sir, thank you. I will be back before the evening light goes. The tea is already on the stove, I will bring it when I return.",
    "t": "13:40",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh has gone, leaving me with the tea and the silence. The overcast light is flat and grey, a perfect backdrop for the file that awaits me. I shall sit at the desk and examine the letter from Shri Malhotra, for a retired IAS officer who knows the occupant is a thread that must be pulled to see the whole cloth.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans"
+    }
+   ],
+   "t": "13:45",
    "place": "home"
   }
  ],
@@ -1782,6 +1805,66 @@
      "text": "It depends, however, on how the world is looked at; but experience and observation of the world mean nothing else for Kant than a candlestick standing here, and a snuff-box standing there."
     }
    ]
+  },
+  {
+   "t": "13:45",
+   "end": "14:30",
+   "event": "Ramesh says: “Ji sir, thank you. I will be back before the evening light goes. The tea is already on the stove, I will bring it when I return.” He straightens his kurta and turns towards the main gate.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh has gone, leaving me with the tea and the silence. The overcast light is flat and grey, a perfect backdrop for the file that awaits me. I shall sit at the desk and examine the letter from Shri Malhotra, for a retired IAS officer who knows the occupant is a thread that must be pulled to see the whole cloth.",
+    "action": "read",
+    "place": "home",
+    "minutes": 45,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 330."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "id": "haldane-1:1189"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "id": "haldane-1:519"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "text": "For “when Antisthenes turned outside a hole in his cloak, Socrates said to him, I see thy vanity through the hole in thy cloak.” Clothing is not a thing of rational import, but is regulated through needs that arise of themselves. In the North the clothing must be different from that in Central Africa; and in winter we do not wear cotton garments."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "text": "To this outward personality there was added great eloquence and profound perception; not only did he undertake to impart this to his individual friends, but he proceeded to bring a general influence to bear on public culture, both in regard to understanding and to the whole manner of life and morals."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1832,7 +1915,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T13:45+05:30",
+  "until": "2026-12-05T14:30+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -2440,7 +2523,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "885b80c023bdf39f5b53983cc2f311598ce9031744150df5e383e756c7c7fa31",
+  "source_sha256": "323f03f561dbf344c8c2b13b2e10539c369fa47582363008125a8e38e36077f5",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3663,68 +3746,98 @@
     "text": "Weather: 22 °C, overcast. Air quality index: 330."
    },
    {
-    "id": "2026-12-05:event:e306c82a09519941:1",
+    "id": "2026-12-05:event:9e6281f83994e5fe:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 14,
+     "sha256": "9e6281f83994e5fe482bbbb778c4d797203344ab562ded69475898dde1090bb7"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "13:45",
+    "end": "14:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:4de55c30378dca2e:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      14,
+      0
+     ],
+     "sha256": "4de55c30378dca2e311c54e982fa045c3ce6ac123f0e6a8fb7118088b703cf31"
+    },
+    "type": "observation",
+    "time": "13:45",
+    "place": "home",
+    "text": "Weather: 22 °C, overcast. Air quality index: 330."
+   },
+   {
+    "id": "2026-12-05:event:93d85c48df0b4718:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "e306c82a09519941d5a923ab1d69c398cc767b78e78b9d9486c2fe9ea01bb645"
+     "sha256": "93d85c48df0b471894dc007d998fdc3b0249df365d45909556330e525ba0e043"
     },
     "type": "cash",
-    "time": "13:45",
+    "time": "14:30",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:74a79cf48599c482:1",
+    "id": "2026-12-05:event:aa66579ef0ffb6b3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "74a79cf48599c4822c386e484be1b5e22bc15b7b317d7b664fe7367b25881264"
+     "sha256": "aa66579ef0ffb6b30faa1c86e340709bf7903051c4e42d3cbf8f3c0ca9e58ab0"
     },
     "type": "location",
-    "time": "13:45",
+    "time": "14:30",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:f6be2a0b2b49f5cf:1",
+    "id": "2026-12-05:event:c05831c6757eef2c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "f6be2a0b2b49f5cfe3a55baf99bc78cf2b38fe17ffcd73a65b51fcb6fb516cd6"
+     "sha256": "c05831c6757eef2c32bf4edcae5f84b73435b0452ed3075db705f3e71f242b4d"
     },
     "type": "inventory",
-    "time": "13:45",
+    "time": "14:30",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:54f33aa225ebe385:1",
+    "id": "2026-12-05:event:e8dd821ab32f3046:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "54f33aa225ebe3851c991f4cab55772927eedc537ba8684dbc9af5c8f496e677"
+     "sha256": "e8dd821ab32f3046e1f4112f6ba35038ed86f81f1f2ed49747d50258f0a4d5e1"
     },
     "type": "inventory",
-    "time": "13:45",
+    "time": "14:30",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:6000f364052030e3:1",
+    "id": "2026-12-05:event:e607dff138261f6b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "6000f364052030e3b27f9d0e33481d41c1069532d01bf31e3d2d7174ae1c9554"
+     "sha256": "e607dff138261f6b5967d34943a564aa1ed33386b6a08ff1d9615835202348f0"
     },
     "type": "inventory",
-    "time": "13:45",
+    "time": "14:30",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -3743,7 +3856,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:45",
+    "time": "14:30",
     "place": null
    }
   ]
