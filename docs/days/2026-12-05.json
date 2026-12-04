@@ -12,31 +12,31 @@
   "source": "open-meteo",
   "hours": [
    {
-    "temp": 14,
-    "sky": "a brown haze",
+    "temp": 15,
+    "sky": "overcast",
     "rain": 0,
     "aqi": 311
    },
    {
     "temp": 14,
-    "sky": "a brown haze",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 313
    },
    {
     "temp": 14,
-    "sky": "overcast",
+    "sky": "a brown haze",
     "rain": 0,
     "aqi": 315
    },
    {
-    "temp": 13,
-    "sky": "overcast",
+    "temp": 14,
+    "sky": "a brown haze",
     "rain": 0,
     "aqi": 316
    },
    {
-    "temp": 13,
+    "temp": 14,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 318
@@ -54,62 +54,62 @@
     "aqi": 322
    },
    {
-    "temp": 13,
+    "temp": 14,
     "sky": "overcast",
     "rain": 0,
     "aqi": 323
    },
    {
-    "temp": 15,
+    "temp": 16,
     "sky": "overcast",
     "rain": 0,
     "aqi": 325
    },
    {
-    "temp": 17,
+    "temp": 18,
     "sky": "overcast",
     "rain": 0,
     "aqi": 326
    },
    {
-    "temp": 19,
+    "temp": 20,
     "sky": "overcast",
     "rain": 0,
     "aqi": 327
    },
    {
-    "temp": 20,
+    "temp": 21,
     "sky": "overcast",
     "rain": 0,
     "aqi": 328
    },
    {
-    "temp": 21,
+    "temp": 22,
     "sky": "overcast",
     "rain": 0,
     "aqi": 329
    },
    {
-    "temp": 22,
+    "temp": 23,
     "sky": "overcast",
     "rain": 0,
     "aqi": 330
    },
    {
-    "temp": 22,
+    "temp": 23,
     "sky": "overcast",
     "rain": 0,
     "aqi": 331
    },
    {
-    "temp": 22,
-    "sky": "a brown haze",
+    "temp": 23,
+    "sky": "overcast",
     "rain": 0,
     "aqi": 332
    },
    {
     "temp": 22,
-    "sky": "a brown haze",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 334
    },
@@ -120,7 +120,7 @@
     "aqi": 335
    },
    {
-    "temp": 19,
+    "temp": 20,
     "sky": "overcast",
     "rain": 0,
     "aqi": 336
@@ -144,7 +144,7 @@
     "aqi": 338
    },
    {
-    "temp": 17,
+    "temp": 18,
     "sky": "overcast",
     "rain": 0,
     "aqi": 337
@@ -372,6 +372,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "15:45",
+   "to": "16:30",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -930,6 +937,22 @@
    "to": "Hegel",
    "text": "Ji sir, the gate will be locked. I will leave the tea on the stove so it stays warm for you.",
    "t": "15:30",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh departs, leaving the house in a silence that feels heavier than the dust outside. The gate locks, a small act of boundary that reminds me the state, like the household, requires a gatekeeper to define its interior. I am alone with the files and the waiting afternoon.",
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Phrenology"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Anaxagoras"
+    }
+   ],
+   "t": "15:45",
    "place": "home"
   }
  ],
@@ -2049,6 +2072,66 @@
      "text": "The lower concrete civil life must be governed from below in a concrete way. And yet the work must be divided into its abstract branches, specially officered by middlemen, whose activity in connection with those below them must from the lowest to the highest executive offices take the form of a continuous concrete oversight."
     }
    ]
+  },
+  {
+   "t": "15:45",
+   "end": "16:30",
+   "event": "Ramesh says: “Ji sir, the gate will be locked. I will leave the tea on the stove so it stays warm for you.” He straightens his kurta and turns toward the door.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh departs, leaving the house in a silence that feels heavier than the dust outside. The gate locks, a small act of boundary that reminds me the state, like the household, requires a gatekeeper to define its interior. I am alone with the files and the waiting afternoon.",
+    "action": "read",
+    "place": "home",
+    "minutes": 45,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 23 °C, overcast. Air quality index: 332."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 4.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Phrenology",
+     "id": "baillie-1:456"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Anaxagoras",
+     "id": "haldane-1:837"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Phrenology",
+     "text": "With the attainment of this, however, rational observation seems in fact to have also reached its culminating point, at which it must take leave of itself and turn right about; for it is only when anything is entirely bad that there is an inherent and immediate necessity in it to wheel round completely into its opposite."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Anaxagoras",
+     "text": "The end of trees is said to be that their fruit may be consumed and that they should give us wood for heat; many animals have skins for warm clothing; the sea in northern climates floats timber to the shores because on these shores themselves no wood grows, and the inhabitants can hence obtain it, and so on."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2099,7 +2182,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T15:45+05:30",
+  "until": "2026-12-05T16:30+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -2707,7 +2790,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "8604017b08f97bf843ee966d29d23cb52df0242038c1d9dc0d291257281e8794",
+  "source_sha256": "2ccdab0a62596bb96f9a2fb14b8e2765a1a9441cc8758954ad4d23b463e00ee9",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4082,68 +4165,98 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-05:event:c12fe30cef1de32b:1",
+    "id": "2026-12-05:event:cf54067daeb6e00b:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 17,
+     "sha256": "cf54067daeb6e00b183ca3f2b21665bcb17fb610870af299bd3600160d8a1226"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "15:45",
+    "end": "16:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:a754bfc389e13387:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      17,
+      0
+     ],
+     "sha256": "a754bfc389e133871678699d42ea1b0270cf76d5cfd508adb6fc92897c0b401a"
+    },
+    "type": "observation",
+    "time": "15:45",
+    "place": "home",
+    "text": "Weather: 23 °C, overcast. Air quality index: 332."
+   },
+   {
+    "id": "2026-12-05:event:a62ec8c28ab443b2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "c12fe30cef1de32b89c907464a278a5126b32878c5a73ea2b228f0825db0c2a1"
+     "sha256": "a62ec8c28ab443b2b781bb66c73aa03690f7d54aa99db0d2ce200567c15e33e8"
     },
     "type": "cash",
-    "time": "15:45",
+    "time": "16:30",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:23880399c82415ef:1",
+    "id": "2026-12-05:event:de7e58255e5bbf5c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "23880399c82415ef00445ddd59ed2a911e6ce0248982c75f138cf77f46ec2fca"
+     "sha256": "de7e58255e5bbf5c5a5690da2fa88be77b7045e8d78e8931c3a70235c2069bd9"
     },
     "type": "location",
-    "time": "15:45",
+    "time": "16:30",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:ede3261513a965f7:1",
+    "id": "2026-12-05:event:4ff5d82d67d08d57:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "ede3261513a965f71a3ca83145e4a649d325e748899c96396bcb858b40b14b90"
+     "sha256": "4ff5d82d67d08d5752e92739be870099f7a8720723b82fd6d5717c1bdb9ce3db"
     },
     "type": "inventory",
-    "time": "15:45",
+    "time": "16:30",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:0670354707fdb465:1",
+    "id": "2026-12-05:event:abf5f46df58e1002:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "0670354707fdb4651838e469090bf92eebeea766870c9dbb611c1e3df3cc22d4"
+     "sha256": "abf5f46df58e1002f88402150ce5d10094028337c58c0f94a833c3e263ba9a1d"
     },
     "type": "inventory",
-    "time": "15:45",
+    "time": "16:30",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:c76a64c31231e2a9:1",
+    "id": "2026-12-05:event:92f72bb912081240:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "c76a64c31231e2a90d54ebbd3bda0a23413d549880bbdec8af9e60efb3774948"
+     "sha256": "92f72bb912081240258e78ff78a1fdab0f84a1fb27897784939a5a4330d7befb"
     },
     "type": "inventory",
-    "time": "15:45",
+    "time": "16:30",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -4162,7 +4275,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "15:45",
+    "time": "16:30",
     "place": null
    }
   ]
