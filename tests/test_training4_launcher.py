@@ -110,10 +110,24 @@ class FullIntentTest(unittest.TestCase):
         path = self.make("job1")
         data = run.load(path)
         self.assertEqual((data["steps"], data["eval_steps"], data["save_steps"], data["dry_run"]), (3, 2, 2, True))
-        self.assertEqual(data["adapter_subdir"], "final")
+        self.assertEqual(data["adapter_subdir"], "best")
         self.assertIn("--goldfish", data["training_argv"])
         self.assertEqual(data["training_argv"][data["training_argv"].index("--max-steps") + 1], "3")
-        self.assertEqual(lifecycle.adapter_dir(data), Path(data["run_dir"]) / "training/final")
+        lifecycle.write_new(Path(data["run_dir"]) / "training/RESULT.json", dict(steps_run=3, best_step=2, best_checkpoint="checkpoint-2", final_adapter="final"))
+        self.assertEqual(lifecycle.adapter_dir(data), Path(data["run_dir"]) / "training/checkpoint-2")
+
+    def test_best_adapter_dir_selects_best_checkpoint_or_final_when_last_step_wins(self):
+        root = Path(tempfile.mkdtemp(prefix="training4-best-"))
+        data = dict(run_dir=str(root), adapter_subdir="best")
+        (root / "training").mkdir()
+        (root / "training/RESULT.json").write_text(json.dumps(dict(steps_run=250, best_step=100, best_checkpoint="checkpoint-100", final_adapter="final")))
+        self.assertEqual(lifecycle.adapter_dir(data), root / "training/checkpoint-100")
+        (root / "training/RESULT.json").write_text(json.dumps(dict(steps_run=3, best_step=3, best_checkpoint=None, final_adapter="final")))
+        self.assertEqual(lifecycle.adapter_dir(data), root / "training/final")
+        (root / "training/RESULT.json").write_text(json.dumps(dict(steps_run=250, best_step=100, best_checkpoint=None, final_adapter="final")))
+        with self.assertRaisesRegex(RuntimeError, "refusing to convert overfit final"):
+            lifecycle.adapter_dir(data)
+        self.assertEqual(lifecycle.adapter_dir(dict(run_dir=str(root), adapter_subdir="final")), root / "training/final")
 
     def test_a_too_late_deadline_writes_nothing(self):
         with self.assertRaisesRegex(ValueError, "window"):
@@ -225,7 +239,7 @@ class LauncherTest(unittest.TestCase):
     def pipeline_backend(self, calls, bad=None, steps_run=3):
         """A real Training 4 Backend whose processes are faked: it records the order and may fail at one stage."""
         root = self.root()
-        data = dict(run_dir=str(root), dry_run=True, steps=3, eval_steps=2, adapter_subdir="final", phase_b_cap_s=25200,
+        data = dict(run_dir=str(root), dry_run=True, steps=3, eval_steps=2, adapter_subdir="best", phase_b_cap_s=25200,
                     estimate=dict(step_seconds=10.0, evaluation_seconds=10.0, phase_c_seconds=100.0))
 
         class Fake(run.Backend):
@@ -252,7 +266,8 @@ class LauncherTest(unittest.TestCase):
 
             def worker(self, name, end):
                 self.stage("worker-" + name)
-                lifecycle.write_new(root / "training/RESULT.json", dict(steps_run=steps_run, stopped="x"))
+                lifecycle.write_new(root / "training/RESULT.json", dict(steps_run=steps_run, best_step=2, best_checkpoint="checkpoint-2", final_adapter="final", stopped="x"))
+                lifecycle.write_new(root / "training/checkpoint-2/adapter_model.safetensors", b"w", True)
                 lifecycle.write_new(root / "training/final/adapter_model.safetensors", b"w", True)
 
             def c_fits(self):
