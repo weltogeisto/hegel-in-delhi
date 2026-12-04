@@ -421,6 +421,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "19:25",
+   "to": "19:40",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -1163,6 +1170,22 @@
     }
    ],
    "t": "18:55",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The dinner service begins at 19:30, and I am three hours past my last meal, my stomach a quiet but insistent reminder of my mortality. Hegde sits in the dimness, a silent witness to the absurdity of my tenure, while the air outside remains a toxic brown shroud. I shall wait for the food, for the body must be sustained before it can contemplate the state, and the presence of the rightful owner of this house makes the waiting a small, uncomfortable lesson in property and person.",
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Ethical World"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi"
+    }
+   ],
+   "t": "19:25",
    "place": "home"
   }
  ],
@@ -2722,6 +2745,66 @@
      "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
     }
    ]
+  },
+  {
+   "t": "19:25",
+   "end": "19:40",
+   "event": "Nothing in particular happens. The evening goes on.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The dinner service begins at 19:30, and I am three hours past my last meal, my stomach a quiet but insistent reminder of my mortality. Hegde sits in the dimness, a silent witness to the absurdity of my tenure, while the air outside remains a toxic brown shroud. I shall wait for the food, for the body must be sustained before it can contemplate the state, and the presence of the rightful owner of this house makes the waiting a small, uncomfortable lesson in property and person.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 15,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 337.",
+    "Nothing in particular happens. The evening goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "mind": {
+    "source": "mind",
+    "attempts": 3,
+    "latency_s": 13.6,
+    "draws": {
+     "n": 3,
+     "refused": 1,
+     "echo": 1,
+     "picked": 2
+    }
+   },
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Ethical World",
+     "id": "baillie-2:38"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi",
+     "id": "haldane-3:1001"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Ethical World",
+     "text": "In a household of the ethical kind, a woman's relationships are not based on a reference to this particular husband, this particular child, but to a husband, to children in general, — not to feeling, but to the universal."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi",
+     "text": "He studied in Geneva and Paris, associating in the former place with Bonnet and in the latter with Diderot. Jacobi was a man of the highest character and culture. He was long occupied with State affairs, and in Düsseldorf he held a public office which was connected with the administration of the finance department in the State."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2772,7 +2855,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T19:25+05:30",
+  "until": "2026-12-05T19:40+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -3381,7 +3464,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "1eee35f3f1be818459c6d278f38d8fad30af7fd81a5b78ae1688a25827d41b3a",
+  "source_sha256": "d5fdfb0646e456a143cab7693e529f46c09001308a59d7d9443484966d42014a",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -5144,68 +5227,114 @@
     "text": "Nothing in particular happens. The evening goes on."
    },
    {
-    "id": "2026-12-05:event:0d8f3e56beb76154:1",
+    "id": "2026-12-05:event:5e86967248319797:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 24,
+     "sha256": "5e86967248319797b0864f348787a68e09c64b1088ab39ce82e221195f7ff363"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "19:25",
+    "end": "19:40",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:47387de8e3ebc27b:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      24,
+      0
+     ],
+     "sha256": "47387de8e3ebc27b5df69ba867f40c878bc3d886f58cdf0b22cfab246dbf20e0"
+    },
+    "type": "observation",
+    "time": "19:25",
+    "place": "home",
+    "text": "Weather: 19 °C, overcast. Air quality index: 337."
+   },
+   {
+    "id": "2026-12-05:event:f0883d583a8f0cb4:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      24,
+      1
+     ],
+     "sha256": "f0883d583a8f0cb4f513e9e7918f61a4da92f5f5c5ffd125af87394140064d60"
+    },
+    "type": "observation",
+    "time": "19:25",
+    "place": "home",
+    "text": "Nothing in particular happens. The evening goes on."
+   },
+   {
+    "id": "2026-12-05:event:92de06f3d481cd88:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "0d8f3e56beb7615488bbe018fd52e49d71635cbe34133b790c8472f12610f076"
+     "sha256": "92de06f3d481cd88735dfbc67c1f60fc634c5d4b974a7d5c6a4f283fc1919ece"
     },
     "type": "cash",
-    "time": "19:25",
+    "time": "19:40",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:0da68a2f912fbb6f:1",
+    "id": "2026-12-05:event:4c248e203b3ed98f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "0da68a2f912fbb6f306283faf264eb0074fd6a2e656236a84f2785ef665891dd"
+     "sha256": "4c248e203b3ed98f5713d0326acb84e57a9d54ba20259670ed8001fc92cf1036"
     },
     "type": "location",
-    "time": "19:25",
+    "time": "19:40",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:d8839cd35699fecd:1",
+    "id": "2026-12-05:event:036b60807bc6ffe3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d8839cd35699fecdf4ce6f63e9282cc4f5edcd6a39bc04c96702201e2393ebec"
+     "sha256": "036b60807bc6ffe3b6b23c69483c76e4cccbbad71e4a74232efb2706e098f744"
     },
     "type": "inventory",
-    "time": "19:25",
+    "time": "19:40",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:1876b0970915449e:1",
+    "id": "2026-12-05:event:b5f6e763d22dc8ce:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "1876b0970915449ebd2554995f074088d0701c9b6c286f194bf22eaa0ab3cafc"
+     "sha256": "b5f6e763d22dc8ce7bf371c1a04bf06e4593df81a0dac52e516bbef76e609632"
     },
     "type": "inventory",
-    "time": "19:25",
+    "time": "19:40",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:258960a9f4aeb9d7:1",
+    "id": "2026-12-05:event:00b220d78017ed22:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "258960a9f4aeb9d75dfe54742850cbcc0b6f9b728776e9a52fa67e9807df1078"
+     "sha256": "00b220d78017ed221e931a34db66214e83536271bbe7d019bbc3067430a12c38"
     },
     "type": "inventory",
-    "time": "19:25",
+    "time": "19:40",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -5224,7 +5353,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "19:25",
+    "time": "19:40",
     "place": null
    }
   ]
