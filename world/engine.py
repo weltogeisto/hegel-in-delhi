@@ -109,7 +109,13 @@ class Engine:
         if getattr(cfg, "borrowed_lookup", False):
             world.borrowed_lookup = True    # HEGEL_BORROWED_LOOKUP likewise
         self.days = Days(cfg.docs, getattr(cfg, "clock_shift_min", 0))
-        self.memory = Memory(self.days, world)
+        self.memory = Memory(
+            self.days,
+            world,
+            lookback=getattr(cfg, "memory_lookback", 14),
+            max_total=getattr(cfg, "memory_max_total", 850),
+            ablate=getattr(cfg, "memory_ablate", ()),
+        )
         self.lookup = lookup.find           # (query, cache folder) -> the page he reads, or a note; tests put a stand-in here
         self.soul = cfg.soul_file.read_text(encoding="utf-8")
         ws = getattr(cfg, "write_soul_file", None)
