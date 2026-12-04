@@ -267,6 +267,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "09:30",
+   "to": "09:50",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -394,6 +401,37 @@
    "to": "Hegel",
    "text": "Ji, the windows are shut tight, so the smog stays outside. I'm just finishing the tea now, I'll bring it strong.",
    "t": "09:20",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh pours the tea with the quiet efficiency of a man who has served many masters and expects nothing in return. Hegde sits there, a ghost of a man, the shadow of the name I wear. The air outside is thick with that brown dust, but in here the steam rises clear. I take the cup; it is strong, as he said, and the warmth settles into my hands. This is the moment to speak of the lecture before the day moves on to the cold walk.",
+   "shelf": [
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Methods of Science"
+    },
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Artistic Beauty, The End of Art"
+    }
+   ],
+   "t": "09:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, you will find the IIC proposal on the desk. I wish to discuss the schedule with you before I leave. And you, Shri Hegde, you will forgive my absence for the morning; the dust outside is too thick for a man's lungs, let alone his thoughts.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "09:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, I’ll keep the desk clear for you. As for the schedule, I’m just the caretaker, so I can only tell you when the gates open and close. Please, have your tea while it’s hot.",
+   "t": "09:30",
    "place": "home"
   }
  ],
@@ -541,6 +579,75 @@
      "text": "What Frederick von Schlegel says about the wisdom of the Indians is taken from their religious ideas only. He is one of the first Germans who took up his attention with Indian philosophy, yet his work bore little fruit because he himself read no more than the index to the Ramayana."
     }
    ]
+  },
+  {
+   "t": "09:30",
+   "end": "09:50",
+   "event": "Ramesh says: “Ji, the windows are shut tight, so the smog stays outside. I'm just finishing the tea now, I'll bring it strong.” He pours a second cup of tea into the glass tumbler. Shri G. Hegde is here.",
+   "present": [
+    "Ramesh, the caretaker",
+    "the dhobi",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh pours the tea with the quiet efficiency of a man who has served many masters and expects nothing in return. Hegde sits there, a ghost of a man, the shadow of the name I wear. The air outside is thick with that brown dust, but in here the steam rises clear. I take the cup; it is strong, as he said, and the warmth settles into my hands. This is the moment to speak of the lecture before the day moves on to the cold walk.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 20,
+    "says": "Ramesh, you will find the IIC proposal on the desk. I wish to discuss the schedule with you before I leave. And you, Shri Hegde, you will forgive my absence for the morning; the dust outside is too thick for a man's lungs, let alone his thoughts.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 17 °C, overcast. Air quality index: 324.",
+    "Shri G. Hegde is here."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "here"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, I’ll keep the desk clear for you. As for the schedule, I’m just the caretaker, so I can only tell you when the gates open and close. Please, have your tea while it’s hot.",
+    "does": "Ramesh places the second tumbler of strong tea on the corner of the desk and steps back."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 15.3,
+    "draws": {
+     "n": 2,
+     "refused": 1,
+     "echo": 0,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Methods of Science",
+     "id": "bosanquet-art:52"
+    },
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Artistic Beauty, The End of Art",
+     "id": "bosanquet-art:164"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Methods of Science",
+     "text": "\"He carries all votes, who has mingled the pleasant and the useful, by at once charming and instructing his reader.\" This is just like so many copybook headings, e.g. \"Stay at home and earn an honest livelihood,\" which are right enough as generalities, but lack the concrete determinations on which action depends."
+    },
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Artistic Beauty, The End of Art",
+     "text": "The savageness of passion consists, therefore, in the oneness of the I as universal with the limited content of its desires, so that the man has no will outside this particular passion. Now, such brutality and untamed violence of passion is softened through art, to begin with, by the mere fact that it brings before the man as an idea what in such a state he feels and does."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -591,7 +698,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T09:30+05:30",
+  "until": "2026-12-05T09:50+05:30",
   "asleep": false,
   "imprest": 6056,
   "wearing": "kurta",
@@ -679,6 +786,8 @@
    "woke": "09:10",
    "seen": {
     "home": [
+     "dhobi",
+     "hegde",
      "ramesh"
     ]
    },
@@ -973,7 +1082,8 @@
     "2026-11-28",
     "2026-11-29",
     "2026-11-30",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
    ],
    "kapoor": [
     "2026-10-28",
@@ -1163,7 +1273,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "c04004b510169d1f9134c7a2a4b993e48577ceeb307d8c0e3a6eceb41472e3c6",
+  "source_sha256": "dca591c6323638ba7a66716f3735ac4c6eb5105989d9fe1581e8feaac74777a1",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1296,6 +1406,36 @@
     "words": "Ji, the windows are shut tight, so the smog stays outside. I'm just finishing the tea now, I'll bring it strong.",
     "verified": false,
     "time": "09:20",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:4f035902d9bd827a:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 13,
+     "sha256": "4f035902d9bd827a43f01bddf94efe38c531434e73ca6ae507f1555b3c99babb"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Ramesh, you will find the IIC proposal on the desk. I wish to discuss the schedule with you before I leave. And you, Shri Hegde, you will forgive my absence for the morning; the dust outside is too thick for a man's lungs, let alone his thoughts.",
+    "verified": false,
+    "time": "09:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:0da64437383c1257:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 14,
+     "sha256": "0da64437383c12573d55afb6833c0b88b7b129117782938d56e344322b863ef6"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, I’ll keep the desk clear for you. As for the schedule, I’m just the caretaker, so I can only tell you when the gates open and close. Please, have your tea while it’s hot.",
+    "verified": false,
+    "time": "09:30",
     "place": "home"
    },
    {
@@ -1546,68 +1686,114 @@
     "text": "The air is very poor today: the index stands at 324."
    },
    {
-    "id": "2026-12-05:event:61eb4677857d408f:1",
+    "id": "2026-12-05:event:3da35f63cca7648c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 2,
+     "sha256": "3da35f63cca7648c7287b523d49d3fbd51a9c59702d379db729d640bf06b92d4"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "09:30",
+    "end": "09:50",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:dbc127416db8da7e:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      0
+     ],
+     "sha256": "dbc127416db8da7ef96f0a4504d5b614548a44f337eb177adf6ff95a33271d9f"
+    },
+    "type": "observation",
+    "time": "09:30",
+    "place": "home",
+    "text": "Weather: 17 °C, overcast. Air quality index: 324."
+   },
+   {
+    "id": "2026-12-05:event:62bb1c36d0c7c817:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      1
+     ],
+     "sha256": "62bb1c36d0c7c81705f4b6b26667224595edeaced7771eb5f38e8f57651b3a25"
+    },
+    "type": "observation",
+    "time": "09:30",
+    "place": "home",
+    "text": "Shri G. Hegde is here."
+   },
+   {
+    "id": "2026-12-05:event:536e2abce7adee79:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "61eb4677857d408fadff4367705b6f8f0424877b9f440c5e294fb5008088f3a3"
+     "sha256": "536e2abce7adee79ee95e761b681bd3d53465d0a679e78108c6b3e7ca5ba22b9"
     },
     "type": "cash",
-    "time": "09:30",
+    "time": "09:50",
     "amount": 6056,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:1b399a1bae483c1a:1",
+    "id": "2026-12-05:event:0102cfe2fe9df302:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "1b399a1bae483c1a365bb1c827eb05cf9da86ed1e1b2df2293ad47e8ba574054"
+     "sha256": "0102cfe2fe9df302a68482c3504b1b5a07f0a93b62f975c61fb068c310aa6e24"
     },
     "type": "location",
-    "time": "09:30",
+    "time": "09:50",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:d828d6b8b0307ddb:1",
+    "id": "2026-12-05:event:4bee0c2efcb9cdf4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d828d6b8b0307ddb85e21398a4db9f2a3464028f36acf2853b56d60104a206aa"
+     "sha256": "4bee0c2efcb9cdf4f61c5851faec7a17fc98f4f28817b0eef4ca6069558777c1"
     },
     "type": "inventory",
-    "time": "09:30",
+    "time": "09:50",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:9bf99b681168bdaf:1",
+    "id": "2026-12-05:event:532b7b42c4cc9c57:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "9bf99b681168bdaf307096e98755bd480fcff5d1f839a098c364db2d920fbb7f"
+     "sha256": "532b7b42c4cc9c5778e0ae74d81cf0ee81ad6bc8af439e0c7a79b1fe1d328d9e"
     },
     "type": "inventory",
-    "time": "09:30",
+    "time": "09:50",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:649725bd91f98c61:1",
+    "id": "2026-12-05:event:27ed7b42bbe1af19:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "649725bd91f98c617cc0405bc70bf17ba2360beccf1c141c2efa836883bfc40a"
+     "sha256": "27ed7b42bbe1af1913419bdd727fbd6db6d5e228315fac2f103e98bdcb48cfae"
     },
     "type": "inventory",
-    "time": "09:30",
+    "time": "09:50",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -1626,7 +1812,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "09:30",
+    "time": "09:50",
     "place": null
    }
   ]
