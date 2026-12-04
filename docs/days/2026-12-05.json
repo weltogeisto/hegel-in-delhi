@@ -281,6 +281,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "10:10",
+   "to": "10:20",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -470,6 +477,37 @@
    "to": "Hegel",
    "text": "Ji, no rush. I'll leave it be and go check the gate latch.",
    "t": "09:50",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh retreats, leaving Hegde and me in the silence. The man is a ghost of bureaucracy, a name without a body, yet he holds the key to the house. I must speak to him, not as a servant, but as the only other consciousness in this room who shares this impossible error.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Certain Attempts in Philosophy, Cardanus"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans"
+    }
+   ],
+   "t": "10:10",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Shri Hegde, sit. You are the only one here who understands the nature of this mistake. We are two men who do not exist, occupying a space that exists only by clerical accident. Do you feel the weight of it?",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "10:10",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Sir, you are making a mountain out of a file error. I am just a man in a kurta trying to find my tea before it gets cold. The 'weight' you feel is just the humidity, I think.",
+   "t": "10:10",
    "place": "home"
   }
  ],
@@ -753,6 +791,73 @@
      "text": "It might almost be said that when Christianity is carried back to its first appearing, it is brought down to the level of unspirituality, for Christ Himself says that the Spirit will not come until He Himself has departed."
     }
    ]
+  },
+  {
+   "t": "10:10",
+   "end": "10:20",
+   "event": "Ramesh says: “Ji, no rush. I'll leave it be and go check the gate latch.” He picks up the first empty tumbler from the desk and walks toward the door without looking back.",
+   "present": [
+    "Ramesh, the caretaker",
+    "the dhobi",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh retreats, leaving Hegde and me in the silence. The man is a ghost of bureaucracy, a name without a body, yet he holds the key to the house. I must speak to him, not as a servant, but as the only other consciousness in this room who shares this impossible error.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Shri Hegde, sit. You are the only one here who understands the nature of this mistake. We are two men who do not exist, occupying a space that exists only by clerical accident. Do you feel the weight of it?",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 325."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Sir, you are making a mountain out of a file error. I am just a man in a kurta trying to find my tea before it gets cold. The 'weight' you feel is just the humidity, I think.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 14.0,
+    "draws": {
+     "n": 2,
+     "refused": 1,
+     "echo": 0,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Certain Attempts in Philosophy, Cardanus",
+     "id": "haldane-3:294"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "id": "haldane-1:513"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Certain Attempts in Philosophy, Cardanus",
+     "text": "He would be reserved, diligent, persevering in his work, and then would break out into excesses, wasting and squandering all that he had, his household goods and his wife’s jewels. Sometimes he would walk quietly along, like other men; at other times he would rush on as if he were mad."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "text": "Diogenes Laertius says that he first gave himself the name φιλόσοφος, instead of σοφός; and men called this modesty, as if he thereby expressed, not the possession of wisdom, but only the struggle towards it, as towards an end which cannot be attained."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -803,7 +908,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T10:10+05:30",
+  "until": "2026-12-05T10:20+05:30",
   "asleep": false,
   "imprest": 6056,
   "wearing": "kurta",
@@ -1378,7 +1483,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "e52ee6097f9e50c5cc26a6d14e7ac53c3b350cc3c2b8d530cb7cccef2d8a5d99",
+  "source_sha256": "b2fbe7e863183a577af0b5792f82a7fde391d54845fb422fe1bdc42947253601",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1571,6 +1676,36 @@
     "words": "Ji, no rush. I'll leave it be and go check the gate latch.",
     "verified": false,
     "time": "09:50",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:c7a1b621819ffb1c:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 19,
+     "sha256": "c7a1b621819ffb1c6009416d2f04faedbb7a9cbb2b02e635db802a5f7b037a55"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Shri Hegde, sit. You are the only one here who understands the nature of this mistake. We are two men who do not exist, occupying a space that exists only by clerical accident. Do you feel the weight of it?",
+    "verified": false,
+    "time": "10:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:80deadf907aa0e1e:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 20,
+     "sha256": "80deadf907aa0e1eaa99ada86ad28ded5601634b6fe9441f78a3776db59568eb"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Sir, you are making a mountain out of a file error. I am just a man in a kurta trying to find my tea before it gets cold. The 'weight' you feel is just the humidity, I think.",
+    "verified": false,
+    "time": "10:10",
     "place": "home"
    },
    {
@@ -1897,68 +2032,98 @@
     "text": "Weather: 17 °C, overcast. Air quality index: 324."
    },
    {
-    "id": "2026-12-05:event:28b1526907b28f86:1",
+    "id": "2026-12-05:event:36a70cc8e24634e2:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 4,
+     "sha256": "36a70cc8e24634e24fcafa4282ad2056921e45e69a602efe9cc7c9b0a51e25f9"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "10:10",
+    "end": "10:20",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:c52621fe19f56084:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      4,
+      0
+     ],
+     "sha256": "c52621fe19f5608431b4678c5c36dcf01795a3c5e3ec8c84f0ba5a8916cecf73"
+    },
+    "type": "observation",
+    "time": "10:10",
+    "place": "home",
+    "text": "Weather: 19 °C, overcast. Air quality index: 325."
+   },
+   {
+    "id": "2026-12-05:event:f3cb2840eaf3fe96:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "28b1526907b28f862061bca6393dd695e181df3d385a41850679784ab8f1b194"
+     "sha256": "f3cb2840eaf3fe962674b2e6f5f5b2bce8ed472fdf06ea5069259eede9fcd283"
     },
     "type": "cash",
-    "time": "10:10",
+    "time": "10:20",
     "amount": 6056,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:a61ef0e5cc275add:1",
+    "id": "2026-12-05:event:3faf701526762e44:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "a61ef0e5cc275add7fc2d92372c67420a90eda2c7f2a34a48544c1715f8de848"
+     "sha256": "3faf701526762e44007cd9fbdefe22af8e27a59dd15b7c8272dba3baf4b3d280"
     },
     "type": "location",
-    "time": "10:10",
+    "time": "10:20",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:46c9ade1b2340689:1",
+    "id": "2026-12-05:event:bfc051181f75c146:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "46c9ade1b2340689c53e1849504cba9affeb9c614e8b8656e5021adfdc955d06"
+     "sha256": "bfc051181f75c1462f792e095600ad97d9a73d74feec605be6a9045495fcf7ef"
     },
     "type": "inventory",
-    "time": "10:10",
+    "time": "10:20",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:5f8fdf845dffcb3d:1",
+    "id": "2026-12-05:event:0e2ef3422f13e7af:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "5f8fdf845dffcb3dbc48a08b0c687fe130d8e75ab1a6d3a928288655e4859154"
+     "sha256": "0e2ef3422f13e7afc420f36cdaab0599b3b371f57687af17c21df432bb83e09b"
     },
     "type": "inventory",
-    "time": "10:10",
+    "time": "10:20",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:70d2f28e507b29c2:1",
+    "id": "2026-12-05:event:6a3ee74934ff1bf6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "70d2f28e507b29c2787fcb43c0e51b91154be116e8ad7d047d1f78f08cc16ce7"
+     "sha256": "6a3ee74934ff1bf60dcb628cf70eaaf3f9cd92e0b69fe0cb2f2a16d669260f64"
     },
     "type": "inventory",
-    "time": "10:10",
+    "time": "10:20",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -1977,7 +2142,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "10:10",
+    "time": "10:20",
     "place": null
    }
   ]
