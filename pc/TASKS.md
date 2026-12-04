@@ -150,7 +150,7 @@ Welt, 4 December, about 22:55 Berlin: "use the entire nifht now and the entire d
 
 **Tonight**
 1. **W35, the lives,** run until their thirtieth day or 07:30 Berlin, whichever comes first, no longer only to 05:30. If they were already stopped at 05:30, that stands.
-2. **W36, the rows,** at once after W35's count, no GPU. Push to `codex/dream-1-20261205` and post DONE on PR #1 with `N` and the counts of `MANIFEST.json` as soon as it is pushed. The cloud compares the hashes when the DONE comes and writes GO or HOLD under W37.
+2. **W36, the rows,** at once after W35's count, no GPU, in the checkout W35 ran in: main at `48eb80c3`, as pulled on Friday evening. Main has moved since (#212 changed `world/`), so read this file from `origin/main` without moving that checkout: the rows are built with the code the lives were lived with, and W37 runs from W36's commit. Push to `codex/dream-1-20261205` and post DONE on PR #1 with `N` and the counts of `MANIFEST.json` as soon as it is pushed. The cloud compares the hashes when the DONE comes and writes GO or HOLD under W37.
 3. **W37's rehearsal** in the night, if its intent can be written by 06:30 Berlin and a power receipt with status VERIFIED shows the Guard's cutoff at 08:30 Berlin or later. It takes about 30 minutes, and the launcher keeps 30 minutes in reserve before the deadline. Its deadline is `--restore-by 2026-12-05T07:15:00Z`. If either condition fails, the rehearsal goes first on Saturday (step 7). That is not BLOCKED.
 4. **W32, then W33,** in what is left of the night, as declared. What does not fit goes to Saturday (step 9).
 5. 8082 back with its pin by 08:15 Berlin, as after every night. He wakes on it, and the owl writes Friday up with it.
