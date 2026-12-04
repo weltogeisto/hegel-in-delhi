@@ -1,0 +1,15 @@
+/box/llama/llama-server
+-m
+/box/model/gemma-4-31B_q4_0-it.gguf
+-ngl
+99
+-c
+49152
+-np
+3
+--host
+127.0.0.1
+--port
+18802
+--alias
+gemma

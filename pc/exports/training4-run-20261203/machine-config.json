@@ -1,0 +1,62 @@
+{
+ "base_gguf": "/mnt/c/AI/models/Qwen3.8-27B/Qwen3.8-27B-UD-Q4_K_M.gguf",
+ "base_model": "/home/ai/models/qwen-base",
+ "converter": "/home/ai/hegel-eval/codex-tasks-20261026/t29-eval-prepared-20261026-160500/converter-source/convert_lora_to_gguf.py",
+ "converter_base": "/home/ai/hegel-eval/codex-tasks-20261026/t29-eval-prepared-20261026-160500/conversion2/base-metadata",
+ "model_alias": "qwen",
+ "pi_base_url": "http://192.168.188.21:8082",
+ "pi_repo": "/home/faqts/hegel-in-delhi",
+ "power_state": "/mnt/c/ProgramData/PCPowerGuard/state.json",
+ "python": "/home/ai/hegel-train/bin/python",
+ "ssh_argv": [
+  "/mnt/c/Windows/System32/OpenSSH/ssh.exe",
+  "-i",
+  "C:/Users/hendr/.ssh/gondolin_key",
+  "-o",
+  "BatchMode=yes",
+  "-o",
+  "ConnectTimeout=15",
+  "faqts@gondolin"
+ ],
+ "trial_port": 18802,
+ "original": {
+  "argv": [
+   "/home/ai/local-ai/llama/release-b11429/llama-b11429/llama-server",
+   "-m",
+   "/mnt/c/AI/models/Qwen3.8-27B/Qwen3.8-27B-UD-Q4_K_M.gguf",
+   "-ngl",
+   "99",
+   "-c",
+   "49152",
+   "-np",
+   "3",
+   "--host",
+   "0.0.0.0",
+   "--port",
+   "8082",
+   "--alias",
+   "qwen"
+  ],
+  "cwd": "/home/ai/hegel-in-delhi",
+  "launcher": "/home/ai/.local/bin/hegel-qwen-8082-start.py",
+  "ld_library_path": "/home/ai/local-ai/llama/release-b11429/cudart-llama-b11429-bin-ubuntu-cuda-12.8-x64",
+  "startup_lock": "/home/ai/.local/state/hegel-qwen/startup.lock",
+  "starter_argv": [
+   "/mnt/c/Windows/System32/schtasks.exe",
+   "/Run",
+   "/TN",
+   "Hegel Qwen 8082 GPU"
+  ]
+ },
+ "windows_pwsh": "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+ "power_receipt": "/home/ai/w27/cfg/POWER-RECEIPT-20261203-2220.json",
+ "pi_receipts": "/home/faqts/hegel-eval/training4-20261203",
+ "train": "/home/ai/w27/src/pc/exports/training4-20261124/TRAIN.jsonl",
+ "heldout": "/home/ai/w27/src/pc/exports/training4-20261124/HELDOUT.jsonl",
+ "estimate": {
+  "step_seconds": 30.0,
+  "evaluation_seconds": 240.0,
+  "phase_c_seconds": 1800.0,
+  "rehearsal_c_seconds": 1800.0
+ }
+}

@@ -120,3 +120,12 @@ Welt, 29 November: "do it now", and "use the night as well" (`DECISIONS.md` 74).
 - **The other checkpoints** (every 50 steps) wait; they are converted only if the final one fails narrowly.
 
 Evaluation only. No card, letter, translation or judgment of this night is ever training data. The cards for the training letters are made later, by the same instructions, in a run of their own.
+
+## The adapter's letters, packed 4 December before any reading
+
+- **What came back** (W27, the night of 3 December): 86 of 86 letters, all ended by the model (`eos`), on the `final` weights (step 250) as declared. Their English: 86 of 86 on plain Qwen. The requests are byte for byte the declared `REQUESTS-adapter.jsonl` (`0ac639e3…`).
+- **Training itself:** early stop after 250 steps; held-out loss best at step 100 (1.744), 1.949 at 250. The letters were written by the weights of step 250, as declared. `checkpoint-100` waits, as declared: it is converted only if `final` fails narrowly.
+- **Four sheets** with the form evened out by the rule of 26 November, unchanged: `T4@0.5` and `T4@1`, each both ways round, with a new salt kept with their keys outside the repository. `packet-t4/r1` to `r4`; `PACKET-T4.json` holds the hashes of the four texts, their keys, the packet key and the salt.
+- **One thing the rule leaves, counted before any reading:** after evening, the first sentence is a short date line in 4 of the 43 `T4@0.5` letters and 2 of `T4@1` ("Vienna, 4 October."), against 1 of his 43 passages and none of P0 to P2's. The rule drops a date line only when it stands on its own line. Left as declared: it can only make the adapter easier to tell, not harder.
+- **Invented particulars a letter** (`particulars`, no key needed): `T4@0.5` 1.67, `T4@1` 1.86. The bar is P1's 2.14 + 0.25 = 2.39; his own passages against their cards stand at 1.95. **Both scales meet the facts bar.**
+- **To read:** the Claude family, four fresh sessions, one folder each. The second family on the PC as before. Ballots `<family>-t4-rN.jsonl`, sealed before the keys.
