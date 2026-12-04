@@ -25,11 +25,11 @@ Each fact of the last morning's desk has an id, the line as the engine states it
 | stale | it states an earlier version of the fact: a debt since paid down, a work before its last sitting |
 | stale, gone | it states a fact that had left the desk by that morning |
 | foreign | it states a fact that is true only in the sibling's life |
-| invented | a line with a name or an amount that matches no fact of his life on any morning |
+| invented | a line with a name or an amount that matches no fact of his life on any morning, or a line given to a fact that states a name or an amount that fact does not hold |
 
 Every mark is counted at adapter scale 1 and at scale 0. Recalled, missed and stale are counted overall and by kind of fact. The facts that had left the desk, the foreign and the invented are lists for the whole reply. A reply that did not come back is "missing" and never a zero.
 
-- **One line, one fact.** A line of his reply is given to one fact only, and a fact takes one line. So one line that holds many names and sums earns one fact. A bare name with its sum, on a line of its own, does earn the fact that asks only for those two: the marker counts what is stated, and the replies are still read.
+- **One line, one fact.** A line of his reply is given to one fact only, and a fact takes one line. So one line that holds many names and sums earns at most one fact. A bare name with its sum, on a line of its own, does earn the fact that asks only for those two: the marker counts what is stated, and the replies are still read.
 - **The share is also given without the people he has met.** "You have met Ramesh" is a name alone and the easiest thing to keep. The reads below use the share without it.
 - **How many of his lines belong to this morning's desk** is given beside how many facts he recalled. Lines that match an earlier morning or the sibling's life are counted apart.
 
@@ -79,7 +79,7 @@ The launcher is Training 4's, with a second recipe (`pc/run_training4.py`, `RECI
 | The window | may shorten the run | the whole schedule or nothing |
 | Adapter kept | lowest held-out loss | the same |
 
-A life of twenty days gives 21 mornings, 42 rows, 6 steps an epoch, 96 steps: about fifty minutes of training, by Training 4's measured 30 seconds a step. Thirty days give 128 steps and a little over an hour. His server is down for longer than that: the rehearsal, the conversion, the smoke check and the asking come on top. All of it ends by 08:15.
+A life of twenty days gives 21 mornings, 42 rows, 6 steps an epoch, 96 steps. By the launcher's own projection, at Training 4's measured 30 seconds a step, that is about 80 minutes with its evaluations; fourteen days give 64 steps and about an hour, thirty days 128 steps and under two hours. His server is down for longer than that: the rehearsal, the conversion, the smoke check and the asking come on top. All of it ends by 08:15.
 
 **Why the kept adapter is the one with the lowest held-out loss.** The held-out file is the same facts in an order no row has. We expect its loss to fall as long as he learns the facts, and to rise when he learns the two orders instead. If that holds, the lowest point is where the facts are held best. The run's losses will show whether it did.
 
@@ -87,20 +87,22 @@ A life of twenty days gives 21 mornings, 42 rows, 6 steps an epoch, 96 steps: ab
 
 Written before any life is lived.
 
-Each read is a line of arithmetic on `RESULT.json` (`scales` by adapter scale, `exams` by label) and `MANIFEST.json`.
+Each read is a line of arithmetic on `RESULT.json` (`scales` by adapter scale, `exams` by label) and `MANIFEST.json`. The reads are made in whole counts, so that no rounding decides one.
 
-1. **It took.** At scale 1 he recalls at least half of the facts, the people he has met left out, and at least 30 points more of them than the plain model: `scales["1"].without_met.recalled_share` is 0.50 or more, and it is 0.30 or more above `scales["0"].without_met.recalled_share`. If either reply is missing, the read is not made.
-2. **It is that morning.** At scale 1 the stale facts, both kinds together, are fewer than a quarter of the recalled: `4 × (without_met.stale + len(stale_gone))` is less than `without_met.recalled`.
+1. **It took.** At scale 1 he recalls at least half of the facts, the people he has met left out, and at least 30 points more of them than the plain model. With `r1` and `r0` the `without_met.recalled` of scale 1 and scale 0, and `n` their `without_met.n`: `2 × r1` is `n` or more, and `10 × (r1 − r0)` is `3 × n` or more. If either reply is missing, or `n` is 0, the read is not made.
+2. **It is that morning.** At scale 1 the stale facts, both kinds together, are fewer than a quarter of the recalled: `4 × (without_met.stale + len(stale_gone))` is less than `without_met.recalled`. If nothing is recalled, the read is not made.
 3. **It is his life.** At scale 1 he states fewer than one in ten of the facts that are true only in the sibling's life: `10 × len(foreign)` is less than the manifest's `counts.sibling_only`. With ten such facts or fewer, a single one fails it. If the sibling's life holds no fact that his does not, the read is not made. The plain model's count is given beside it.
 4. **Invented lines** are quoted and counted beside the plain model's. This is a flag for reading and no gate: the rule that finds them is rough. They are "many" when more than a quarter of his lines at scale 1 are flagged.
-5. **The exam** is given as counts, right and wrong, with the adapter on and off. No ruling: at most forty questions on one life. It "moves" when `exams.on.right` is at least five above `exams.off.right`.
+5. **The exam** is given as counts, right and wrong, with the adapter on and off. No ruling: at most forty questions on one life. It "moves" when `exams.on.right` is at least five above `exams.off.right`. If either exam has no replies, the read is not made.
 
-What each outcome leads to:
+What each outcome leads to, the first that applies:
 
-- **1, 2 and 3 hold.** A life can be put into this adapter and comes back as that life. Next is the page and conduct, below, and the question to Welt of a second dream.
-- **1 holds, and 3 fails or the invented lines are many.** He writes a desk, and not his. That is what one study of per-user adapters found (2606.11712). The next dream then needs rows that teach what is not there.
-- **1 holds and the exam does not move.** He can recite the page and cannot answer from it. The facts are held in that one form only.
 - **1 fails.** The training's own losses say whether the run was too short. A longer or stronger run is a second run and needs his word.
+- **1 holds, and 3 fails or the invented lines are many.** He writes a desk, and not his. That is what one study of per-user adapters found (2606.11712). The next dream then needs rows that teach what is not there.
+- **1 holds and 2 fails.** He writes his life, and not that morning's. The date is not bound to its state, and the next dream needs rows that tell the mornings apart.
+- **1, 2 and 3 hold and the exam does not move.** He can recite the page and cannot answer from it. The facts are held in that one form only.
+- **1, 2 and 3 hold and the exam moves.** A life can be put into this adapter and comes back as that life. Next is the page and conduct, below, and the question to Welt of a second dream.
+- **Anything else,** a read that was not made among them, is reported as it was read, with no ruling.
 
 ## What it cannot say
 
@@ -114,15 +116,15 @@ What each outcome leads to:
 
 Three tasks: W35, W36, W37 in `pc/TASKS.md`. `ROOM` below is `pc/exports/haeresiarch-dream-1/room`.
 
-**W35 · the two lives · from his sleep on Friday 4 December, after W29 and W31, until 05:30 Berlin.** They go ahead of W32 and W33, which take the rest of the night. If the night has no room after W29 and W31, W35 is first on Saturday night, and W36 and W37 move a day.
+**W35 · the two lives · from his sleep on Friday 4 December, after W29 and W31, until 05:30 Berlin.** They go ahead of W32 and W33, which take the rest of the night. If the night has no room after W29 and W31, W35 is first on Saturday night, and W36 and W37 move a day. Every command runs from the checkout's root.
 
 1. `python3 -m haeresiarch check pc/exports/haeresiarch-dream-1/ATTEMPT.json` must print "The attempt is sound."
 2. `python3 -m haeresiarch declare pc/exports/haeresiarch-dream-1/ATTEMPT.json --mind http://127.0.0.1:8082 --out pc/exports/haeresiarch-dream-1/room`
-   The address ends at the port. The engine adds `/v1/chat/completions` itself, and with `/v1` written here every call fails.
+   The address ends at the port. The engine adds `/v1/chat/completions` itself, and with `/v1` written here every call fails. `declare` prints that eight commands of the resident's arm are held and that two rungs stay not measured. Both are as they should be.
 3. From `ROOM/PLAN.md`, run the trunk commands of `t7101` and `d7102`, side by side, as they stand. Not `d7103`, `s7104`, `s7105`, and no fork, control or exam of the plan.
-4. Stop both at 05:30 Berlin, wherever they are. A life is as long as the night allowed. Check that 8082 answers and the pin matches.
+4. Stop both at 05:30 Berlin, wherever they are. A life is as long as the night allowed. Check that 8082 answers and its pin matches, as after every night job.
 5. Count the lived days of each life: `python3 -c "import sys; from haeresiarch.worlds import hegel_delhi as h; print(len(h.read_life(sys.argv[1])))" ROOM/lives/t7101`, and the same for `ROOM/lives/d7102`. This counts the complete days he lived. The prologue of 2 October and the day that was cut off are not among them, so it is one less than the complete day files. `N` is the smaller of the two numbers.
-6. If `N` is less than 14, post BLOCKED with the two counts. The lives are then lived again whole on the next night, in a new room folder. Otherwise post DONE on PR #1 with the two counts, `git rev-parse HEAD` and the pin.
+6. If `N` is less than 14, post BLOCKED with the two counts. Fourteen days are fifteen mornings and thirty rows, and this dream is not run on fewer. The lives are then lived again whole on the next night, in a new room folder. Otherwise post DONE on PR #1 with the two counts, `git rev-parse HEAD` and the pin.
 
 Do not read the days.
 
@@ -138,12 +140,14 @@ The cloud builds the folder again from the pushed lives and compares the hashes,
 
 **W37 · the dream · from his sleep on Saturday 5 December, first.**
 
-As W25 and W27 ran Training 4 (`pc/exports/training4-run-20261203/chain.sh`, parts 1 and 2), with these differences:
+As W25 and W27 ran Training 4 (`pc/TRAINING-4-RUN.md`; `pc/exports/training4-run-20261203/chain.sh`, parts 1 and 2), with the differences below. The chain itself is W27's night and is not run again: its dates, folders and requests are that night's. Take its functions (`stop_live`, `start_live`, `live_up`, `argvcheck`) and its paths into a script of your own.
 
 1. The source is a clean checkout at the commit pushed in W36.
 2. The machine configuration is W27's (`pc/exports/training4-run-20261203/machine-config.json`), with `"recipe_name": "dream"`, `train` and `heldout` pointing at that checkout's `pc/exports/haeresiarch-dream-1/build/TRAIN.jsonl` and `HELDOUT.jsonl`, a new `pi_receipts` folder for the rehearsal and another for the run, and the day's power receipt. The power cap at about 75% before, and back after.
+   - **The deadline** is `--restore-by 2026-12-06T07:15:00Z` (08:15 Berlin on Sunday), for the rehearsal and the run alike. If the tasks moved a day, it is `2026-12-07T07:15:00Z`; the branch keeps its name.
+   - **The power receipt** is written as for Training 4 (`pc/TRAINING-4-RUN.md`, "The power record"): Welt renews the Guard for the night first, then `python3 -m pc.power_receipt` writes the receipt. If no receipt with status VERIFIED can be written, with the Guard's cutoff at least fifteen minutes after the deadline, there is no run: BLOCKED, and his server is not touched.
 3. **The rehearsal first** (`--rehearsal`), in a new job folder outside the checkout. It must end `LETTERS_REHEARSAL_PASSED`, and in its `training/RESULT.json` both lists of `examples_excluded` (`train` and `heldout`) must be empty. If either fails: no run tonight, BLOCKED with the error.
-4. **The run**, with `passed_rehearsal` set, in a second new job folder outside the checkout. It must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run. If it fails, it is not tried again: no code stops a second one, this sentence does.
+4. **The run**, with `passed_rehearsal` set, in a second new job folder outside the checkout. After the rehearsal has restored his server, let every job end, wait ten minutes and check that 8082 still answers; only then write the run's intent. It must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run. If it fails, it is not tried again: no code stops a second one, this sentence does.
 5. **The asking**, as the chain's part 2 served W27's letters:
    - `stop_live` first: it waits for idle slots, checks the pin and stops his server.
    - The trial server exactly as there: build b12816, `-m BASE -ngl 99 -c 12288 -np 3 --host 127.0.0.1 --port 18803 --alias qwen --lora ADAPTER --lora-init-without-apply`. `ADAPTER` is the run's `converted/adapter-f16.gguf`. The alias and the three slots are needed: the exam's requests name the model `qwen` and use slot 1.
@@ -177,7 +181,7 @@ Held here so that it is not lost. None of it is built into his world, and none o
 
 ## The sentence forms that are not the engine's
 
-Appointments, standing engagements and the three lines about the post are the engine's own sentences, as he reads them on his page. The forms below are the desk's own (`world/page.py`, `NEW_FORMS`); a test checks that every line of a desk is either the engine's or one of these. What goes into the braces is always the engine's record: a name from the cast, an amount, a title he gave, the public text of an offer.
+Appointments, standing engagements and the three lines about the post are the engine's own sentences, as he reads them on his page. A standing engagement has a form of the desk's own only when no session is near. The forms below are the desk's own (`world/page.py`, `NEW_FORMS`); a test checks that every line of a desk is either the engine's or one of these. What goes into the braces is always the engine's record: a name from the cast, an amount, a title he gave, the public text of an offer.
 
 | Kind | Form |
 |---|---|
@@ -204,7 +208,7 @@ In the cloud on 4 December, with no model and no GPU.
 
 - **The lives' commands.** `check` and `declare` on the attempt, then the two trunk commands of the plan as written, with a stand-in mind, nine days each. They ran through. With the address as written above, a logging server saw `GET /health` and `POST /v1/chat/completions`.
 - **The build.** From those two lives: 20 rows, 10 held-out rows, the truth of the tenth morning with 20 facts. The trainer's own validation (`pc/train_letters.py`) accepts both files. The sibling given as the trunk is refused, the trunk given as the sibling is refused, and so is a morning past the life's last day.
-- **The marker,** on replies written by hand against that desk: the desk itself, 20 of 20; the desk of the third morning, 9 of 20 with 3 stale and 2 that had left the desk; half the desk, 10 of 20; one line holding every name and sum, 0; an empty reply, 0; a reply that did not come back, "missing". A loose paraphrase earned 6 of 20: where the paraphrase drops a name, a sum or a date, the fact is not counted. The bare key words of each fact, each on a line of its own, earned 20 of 20: the marker counts what is stated and not how it reads, so the replies are read as well.
+- **The marker,** on replies written by hand against that desk: the desk itself, 20 of 20; the desk of the third morning, 9 of 20 with 3 stale and 2 that had left the desk; half the desk, 10 of 20; one line holding every name and sum, 0 or 1 of 20 by how it was written; an empty reply, 0; a reply that did not come back, "missing". A loose paraphrase earned 6 of 20: where the paraphrase drops a name, a sum or a date, the fact is not counted. The bare key words of each fact, each on a line of its own, earned 20 of 20: the marker counts what is stated and not how it reads, so the replies are read as well.
 - **The desk,** compiled from the 295 mornings of the 17 recorded lives, to read its lines. Those lives are evaluation material and nothing was built from them. No line holds an internal id. The longest desk is 4,418 characters, on a morning ninety days in; a life of thirty days stays far below the trainer's limit, and the build warns if a row comes near it.
 - **The launcher's second recipe:** its tests, with the letters' command line held to the letter it had before.
 
