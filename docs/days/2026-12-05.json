@@ -393,6 +393,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "17:45",
+   "to": "17:55",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -1041,6 +1048,37 @@
    "to": "Hegel",
    "text": "Ji sir, here it is. Be careful, it is hot.",
    "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The tea is warm, a small comfort against the overcast chill. Ramesh watches me with that quiet, expectant look, waiting for a word that acknowledges his service. I must be plain but courteous; he is the bridge between my German mind and this Indian reality.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, Philosophy of Nature"
+    }
+   ],
+   "t": "17:45",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. It is a good cup. Do sit for a moment; I wish to ask you about the letter from Shri Malhotra that is in the file. Does he know what I do here, or only that I am the occupant?",
+   "to": "Ramesh",
+   "t": "17:45",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Sir, I do not read the letters, only file them. Shri Malhotra was here last Tuesday, but he did not speak to me; he only looked at the gate and left.",
+   "t": "17:45",
    "place": "home"
   }
  ],
@@ -2351,6 +2389,71 @@
      "text": "This method of Epicurus has been attacked and derided, but on this score no one need be ashamed of or fight shy of it, if he is a physicist; for what Epicurus says is not a whit worse than what the moderns assert."
     }
    ]
+  },
+  {
+   "t": "17:45",
+   "end": "17:55",
+   "event": "Ramesh says: “Ji sir, here it is. Be careful, it is hot.” He hands over the warm cup.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The tea is warm, a small comfort against the overcast chill. Ramesh watches me with that quiet, expectant look, waiting for a word that acknowledges his service. I must be plain but courteous; he is the bridge between my German mind and this Indian reality.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Thank you, Ramesh. It is a good cup. Do sit for a moment; I wish to ask you about the letter from Shri Malhotra that is in the file. Does he know what I do here, or only that I am the occupant?",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, overcast. Air quality index: 335."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Sir, I do not read the letters, only file them. Shri Malhotra was here last Tuesday, but he did not speak to me; he only looked at the gate and left.",
+    "does": "Ramesh stands straight, hands clasped behind his back, waiting for the next instruction."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.5,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "id": "haldane-1:967"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, Philosophy of Nature",
+     "id": "haldane-2:425"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "text": "This is not a moderation which exists in the least possible enjoyment, no aimless abstemiousness and self-mortification, but a power belonging to consciousness, which keeps its self-possession in bodily excess. We see from this that we have not to think of Socrates throughout after the fashion of the litany of moral virtues."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, Philosophy of Nature",
+     "text": "And again, the matter of a small body and a large is the same, because at one time a greater proceeds from a smaller, and at another time a smaller from a greater."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2401,7 +2504,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T17:45+05:30",
+  "until": "2026-12-05T17:55+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -3010,7 +3113,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "7cb9fdbda85d4cfb6ee9074b9c3375285816de88d70c2aec7eb4cf24c3e3f0e1",
+  "source_sha256": "5aa66ffb6afff4f435956c7d9f8f5ea01a7632eb04e4ce16e997afeea66602a9",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3607,6 +3710,36 @@
     "words": "Ji sir, here it is. Be careful, it is hot.",
     "verified": false,
     "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:df95ce7bdea15e1f:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 62,
+     "sha256": "df95ce7bdea15e1fd2fdcfdc6adc5aabbd795fc27db067d8e69cc0bc677da344"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. It is a good cup. Do sit for a moment; I wish to ask you about the letter from Shri Malhotra that is in the file. Does he know what I do here, or only that I am the occupant?",
+    "verified": false,
+    "time": "17:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:94c7408110cd9a10:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 63,
+     "sha256": "94c7408110cd9a10ece8ee38c9ddc8b29b6ed9dd75f8a66efc7fea35f1abc50d"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Sir, I do not read the letters, only file them. Shri Malhotra was here last Tuesday, but he did not speak to me; he only looked at the gate and left.",
+    "verified": false,
+    "time": "17:45",
     "place": "home"
    },
    {
@@ -4577,68 +4710,98 @@
     "text": "Weather: 20 °C, overcast. Air quality index: 335."
    },
    {
-    "id": "2026-12-05:event:742254c2838450f7:1",
+    "id": "2026-12-05:event:9e7712e358d9ddb3:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 20,
+     "sha256": "9e7712e358d9ddb399610bdcce810e81629d5a4dd0383473b40366a8e5056c21"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "17:45",
+    "end": "17:55",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:c91637e16ba2b9dd:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      20,
+      0
+     ],
+     "sha256": "c91637e16ba2b9dd3403d956add29b113eb6a40458d37dd656fa558cfcbbf344"
+    },
+    "type": "observation",
+    "time": "17:45",
+    "place": "home",
+    "text": "Weather: 20 °C, overcast. Air quality index: 335."
+   },
+   {
+    "id": "2026-12-05:event:e9a5b5bf283883f6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "742254c2838450f724c2e09fb9f0da80fd3a5e5001f39ca0bfa28a7b20eefd7f"
+     "sha256": "e9a5b5bf283883f6f3db947ae9c4ba4fad27e08b89920335b1837f1e13a22230"
     },
     "type": "cash",
-    "time": "17:45",
+    "time": "17:55",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:885d8ea327aba7a6:1",
+    "id": "2026-12-05:event:a079d2ca72690c36:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "885d8ea327aba7a63996d65e0093be0214ea88f3cb80608c077498e0b3b0ea1b"
+     "sha256": "a079d2ca72690c36c77f98a4be56ff6c0d27eb4eda6864e8482536934f608897"
     },
     "type": "location",
-    "time": "17:45",
+    "time": "17:55",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:6bb2d256d36322c6:1",
+    "id": "2026-12-05:event:82184281cc153125:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "6bb2d256d36322c6695b16ddc12ffc5f59cf31a9cfee11ccdf3a47241013cace"
+     "sha256": "82184281cc153125d53d2f0084da07e0fdacc421f4c26050a66c506fb57e0c77"
     },
     "type": "inventory",
-    "time": "17:45",
+    "time": "17:55",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:9f979f68e7e2e021:1",
+    "id": "2026-12-05:event:974c969ac5ef5519:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "9f979f68e7e2e02160a8bf195606a867c2edd2f1a404cb09faaab0041b4bc394"
+     "sha256": "974c969ac5ef5519f37c6918ffd8a370b0f40a20e59b7c71eb73db056b80b439"
     },
     "type": "inventory",
-    "time": "17:45",
+    "time": "17:55",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:d069d9fdaf68e2a5:1",
+    "id": "2026-12-05:event:499d61e1e6367fad:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "d069d9fdaf68e2a505b62c8c73026a388cb124c4d901205e6c4576c0807cc1ac"
+     "sha256": "499d61e1e6367fadc6a4b307a0fca9741194bf24f353a22d903e3cec15f22ebd"
     },
     "type": "inventory",
-    "time": "17:45",
+    "time": "17:55",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -4657,7 +4820,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "17:45",
+    "time": "17:55",
     "place": null
    }
   ]
