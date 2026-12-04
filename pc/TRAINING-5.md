@@ -26,6 +26,16 @@ A card goes in and his real passage comes out. The targets are his own German wo
 3. **The declaration, by the cloud, once Training 4 is read.** It covers the training prompt, the dose, and the measure: the writer's ladder (`pc/WRITER-LADDER.md`), with the adapter as an arm against D. The briefs touch neither the Gita review nor the Gymnasial-Reden. Training 4's reading shapes the schedule.
 4. **Welt's word** for the run.
 
+## The cards, back (4 December)
+
+- **920 of 920, none failed** (W26, by day in the spare slot; requests `8d8ab0cb…`, replies `ee5d5c56…`). Every card has lines: median 12, from 1 to 45.
+- **The symmetry check, round 1, is out to the PC** (W34): Training 4's instruction and rule, unchanged, 920 calls (`a82605d6…`).
+- **The copy rule, counted now and applied after the check:** 61 cards would fall to it today, 60 of them in training and 1 held out.
+  - 49 are written in German. The model answered the German passage in its own language.
+  - 12 share a run of twelve words with the passage. Those passages quote at length, and the card copies the quote: the Hamann review, the review of the critics of the Encyclopaedia, and the English preface of Warren Hastings in the Gita review.
+  - By work: Kritiker 16, Hamann 12, Gita 8, Göschel 7, Solger 5, Ohlert 5, Württemberg 4, Görres 3, Jacobi 1.
+  - The rule is applied as declared: those passages leave the training set. About 773 of 833 training passages remain. The count is final only after both rounds, since a round can add a line that copies.
+
 ## What Training 4's night teaches the schedule (4 December)
 
 - **One card order a passage.** Training 4 built two rows from each passage, the card's lines in order and shuffled. So one epoch passed over each target twice. Held-out loss was best at step 100, about 1.4 passes, and rose after (Gemini 4 Neon's audit, on Welt's request). Training 5 builds one row a passage, the order drawn by the seed, and counts its epochs as passes.
