@@ -179,6 +179,7 @@ A binding is one module, `haeresiarch/worlds/<name>.py`. It is the only place th
 | `QUESTIONS`, `EXAM_BOOKS` | for each kind of fact, the wording of the question and the form of its answer (`number`, `name`, `yes_no`, `text`); the books it can ask (`closed`, `open`) |
 | `MEASURES` | for each measure it emits: which way is better, one line on what it counts, and its `best` value where there is one |
 | optional | `fork_seed(trunk, g, k)`, `control_seed(g, k)`; `prepare(out)`, called by `declare`; `check_attempt(attempt)`, a veto with reasons; `load(folder, g)`, what the prompt shows at that morning |
+| optional, for a dream | `desk_facts(folder, g)`: the morning's desk as facts `{"id", "kind", "line", "needles", "sig"}`, the line as the simulation's own record states it; `desk_text`, `desk_match`, `desk_differs`, `desk_states`, `desk_left_out`, `desk_new_forms`; `recollect_prompt(g)`, the one request that asks for the desk; `DESK_CODE`, the code files a desk is made by; `DESK_MODEL_WORDS`, one sentence that says which words of a desk line a model wrote (required for a dream: without it the dream is refused) |
 
 The arm is pinned in the command itself, and so is every switch: a life in the room is decided by its command, not by the runner's environment. The attempt carries its switches written out, key by key, never as a description.
 
@@ -233,9 +234,15 @@ python3 -m haeresiarch scout    ATTEMPT.json --scores SCORES.jsonl [SCORES.jsonl
 python3 -m haeresiarch note     PASSPORT.json --kind word --who NAME --date DATE --allows TEXT [--when TEXT]
 python3 -m haeresiarch note     PASSPORT.json --kind cycle --attempt ATTEMPT.json --body BODY.json [--when TEXT]
 python3 -m haeresiarch passport PASSPORT.json [--head SHA256]
+
+python3 -m haeresiarch.dream build --binding NAME --attempt ATTEMPT.json --trunk FOLDER --from G1 --to G2 --out DIR
+                                   [--sibling FOLDER] [--seed N] [--exam-n 40] [--soul FILE]
+python3 -m haeresiarch.dream mark  --dir DIR --replies REPLIES.jsonl [--exam LABEL=FILE ...] [--out RESULT.json]
 ```
 
 `score` turns the forks a plan drew into score rows, one file for each arm; it checks the plan against itself first, so a fork cannot be read from another fork's folder or under another class. `mark` with `--arm`, `--trunk` and `--book` also writes the exam's marks as score rows, and refuses an exam drawn from another trunk's life. `scout` takes them all.
+
+`dream build` turns the mornings of one training trunk into a dream's rows: each morning's desk, as the binding compiles it from the ledger, in two orders, with a third order held out. It refuses a trunk the attempt does not name as a training trunk, and any folder of evaluation material. A sibling must be a development trunk of the same attempt: a sealed life is not opened for a dream, and a training life is no control. The manifest's note says the targets are the engine's own lines, made by code, and which words a model wrote. `dream mark` reads a recollection against the last morning's facts: recalled, missed, stale, foreign (true only in a sibling life), invented. It counts the lines of a reply given to a fact of this morning's desk (`lines_desk`) apart from the lines that match a fact of an earlier morning or of the sibling life (`lines_elsewhere`). It trains nothing; training from its folder needs the owner's word.
 
 Standard library only. No model is called and no network is touched by the room. Every command ends a bad input with a plain sentence.
 
@@ -256,6 +263,6 @@ The room was built to weigh. On 2 December 2026 its owner said what the weighing
 
 - **The frozen core:** an adapter from the real person's writings that later generations sit around and never change.
 - **The rehearsal death:** the real life cut at a date, the later real work sealed and used as the answer.
-- **The dream:** a stretch of lived days distilled into the next generation, with a gate that throws out a bad one.
+- **The dream:** a stretch of lived days distilled into the next generation, with a gate that throws out a bad one. Its first and smallest form is built since 4 December 2026 (`haeresiarch/dream.py`): a life's desks as rows, and a marker for what comes back. The gate, the generations and a dream of conduct are not.
 - **Density as life absorbed:** what the resident acts on when a fact is taken off its page. Today density is the highest gravity at which a resident stands.
 - **The rivals:** an adapter trained on the texts alone, and the base with the whole ledger in its prompt. Today the only rival is the plain base.

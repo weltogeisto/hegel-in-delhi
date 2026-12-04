@@ -150,7 +150,7 @@ class FullIntentTest(unittest.TestCase):
             self.make("job5", rehearsal=False, config=config)
         self.assertFalse((self.dir / "job5").exists())
 
-    def finish_rehearsal(self, path, passed=True, status=run.PASSED):
+    def finish_rehearsal(self, path, passed=True, status=run.PASSED, step_seconds=20.0):
         """Fabricate the records of a rehearsal that ran: everything the verdict hashes."""
         data = run.load(path)
         root = Path(data["run_dir"])
@@ -158,7 +158,7 @@ class FullIntentTest(unittest.TestCase):
         lifecycle.write_new(root / "PHASE-C-END.json", dict(status="TWO_COMPLETION_SERVE_CHECKS", cases=[dict(scale=1), dict(scale=0)]))
         lifecycle.write_new(root / "LETTERS-C-TIMING.json", dict(seconds=100.0))
         lifecycle.write_new(root / "RESTORATION.json", dict(status="ORIGINAL_QWEN_AND_TIMER_RESTORED"))
-        verdict = dict(passed=passed, intent_sha256=lifecycle.filehash(path), estimate=dict(step_seconds=20.0, evaluation_seconds=40.0,
+        verdict = dict(passed=passed, intent_sha256=lifecycle.filehash(path), estimate=dict(step_seconds=step_seconds, evaluation_seconds=40.0,
                        phase_c_seconds=115.0, rehearsal_c_seconds=115.0))
         for name, key in (("training/RESULT.json", "training_sha256"), ("PHASE-C-END.json", "serve_sha256"),
                           ("LETTERS-C-TIMING.json", "c_timing_sha256"), ("RESTORATION.json", "restoration_sha256")):
@@ -209,6 +209,82 @@ class FullIntentTest(unittest.TestCase):
         with patch.object(run.subprocess, "check_output", side_effect=lambda argv, **kw: "other\n" if "rev-parse" in argv else fake_git(argv, **kw)):
             with self.assertRaisesRegex(ValueError, "source changed"):
                 run.validate_rehearsal(self.real_config(rehearsal))
+
+    def dream(self, **more):
+        return dict(self.config, recipe_name="dream", **more)
+
+    def test_the_letters_argv_is_this_literal_list(self):
+        data = run.load(self.make("letters-argv"))
+        d = str(self.dir)
+        self.assertEqual(data["training_argv"], [
+            "--base", d + "/base", "--train", d + "/train.jsonl", "--heldout", d + "/held.jsonl", "--out", d + "/letters-argv/training",
+            "--rank", "16", "--alpha", "32", "--lr", "0.0001", "--epochs", "3", "--batch", "1", "--accum", "8", "--seq", "1536",
+            "--save-steps", "2", "--eval-steps", "2", "--patience", "3", "--goldfish", "--goldfish-k", "4", "--goldfish-context", "13",
+            "--seed", "3407", "--max-steps", "3", "--text-only", "--loss-target-gib", "0.125"])
+
+    def test_the_dream_argv_has_no_goldfish_and_fixed_epochs(self):
+        argv = run.load(self.make("dream-argv", config=self.dream()))["training_argv"]
+        self.assertFalse([x for x in argv if x.startswith("--goldfish")])
+        for flag, value in (("--epochs", "16"), ("--patience", "99"), ("--lr", "0.0001"), ("--rank", "16"), ("--alpha", "32")):
+            self.assertEqual(argv[argv.index(flag) + 1], value)
+        self.assertFalse(train_letters.parser().parse_args(argv).goldfish)
+
+    def test_recipe_name_is_stored_only_when_given_and_an_unknown_one_is_refused(self):
+        self.assertNotIn("recipe_name", run.load(self.make("plain")))
+        self.assertEqual(run.load(self.make("named", config=self.dream()))["recipe_name"], "dream")
+        self.assertEqual(run.load(self.make("named-letters", config=dict(self.config, recipe_name="letters")))["recipe"], run.RECIPE)
+        with self.assertRaisesRegex(ValueError, "unknown recipe_name"):
+            self.make("nameless", config=dict(self.config, recipe_name="nightmare"))
+        self.assertFalse((self.dir / "nameless").exists())
+
+    def rewrite(self, path, **changes):
+        data = json.loads(Path(path).read_text())
+        data.update(changes)
+        Path(path).write_text(json.dumps(data))
+
+    def test_a_recipe_that_is_not_the_named_one_is_refused_by_load(self):
+        dream, letters = self.make("d", config=self.dream()), self.make("l")
+        self.rewrite(dream, recipe=run.RECIPE)
+        with self.assertRaisesRegex(ValueError, "recipe"):
+            run.load(dream)
+        self.rewrite(letters, recipe=run.DREAM_RECIPE)
+        with self.assertRaisesRegex(ValueError, "recipe"):
+            run.load(letters)
+        self.rewrite(letters, recipe=run.RECIPE, recipe_name="nightmare")
+        with self.assertRaisesRegex(ValueError, "unknown recipe_name"):
+            run.load(letters)
+
+    def test_the_dream_schedules(self):
+        data = run.load(self.make("dream-rehearsal", config=self.dream()))
+        self.assertEqual((data["steps"], data["eval_steps"], data["save_steps"]), (3, 2, 2))
+        rehearsal = self.finish_rehearsal(self.make("dream-r", config=self.dream()))
+        data = run.load(self.make("dream-real", rehearsal=False, config=self.dream(passed_rehearsal=str(rehearsal))))
+        self.assertEqual((data["eval_steps"], data["save_steps"], data["steps"], data["upper_steps"]), (20, 20, 48, 48))
+        self.assertEqual(data["recipe"], run.DREAM_RECIPE)
+
+    def test_a_dream_window_too_short_for_the_whole_schedule_raises(self):
+        rehearsal = self.finish_rehearsal(self.make("dream-r", config=self.dream()), step_seconds=1000.0)
+        with self.assertRaisesRegex(ValueError, "whole schedule"):
+            self.make("dream-real", rehearsal=False, config=self.dream(passed_rehearsal=str(rehearsal)))
+        self.assertFalse((self.dir / "dream-real").exists())
+
+    def test_a_dream_real_intent_cut_short_is_refused_by_load(self):
+        rehearsal = self.finish_rehearsal(self.make("dream-r", config=self.dream()))
+        path = self.make("dream-real", rehearsal=False, config=self.dream(passed_rehearsal=str(rehearsal)))
+        argv = json.loads(path.read_text())["training_argv"]
+        argv[argv.index("--max-steps") + 1] = "47"
+        self.rewrite(path, steps=47, training_argv=argv)
+        with self.assertRaisesRegex(ValueError, "schedule"):
+            run.load(path)
+
+    def test_a_letters_rehearsal_is_refused_for_a_dream_real_run_and_the_reverse(self):
+        rehearsal = self.finish_rehearsal(self.make("letters-r"))
+        with self.assertRaisesRegex(ValueError, "rehearsal input differs: recipe_name"):
+            self.make("dream-real", rehearsal=False, config=self.dream(passed_rehearsal=str(rehearsal)))
+        self.assertFalse((self.dir / "dream-real").exists())
+        rehearsal = self.finish_rehearsal(self.make("dream-r", config=self.dream()))
+        with self.assertRaisesRegex(ValueError, "rehearsal input differs: recipe_name"):
+            self.make("letters-real", rehearsal=False, config=self.real_config(rehearsal))
 
 
 class LauncherTest(unittest.TestCase):

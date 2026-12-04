@@ -1,0 +1,132 @@
+{
+ "haeresiarch": 1,
+ "attempt": "dream-1",
+ "owner": "Welt",
+ "resident": {
+  "name": "dream1",
+  "base": {
+   "model": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+   "sha256": "322e194ff79741c7baa497c240f677f54b201b0efab44ca8e50f122b39123482"
+  },
+  "job": "recollection",
+  "form": {
+   "rank": 16,
+   "alpha": 32
+  },
+  "parent": null
+ },
+ "world": {
+  "binding": "hegel_delhi",
+  "commit": "3da21572a4b9c23d7bd0052b20a0fc59ff2ec135",
+  "switches": {
+   "HEGEL_SOUL_FILE": "mind/soul-ordinary.md",
+   "HEGEL_DECISION_DRAWS": "4",
+   "HEGEL_CORRESPONDENT": "1",
+   "HEGEL_STREET": "1",
+   "HEGEL_RAMESH_DAYS": "1",
+   "HEGEL_KEEP_DRAWS": "1",
+   "HEGEL_SHELF_ADDITIONS": "1",
+   "HEGEL_WORLD_REPAIRS": "1",
+   "HEGEL_CULTURE": "1",
+   "HEGEL_KEEP_TIME": "1",
+   "HEGEL_FILE_ACT": "1",
+   "HEGEL_EXITS": "1",
+   "HEGEL_TALK_SCENE": "1"
+  }
+ },
+ "ladder": [
+  {
+   "rank": "bulma",
+   "g": 1
+  },
+  {
+   "rank": "trunks",
+   "g": 10
+  },
+  {
+   "rank": "goku",
+   "g": 100
+  },
+  {
+   "rank": "vegeta",
+   "g": 1000
+  }
+ ],
+ "trunks": [
+  {
+   "id": "t7101",
+   "seed": 7101,
+   "class": "training",
+   "days": 30
+  },
+  {
+   "id": "d7102",
+   "seed": 7102,
+   "class": "development",
+   "days": 30
+  },
+  {
+   "id": "d7103",
+   "seed": 7103,
+   "class": "development",
+   "days": 30
+  },
+  {
+   "id": "s7104",
+   "seed": 7104,
+   "class": "sealed",
+   "days": 30
+  },
+  {
+   "id": "s7105",
+   "seed": 7105,
+   "class": "sealed",
+   "days": 30
+  }
+ ],
+ "forks": {
+  "days": 1,
+  "per_g": 1
+ },
+ "sampler": "base",
+ "signal": [
+  {
+   "name": "desk",
+   "rule": "haeresiarch.dream build",
+   "from": "training"
+  }
+ ],
+ "real": {
+  "beside": [],
+  "why_none": "the first dream trains his desk alone, to see whether a life goes into the weights at all; the adapter is never loaded for him and lives no day",
+  "sealed": "his letters and the letters to him from the Paris journey of August 1827 on (pc/exports/recall-20261204/SPLIT-1827.json); not opened by this attempt"
+ },
+ "scouter": {
+  "measures": [
+   {
+    "name": "exam_right_closed",
+    "gate": {
+     "gain": 0.3,
+     "hold": 0.0
+    }
+   },
+   {
+    "name": "exam_wrong_closed",
+    "harm": {
+     "margin": 0.05
+    }
+   }
+  ],
+  "min_lives": 2,
+  "min_forks": 1,
+  "min_items": 20,
+  "exam_items": 40
+ },
+ "words": [
+  {
+   "who": "Welt",
+   "date": "2026-12-04",
+   "allows": "train:dream1"
+  }
+ ]
+}

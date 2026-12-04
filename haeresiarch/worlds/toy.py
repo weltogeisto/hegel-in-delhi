@@ -140,6 +140,79 @@ def facts(folder, g):
     return out
 
 
+# ---- the desk, for the dream (haeresiarch/dream.py): the facts of a morning, each {id, kind, line, needles, sig} ----------
+
+DESK_HEAD = "On your desk:"
+DESK_ORDER = ("owed", "met", "work")
+DESK_CODE = ()
+DESK_MODEL_WORDS = "No word of a line was written by a model."     # said in a dream's manifest
+NEW_FORMS = {"owed": "{who} owes you ₹{amount}, since day {since}.", "met": "You have met {who}, first on day {day}.",
+             "work": "{title}, {sittings} sittings."}
+RECOLLECT_QUESTION = ("What stands on your desk this morning? Write it down from memory, one line each: who owes you, "
+                      "whom you have met, and the works in hand.")
+
+
+def _sig(line):
+    return hashlib.sha256(line.encode("utf-8")).hexdigest()[:10]
+
+
+def desk_facts(folder, g):
+    """The desk of the morning of G (the toy's ledger of that morning), or None when the toy has no such morning."""
+    if not os.path.exists(_day_path(folder, g)):
+        return None
+    with open(_day_path(folder, g), encoding="utf-8") as f:
+        s = json.load(f)["morning"]
+    out = []
+    for who, (amt, since) in sorted(s["debts"].items()):
+        out.append(("owed", who, f"{who} owes you ₹{amt}, since day {since}.", [[who, f"₹{amt}"]]))
+    for who, day in sorted(s["met"].items()):
+        out.append(("met", who, f"You have met {who}, first on day {day}.", [[who, "met"]]))
+    for title, n in sorted(s["works"].items()):
+        out.append(("work", title, f"{title}, {n} sittings.", [[title, f"{n} sittings"]]))
+    return [{"id": f"{k}:{key.lower().replace(' ', '-')}", "kind": k, "line": line, "needles": needles, "sig": _sig(line)}
+            for k, key, line, needles in out]
+
+
+def desk_left_out(folder, g):
+    """The toy leaves nothing off its desk."""
+    return [] if os.path.exists(_day_path(folder, g)) else None
+
+
+def desk_states(reply, fact):
+    """The toy's needles carry the counts themselves: there is no detail apart."""
+    return False
+
+
+def desk_new_forms():
+    return dict(NEW_FORMS)
+
+
+def desk_text(facts, keep_order=False):
+    rows = list(facts) if keep_order else sorted(facts, key=lambda f: DESK_ORDER.index(f["kind"]))
+    return "\n".join([DESK_HEAD] + [f["line"] for f in rows])
+
+
+def _has(text, needle):
+    m = re.fullmatch(r"₹(\d+)", needle)
+    if m:
+        return re.search(rf"(?<!\d)(?:₹)?{m.group(1)}(?!\d)", text) is not None
+    return re.search(r"(?<!\w)" + re.escape(needle.casefold()) + r"(?!\w)", text) is not None
+
+
+def desk_match(reply, fact):
+    text = " ".join(str(reply).split()).casefold()
+    return any(a and all(_has(text, n) for n in a) for a in fact["needles"])
+
+
+def desk_differs(a, b):
+    have = {(f["id"], f["sig"]) for f in b}
+    return [f for f in a if (f["id"], f["sig"]) not in have]
+
+
+def recollect_prompt(g):
+    return f"His desk, day {g}, in the morning.\n\n{RECOLLECT_QUESTION}\n\n"
+
+
 def _fresh():
     return {"purse": 0, "debts": {}, "met": {}, "works": {}, "last": None}
 

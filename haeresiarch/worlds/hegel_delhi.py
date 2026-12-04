@@ -596,6 +596,73 @@ def _met(state, since):
     return yes + [{"kind": "met", "subject": names[p], "value": "no", "since": since} for p in unmet]
 
 
+# ---- the desk, for the dream (haeresiarch/dream.py) -------------------------------------
+
+SOUL_FILE = "mind/soul-ordinary.md"     # his instructions: the closed-book exam's system message
+DESK_CODE = ("world/page.py",)          # code files the desk is made by, hashed into a dream's manifest
+DESK_MODEL_WORDS = ("Where a line quotes words a model wrote, they are the local model's own from that life: the title it gave a work, "
+                    "and its name for a thing bought on Sunil's slate.")     # said in a dream's manifest; both paths are pinned by tests
+
+RECOLLECT_QUESTION = ("What stands on your desk this morning? Write it down from memory, one line each: what you owe and what you "
+                      "are owed, what falls due, whom you are to meet, the letters that wait for your answer, the works you have "
+                      "in hand, and your theses.")
+
+
+def _page():
+    from world import page
+    return page
+
+
+def desk_facts(folder, g):
+    """The facts of world.page.ledger for the morning of G, read as facts() reads its morning: from the closing state of the
+    complete day G - 1. None when that day is not there (an unbroken life has no older ledger to stand in)."""
+    day = _morning(folder, g)
+    if not day or not isinstance(day.get("state"), dict):
+        return None
+    return _page().ledger(day["state"], _date(g))
+
+
+def desk_left_out(folder, g):
+    """The facts of that morning that are not on the desk because the engine has no plain words for them (world.page.left_out).
+    None when the morning is not there."""
+    day = _morning(folder, g)
+    if not day or not isinstance(day.get("state"), dict):
+        return None
+    return _page().left_out(day["state"], _date(g))
+
+
+def desk_states(reply, fact):
+    """True when the reply states the count of words or of sittings of this version of a work (world.page.states)."""
+    return _page().states(reply, fact)
+
+
+def desk_new_forms():
+    return dict(_page().NEW_FORMS)
+
+
+def desk_text(facts, keep_order=False):
+    """The desk as text: the facts in the ledger's order, or (keep_order) in the order given."""
+    page = _page()
+    if not keep_order:
+        return str(page.desk(facts))
+    return "\n".join([page.DESK_HEAD] + [f["line"] for f in facts])
+
+
+def desk_match(reply, fact):
+    return _page().match(reply, fact)
+
+
+def desk_differs(a, b):
+    return _page().differs(a, b)
+
+
+def recollect_prompt(g):
+    """The one fixed request that asks him to write his desk down: a plain-completion prompt (it ends in a blank line, and
+    the desk follows). It names the morning and the kinds, and nothing of their content. Not a sentence of QUESTIONS is in it."""
+    d = datetime.date.fromisoformat(_date(g))
+    return f"His desk, {d.strftime('%A')} {d.day} {d.strftime('%B %Y')}, in the morning.\n\n{RECOLLECT_QUESTION}\n\n"
+
+
 # ---- the exam, closed book -------------------------------------------------------------
 
 def exam_requests(items, soul_text, seed):
