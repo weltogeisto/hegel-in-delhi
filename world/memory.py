@@ -124,8 +124,10 @@ def thought_place(day, step):
 
 
 class Memory:
-    def __init__(self, days, world):
+    def __init__(self, days, world, *, lookback=LOOKBACK, max_total=MAX_TOTAL, ablate=()):
         self.days, self.world = days, world
+        self.lookback, self.max_total = lookback, max_total
+        self.ablate = {str(x).strip().lower() for x in (ablate or ()) if str(x).strip()}
         self._days, self._text, self._known = {}, {}, None
 
     def load(self, d):
@@ -138,9 +140,10 @@ class Memory:
             self._days[key] = (stamp, self.days.load(d))
         return self._days[key][1]
 
-    def before(self, d, n=LOOKBACK):
+    def before(self, d, n=None):
         """The days before date d, most recent first, up to n days back."""
-        for i in range(1, n + 1):
+        span = self.lookback if n is None else n
+        for i in range(1, span + 1):
             day = self.load(d - timedelta(days=i))
             if day:
                 yield day
@@ -158,23 +161,29 @@ class Memory:
 
     def recall(self, sit, ctx, day):
         """The lines under 'You remember': his last moments with each person present, the last thing he thought
-        in this place, and the owl's gist of the last three nights. At most MAX_LINES lines and MAX_TOTAL characters,
+        in this place, and the owl's gist of the last three nights. At most MAX_LINES lines and max_total characters,
         each line at most MAX_CHARS. Over budget, a person's oldest moment goes first, then the older nights, then the
-        place; last night and one moment with each person stay."""
+        place; last night and one moment with each person stay. With ablate ('all' or any of people/place/nights),
+        those prompt memory channels are withheld for Häresiarch density forks."""
+        if "all" in self.ablate or self.max_total == 0:
+            return []
         d = date.fromisoformat(day["date"])
         past, taken, groups = list(self.before(d)), set(), []
-        for cid in ctx["present"]:
-            c = self.world.cast[cid]
-            if c.get("background"):
-                continue
-            mine = self.moments(c, day, past, taken)
-            if mine:
-                groups.append(mine)
-        place = self.place_line(sit["place"], past)
-        nights = [fit(f"{when(p)}, as the owl wrote it up: ", owl.gist(p["owl"]["diary"], GIST)) for p in past
-                  if (d - date.fromisoformat(p["date"])).days <= NIGHTS and (p.get("owl") or {}).get("diary")]
+        if "people" not in self.ablate:
+            for cid in ctx["present"]:
+                c = self.world.cast[cid]
+                if c.get("background"):
+                    continue
+                mine = self.moments(c, day, past, taken)
+                if mine:
+                    groups.append(mine)
+        place = [] if "place" in self.ablate else self.place_line(sit["place"], past)
+        nights = [] if "nights" in self.ablate else [
+            fit(f"{when(p)}, as the owl wrote it up: ", owl.gist(p["owl"]["diary"], GIST)) for p in past
+            if (d - date.fromisoformat(p["date"])).days <= NIGHTS and (p.get("owl") or {}).get("diary")
+        ]
         lines = lambda: nights[::-1] + place + [m for g in groups for m in g]
-        while len(lines()) > MAX_LINES or sum(len(x) + 3 for x in lines()) > MAX_TOTAL:
+        while len(lines()) > MAX_LINES or sum(len(x) + 3 for x in lines()) > self.max_total:
             big = max(groups, key=len, default=[])
             if len(big) > 1:
                 big.pop(0)
