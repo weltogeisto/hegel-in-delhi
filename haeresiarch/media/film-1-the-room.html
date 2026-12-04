@@ -1,0 +1,516 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Häresiarch Explainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one film stage (picture above, caption band below, 16:9 on a wide screen), its controls, then the film in words.
+   Same identity as the drawing set: whiteprint in light, cyanotype in dark, one redline hue for the adapter. */
+:root{
+  --paper:#EEF2F7; --sheet:#FBFCFE; --ink:#17365D; --ink-2:#4B6688; --rule:#B7C6D9; --mark:#C4391D;
+  --display:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --paper:#0A2140; --sheet:#0F2C52; --ink:#E3EEFA; --ink-2:#9FB9D8; --rule:#2E527F; --mark:#FF9E80; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --paper:#0A2140; --sheet:#0F2C52; --ink:#E3EEFA; --ink-2:#9FB9D8; --rule:#2E527F; --mark:#FF9E80; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+.wrap > *{min-width:0}
+
+.mast{display:grid;gap:10px}
+.eyebrow{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,6.4vw,4rem);line-height:.98;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+.lead{margin:4px 0 0;font-size:1.12rem;max-width:56ch}
+
+.film{display:grid;gap:14px}
+.film > *{min-width:0}
+.stage{container-type:inline-size;position:relative;background:var(--sheet);border:1.5px solid var(--ink);display:grid}
+.stage:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.pic svg{display:block;width:100%;height:auto;color:var(--ink)}
+.capband{box-sizing:border-box;min-height:14.0625cqw;display:grid;align-content:center;justify-items:center;gap:.5cqw;padding:1cqw 6cqw 1.4cqw;text-align:center;border-top:1px solid var(--rule)}
+.kick{margin:0;font-family:var(--mono);font-size:clamp(.66rem,1.05cqw,.9rem);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.cap{margin:0;font-size:clamp(1rem,2.4cqw,2.05rem);line-height:1.3;max-width:34em;text-wrap:balance}
+@media (max-width:700px){ .capband{min-height:8.6em;padding:10px 14px 14px;gap:4px} }
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--rule)}
+.bar i{display:block;height:100%;background:var(--mark);transform-origin:0 50%;transform:scaleX(0)}
+
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+button{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--sheet);border:1.5px solid var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+button:hover{background:var(--paper)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+button.main{background:var(--ink);color:var(--sheet);min-width:104px}
+button.main:hover{background:var(--ink-2)}
+#scrub{flex:1 1 220px;min-width:0;accent-color:var(--mark);height:40px}
+.time{font-family:var(--mono);font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:34px;padding:0 10px;border-width:1px;border-color:var(--rule);letter-spacing:.06em}
+.chips button[aria-current="true"]{border-color:var(--ink);border-width:1.5px;background:var(--ink);color:var(--sheet)}
+
+.words{background:var(--sheet);border:1.5px solid var(--ink)}
+.words h2{margin:0;padding:9px 16px;border-bottom:1.5px solid var(--ink);font-family:var(--display);font-weight:600;font-size:1.25rem;letter-spacing:.07em;text-transform:uppercase}
+.words ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--rule);counter-reset:sc}
+.words li{background:var(--sheet);padding:14px 16px;min-width:0;counter-increment:sc}
+.words b{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.words b::before{content:counter(sc) " · ";color:var(--ink-2)}
+.words p{margin:0 0 6px;font-size:.95rem}
+.foot{margin:0;font-size:.92rem;color:var(--ink-2);max-width:70ch}
+.foot a{color:var(--ink)}
+
+/* film lettering and marks */
+svg text{font-family:var(--display);font-weight:600;letter-spacing:.05em;fill:currentColor}
+svg .XL{font-size:104px} svg .X2{font-size:64px} svg .L{font-size:42px} svg .M{font-size:34px}
+svg .mid{text-anchor:middle} svg .end{text-anchor:end}
+svg .ink{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .mk{stroke:var(--mark)} svg .mkf{fill:var(--mark)} svg .bgf{fill:var(--sheet)}
+svg [data-fx="grow"]{transform-box:fill-box;transform-origin:50% 100%}
+svg [data-fx="pop"]{transform-box:fill-box;transform-origin:50% 50%}
+svg [data-fx="rise"]{transform-box:fill-box}
+#s4man{transform-box:fill-box;transform-origin:50% 100%}
+#s4fill{transform-box:fill-box;transform-origin:50% 100%}
+#s5chip{transform-box:fill-box;transform-origin:50% 50%}
+
+/* recording layout: the stage alone, 1280 by 720 */
+.rec body{background:var(--sheet)}
+.rec .wrap{max-width:none;padding:0;gap:0}
+.rec .mast,.rec .ctl,.rec .chips,.rec .words,.rec .foot{display:none}
+.rec .stage{width:1280px;border:0}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">Hegel in Delhi · the Häresiarch · explainer</p>
+  <h1>A gravity room for a mind</h1>
+  <p class="lead">What the room is and why it exists, in two and a half minutes. No engineering needed.</p>
+</header>
+
+<section class="film" aria-label="Explainer film">
+  <div class="stage" id="stage" tabindex="0" role="group" aria-label="Film. Space plays and pauses. Left and right arrows move between scenes.">
+    <div class="pic">
+<svg viewBox="0 0 1280 540" aria-hidden="true">
+  <defs>
+    <g id="man">
+      <path d="M-30 -74 Q0 -92 30 -74 L22 0 L-22 0 Z" style="fill:var(--sheet)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="0" cy="-106" r="22" style="fill:var(--sheet)" stroke="currentColor" stroke-width="5"/>
+      <rect x="-19" y="-153" width="38" height="29" fill="currentColor"/>
+      <path d="M-31 -124 H31" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <circle id="ring" cx="0" cy="-110" r="42" fill="none" style="stroke:var(--mark)" stroke-width="6"/>
+  </defs>
+
+  <!-- 1 · title -->
+  <g class="sc" id="s1">
+    <rect x="110" y="40" width="1060" height="460" rx="80" class="ink" stroke-width="7" pathLength="1" data-fx="draw" data-in="0.2" data-d="2.2"/>
+    <rect x="136" y="66" width="1008" height="408" rx="58" class="ink" stroke-width="2" pathLength="1" data-fx="draw" data-in="0.7" data-d="2.2"/>
+    <text x="640" y="262" class="XL mid" data-fx="rise" data-in="1.5">THE HÄRESIARCH</text>
+    <text x="640" y="334" class="L mid" data-fx="rise" data-in="2.4">A TEST ROOM FOR AN AI CHARACTER</text>
+    <text x="640" y="424" class="M mid" data-fx="rise" data-in="6.0" data-o=".8">BUILT · NOT YET SWITCHED ON</text>
+  </g>
+
+  <!-- 2 · the chatbot, the character, the world that keeps the books -->
+  <g class="sc" id="s2">
+    <path d="M60 440H1220" class="ink" stroke-width="4"/>
+    <g id="s2bot">
+      <text x="225" y="170" class="M mid">A CHATBOT</text>
+      <path d="M120 196H330a14 14 0 0 1 14 14V316a14 14 0 0 1 -14 14H214l-34 34v-34H120a14 14 0 0 1 -14 -14V210a14 14 0 0 1 14 -14Z" class="bgf" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M134 232H316M134 262H316M134 292H250" class="ink" stroke-width="5"/>
+    </g>
+    <g id="s2books">
+      <text x="225" y="170" class="M mid">THE BOOKS</text>
+      <rect x="106" y="196" width="238" height="168" class="bgf" stroke="currentColor" stroke-width="4"/>
+      <path d="M106 252H344M106 308H344" class="ink" stroke-width="3"/>
+      <text x="126" y="237" class="M">COSTS</text><text x="126" y="293" class="M">DEBTS</text><text x="126" y="349" class="M">PEOPLE</text>
+    </g>
+    <path d="M362 300H436M420 284L438 300L420 316" class="ink" stroke-width="4" pathLength="1" data-fx="draw" data-in="2.2" data-d="0.6"/>
+    <g transform="translate(520 440)"><g data-fx="rise" data-in="2.8"><use href="#man"/><text x="0" y="-186" class="L mid">1831</text></g></g>
+    <g class="bgf" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+      <path d="M610 440V350Q650 296 690 350V440" data-fx="grow" data-in="6.4"/>
+      <rect x="720" y="300" width="80" height="140" data-fx="grow" data-in="6.6"/>
+      <rect x="810" y="220" width="100" height="220" data-fx="grow" data-in="6.8"/>
+      <rect x="920" y="330" width="70" height="110" data-fx="grow" data-in="7.0"/>
+      <rect x="1000" y="180" width="90" height="260" data-fx="grow" data-in="7.2"/>
+      <rect x="1100" y="270" width="80" height="170" data-fx="grow" data-in="7.4"/>
+    </g>
+    <g class="ink" stroke-width="3" data-fx="fade" data-in="8.0" data-o=".8">
+      <path d="M832 262h18M870 262h18M832 304h18M870 304h18M832 346h18M870 346h18M1020 226h16M1054 226h16M1020 270h16M1054 270h16M1020 314h16M1054 314h16M742 340h14M768 340h14M742 380h14M768 380h14M1120 312h14M1146 312h14M1120 354h14M1146 354h14"/>
+    </g>
+    <text x="950" y="130" class="L mid" data-fx="rise" data-in="7.6">DELHI, TODAY</text>
+  </g>
+
+  <!-- 3 · a light day -->
+  <g class="sc" id="s3">
+    <text x="90" y="140" class="XL" data-fx="rise" data-in="0.2">DAY 1</text>
+    <path d="M60 440H1220" class="ink" stroke-width="4"/>
+    <path d="M640 440v-22" class="ink" stroke-width="4"/>
+    <g transform="translate(640 440)"><g data-fx="rise" data-in="0.5"><use href="#man"/></g></g>
+    <rect x="1080" y="120" width="60" height="320" class="ink" stroke-width="4" data-fx="fade" data-in="1.2"/>
+    <rect x="1086" y="424" width="48" height="10" fill="currentColor" data-fx="fade" data-in="1.6"/>
+    <text x="1110" y="500" class="M mid" data-fx="fade" data-in="1.2">WEIGHT</text>
+    <g data-fx="pop" data-in="5.4" data-d="0.5">
+      <path d="M716 196H1016a14 14 0 0 1 14 14V266a14 14 0 0 1 -14 14H756l-52 40l14 -40H716a14 14 0 0 1 -14 -14V210a14 14 0 0 1 14 -14Z" class="bgf" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <text x="866" y="253" class="L mid">THE LIBRARY?</text>
+    </g>
+    <text x="1110" y="92" class="M mid" data-fx="rise" data-in="7.2">ALMOST NONE</text>
+  </g>
+
+  <!-- 4 · a heavy day -->
+  <g class="sc" id="s4">
+    <text x="90" y="120" class="XL" id="s4day">DAY 100</text>
+    <path d="M60 440H1220" class="ink" stroke-width="4"/>
+    <g class="ink" stroke-width="3" id="s4ticks"></g>
+    <g data-fx="rise" data-in="1.0"><rect x="300" y="382" width="360" height="58" class="bgf" stroke="currentColor" stroke-width="4"/><text x="480" y="423" class="M mid">A DEBT</text></g>
+    <g data-fx="rise" data-in="1.7"><rect x="300" y="324" width="360" height="58" class="bgf" stroke="currentColor" stroke-width="4"/><text x="480" y="365" class="M mid">PUPILS</text></g>
+    <g data-fx="rise" data-in="2.4"><rect x="300" y="266" width="360" height="58" class="bgf" stroke="currentColor" stroke-width="4"/><text x="480" y="307" class="M mid">A PROMISE</text></g>
+    <g data-fx="rise" data-in="3.1"><rect x="300" y="208" width="360" height="58" class="bgf" stroke="currentColor" stroke-width="4"/><text x="480" y="249" class="M mid">A MANUSCRIPT</text></g>
+    <g data-fx="rise" data-in="3.8"><rect x="300" y="150" width="360" height="58" class="bgf" stroke="currentColor" stroke-width="4"/><text x="480" y="191" class="M mid">PEOPLE HE KNOWS</text></g>
+    <path d="M660 300L852 368" class="ink" stroke-width="3" pathLength="1" data-fx="draw" data-in="4.2"/>
+    <g transform="translate(880 440)"><g id="s4man"><use href="#man"/></g></g>
+    <rect x="1080" y="120" width="60" height="320" class="ink" stroke-width="4"/>
+    <rect x="1086" y="126" width="48" height="308" fill="currentColor" id="s4fill"/>
+    <text x="1110" y="500" class="M mid">WEIGHT</text>
+    <g data-fx="pop" data-in="5.8" data-d="0.5">
+      <path d="M736 150H1036a14 14 0 0 1 14 14V220a14 14 0 0 1 -14 14H930l-22 44l-14 -44H736a14 14 0 0 1 -14 -14V164a14 14 0 0 1 14 -14Z" class="bgf" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <text x="886" y="207" class="L mid">THE LIBRARY?</text>
+    </g>
+    <text x="1180" y="92" class="M end" data-fx="rise" data-in="10.5">GRAVITY: THE DAYS BEHIND A CHOICE</text>
+  </g>
+
+  <!-- 5 · the question, the adapter, the room -->
+  <g class="sc" id="s5">
+    <path d="M150 440H510" class="ink" stroke-width="4"/>
+    <path d="M770 440H1130" class="ink" stroke-width="4" data-fx="fade" data-in="6.0"/>
+    <text x="330" y="170" class="L mid" data-fx="rise" data-in="0.3">THE PLAIN PROGRAM</text>
+    <g transform="translate(330 440)"><g data-fx="rise" data-in="0.3"><use href="#man"/></g></g>
+    <g fill="currentColor" stroke="none">
+      <path d="M256 52h8v34h10l-14 20l-14 -20h10z" data-fx="rise" data-in="0.9"/>
+      <path d="M326 52h8v34h10l-14 20l-14 -20h10z" data-fx="rise" data-in="1.1"/>
+      <path d="M396 52h8v34h10l-14 20l-14 -20h10z" data-fx="rise" data-in="1.3"/>
+    </g>
+    <text x="470" y="352" class="XL mid" id="s5q">?</text>
+    <g transform="translate(950 440)"><g data-fx="rise" data-in="6.2"><use href="#man"/></g></g>
+    <g transform="translate(950 440)"><g data-fx="pop" data-in="9.4" data-d="0.6"><use href="#ring"/></g></g>
+    <text x="950" y="170" class="L mid" data-fx="rise" data-in="9.8">WITH THE ADAPTER</text>
+    <g transform="translate(640 290)"><g id="s5chip"><rect x="-92" y="-36" width="184" height="72" rx="12" class="bgf mk" stroke-width="6"/><text x="0" y="13" class="M mid">ADAPTER</text></g></g>
+    <rect x="740" y="34" width="420" height="472" rx="60" class="ink" stroke-width="7" pathLength="1" data-fx="draw" data-in="12.0" data-d="1.5"/>
+    <g fill="currentColor" stroke="none">
+      <path d="M876 52h8v34h10l-14 20l-14 -20h10z" data-fx="rise" data-in="13.4"/>
+      <path d="M946 52h8v34h10l-14 20l-14 -20h10z" data-fx="rise" data-in="13.6"/>
+      <path d="M1016 52h8v34h10l-14 20l-14 -20h10z" data-fx="rise" data-in="13.8"/>
+    </g>
+  </g>
+
+  <!-- 6 · one saved morning, played twice -->
+  <g class="sc" id="s6">
+    <text x="80" y="200" class="L" data-fx="rise" data-in="0.3">ONE LONG LIFE</text>
+    <path d="M80 300H640" class="ink" stroke-width="5" pathLength="1" data-fx="draw" data-in="0.3" data-d="3.0"/>
+    <g class="ink" stroke-width="3" id="s6ticks"></g>
+    <text x="80" y="366" class="M" data-fx="rise" data-in="2.8">EVERY MORNING SAVED</text>
+    <text x="640" y="256" class="M end" data-fx="rise" data-in="5.9">ONE SAVED MORNING</text>
+    <path d="M640 300C760 300 800 170 980 170H1040" class="ink" stroke-width="5" pathLength="1" data-fx="draw" data-in="6.5" data-d="1.3"/>
+    <path d="M640 300C760 300 800 430 980 430H1040" class="ink mk" stroke-width="6" pathLength="1" data-fx="draw" data-in="6.9" data-d="1.3"/>
+    <circle cx="640" cy="300" r="14" class="bgf" stroke="currentColor" stroke-width="5" data-fx="pop" data-in="5.7" data-d="0.5"/>
+    <circle cx="1058" cy="170" r="16" class="bgf" stroke="currentColor" stroke-width="5" data-fx="pop" data-in="7.7" data-d="0.5"/>
+    <circle cx="1058" cy="430" r="16" class="bgf mk" stroke-width="6" data-fx="pop" data-in="8.1" data-d="0.5"/>
+    <text x="1058" y="122" class="L mid" data-fx="fade" data-in="7.8">PLAIN PROGRAM</text>
+    <text x="1058" y="500" class="L mid" data-fx="fade" data-in="8.2">WITH THE ADAPTER</text>
+    <g data-fx="pop" data-in="11.5" data-d="0.6">
+      <rect x="846" y="266" width="68" height="68" rx="13" class="bgf" stroke="currentColor" stroke-width="4"/>
+      <g fill="currentColor"><circle cx="864" cy="284" r="5.5"/><circle cx="896" cy="284" r="5.5"/><circle cx="880" cy="300" r="5.5"/><circle cx="864" cy="316" r="5.5"/><circle cx="896" cy="316" r="5.5"/></g>
+    </g>
+    <text x="932" y="312" class="M" data-fx="fade" data-in="12.0">SAME LUCK</text>
+  </g>
+
+  <!-- 7 · the world keeps count -->
+  <g class="sc" id="s7">
+    <text x="640" y="62" class="M mid" opacity=".7">AN EXAMPLE</text>
+    <text x="330" y="140" class="L mid">PLAIN PROGRAM</text>
+    <text x="950" y="140" class="L mid">WITH THE ADAPTER</text>
+    <path d="M792 158H1108" class="mk" stroke-width="5" fill="none"/>
+    <g class="ink" stroke-width="7" id="s7x"></g>
+    <text x="330" y="400" class="XL mid" id="s7a">5</text>
+    <text x="950" y="400" class="XL mid" id="s7b">2</text>
+    <text x="640" y="486" class="M mid" data-fx="fade" data-in="0.6">SLIPS IN A DAY</text>
+    <g transform="translate(1146 300) rotate(-9)"><g data-fx="pop" data-in="8.6" data-d="0.5">
+      <rect x="-108" y="-42" width="216" height="84" rx="10" fill="none" class="mk" stroke-width="6"/>
+      <text x="0" y="15" class="L mid mkf">PASSES</text>
+    </g></g>
+  </g>
+
+  <!-- 8 · the rank -->
+  <g class="sc" id="s8">
+    <text x="100" y="62" class="M" data-fx="fade" data-in="0.3">DAYS OF LIFE BEHIND A CHOICE</text>
+    <text x="1180" y="62" class="M end" opacity=".7">AN EXAMPLE</text>
+    <g class="bgf" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+      <rect x="120" y="410" width="250" height="70" data-fx="grow" data-in="0.4"/>
+      <rect x="390" y="330" width="250" height="150" data-fx="grow" data-in="1.2"/>
+      <rect x="660" y="250" width="250" height="230" data-fx="grow" data-in="2.0"/>
+    </g>
+    <rect x="930" y="170" width="250" height="310" class="ink" stroke-width="4" stroke-dasharray="14 10" data-fx="fade" data-in="2.8" data-o=".65"/>
+    <text x="245" y="466" class="L mid" data-fx="fade" data-in="0.8">1</text>
+    <text x="515" y="466" class="L mid" data-fx="fade" data-in="1.6">10</text>
+    <text x="785" y="466" class="L mid" data-fx="fade" data-in="2.4">100</text>
+    <text x="1055" y="466" class="L mid" data-fx="fade" data-in="3.2">1,000</text>
+    <text x="245" y="524" class="M mid" data-fx="fade" data-in="9.4">BULMA</text>
+    <text x="515" y="524" class="M mid" data-fx="fade" data-in="9.7">TRUNKS</text>
+    <text x="785" y="524" class="M mid" data-fx="fade" data-in="10.0">GOKU</text>
+    <text x="1055" y="524" class="M mid" data-fx="fade" data-in="10.3">VEGETA</text>
+    <g id="s8man" transform="translate(245 410) scale(.62)"><use href="#man"/><use href="#ring"/></g>
+    <g data-fx="pop" data-in="8.3" data-d="0.5">
+      <path d="M866 250V160" class="ink" stroke-width="5"/>
+      <path d="M866 160L922 178L866 196Z" class="mkf"/>
+    </g>
+  </g>
+
+  <!-- 9 · the wall -->
+  <g class="sc" id="s9">
+    <rect x="70" y="50" width="760" height="440" rx="70" class="ink" stroke-width="12" pathLength="1" data-fx="draw" data-in="0.2" data-d="1.8"/>
+    <text x="450" y="130" class="L mid" data-fx="fade" data-in="1.0">THE PRACTICE ROOM</text>
+    <g data-fx="fade" data-in="1.3" data-o=".85">
+      <path d="M150 300H470" class="ink" stroke-width="4"/>
+      <path d="M170 300v-16M200 300v-16M230 300v-16M260 300v-16M290 300v-16M320 300v-16M350 300v-16M380 300v-16M410 300v-16M440 300v-16" class="ink" stroke-width="3"/>
+      <path d="M470 300C540 300 560 240 660 240" class="ink" stroke-width="4"/>
+      <path d="M470 300C540 300 560 360 660 360" class="ink mk" stroke-width="5"/>
+      <circle cx="470" cy="300" r="10" class="bgf" stroke="currentColor" stroke-width="4"/>
+    </g>
+    <path d="M940 470H1240" class="ink" stroke-width="4" data-fx="fade" data-in="3.0"/>
+    <g transform="translate(1090 470) scale(.7)"><g data-fx="fade" data-in="3.0"><use href="#man"/></g></g>
+    <text x="1090" y="330" class="L mid" data-fx="fade" data-in="3.0">HIS PUBLIC LIFE</text>
+    <path d="M836 420H896" class="ink" stroke-width="5" pathLength="1" data-fx="draw" data-in="4.4" data-d="0.6"/>
+    <path d="M906 388V452" class="ink" stroke-width="12" data-fx="pop" data-in="5.0" data-d="0.5"/>
+    <rect x="818" y="118" width="24" height="64" class="bgf" data-fx="fade" data-in="7.5" data-d="0.4"/>
+    <g id="s9chip" transform="translate(620 150)"><rect x="-58" y="-25" width="116" height="50" rx="9" class="bgf mk" stroke-width="6"/><path d="M-30 0H30" class="mk" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    <g data-fx="pop" data-in="9.4" data-d="0.5">
+      <rect x="1060" y="112" width="116" height="76" rx="6" class="bgf" stroke="currentColor" stroke-width="4"/>
+      <path d="M1078 138h54M1078 156h80M1078 172h64" class="ink" stroke-width="4"/>
+      <circle cx="1150" cy="136" r="8" class="mkf"/>
+    </g>
+    <text x="1060" y="246" class="M mid" data-fx="fade" data-in="9.7">ADAPTER + PASSPORT</text>
+    <g data-fx="rise" data-in="12.3">
+      <circle cx="160" cy="430" r="17" class="ink" stroke-width="5"/>
+      <path d="M177 430H250M226 430v16M244 430v12" class="ink" stroke-width="5"/>
+      <text x="274" y="442" class="M">ONLY ON THE OWNER'S WORD</text>
+    </g>
+  </g>
+
+  <!-- 10 · today -->
+  <g class="sc" id="s10">
+    <g data-fx="rise" data-in="0.3">
+      <rect x="230" y="78" width="64" height="64" class="ink" stroke-width="5"/>
+      <text x="330" y="132" class="X2">THE ROOM IS BUILT</text>
+    </g>
+    <path d="M243 112L259 130L283 92" class="ink mk" stroke-width="8" pathLength="1" data-fx="draw" data-in="0.9" data-d="0.5"/>
+    <g data-fx="rise" data-in="1.4">
+      <rect x="230" y="188" width="64" height="64" class="ink" stroke-width="5"/>
+      <text x="330" y="242" class="X2">IT IS TESTED</text>
+    </g>
+    <path d="M243 222L259 240L283 202" class="ink mk" stroke-width="8" pathLength="1" data-fx="draw" data-in="2.0" data-d="0.5"/>
+    <g data-fx="rise" data-in="2.6">
+      <rect x="230" y="298" width="64" height="64" class="ink" stroke-width="5" stroke-dasharray="10 8"/>
+      <text x="330" y="352" class="X2">NOT YET SWITCHED ON</text>
+    </g>
+    <text x="640" y="462" class="L mid" data-fx="rise" data-in="5.6">DOES A LONGER LIFE WEIGH ON HIM?</text>
+    <path d="M330 484H950" class="mk" stroke-width="6" fill="none" stroke-linecap="round" pathLength="1" data-fx="draw" data-in="6.4" data-d="0.9"/>
+  </g>
+</svg>
+    </div>
+    <div class="capband"><p class="kick" id="kick"></p><p class="cap" id="cap" aria-live="polite"></p></div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <div class="ctl">
+    <button class="main" id="play" type="button">Play</button>
+    <button id="restart" type="button">Restart</button>
+    <input id="scrub" type="range" min="0" max="100" step="0.01" value="0" aria-label="Position in the film">
+    <span class="time" id="time">0:00 / 0:00</span>
+  </div>
+  <div class="chips" id="chips" aria-label="Scenes"></div>
+</section>
+
+<section class="words" aria-labelledby="wh">
+  <h2 id="wh">The film in words</h2>
+  <ol id="words"></ol>
+</section>
+
+<p class="foot">The pictures are plain on purpose. The engineering sheets, with every part named, are in the <a href="https://claude.ai/artifact/EMMjRyZrrTKMPZ3AYm7ubL" target="_blank" rel="noopener">drawing set</a>. The scores and the rank shown in the film are examples: no adapter has been tested in the room yet.</p>
+
+</div>
+
+<script>
+(function(){
+  var SC = [
+    {id:'s1', dur:10.5, title:'A test room', caps:[
+      [0,'This is a test room for an AI. It asks one thing: can an AI character carry a long life?'],
+      [5.6,'It is built, and not yet switched on. This film shows what it will do.']]},
+    {id:'s2', dur:19, title:'The character and his world', caps:[
+      [0,'Start with a chatbot: a program that writes text. We ask it to play one character, day after day.'],
+      [6.2,'The character is the philosopher Hegel, waking in today’s Delhi. All he knows of our world, he learned here.'],
+      [13,'The city is plain code, and it keeps the books: what things cost, what he owes, whom he has met.']]},
+    {id:'s3', dur:10.5, title:'A light day', caps:[
+      [0,'On his first day nothing bears on him. He owes nobody. He has promised nothing.'],
+      [5.2,'An afternoon at the library? Nothing stands in the way. The choice is light.']]},
+    {id:'s4', dur:14.5, title:'A heavy day', caps:[
+      [0,'By day one hundred he owes money. He teaches pupils. A manuscript lies half written.'],
+      [5.6,'The same question is heavy now. A pupil is waiting. The rent is due.'],
+      [10.2,'That is what we call gravity: the days of life behind a choice.']]},
+    {id:'s5', dur:16, title:'The adapter', caps:[
+      [0,'What does that weight do to him? He may grow deeper. He may start to slip. Nobody knows yet.'],
+      [6,'To steady him, the program can be given trained habits: a small attachment called an adapter.'],
+      [11.8,'The Häresiarch is the room that tests an adapter under weight.']]},
+    {id:'s6', dur:16.5, title:'One morning, played twice', caps:[
+      [0,'Inside, one long life is lived. Every morning is saved, like a save point in a game.'],
+      [5.5,'Then one saved morning is played twice: once by the plain program, once with the adapter.'],
+      [11.2,'The luck of the day is the same both times. Only the adapter differs. A fair test.']]},
+    {id:'s7', dur:13.5, title:'The world keeps count', caps:[
+      [0,'Nobody judges by taste. The world counts his slips: a shut shop, an empty purse, a thought repeated word for word.'],
+      [7.2,'Fewer slips than the plain program, and nothing else made worse: the adapter passes at that weight.']]},
+    {id:'s8', dur:14, title:'The rank', caps:[
+      [0,'The test is run with one day of life behind him. Then ten. A hundred. A thousand.'],
+      [5.3,'The heaviest weight an adapter still passes is its rank.'],
+      [9.2,'The ranks take their names from a cartoon that had a gravity room of its own.']]},
+    {id:'s9', dur:17, title:'The wall', caps:[
+      [0,'The room is a practice world. Hegel also has a public life, one real day at a time. Nothing from the room reaches it.'],
+      [7.4,'Only the adapter leaves, with a passport that says which rank it earned.'],
+      [12,'And nothing is trained or used unless the person who runs the project says so.']]},
+    {id:'s10', dur:17.5, title:'Where it stands', caps:[
+      [0,'Where it stands: the room is built and tested. It has not been switched on.'],
+      [5,'Its first job needs no adapter. It asks the plain program one question: does a longer life weigh on him?'],
+      [11.6,'The answer reaches past one philosopher. Any AI that works across months has a past to carry.']]}
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(id){ return document.getElementById(id); }
+  function mk(tag, attrs){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+  // marks that are easier to make than to write out
+  (function(){
+    var g = $('s4ticks'), i;
+    for (i = 0; i < 40; i++) g.appendChild(mk('path', {d:'M' + (84 + i*19.4).toFixed(1) + ' 440v-16', 'data-in': (0.8 + i*0.1).toFixed(2), 'data-d':'0.3'}));
+    g = $('s6ticks');
+    for (i = 0; i < 22; i++) g.appendChild(mk('path', {d:'M' + (100 + i*24.8).toFixed(1) + ' 300v-22', 'data-in': (0.5 + i*0.12).toFixed(2), 'data-d':'0.3'}));
+    g = $('s7x');
+    var xs = [[210,0],[270,1],[330,2],[390,3],[450,4],[920,0],[980,1]];
+    xs.forEach(function(p){ g.appendChild(mk('path', {d:'M' + (p[0]-18) + ' 202l36 36M' + (p[0]+18) + ' 202l-36 36', 'data-fx':'pop', 'data-in': (1.2 + p[1]*0.6).toFixed(2), 'data-d':'0.35'})); });
+  })();
+
+  var off = 0;
+  SC.forEach(function(s){
+    s.t0 = off; off += s.dur; s.el = $(s.id);
+    s.items = Array.prototype.map.call(s.el.querySelectorAll('[data-in]'), function(el){
+      return {el:el, t:+el.dataset.in, d:+(el.dataset.d || 0.7), fx:el.dataset.fx || 'fade', o:+(el.dataset.o || 1)};
+    });
+  });
+  var TOTAL = off;
+  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(x){ x = clamp(x); return x*x*(3 - 2*x); }
+  function seg(u, a, b){ return ease((u - a)/(b - a)); }
+
+  function apply(it, u){
+    var p = seg(u, it.t, it.t + it.d), st = it.el.style;
+    if (it.fx === 'draw'){ st.strokeDasharray = '1'; st.strokeDashoffset = String(1 - p); st.opacity = p > 0 ? it.o : 0; }
+    else if (it.fx === 'grow'){ st.opacity = Math.min(1, p*4)*it.o; st.transform = 'scaleY(' + Math.max(p, 0.001) + ')'; }
+    else if (it.fx === 'pop'){ st.opacity = Math.min(1, p*2)*it.o; st.transform = 'scale(' + (0.5 + 0.5*p + 0.16*Math.sin(Math.PI*p)) + ')'; }
+    else if (it.fx === 'rise'){ st.opacity = p*it.o; st.transform = 'translateY(' + ((1 - p)*26) + 'px)'; }
+    else st.opacity = p*it.o;
+  }
+
+  var custom = {
+    s2: function(u){ $('s2bot').style.opacity = seg(u, 0.3, 0.9)*(1 - seg(u, 12.4, 12.9)); $('s2books').style.opacity = seg(u, 13.2, 13.9); },
+    s4: function(u){ var p = seg(u, 0.8, 4.8);
+      $('s4day').textContent = 'DAY ' + Math.round(1 + 99*p);
+      $('s4fill').style.transform = 'scaleY(' + (0.03 + 0.9*p) + ')';
+      $('s4man').style.transform = 'rotate(' + (9*p) + 'deg)'; },
+    s5: function(u){ var p = seg(u, 8.2, 9.5), c = $('s5chip');
+      c.style.transform = 'translate(' + (310*p) + 'px,' + (40*p) + 'px) scale(' + (1 - 0.6*p) + ')';
+      c.style.opacity = seg(u, 6.6, 7.2)*(1 - seg(u, 9.3, 9.7));
+      $('s5q').style.opacity = seg(u, 2.0, 2.6)*(1 - seg(u, 5.4, 5.9)); },
+    s7: function(u){ var a = 0, b = 0, i;
+      for (i = 0; i < 5; i++) if (u >= 1.4 + 0.6*i) a++;
+      for (i = 0; i < 2; i++) if (u >= 1.4 + 0.6*i) b++;
+      $('s7a').textContent = a; $('s7b').textContent = b; },
+    s8: function(u){ var P = [[245,410],[515,330],[785,250]], a = seg(u, 6.0, 6.9), b = seg(u, 7.2, 8.1), m = $('s8man');
+      var x = P[0][0] + (P[1][0]-P[0][0])*a + (P[2][0]-P[1][0])*b;
+      var y = P[0][1] + (P[1][1]-P[0][1])*a + (P[2][1]-P[1][1])*b - 46*Math.sin(Math.PI*a) - 46*Math.sin(Math.PI*b);
+      m.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(.62)');
+      m.style.opacity = seg(u, 5.3, 5.8); },
+    s9: function(u){ var p = seg(u, 7.8, 9.4), c = $('s9chip');
+      c.setAttribute('transform', 'translate(' + (620 + 350*p).toFixed(1) + ' 150)');
+      c.style.opacity = seg(u, 7.5, 7.9); }
+  };
+
+  var cap = $('cap'), kick = $('kick'), bar = $('bar'), scrub = $('scrub'), time = $('time'), playBtn = $('play'), chips = $('chips');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var T = 0, playing = false, fresh = true, last = 0, cur = -1;
+  scrub.max = TOTAL;
+  function fmt(t){ t = Math.floor(t); return Math.floor(t/60) + ':' + ('0' + (t % 60)).slice(-2); }
+
+  // every caption beat, with the moment at which its picture has settled
+  var BEATS = [];
+  SC.forEach(function(s){ s.caps.forEach(function(c, k){ var end = k + 1 < s.caps.length ? s.caps[k+1][0] : s.dur; BEATS.push(s.t0 + end - 0.5); }); });
+
+  function render(t){
+    T = Math.max(0, Math.min(TOTAL, t));
+    var i = 0; while (i < SC.length - 1 && T >= SC[i].t0 + SC[i].dur) i++;
+    var s = SC[i], u = T - s.t0, lastScene = i === SC.length - 1;
+    if (i !== cur){ SC.forEach(function(x, j){ x.el.style.display = j === i ? '' : 'none'; });
+      Array.prototype.forEach.call(chips.children, function(b, j){ b.setAttribute('aria-current', j === i ? 'true' : 'false'); }); cur = i; }
+    var fout = lastScene ? 1 : 1 - seg(u, s.dur - 0.4, s.dur);
+    s.el.style.opacity = seg(u, 0, 0.45)*fout;
+    s.items.forEach(function(it){ apply(it, u); });
+    if (custom[s.id]) custom[s.id](u);
+    var c = s.caps[0];
+    s.caps.forEach(function(x){ if (u >= x[0]) c = x; });
+    if (cap.textContent !== c[1]) cap.textContent = c[1];
+    cap.style.opacity = seg(u, c[0], c[0] + 0.35)*fout;
+    var k = (i + 1) + ' / ' + SC.length + ' · ' + s.title;
+    if (kick.textContent !== k) kick.textContent = k;
+    bar.style.transform = 'scaleX(' + (T/TOTAL) + ')';
+    scrub.value = fresh ? 0 : T;
+    time.textContent = fmt(fresh ? 0 : T) + ' / ' + fmt(TOTAL);
+  }
+
+  function label(){ playBtn.textContent = still ? 'Next' : playing ? 'Pause' : (T >= TOTAL - 0.05 && !fresh ? 'Replay' : 'Play'); }
+  function tick(now){
+    if (!playing) return;
+    var dt = Math.min(0.1, (now - last)/1000); last = now;
+    if (T + dt >= TOTAL){ render(TOTAL); playing = false; label(); return; }
+    render(T + dt); requestAnimationFrame(tick);
+  }
+  function play(){
+    if (still){ var n = fresh ? BEATS[0] : null; if (!fresh) for (var i = 0; i < BEATS.length; i++) if (BEATS[i] > T + 0.01){ n = BEATS[i]; break; }
+      fresh = false; render(n === null ? BEATS[0] : n); label(); return; }
+    if (fresh || T >= TOTAL - 0.05){ fresh = false; T = 0; }
+    playing = true; last = performance.now(); label(); requestAnimationFrame(tick);
+  }
+  function pause(){ playing = false; label(); }
+  function go(t){ fresh = false; var was = playing; playing = false; render(t); if (was && !still){ playing = true; last = performance.now(); requestAnimationFrame(tick); } label(); }
+  function scene(j){ j = Math.max(0, Math.min(SC.length - 1, j)); var s = SC[j]; go(still ? s.t0 + (s.caps[1] ? s.caps[1][0] : s.dur) - 0.5 : s.t0); }
+
+  SC.forEach(function(s, j){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = (j + 1) + ' ' + s.title;
+    b.addEventListener('click', function(){ scene(j); }); chips.appendChild(b);
+    var li = document.createElement('li'), h = document.createElement('b'); h.textContent = s.title; li.appendChild(h);
+    s.caps.forEach(function(c){ var p = document.createElement('p'); p.textContent = c[1]; li.appendChild(p); });
+    $('words').appendChild(li);
+  });
+
+  playBtn.addEventListener('click', function(){ playing ? pause() : play(); });
+  $('restart').addEventListener('click', function(){ fresh = false; playing = false; render(0); if (!still) play(); else { render(BEATS[0]); label(); } });
+  scrub.addEventListener('input', function(){ go(+scrub.value); });
+  $('stage').addEventListener('click', function(){ playing ? pause() : play(); });
+  $('stage').addEventListener('keydown', function(e){
+    if (e.key === ' ' || e.key === 'k'){ e.preventDefault(); playing ? pause() : play(); }
+    else if (e.key === 'ArrowRight'){ e.preventDefault(); scene(cur + 1); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); scene(cur - (T - SC[cur].t0 > 1.5 && !still ? 0 : 1)); }
+  });
+
+  // at rest the title card is whole; the film starts from zero on Play
+  render(SC[0].dur - 1.2); label();
+  window.__film = { total: TOTAL, seek: function(t){ fresh = false; playing = false; render(t); } };
+  if (window.__rec) document.documentElement.classList.add('rec');
+})();
+</script>

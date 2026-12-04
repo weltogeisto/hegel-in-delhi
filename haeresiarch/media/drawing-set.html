@@ -1,0 +1,447 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Häresiarch Drawing Set</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a drawing set. Three framed sheets (section, plan, details) under one title, closed by a title block.
+   Light theme is a whiteprint (ink-blue line on cool paper); dark theme is a cyanotype (pale line on Prussian blue).
+   One redline hue marks the resident, the only thing that leaves the room. */
+:root{
+  --paper:#EEF2F7; --sheet:#FBFCFE; --ink:#17365D; --ink-2:#4B6688; --rule:#B7C6D9; --mark:#C4391D;
+  --display:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --paper:#0A2140; --sheet:#0F2C52; --ink:#E3EEFA; --ink-2:#9FB9D8; --rule:#2E527F; --mark:#FF9E80; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --paper:#0A2140; --sheet:#0F2C52; --ink:#E3EEFA; --ink-2:#9FB9D8; --rule:#2E527F; --mark:#FF9E80; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:44px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:44px}
+.wrap > *{min-width:0}
+
+.mast{display:grid;gap:10px}
+.eyebrow{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(2.7rem,7vw,4.4rem);line-height:.95;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+.lead{margin:6px 0 0;font-size:1.16rem;max-width:58ch}
+.lead strong{font-weight:600;color:var(--mark)}
+
+.sheet{background:var(--sheet);border:1.5px solid var(--ink);display:grid}
+.sheet > *{min-width:0}
+.strip{display:flex;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.strip > *{padding:9px 14px;margin:0}
+.strip .no{border-right:1.5px solid var(--ink);font-weight:500}
+.strip h2{flex:1 1 220px;font-family:var(--display);font-weight:600;font-size:1.25rem;letter-spacing:.07em;line-height:1.1;padding-block:7px}
+.strip .scale{color:var(--ink-2);border-left:1px solid var(--rule)}
+figure{margin:0;display:grid}
+figure > *{min-width:0}
+.draw{overflow-x:auto;padding:14px 12px 8px}
+.draw:focus-visible{outline:2px solid var(--mark);outline-offset:-2px}
+.draw svg{display:block;width:100%;min-width:1000px;height:auto;color:var(--ink)}
+.details .draw svg{min-width:500px}
+figcaption{padding:12px 16px 14px;border-top:1px solid var(--rule);font-size:.95rem}
+figcaption p{margin:0;max-width:78ch}
+figcaption b{font-weight:600}
+.notes{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--rule)}
+.notes li{background:var(--sheet);padding:14px 16px;font-size:.93rem;min-width:0}
+.notes b{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1px;background:var(--rule)}
+.details figure{background:var(--sheet)}
+
+.block{border:1.5px solid var(--ink);background:var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px}
+.block div{background:var(--sheet);padding:11px 14px;min-width:0}
+.block dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.block dd{margin:2px 0 0;font-size:.95rem}
+.block .big dd{font-family:var(--display);font-weight:600;font-size:1.5rem;letter-spacing:.05em;text-transform:uppercase;line-height:1.1}
+dl{margin:0}
+
+/* drawing lettering */
+svg text{font-family:var(--mono);font-size:11px;fill:currentColor}
+svg .ts{font-size:10px}
+svg .th{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.09em}
+svg .tt{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.09em}
+svg .mid{text-anchor:middle}
+svg .end{text-anchor:end}
+svg .mk{stroke:var(--mark)}
+svg .mkf{fill:var(--mark)}
+svg .bgf{fill:var(--sheet)}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">Hegel in Delhi · drawing set · 2 December 2026</p>
+  <h1>The Häresiarch</h1>
+  <p class="lead">A room where adapters train under gravity. An adapter goes in. Lives pass over it at rising weight. It leaves with a rank, and <strong>nothing else leaves at all</strong>.</p>
+</header>
+
+<!-- ============================ A-01 SECTION ============================ -->
+<section class="sheet" aria-labelledby="s1">
+  <div class="strip"><span class="no">A-01</span><h2 id="s1">Section through the trunk</h2><span class="scale">G on a log scale · depths schematic</span></div>
+  <figure>
+    <div class="draw" tabindex="0">
+<svg viewBox="0 0 1240 790" role="img" aria-label="Section through the room. One long life, the trunk, runs along the floor from day 1 to day 1,000. At days 1, 10, 100 and 1,000 a pair of one-day runs rises from the same saved morning, one by the plain base and one by the resident, to a gallery where code rules whether the resident stands. Only the adapter and its passport leave through the wall.">
+  <defs>
+    <pattern id="h1w" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="1.1" opacity=".6"/></pattern>
+    <pattern id="h1l" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width=".8" opacity=".45"/></pattern>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+    <marker id="a1m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mkf" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <!-- the owner's word, outside and above -->
+  <rect x="40" y="28" width="300" height="42" class="bgf" stroke="currentColor" stroke-width="1.2"/>
+  <text x="54" y="46" class="th">THE OWNER'S WORD</text>
+  <text x="54" y="62" class="ts">load:&lt;resident&gt; · good for one cycle</text>
+  <text x="1226" y="46" class="tt end">SECTION A–A</text>
+  <text x="1226" y="63" class="ts end">cut along one life</text>
+
+  <!-- hull: cut wall, hatched -->
+  <rect x="150" y="150" width="940" height="490" rx="56" fill="url(#h1w)" stroke="currentColor" stroke-width="1.6"/>
+  <rect x="164" y="164" width="912" height="462" rx="44" class="bgf" stroke="currentColor" stroke-width="1.2"/>
+  <!-- openings in the wall -->
+  <rect x="149" y="460" width="16" height="20" class="bgf"/><path d="M150 460h14M150 480h14" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <rect x="149" y="550" width="16" height="20" class="bgf"/><path d="M150 550h14M150 570h14" stroke="currentColor" stroke-width="1.2" fill="none"/>
+  <rect x="1075" y="190" width="16" height="20" class="bgf"/><path d="M1076 190h14M1076 210h14" stroke="currentColor" stroke-width="1.2" fill="none"/>
+
+  <!-- grid lines A to D -->
+  <path d="M260 125V668M500 125V668M740 125V668M980 125V668" stroke="currentColor" stroke-width=".8" stroke-dasharray="14 4 2 4" opacity=".5" fill="none"/>
+  <g stroke="currentColor" stroke-width="1.3">
+    <circle cx="260" cy="110" r="15" class="bgf"/><circle cx="500" cy="110" r="15" class="bgf"/><circle cx="740" cy="110" r="15" class="bgf"/><circle cx="980" cy="110" r="15" class="bgf"/>
+  </g>
+  <text x="260" y="115" class="th mid">A</text><text x="500" y="115" class="th mid">B</text><text x="740" y="115" class="th mid">C</text><text x="980" y="115" class="th mid">D</text>
+
+  <!-- valve stem from the owner's word to the resident's line -->
+  <path d="M190 70V463" stroke="currentColor" stroke-width="1" fill="none"/>
+
+  <!-- scouter gallery: slab, cells, ruling -->
+  <rect x="164" y="318" width="912" height="6" fill="url(#h1w)" stroke="currentColor" stroke-width=".8"/>
+  <text x="380" y="250" class="th mid">SCOUTER GALLERY</text>
+  <text x="380" y="266" class="ts mid">code scores both arms</text>
+  <text x="620" y="250" class="ts mid">gate: a gain, a hold</text>
+  <text x="620" y="266" class="ts mid">harm: a margin</text>
+  <text x="860" y="250" class="ts mid">three lives or more</text>
+  <text x="860" y="266" class="ts mid">95% t interval</text>
+
+  <rect x="330" y="175" width="340" height="18" class="bgf"/>
+  <text x="500" y="189" class="th mid">RULING (EXAMPLE) · DENSITY 100 · RANK GOKU</text>
+  <path d="M208 208V200H792V208" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  <path class="mk" d="M792 200H1104" stroke-width="1.8" fill="none" marker-end="url(#a1m)"/>
+  <circle class="mkf" cx="740" cy="200" r="4.5"/>
+  <text x="880" y="190" class="ts mid">leaves with its rank</text>
+
+  <!-- score datum -->
+  <path d="M215 400H1040" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 5" opacity=".7" fill="none"/>
+  <rect x="604" y="386" width="64" height="14" class="bgf"/>
+  <text x="636" y="397" class="ts mid">SCORE ROWS</text>
+
+  <!-- the resident's line, with its valve -->
+  <path class="mk" d="M136 470H228" stroke-width="1.8" fill="none" marker-end="url(#a1m)"/>
+  <path class="mk" d="M228 470H754" stroke-width="1.8" fill="none"/>
+  <path class="mk" d="M754 470H994" stroke-width="1.8" stroke-dasharray="6 5" fill="none" opacity=".7"/>
+  <polygon points="182,462 182,478 198,462 198,478" class="bgf" stroke="currentColor" stroke-width="1.4"/>
+  <text x="395" y="486" class="th mid">RESIDENT ARM</text>
+  <text x="395" y="500" class="ts mid">held until the word to load</text>
+  <text x="640" y="486" class="th mid">BASE ARM</text>
+  <text x="640" y="500" class="ts mid">the plain model, same seed</text>
+  <text x="874" y="486" class="th mid">CONTROL</text>
+  <text x="874" y="500" class="ts mid">a first day on that date</text>
+
+  <!-- bays A, B, C: one saved morning, run twice; a control beside it -->
+  <g fill="none">
+    <path d="M260 560L246 546V296M500 560L486 546V296M740 560L726 546V296" stroke="currentColor" stroke-width="1.4"/>
+    <path class="mk" d="M260 560L274 546V296M500 560L514 546V296M740 560L754 546V296" stroke-width="1.9"/>
+    <path d="M304 520V296M544 520V296M784 520V296" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+  </g>
+  <!-- bay D: no life this long yet -->
+  <g fill="none" opacity=".6">
+    <path d="M980 560L966 546V296" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <path class="mk" d="M980 560L994 546V296" stroke-width="1.9" stroke-dasharray="6 5"/>
+    <path d="M1024 520V296" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5"/>
+  </g>
+  <!-- junctions on the resident's line, score marks, control starts -->
+  <g class="mkf"><circle cx="274" cy="470" r="3.2"/><circle cx="514" cy="470" r="3.2"/><circle cx="754" cy="470" r="3.2"/><circle cx="994" cy="470" r="3.2" opacity=".6"/></g>
+  <g class="bgf" stroke="currentColor" stroke-width="1.1">
+    <rect x="242" y="396" width="8" height="8"/><rect x="482" y="396" width="8" height="8"/><rect x="722" y="396" width="8" height="8"/>
+    <rect x="300" y="396" width="8" height="8"/><rect x="540" y="396" width="8" height="8"/><rect x="780" y="396" width="8" height="8"/>
+    <rect x="300" y="516" width="8" height="8"/><rect x="540" y="516" width="8" height="8"/><rect x="780" y="516" width="8" height="8"/><rect x="1020" y="516" width="8" height="8" opacity=".6"/>
+  </g>
+  <g class="bgf mk" stroke-width="1.3"><rect x="270" y="396" width="8" height="8"/><rect x="510" y="396" width="8" height="8"/><rect x="750" y="396" width="8" height="8"/></g>
+
+  <!-- the cells of the ruling -->
+  <rect x="208" y="228" width="104" height="68" class="bgf" stroke="currentColor" stroke-width="1.2"/>
+  <rect x="448" y="228" width="104" height="68" class="bgf" stroke="currentColor" stroke-width="2.6"/>
+  <rect x="688" y="228" width="104" height="68" class="bgf" stroke="currentColor" stroke-width="2.6"/>
+  <rect x="928" y="228" width="104" height="68" class="bgf" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <text x="260" y="259" class="th mid">HOLDS</text><text x="260" y="277" class="ts mid">no worse</text>
+  <text x="500" y="259" class="th mid">STANDS</text><text x="500" y="277" class="ts mid">beats the base</text>
+  <text x="740" y="259" class="th mid">STANDS</text><text x="740" y="277" class="ts mid">beats the base</text>
+  <text x="980" y="259" class="th mid" style="font-size:11.5px">NOT MEASURED</text><text x="980" y="277" class="ts mid">no life so long</text>
+
+  <!-- the trunk: one life, every morning saved -->
+  <path d="M136 560H250" stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a1)"/>
+  <text x="200" y="552" class="ts mid">a seed</text>
+  <path d="M260 560H740" stroke="currentColor" stroke-width="2.4" fill="none"/>
+  <path d="M740 560H980" stroke="currentColor" stroke-width="2.4" stroke-dasharray="7 5" fill="none" opacity=".7"/>
+  <path d="M332.2 560v-7M374.5 560v-7M404.5 560v-7M427.8 560v-7M446.7 560v-7M462.8 560v-7M476.7 560v-7M489 560v-7M572.2 560v-7M614.5 560v-7M644.5 560v-7M667.8 560v-7M686.7 560v-7M702.8 560v-7M716.7 560v-7M729 560v-7" stroke="currentColor" stroke-width="1" fill="none"/>
+  <path d="M812.2 560v-7M854.5 560v-7M884.5 560v-7M907.8 560v-7M926.7 560v-7M942.8 560v-7M956.7 560v-7M969 560v-7" stroke="currentColor" stroke-width="1" fill="none" opacity=".45"/>
+  <g class="bgf" stroke="currentColor" stroke-width="1.5"><circle cx="260" cy="560" r="4.6"/><circle cx="500" cy="560" r="4.6"/><circle cx="740" cy="560" r="4.6"/><circle cx="980" cy="560" r="4.6" opacity=".7"/></g>
+  <text x="320" y="541" class="ts">TRUNK: every morning saved</text>
+  <text x="862" y="541" class="ts mid">not yet lived</text>
+
+  <!-- under the floor: the ledger grows, the load stays flat -->
+  <rect x="260" y="565" width="720" height="4" fill="currentColor" opacity=".9"/>
+  <polygon points="260,572 740,572 740,602" fill="url(#h1l)" stroke="currentColor" stroke-width=".8"/>
+  <polygon points="740,572 980,572 980,617 740,602" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="4 4" opacity=".7"/>
+  <path d="M238 590L270 568" stroke="currentColor" stroke-width=".8" fill="none"/>
+  <text x="176" y="602" class="ts">LOAD: what the prompt shows. Flat.</text>
+  <text x="470" y="617" class="ts">LEDGER: grows with every day lived</text>
+
+  <!-- what stands outside -->
+  <rect class="mk" x="14" y="442" width="122" height="56" fill="none" stroke-width="1.7"/>
+  <text x="75" y="465" class="th mid">RESIDENT</text><text x="75" y="483" class="ts mid">a LoRA, one job</text>
+  <rect x="14" y="532" width="122" height="56" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <text x="75" y="555" class="th mid">WORLD ENGINE</text><text x="75" y="573" class="ts mid">code, no model</text>
+  <rect class="mk" x="1108" y="172" width="122" height="56" fill="none" stroke-width="1.7"/>
+  <text x="1169" y="195" class="th mid">LEAVES</text><text x="1169" y="213" class="ts mid">adapter + passport</text>
+  <rect x="1108" y="532" width="122" height="56" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="1169" y="555" class="th mid">PUBLIC WORLD</text><text x="1169" y="573" class="ts mid">his real days</text>
+  <path d="M1002 560H1064" stroke="currentColor" stroke-width="1.4" fill="none"/>
+  <path d="M1066 547V573" stroke="currentColor" stroke-width="3.6" fill="none"/>
+  <text x="1046" y="540" class="ts mid">nothing</text><text x="1046" y="588" class="ts mid">crosses</text>
+
+  <!-- dimension string: the ladder -->
+  <path d="M260 676H980" stroke="currentColor" stroke-width="1" fill="none"/>
+  <path d="M255 681L265 671M495 681L505 671M735 681L745 671M975 681L985 671" stroke="currentColor" stroke-width="1.5" fill="none"/>
+  <text x="380" y="670" class="ts mid">× 10</text><text x="620" y="670" class="ts mid">× 10</text><text x="860" y="670" class="ts mid">× 10</text>
+  <text x="260" y="697" class="mid">G = 1</text><text x="500" y="697" class="mid">G = 10</text><text x="740" y="697" class="mid">G = 100</text><text x="980" y="697" class="mid">G = 1,000</text>
+  <text x="260" y="718" class="tt mid">BULMA</text><text x="500" y="718" class="tt mid">TRUNKS</text><text x="740" y="718" class="tt mid">GOKU</text><text x="980" y="718" class="tt mid">VEGETA</text>
+  <text x="260" y="734" class="ts mid">a day behind it</text><text x="500" y="734" class="ts mid">a week and more</text><text x="740" y="734" class="ts mid">a season</text><text x="980" y="734" class="ts mid">three years</text>
+
+  <!-- legend -->
+  <path d="M40 770H76" stroke="currentColor" stroke-width="1.4" fill="none"/><text x="84" y="774" class="ts">base arm</text>
+  <path class="mk" d="M176 770H212" stroke-width="1.9" fill="none"/><text x="220" y="774" class="ts">resident arm</text>
+  <path d="M336 770H372" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" fill="none"/><text x="380" y="774" class="ts">control</text>
+  <rect x="462" y="763" width="36" height="14" fill="url(#h1w)" stroke="currentColor" stroke-width=".8"/><text x="506" y="774" class="ts">wall, cut: the room stands apart</text>
+  <polygon points="742,763 742,777 758,763 758,777" class="bgf" stroke="currentColor" stroke-width="1.3"/><text x="768" y="774" class="ts">valve: opens on the owner's word</text>
+</svg>
+    </div>
+    <figcaption><p><b>Gravity is the length of the life behind a choice.</b> One life runs along the floor. At each grid line the same saved morning is lived twice, once by the plain base and once by the resident, and code rules on the difference. The rank is the highest line at which the resident still beats its base, having been no worse at every line before. The ruling drawn is an example: no resident has been scouted yet.</p></figcaption>
+  </figure>
+  <ul class="notes">
+    <li><b>The floor is one life</b>G counts the days of one unbroken life. Each grid line lies ten times deeper into it than the last. A hundred first days would still be one day.</li>
+    <li><b>Each bay is a pair</b>Same morning, same seed, two arms. The dashed riser beside it is a first day on that date, with no life behind it: what the date does alone.</li>
+    <li><b>The wedge is the weight</b>The ledger grows with every day lived. What the prompt shows of it stays flat today: fourteen days, 850 characters.</li>
+    <li><b>The wall is solid</b>No life in the room is a day of his record. The adapter leaves with its passport. Nothing else crosses.</li>
+  </ul>
+</section>
+
+<!-- ============================ A-02 PLAN ============================ -->
+<section class="sheet" aria-labelledby="s2">
+  <div class="strip"><span class="no">A-02</span><h2 id="s2">Plan of the cycle</h2><span class="scale">eight rooms · one direction</span></div>
+  <figure>
+    <div class="draw" tabindex="0">
+<svg viewBox="0 0 1240 644" role="img" aria-label="Plan of the cycle as eight rooms in a circuit: declare, live, weigh, headroom, distill, train, score, scout. The room's own code declares, reads and rules. Whoever holds the GPU lives the lives and trains. Training and loading each sit behind a door that opens on the owner's word. Headroom has an early exit: if the base leaves nothing to gain, the cycle ends there.">
+  <defs>
+    <pattern id="h2g" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1" opacity=".5"/></pattern>
+    <pattern id="h2b" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="currentColor" opacity=".6"/></pattern>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+    <marker id="a2m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mkf" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+
+  <!-- who-does-it bands -->
+  <rect x="381" y="213" width="218" height="26" fill="url(#h2g)"/>
+  <rect x="661" y="503" width="218" height="26" fill="url(#h2g)"/>
+  <rect x="941" y="503" width="218" height="26" fill="url(#h2b)"/>
+
+  <!-- the eight rooms -->
+  <g fill="none" stroke="currentColor" stroke-width="2.2">
+    <rect x="100" y="90" width="220" height="150"/><rect x="380" y="90" width="220" height="150"/><rect x="660" y="90" width="220" height="150"/><rect x="940" y="90" width="220" height="150"/>
+    <rect x="100" y="380" width="220" height="150"/><rect x="380" y="380" width="220" height="150"/><rect x="660" y="380" width="220" height="150"/><rect x="940" y="380" width="220" height="150"/>
+  </g>
+  <g class="bgf" stroke="currentColor" stroke-width="1.2">
+    <circle cx="298" cy="113" r="11"/><circle cx="578" cy="113" r="11"/><circle cx="858" cy="113" r="11"/><circle cx="1138" cy="113" r="11"/>
+    <circle cx="1138" cy="403" r="11"/><circle cx="858" cy="403" r="11"/><circle cx="578" cy="403" r="11"/><circle cx="298" cy="403" r="11"/>
+  </g>
+  <text x="298" y="117" class="mid">1</text><text x="578" y="117" class="mid">2</text><text x="858" y="117" class="mid">3</text><text x="1138" y="117" class="mid">4</text>
+  <text x="1138" y="407" class="mid">5</text><text x="858" y="407" class="mid">6</text><text x="578" y="407" class="mid">7</text><text x="298" y="407" class="mid">8</text>
+
+  <text x="114" y="121" class="tt">DECLARE</text>
+  <text x="114" y="150">attempt checked and hashed</text><text x="114" y="168">plan: the exact commands</text><text x="114" y="186">passport: birth or cycle</text>
+  <text x="114" y="230" class="ts">THE ROOM</text>
+
+  <text x="394" y="121" class="tt">LIVE</text>
+  <text x="394" y="150">trunks lived straight on</text><text x="394" y="168">forks and controls run</text>
+  <rect x="390" y="218" width="58" height="16" class="bgf"/><text x="394" y="230" class="ts">THE GPU</text>
+
+  <text x="674" y="121" class="tt">WEIGH</text>
+  <text x="674" y="150">measures by G</text><text x="674" y="168">forks beside controls</text><text x="674" y="186">the lives furthest out</text>
+  <text x="674" y="230" class="ts">THE ROOM</text>
+
+  <text x="954" y="121" class="tt">HEADROOM</text>
+  <text x="954" y="150">from the base's forks:</text><text x="954" y="168">what is there to gain</text>
+  <text x="954" y="230" class="ts">THE ROOM</text>
+
+  <text x="954" y="411" class="tt">DISTILL</text>
+  <text x="954" y="440">training forks become rows</text><text x="954" y="458">by a rule in code,</text><text x="954" y="476">never by taste</text>
+  <rect x="950" y="508" width="84" height="16" class="bgf"/><text x="954" y="520" class="ts">THE BINDING</text>
+
+  <text x="674" y="411" class="tt">TRAIN</text>
+  <text x="674" y="440">the adapter is trained,</text><text x="674" y="458">outside the room's code</text>
+  <rect x="670" y="508" width="58" height="16" class="bgf"/><text x="674" y="520" class="ts">THE GPU</text>
+
+  <text x="394" y="411" class="tt">SCORE</text>
+  <text x="394" y="440">both arms' forks to rows</text><text x="394" y="458">exams drawn, asked, marked</text>
+  <text x="394" y="520" class="ts">THE ROOM · asking: the GPU</text>
+
+  <text x="114" y="411" class="tt">SCOUT</text>
+  <text x="114" y="440">standing at each G</text><text x="114" y="458">rank and harms</text><text x="114" y="476">written into the passport</text>
+  <text x="114" y="520" class="ts">THE ROOM</text>
+
+  <!-- top row: what moves -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <path d="M320 165H376" marker-end="url(#a2)"/><path d="M600 165H656" marker-end="url(#a2)"/><path d="M880 165H936" marker-end="url(#a2)"/>
+  </g>
+  <text x="350" y="156" class="ts mid">PLAN</text><text x="630" y="156" class="ts mid">day files</text><text x="910" y="156" class="ts mid">CURVE</text>
+
+  <!-- the early exit -->
+  <path d="M1050 90V46" stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a2)"/>
+  <text x="1050" y="34" class="mid">no headroom: the cycle ends here</text>
+
+  <!-- between the rows: the three classes of trunk, and the way on -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <path d="M440 240V376" marker-end="url(#a2)"/>
+    <path d="M500 240V376" marker-end="url(#a2)"/>
+    <path d="M560 240V290H1000V376" marker-end="url(#a2)"/>
+    <path d="M1100 240V376" marker-end="url(#a2)"/>
+    <path d="M210 380V244" marker-end="url(#a2)"/>
+  </g>
+  <text x="432" y="300" class="th end" style="font-size:12px">DEVELOPMENT</text><text x="432" y="314" class="ts end">scouted often</text>
+  <text x="512" y="338" class="th" style="font-size:12px">SEALED</text><text x="512" y="352" class="ts">opened once</text>
+  <text x="780" y="281" class="ts mid">TRAINING trunks: their forks yield the material</text>
+  <text x="1112" y="302" class="ts">if there is</text><text x="1112" y="316" class="ts">something to gain</text>
+  <text x="202" y="306" class="ts end">next cycle:</text><text x="202" y="320" class="ts end">a new attempt</text>
+  <!-- lock on the sealed way -->
+  <path d="M496.5 316v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="494" y="316" width="12" height="9" class="bgf" stroke="currentColor" stroke-width="1.3"/>
+
+  <!-- bottom row: what moves, and the two locked doors -->
+  <path d="M940 455H884" stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a2)"/>
+  <path class="mk" d="M660 455H604" stroke-width="1.9" fill="none" marker-end="url(#a2m)"/>
+  <path d="M380 455H324" stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a2)"/>
+  <path d="M912.5 451v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="910" y="451" width="12" height="9" class="bgf" stroke="currentColor" stroke-width="1.3"/>
+  <path d="M632.5 451v-3.5a3.5 3.5 0 0 1 7 0v3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="630" y="451" width="12" height="9" class="bgf" stroke="currentColor" stroke-width="1.3"/>
+  <text x="910" y="549" class="ts mid">rows</text><text x="910" y="564" class="ts mid">word: train · one run</text>
+  <text x="630" y="549" class="ts mid">the adapter</text><text x="630" y="564" class="ts mid">word: load · one cycle</text>
+  <text x="350" y="446" class="ts mid">SCORES</text>
+
+  <!-- the real, from outside -->
+  <path d="M770 592V535" stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a2)"/>
+  <text x="770" y="608" class="ts mid">THE REAL, beside: his own texts</text>
+  <path d="M210 592V535" stroke="currentColor" stroke-width="1.4" fill="none" marker-end="url(#a2)"/>
+  <text x="210" y="608" class="ts mid">THE REAL, sealed: the last exam</text>
+
+  <!-- what leaves -->
+  <path class="mk" d="M100 455H46" stroke-width="1.9" fill="none" marker-end="url(#a2m)"/>
+  <text x="70" y="441" class="ts mid">PASSPORT</text><text x="70" y="474" class="ts mid">its rank</text>
+
+  <!-- legend -->
+  <rect x="380" y="622" width="28" height="14" fill="url(#h2g)" stroke="currentColor" stroke-width=".8"/><text x="416" y="633" class="ts">whoever holds the GPU</text>
+  <rect x="588" y="622" width="28" height="14" fill="url(#h2b)" stroke="currentColor" stroke-width=".8"/><text x="624" y="633" class="ts">the binding: it knows the simulation</text>
+  <rect x="880" y="622" width="28" height="14" fill="none" stroke="currentColor" stroke-width=".8"/><text x="916" y="633" class="ts">the room: code, no model</text>
+</svg>
+    </div>
+    <figcaption><p><b>The room declares, reads and rules. It calls no model and trains nothing.</b> Whoever holds the GPU lives the lives and trains the adapter. Two doors are locked: a training run and a loaded resident each wait for the owner's word. One exit comes early: where the plain base leaves nothing to gain, the cycle ends before anything is trained.</p></figcaption>
+  </figure>
+  <ul class="notes">
+    <li><b>Three kinds of life</b>A trunk is declared for training, for development or sealed, before its first call. It never changes. No fork is both trained from and scouted.</li>
+    <li><b>Declared before</b>The attempt is hashed with its bars and margins before anything runs. A bar that moves is a new attempt, and it enters the passport as a new cycle.</li>
+    <li><b>The real, twice</b>His own texts train beside whatever the room yields. One stretch of his life stays sealed and is opened once, for a final candidate.</li>
+  </ul>
+</section>
+
+<!-- ============================ A-03 DETAILS ============================ -->
+<section class="sheet" aria-labelledby="s3">
+  <div class="strip"><span class="no">A-03</span><h2 id="s3">Details</h2><span class="scale">1 the ruling at one rung · 2 the passport</span></div>
+  <div class="details">
+  <figure>
+    <div class="draw" tabindex="0">
+<svg viewBox="0 0 600 330" role="img" aria-label="How one rung is ruled. Each trunk gives one gain of the resident over the base. A 95 percent interval of the mean of those gains is set against zero, the declared bar and the declared hold. Above zero with the mean past the bar, the rung stands. Under the bar but no worse than minus the hold, it holds. Below that, it does not stand.">
+  <text x="40" y="24" class="tt">1 · THE RULING AT ONE RUNG</text>
+  <path d="M150 52V292M360 52V292" stroke="currentColor" stroke-width=".9" stroke-dasharray="5 4" fill="none" opacity=".75"/>
+  <path d="M230 52V292" stroke="currentColor" stroke-width="1.3" fill="none"/>
+  <text x="150" y="46" class="ts mid">− hold</text><text x="230" y="46" class="ts mid">0</text><text x="360" y="46" class="ts mid">the bar</text>
+
+  <path d="M40 110H570M40 190H570M40 270H570" stroke="currentColor" stroke-width=".7" opacity=".4" fill="none"/>
+
+  <text x="40" y="82" class="th">STANDS</text><text x="570" y="82" class="ts end">interval above 0, mean past bar</text>
+  <g fill="currentColor"><circle cx="380" cy="110" r="4.6"/><circle cx="420" cy="110" r="4.6"/><circle cx="470" cy="110" r="4.6"/></g>
+  <path class="mk" d="M310 116V130M310 123H536M536 116V130" stroke-width="2" fill="none"/><path class="mk" d="M423 116V130" stroke-width="3.4" fill="none"/>
+
+  <text x="40" y="162" class="th">HOLDS</text><text x="570" y="162" class="ts end">under the bar, yet no worse</text>
+  <g fill="currentColor"><circle cx="205" cy="190" r="4.6"/><circle cx="240" cy="190" r="4.6"/><circle cx="262" cy="190" r="4.6"/></g>
+  <path class="mk" d="M162 196V210M162 203H310M310 196V210" stroke-width="2" fill="none"/><path class="mk" d="M236 196V210" stroke-width="3.4" fill="none"/>
+
+  <rect x="34" y="230" width="128" height="17" class="bgf"/>
+  <text x="40" y="242" class="th">DOES NOT STAND</text><text x="570" y="242" class="ts end">interval falls below − hold</text>
+  <g fill="currentColor"><circle cx="70" cy="270" r="4.6"/><circle cx="150" cy="270" r="4.6"/><circle cx="255" cy="270" r="4.6"/></g>
+  <path class="mk" d="M48 276V290M48 283H268M268 276V290" stroke-width="2" fill="none"/><path class="mk" d="M158 276V290" stroke-width="3.4" fill="none"/>
+
+  <text x="40" y="318" class="ts">one dot a trunk: the resident's mean over its forks, less the base's</text>
+</svg>
+    </div>
+    <figcaption><p><b>One gain a trunk, and an interval over them.</b> The bracket is the 95% interval of the mean, and its tick is the mean. Where it sits against zero, the bar and the hold decides the rung. With fewer than three trunks measured the answer is "not measured", never "stands".</p></figcaption>
+  </figure>
+  <figure>
+    <div class="draw" tabindex="0">
+<svg viewBox="0 0 600 330" role="img" aria-label="The passport is a chain of entries: birth, word, cycle, scouting, ruling. Each carries the hash of the one before. The hash of the last entry, the head, is kept outside the file, where a rewrite of the file cannot reach it.">
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+    <marker id="a4m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mkf" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+  <text x="20" y="24" class="tt">2 · THE PASSPORT</text>
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="20" y="64" width="100" height="58"/><rect x="135" y="64" width="100" height="58"/><rect x="250" y="64" width="100" height="58"/><rect x="365" y="64" width="100" height="58"/><rect x="480" y="64" width="100" height="58" stroke-width="2.6"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="1.3">
+    <path d="M120 93H133" marker-end="url(#a4)"/><path d="M235 93H248" marker-end="url(#a4)"/><path d="M350 93H363" marker-end="url(#a4)"/><path d="M465 93H478" marker-end="url(#a4)"/>
+  </g>
+  <text x="70" y="86" class="th mid">BIRTH</text><text x="70" y="101" class="ts mid">who it is,</text><text x="70" y="113" class="ts mid">its owner</text>
+  <text x="185" y="86" class="th mid">WORD</text><text x="185" y="101" class="ts mid">load, train:</text><text x="185" y="113" class="ts mid">who, when</text>
+  <text x="300" y="86" class="th mid">CYCLE</text><text x="300" y="101" class="ts mid">material,</text><text x="300" y="113" class="ts mid">rule, run</text>
+  <text x="415" y="86" class="th mid">SCOUTING</text><text x="415" y="101" class="ts mid">every measure</text><text x="415" y="113" class="ts mid">at every G</text>
+  <text x="530" y="86" class="th mid">RULING</text><text x="530" y="101" class="ts mid">density,</text><text x="530" y="113" class="ts mid">rank, harms</text>
+
+  <path d="M20 132V138H465V132" stroke="currentColor" stroke-width="1" fill="none"/>
+  <text x="242" y="156" class="ts mid">each entry carries the hash of the one before</text>
+
+  <path d="M20 200H580" stroke="currentColor" stroke-width="1" stroke-dasharray="6 5" fill="none"/>
+  <text x="20" y="192" class="ts">THE FILE</text><text x="20" y="216" class="ts">OUTSIDE THE FILE</text>
+
+  <path class="mk" d="M530 122V236" stroke-width="1.9" fill="none" marker-end="url(#a4m)"/>
+  <rect class="mk" x="400" y="238" width="180" height="46" fill="none" stroke-width="1.7"/>
+  <text x="490" y="258" class="th mid">THE HEAD</text><text x="490" y="274" class="ts mid">the last hash, committed</text>
+
+  <text x="20" y="254">A rewrite can recompute every hash.</text>
+  <text x="20" y="272">It cannot reach the head.</text>
+</svg>
+    </div>
+    <figcaption><p><b>The passport is what moves with an adapter.</b> It holds who the resident is, every word given for it, each cycle and each ruling. The chain shows accidents. Against a rewrite there is only the head, kept where the writer of the file cannot reach.</p></figcaption>
+  </figure>
+  </div>
+</section>
+
+<!-- ============================ TITLE BLOCK ============================ -->
+<dl class="block" aria-label="Title block">
+  <div class="big"><dt>Drawing</dt><dd>The Häresiarch</dd></div>
+  <div><dt>Project</dt><dd>Hegel in Delhi</dd></div>
+  <div><dt>Sheets</dt><dd>A-01 section · A-02 plan · A-03 details</dd></div>
+  <div><dt>Drawn from</dt><dd><code>haeresiarch/README.md</code>, the specification the code is built to</dd></div>
+  <div><dt>Built</dt><dd>The room's code, a toy world, the binding for his world. 201 tests.</dd></div>
+  <div><dt>Not yet</dt><dd>No night has run. No resident has been scouted. The ruling in A-01 is an example.</dd></div>
+  <div><dt>Waits for</dt><dd>The owner's word.</dd></div>
+</dl>
+
+</div>
