@@ -32,6 +32,7 @@ import argparse
 import hashlib
 import json
 import os
+from pathlib import Path
 import re
 import sys
 
@@ -591,6 +592,42 @@ def cmd_passport(a):
         raise Refusal("the passport's chain is broken")
 
 
+def cmd_dream(a):
+    from haeresiarch import dream as dream_mod
+    binding = worlds.load(a.binding)
+    manifest = dream_mod.compile_dream(
+        binding, a.life, a.up_to, a.real, a.out,
+        real_heldout_paths=a.real_heldout or (),
+        min_real_share=a.min_real_share,
+        heldout_share=a.heldout_share,
+        seed=a.seed,
+        include_reflections=not a.no_reflections,
+    )
+    c = manifest["counts"]
+    print(f"Dream compiled into {a.out}: {c['train_total']} train ({c['train_real']} real [{manifest['actual_real_share']:.1%}], "
+          f"{c['train_lived']} lived), {c['heldout_total']} held-out.")
+
+
+def cmd_density(a):
+    from haeresiarch import dream as dream_mod
+    items = dream_mod._read_jsonl(a.exam)
+    ablated = json.loads(Path(a.ablated).read_text(encoding="utf-8"))
+    ablated_ids = ablated["ids"] if isinstance(ablated, dict) and "ids" in ablated else ablated
+    res = dream_mod.density_score(
+        items, ablated_ids,
+        dream_mod._reply_map(a.base), dream_mod._reply_map(a.core), dream_mod._reply_map(a.dream),
+        max_hallucination_increase=a.max_hallucination_increase,
+        core_real_ppl=a.core_real_ppl, dream_real_ppl=a.dream_real_ppl,
+        max_ppl_increase=a.max_ppl_increase,
+    )
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "DENSITY.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Density ({res['ablated_items']} ablated items): base {res['arms']['base']['right_share']:.1%}, "
+          f"core {res['arms']['core']['right_share']:.1%}, dream {res['arms']['dream']['right_share']:.1%} "
+          f"(gain vs core {res['density_gain_vs_core']:+.1%}, densified={res['densified']}).")
+
+
 def parser():
     ap = argparse.ArgumentParser(prog="python3 -m haeresiarch", description="A room where adapters train under gravity.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -620,6 +657,14 @@ def parser():
         (("--who",), {}), (("--date",), {}), (("--allows",), {}), (("--attempt",), {}), (("--body",), {}),
         (("--when",), {"default": "undated"}))
     add("passport", cmd_passport, (("passport",), {}), (("--head",), {}))
+    add("dream", cmd_dream, (("--binding",), req), (("--life",), req), (("--up-to",), {"type": int, "required": True}),
+        (("--real",), {"nargs": "+", "required": True}), (("--real-heldout",), {"nargs": "+"}), (("--out",), req),
+        (("--min-real-share",), {"type": float, "default": 0.50}), (("--heldout-share",), {"type": float, "default": 0.15}),
+        (("--seed",), {"type": int, "default": 3407}), (("--no-reflections",), {"action": "store_true"}))
+    add("density", cmd_density, (("--exam",), req), (("--ablated",), req), (("--base",), req), (("--core",), req),
+        (("--dream",), req), (("--out",), req), (("--max-hallucination-increase",), {"type": float, "default": 0.05}),
+        (("--core-real-ppl",), {"type": float}), (("--dream-real-ppl",), {"type": float}),
+        (("--max-ppl-increase",), {"type": float, "default": 0.05}))
     return ap
 
 

@@ -270,7 +270,10 @@ def run_loop(args, backend, train_rows, held_rows, out, log, say=print):
 def hyperparameters(args):
     keys = ("base", "rank", "alpha", "lr", "epochs", "batch", "accum", "seq", "save_steps", "eval_steps", "patience",
             "goldfish", "goldfish_k", "goldfish_context", "seed", "max_steps", "text_only", "loss_target_gib")
-    return {k: getattr(args, k) for k in keys}
+    out = {k: getattr(args, k) for k in keys}
+    if getattr(args, "core_adapter", None):
+        out["core_adapter"] = args.core_adapter
+    return out
 
 
 def train(args, backend=None, say=print):
@@ -314,6 +317,7 @@ def train(args, backend=None, say=print):
 class TorchBackend:
     """The real thing. Every heavy import is inside a method. Not run by any test: the PC rehearsal is its test."""
     model = tokenizer = optimizer = None
+    has_core_adapter = False
 
     def load_tokenizer(self, args):
         from transformers import AutoTokenizer
@@ -325,8 +329,22 @@ class TorchBackend:
         self.torch = torch
         torch.manual_seed(args.seed)
         self.model, _ = train_hegel.load_model(args)            # QLoRA, LoRA on attention and MLP: the one definition
+        core_path = getattr(args, "core_adapter", None)
+        if core_path:
+            # Mount frozen identity core beside the trainable dream adapter ("default"):
+            # never merge into 4-bit base weights, and never update core parameters.
+            self.model.load_adapter(str(core_path), adapter_name="core", is_trainable=False)
+            for name, p in self.model.named_parameters():
+                if ".core." in name:
+                    p.requires_grad = False
+                elif ".default." in name:
+                    p.requires_grad = True
+            self.model.base_model.set_adapter(["core", "default"])
+            self.has_core_adapter = True
         import bitsandbytes as bnb
         params = [p for p in self.model.parameters() if p.requires_grad]
+        if not params:
+            raise RuntimeError("no trainable parameters after loading adapters")
         self.params = params
         self.optimizer = bnb.optim.AdamW8bit(params, lr=args.lr, weight_decay=0.0)
         self.model.train()
@@ -371,7 +389,18 @@ class TorchBackend:
         return (float(total) if total is not None else 0.0), n
 
     def save(self, path):
-        self.model.save_pretrained(str(path))
+        if self.has_core_adapter:
+            # Export only the plastic dream adapter ("default") as a standalone LoRA folder
+            # so convert_lora_to_gguf.py produces a clean second GGUF served alongside --lora core.
+            from peft import get_peft_model_state_dict
+            from safetensors.torch import save_file
+            out = Path(path)
+            out.mkdir(parents=True, exist_ok=True)
+            state = get_peft_model_state_dict(self.model, adapter_name="default")
+            save_file(state, str(out / "adapter_model.safetensors"))
+            self.model.peft_config["default"].save_pretrained(str(out))
+        else:
+            self.model.save_pretrained(str(path))
 
 
 # ── the command line ────────────────────────────────────────────────
@@ -398,6 +427,7 @@ def parser():
     p.add_argument("--max-steps", type=int, help="cap on optimizer steps (the rehearsal passes 3)")
     p.add_argument("--text-only", action="store_true", help="load the language model without the vision encoder")
     p.add_argument("--loss-target-gib", type=float, help="explicit Unsloth fused loss chunk memory budget in GiB")
+    p.add_argument("--core-adapter", help="optional frozen core LoRA folder; trains a standalone dream LoRA beside it without merging into 4-bit base")
     p.add_argument("--check-data", action="store_true", help="validate the two files and stop; needs no GPU and no torch")
     p.set_defaults(bf16=False)                                   # load_model reads it; this trainer is always QLoRA
     return p

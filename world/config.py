@@ -126,6 +126,15 @@ class Config:
         if self.claim_check and not self.outcome_memory:
             raise ValueError('HEGEL_CLAIM_CHECK requires HEGEL_OUTCOME_MEMORY')
         self.claim_calibration = Path(v.get('HEGEL_CLAIM_CALIBRATION',self.repo/'pc/claim-calibration.json')).expanduser()
+        ablate_raw = v.get("HEGEL_MEMORY_ABLATE", "").strip().lower()
+        ablate_parts = {p.strip() for p in ablate_raw.split(",") if p.strip()} if ablate_raw else set()
+        if ablate_parts - {"all", "people", "place", "nights"}:
+            raise ValueError("HEGEL_MEMORY_ABLATE must be empty, 'all', or a comma-separated subset of people,place,nights")
+        self.memory_ablate = ablate_parts
+        self.memory_lookback = int(v.get("HEGEL_MEMORY_LOOKBACK", "14") or 14)
+        self.memory_max_total = int(v.get("HEGEL_MEMORY_MAX_TOTAL", "850") or 850)
+        if self.memory_lookback < 1 or self.memory_max_total < 0:
+            raise ValueError("HEGEL_MEMORY_LOOKBACK must be >= 1 and HEGEL_MEMORY_MAX_TOTAL >= 0")
 
     def get(self, key, default=None):
         return self.values.get(key, default)
