@@ -13,6 +13,10 @@ at scale 0 (plain /completion, the scale set per request), and restores the orig
 with the same bytes in every input. It trains at night: the restore deadline may be the next morning, at 08:15 Berlin at the latest, and
 must leave the usual reserve before the power cutoff. There is one controller and no automatic restart; every failure restores.
 Every saved checkpoint stays. Converting more of them is a later step, not this launcher's.
+
+There are two named recipes: "letters" (the default) and "dream", chosen by the optional key `recipe_name` of the machine configuration.
+The dream trains a short list of ledger facts to be learned by heart: no goldfish mask, fixed epochs, evaluations and checkpoints every 20
+steps, and the whole schedule or nothing. The dream's runbook is pc/DREAM-1.md.
 """
 import argparse
 import fcntl
@@ -37,9 +41,15 @@ from pc import train_letters  # noqa: E402
 VERSION = "training4-letters-1"
 RECIPE = dict(rank=16, alpha=32, lr=1e-4, epochs=3, batch=1, accum=8, seq=1536, patience=3, goldfish=True, goldfish_k=4,
               goldfish_context=13, seed=3407, text_only=True, loss_target_gib=0.125)
+DREAM_RECIPE = dict(rank=16, alpha=32, lr=1e-4, epochs=16, batch=1, accum=8, seq=1536, patience=99, goldfish=False, goldfish_k=4,
+                    goldfish_context=13, seed=3407, text_only=True, loss_target_gib=0.125)
+RECIPES = {"letters": RECIPE, "dream": DREAM_RECIPE}
 REAL_EVAL_STEPS, REAL_SAVE_STEPS = 50, 50
 REHEARSAL_STEPS, REHEARSAL_EVAL_STEPS = 3, 2
 MINIMUM_REAL_STEPS = 100                  # two evaluations: a shorter window is not worth the night (unless the whole schedule is shorter)
+# per recipe: evaluation and save interval of a real run, and whether the window may cut the schedule short (letters) or not (dream)
+SCHEDULES = {"letters": dict(eval_steps=REAL_EVAL_STEPS, save_steps=REAL_SAVE_STEPS, whole=False),
+             "dream": dict(eval_steps=20, save_steps=20, whole=True)}
 BERLIN = ZoneInfo("Europe/Berlin")
 NIGHT_END, DAY_END = (8, 15, 0), (20, 0, 0)
 POWER_MARGIN = 900                        # the existing cutoff must come this long after the restore deadline
@@ -70,6 +80,19 @@ def check_power(power, deadline):
         raise ValueError("existing power cutoff lacks restoration margin; no power change")
 
 
+def recipe_name(data):
+    """The recipe's name in a machine config or an intent: "letters" when the key is absent; ValueError for a name nobody declared."""
+    name = data.get("recipe_name", "letters")
+    if name not in RECIPES:
+        raise ValueError(f"unknown recipe_name {name!r}; known: {', '.join(sorted(RECIPES))}")
+    return name
+
+
+def minimum_steps(name, upper):
+    """The fewest optimizer steps a real run of recipe `name` may take: the whole schedule for the dream, a shortened one for letters."""
+    return upper if SCHEDULES[name]["whole"] else min(MINIMUM_REAL_STEPS, upper)
+
+
 def fit_steps(estimate, upper, interval, available):
     """The most optimizer steps (at most `upper`) whose measured projection fits `available` seconds; 0 if none."""
     for steps in range(upper, 0, -1):
@@ -81,14 +104,15 @@ def fit_steps(estimate, upper, interval, available):
 # ── the intent ──────────────────────────────────────────────────────
 def training_argv(data):
     """The trainer's whole command line, from the intent alone."""
-    r = RECIPE
+    r = RECIPES[recipe_name(data)]
     argv = ["--base", data["base_model"], "--train", data["train"], "--heldout", data["heldout"],
             "--out", str(lifecycle.intent_paths(data)["training"]), "--rank", str(r["rank"]), "--alpha", str(r["alpha"]),
             "--lr", str(r["lr"]), "--epochs", str(r["epochs"]), "--batch", str(r["batch"]), "--accum", str(r["accum"]),
             "--seq", str(r["seq"]), "--save-steps", str(data["save_steps"]), "--eval-steps", str(data["eval_steps"]),
-            "--patience", str(r["patience"]), "--goldfish", "--goldfish-k", str(r["goldfish_k"]),
-            "--goldfish-context", str(r["goldfish_context"]), "--seed", str(r["seed"]), "--max-steps", str(data["steps"]),
-            "--text-only", "--loss-target-gib", str(r["loss_target_gib"])]
+            "--patience", str(r["patience"])]
+    if r["goldfish"]:                       # without the flag the trainer applies no mask (pc/train_letters.py, `if args.goldfish:`)
+        argv += ["--goldfish", "--goldfish-k", str(r["goldfish_k"]), "--goldfish-context", str(r["goldfish_context"])]
+    argv += ["--seed", str(r["seed"]), "--max-steps", str(data["steps"]), "--text-only", "--loss-target-gib", str(r["loss_target_gib"])]
     return argv
 
 
@@ -99,7 +123,7 @@ def load(path, expected=None):
     data = lifecycle.read(path)
     if data.get("version") != VERSION or path != Path(data["run_dir"]) / "INTENT.json":
         raise ValueError("Training 4 intent must remain at its original path")
-    if Path(data["source_dir"]).resolve() != REPO or data["recipe"] != RECIPE:
+    if Path(data["source_dir"]).resolve() != REPO or data["recipe"] != RECIPES[recipe_name(data)]:
         raise ValueError("source or recipe differs")
     if data["trial_port"] == 8082 or not 1024 <= data["trial_port"] <= 65535:
         raise ValueError("adapter uses a separate loopback port")
@@ -107,10 +131,12 @@ def load(path, expected=None):
         raise ValueError("restart/adoption are not permitted")
     if data["adapter_subdir"] not in ("best", "final") or data["training_argv"] != training_argv(data):
         raise ValueError("worker and intent arguments disagree")
+    schedule = SCHEDULES[recipe_name(data)]
     if data["dry_run"]:
         if (data["steps"], data["eval_steps"], data["save_steps"]) != (REHEARSAL_STEPS, REHEARSAL_EVAL_STEPS, 2):
             raise ValueError("rehearsal schedule differs")
-    elif (data["eval_steps"], data["save_steps"]) != (REAL_EVAL_STEPS, REAL_SAVE_STEPS) or not min(MINIMUM_REAL_STEPS, data["upper_steps"]) <= data["steps"] <= data["upper_steps"]:
+    elif ((data["eval_steps"], data["save_steps"]) != (schedule["eval_steps"], schedule["save_steps"])
+          or not minimum_steps(recipe_name(data), data["upper_steps"]) <= data["steps"] <= data["upper_steps"]):
         raise ValueError("real run schedule differs from the recipe or the measured window")
     return data
 
@@ -133,6 +159,8 @@ def validate_rehearsal(config):
     for key in ("base_model", "base_gguf", "train", "heldout", "converter", "converter_base"):
         if config[key] != previous[key]:
             raise ValueError("rehearsal input differs: " + key)
+    if config.get("recipe_name", "letters") != previous.get("recipe_name", "letters"):
+        raise ValueError("rehearsal input differs: recipe_name")
     if subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip() != previous["commit"]:
         raise ValueError("source changed since the rehearsal; review and rehearse the new source")
     for filename, key in (("training/RESULT.json", "training_sha256"), ("PHASE-C-END.json", "serve_sha256"),
@@ -170,9 +198,11 @@ def create(config, root, restore_by, rehearsal, now=None):
         raise ValueError("no remaining compute window")
     if subprocess.check_output(["git", "-C", str(REPO), "status", "--porcelain"]):
         raise RuntimeError("reviewed source checkout must be clean")
+    name = recipe_name(config)
+    recipe, schedule = RECIPES[name], SCHEDULES[name]
     train, heldout = train_letters.validate(config["train"], config["heldout"])
-    upper = train_letters.total_steps(len(train), RECIPE["batch"], RECIPE["accum"], RECIPE["epochs"])
-    data = dict(config, version=VERSION, source_dir=str(REPO), run_dir=str(root), dry_run=bool(rehearsal), recipe=RECIPE,
+    upper = train_letters.total_steps(len(train), recipe["batch"], recipe["accum"], recipe["epochs"])
+    data = dict(config, version=VERSION, source_dir=str(REPO), run_dir=str(root), dry_run=bool(rehearsal), recipe=recipe,
                 restore_by=restore_by, phase_b_cap_s=25200, no_restarts=True, no_automatic_adoption=True,
                 written_utc=lifecycle.utc(), adapter_subdir="best", upper_steps=upper, train_rows=len(train), heldout_rows=len(heldout))
     previous = None
@@ -183,11 +213,13 @@ def create(config, root, restore_by, rehearsal, now=None):
     else:
         previous, verdict = validate_rehearsal(config)
         data["estimate"] = verdict["estimate"]
-        data.update(eval_steps=REAL_EVAL_STEPS, save_steps=REAL_SAVE_STEPS)
+        data.update(eval_steps=schedule["eval_steps"], save_steps=schedule["save_steps"])
         available = min(deadline - now - lifecycle.RESTORE_RESERVE, data["phase_b_cap_s"]) - data["estimate"]["phase_c_seconds"]
-        data["steps"] = fit_steps(data["estimate"], upper, REAL_EVAL_STEPS, available)
-        if data["steps"] < min(MINIMUM_REAL_STEPS, upper):
-            raise ValueError(f"the window fits only {data['steps']} steps; at least {min(MINIMUM_REAL_STEPS, upper)} are needed")
+        data["steps"] = fit_steps(data["estimate"], upper, schedule["eval_steps"], available)
+        needed = minimum_steps(name, upper)
+        if data["steps"] < needed:
+            whole = " (the whole schedule: a dream cut short is not the declared dream)" if schedule["whole"] else ""
+            raise ValueError(f"the window fits only {data['steps']} steps; at least {needed} are needed{whole}")
     data["commit"] = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
     paths = [REPO / n for n in subprocess.check_output(["git", "-C", str(REPO), "ls-files", "-z"]).decode().split("\0") if n]
     paths += [Path(data[k]) for k in ("train", "heldout", "converter", "base_gguf", "power_receipt")] + [Path(data["original"]["launcher"])]
@@ -262,7 +294,7 @@ def train_worker(data, path, expected):
         raise RuntimeError("no successful pre-Python admission")
     if time.time() - lifecycle.epoch(admission["utc"]) > 120:
         raise RuntimeError("admission is stale")
-    os.environ["UNSLOTH_CE_LOSS_TARGET_GB"] = str(RECIPE["loss_target_gib"])
+    os.environ["UNSLOTH_CE_LOSS_TARGET_GB"] = str(RECIPES[recipe_name(data)]["loss_target_gib"])
     import unsloth  # noqa: F401  (patches Transformers before the trainer imports it)
     args = train_letters.parser().parse_args(training_argv(data))
     inner = train_letters.TorchBackend()
