@@ -358,6 +358,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "14:30",
+   "to": "15:30",
+   "mode": "inside",
+   "at": "home",
+   "now": "Resting at home."
   }
  ],
  "entries": [
@@ -869,6 +876,22 @@
     }
    ],
    "t": "13:45",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The air quality is atrocious, a brown shroud that makes the lungs protest against the very act of breathing. I have walked three kilometres and the heat, though moderated by the overcast, has settled a fatigue in the bones. There is no meal until six, and the afternoon stretches out like a dull lecture on a subject I have already mastered. I shall rest.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi"
+    }
+   ],
+   "t": "14:30",
    "place": "home"
   }
  ],
@@ -1865,6 +1888,65 @@
      "text": "To this outward personality there was added great eloquence and profound perception; not only did he undertake to impart this to his individual friends, but he proceeded to bring a general influence to bear on public culture, both in regard to understanding and to the whole manner of life and morals."
     }
    ]
+  },
+  {
+   "t": "14:30",
+   "end": "15:30",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The air quality is atrocious, a brown shroud that makes the lungs protest against the very act of breathing. I have walked three kilometres and the heat, though moderated by the overcast, has settled a fatigue in the bones. There is no meal until six, and the afternoon stretches out like a dull lecture on a subject I have already mastered. I shall rest.",
+    "action": "rest",
+    "place": "home",
+    "minutes": 60,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 331.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 4.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi",
+     "id": "haldane-3:1001"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi",
+     "text": "Jacobi was a man of the highest character and culture. He was long occupied with State affairs, and in Düsseldorf he held a public office which was connected with the administration of the finance department in the State. At the time of the French Revolution he was obliged to retire."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1915,7 +1997,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T14:30+05:30",
+  "until": "2026-12-05T15:30+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -2523,7 +2605,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "323f03f561dbf344c8c2b13b2e10539c369fa47582363008125a8e38e36077f5",
+  "source_sha256": "4cf2f9bb2a50d15df107917b3ebb3c87660bc0275a34c32571e07e45e53f4c5a",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3776,68 +3858,114 @@
     "text": "Weather: 22 °C, overcast. Air quality index: 330."
    },
    {
-    "id": "2026-12-05:event:93d85c48df0b4718:1",
+    "id": "2026-12-05:event:164076bc56ff8c68:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 15,
+     "sha256": "164076bc56ff8c68f75cac97082e11e53166b4755d9ccc67964316b99a9c9e97"
+    },
+    "type": "action",
+    "action": "rest",
+    "time": "14:30",
+    "end": "15:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:79715d77c0cf5301:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      0
+     ],
+     "sha256": "79715d77c0cf5301521875aa4200c3d841ad88e80f0fc3a3bf33810565ef6834"
+    },
+    "type": "observation",
+    "time": "14:30",
+    "place": "home",
+    "text": "Weather: 22 °C, overcast. Air quality index: 331."
+   },
+   {
+    "id": "2026-12-05:event:a77f13cd004dc58e:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "14:30",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-12-05:event:a9cc9d39b3cdf405:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "93d85c48df0b471894dc007d998fdc3b0249df365d45909556330e525ba0e043"
+     "sha256": "a9cc9d39b3cdf405447c579dabc81a45072df020b4d945c6a2711ee403eb8a2d"
     },
     "type": "cash",
-    "time": "14:30",
+    "time": "15:30",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:aa66579ef0ffb6b3:1",
+    "id": "2026-12-05:event:3a984b97eab5ccd2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "aa66579ef0ffb6b30faa1c86e340709bf7903051c4e42d3cbf8f3c0ca9e58ab0"
+     "sha256": "3a984b97eab5ccd2ed5d716fcc77091be32f32f82838ca756ef4f39e5dc5e639"
     },
     "type": "location",
-    "time": "14:30",
+    "time": "15:30",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:c05831c6757eef2c:1",
+    "id": "2026-12-05:event:2c502db5946e04d8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "c05831c6757eef2c32bf4edcae5f84b73435b0452ed3075db705f3e71f242b4d"
+     "sha256": "2c502db5946e04d8411f7435b8f1399ccfea95d0483be573929b5b3e91674f7f"
     },
     "type": "inventory",
-    "time": "14:30",
+    "time": "15:30",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:e8dd821ab32f3046:1",
+    "id": "2026-12-05:event:7cd6bbaedf0cf74c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "e8dd821ab32f3046e1f4112f6ba35038ed86f81f1f2ed49747d50258f0a4d5e1"
+     "sha256": "7cd6bbaedf0cf74cc2078e764a7fe19e2815026dad469e471c4cea1d0af01b7c"
     },
     "type": "inventory",
-    "time": "14:30",
+    "time": "15:30",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:e607dff138261f6b:1",
+    "id": "2026-12-05:event:0cdb24e94aa6486a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "e607dff138261f6b5967d34943a564aa1ed33386b6a08ff1d9615835202348f0"
+     "sha256": "0cdb24e94aa6486ab2aad62b09bd6b909bccdd407c5f958f646b676fbe5e9fe5"
     },
     "type": "inventory",
-    "time": "14:30",
+    "time": "15:30",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -3856,7 +3984,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "14:30",
+    "time": "15:30",
     "place": null
    }
   ]
