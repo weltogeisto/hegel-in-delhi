@@ -19,25 +19,25 @@
    },
    {
     "temp": 14,
-    "sky": "overcast",
+    "sky": "a brown haze",
     "rain": 0,
     "aqi": 310
    },
    {
     "temp": 14,
-    "sky": "a brown haze",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 312
    },
    {
-    "temp": 14,
-    "sky": "a brown haze",
+    "temp": 13,
+    "sky": "overcast",
     "rain": 0,
     "aqi": 314
    },
    {
     "temp": 13,
-    "sky": "overcast",
+    "sky": "a brown haze",
     "rain": 0,
     "aqi": 316
    },
@@ -84,7 +84,7 @@
     "aqi": 326
    },
    {
-    "temp": 22,
+    "temp": 21,
     "sky": "overcast",
     "rain": 0,
     "aqi": 327
@@ -96,20 +96,20 @@
     "aqi": 328
    },
    {
-    "temp": 23,
+    "temp": 22,
     "sky": "overcast",
     "rain": 0,
     "aqi": 330
    },
    {
-    "temp": 23,
-    "sky": "overcast",
+    "temp": 22,
+    "sky": "a brown haze",
     "rain": 0,
     "aqi": 331
    },
    {
     "temp": 22,
-    "sky": "overcast",
+    "sky": "a brown haze",
     "rain": 0,
     "aqi": 332
    },
@@ -120,7 +120,7 @@
     "aqi": 333
    },
    {
-    "temp": 20,
+    "temp": 19,
     "sky": "overcast",
     "rain": 0,
     "aqi": 334
@@ -132,12 +132,6 @@
     "aqi": 335
    },
    {
-    "temp": 19,
-    "sky": "overcast",
-    "rain": 0,
-    "aqi": 336
-   },
-   {
     "temp": 18,
     "sky": "overcast",
     "rain": 0,
@@ -145,13 +139,19 @@
    },
    {
     "temp": 18,
+    "sky": "overcast",
+    "rain": 0,
+    "aqi": 336
+   },
+   {
+    "temp": 17,
     "sky": "overcast",
     "rain": 0,
     "aqi": 337
    },
    {
     "temp": 17,
-    "sky": "a brown haze",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 337
    }
@@ -253,18 +253,240 @@
    "asleep": true,
    "owl": true,
    "now": "Asleep."
+  },
+  {
+   "from": "09:10",
+   "to": "09:20",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
- "entries": [],
- "steps": [],
- "funnel": {},
+ "entries": [
+  {
+   "k": "world",
+   "text": "Morning papers: “Telangana eyes ₹6.3 lakh crore investments, 11 lakh jobs with new, updated policies” · “Congress workers now deface Telangana Bhavan, KTR has a message for Rahul: ‘Can’t force people to love you’” · “Senior-most IPS officer appointed DGP, apex court order complied with: Odisha Govt to Supreme Court”",
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300; 18:30 at the Habitat Centre: a Kathak evening: dance with tabla and sarangi, free. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30.",
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "expense",
+   "item": "The dhobi",
+   "amount": 300,
+   "to": "the dhobi",
+   "why": "the washing",
+   "settles": true,
+   "text": "Paid to the dhobi.",
+   "charge_id": "cost:dhobi:2026-12-05",
+   "cost": "dhobi",
+   "since": "2026-12-05",
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "The programme officer of the IIC offers him a course of four evenings, one a week at 18:30, at ₹3,000 an evening in cash at the door.",
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "He declines the course.",
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "plan",
+   "items": [
+    {
+     "time": "09:20",
+     "intention": "Discuss the IIC course proposal with Ramesh and prepare for breakfast."
+    },
+    {
+     "time": "10:30",
+     "intention": "Walk to Lodhi Gardens to observe the tombs and the overcast light."
+    },
+    {
+     "time": "12:30",
+     "intention": "Return home for lunch and review the Directorate query files."
+    },
+    {
+     "time": "18:30",
+     "intention": "Attend the free Kathak evening at the Habitat Centre."
+    },
+    {
+     "time": "20:00",
+     "intention": "Return home to rest and plan the German lesson for Ananya."
+    }
+   ],
+   "t": "09:10"
+  },
+  {
+   "k": "diary",
+   "text": "The India International Centre wants me to lecture, four evenings at half past six. A course on the Philosophy of Right, perhaps, or the history of philosophy. It is a step forward in establishing the 'Hegde' persona, and the cash is useful. I must discuss the logistics with Ramesh before the heat rises and breakfast is served.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§219"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§322"
+    }
+   ],
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, read this note to me again. They want a course of four evenings. At the IIC lecture hall, half past six. Is the travel time manageable from here? And what do they mean by 'paid in cash at the door'? I prefer to know the terms before I agree to the burden.",
+   "to": "Ramesh",
+   "t": "09:10",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, Tughlak Road se IIC tak subah ki bheed mein ghanta lagta hai, par shaam ko bus aaram se milega. Cash at the door matlab ticket kharid kar hi andar jaana hai, koi advance booking nahi hai.",
+   "t": "09:10",
+   "place": "home"
+  }
+ ],
+ "steps": [
+  {
+   "t": "09:10",
+   "end": "09:20",
+   "event": "You wake. Overcast, 17 °C. Ramesh has left the papers on the verandah. Headlines: Telangana eyes ₹6.3 lakh crore investments, 11 lakh jobs with new, updated policies; Congress workers now deface Telangana Bhavan, KTR has a message for Rahul: ‘Can’t force people to love you’; Senior-most IPS officer appointed DGP, apex court order complied with: Odisha Govt to Supreme Court. Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300; 18:30 at the Habitat Centre: a Kathak evening: dance with tabla and sarangi, free. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30. Ramesh brings a note from the India International Centre. The Centre was glad of your talk, the programme officer writes. It would like a course of four evenings, one a week, in the lecture hall at half past six: ₹3,000 an evening, paid in cash at the door. You pay the dhobi ₹300 for the washing. Ramesh is here.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The India International Centre wants me to lecture, four evenings at half past six. A course on the Philosophy of Right, perhaps, or the history of philosophy. It is a step forward in establishing the 'Hegde' persona, and the cash is useful. I must discuss the logistics with Ramesh before the heat rises and breakfast is served.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Ramesh, read this note to me again. They want a course of four evenings. At the IIC lecture hall, half past six. Is the travel time manageable from here? And what do they mean by 'paid in cash at the door'? I prefer to know the terms before I agree to the burden.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 17 °C, overcast. Air quality index: 324.",
+    "You wake. Overcast, 17 °C. Ramesh has left the papers on the verandah. Headlines: Telangana eyes ₹6.3 lakh crore investments, 11 lakh jobs with new, updated policies; Congress workers now deface Telangana Bhavan, KTR has a message for Rahul: ‘Can’t force people to love you’; Senior-most IPS officer appointed DGP, apex court order complied with: Odisha Govt to Supreme Court.",
+    "Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300; 18:30 at the Habitat Centre: a Kathak evening: dance with tabla and sarangi, free. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30.",
+    "Ramesh brings a note from the India International Centre. The Centre was glad of your talk, the programme officer writes. It would like a course of four evenings, one a week, in the lecture hall at half past six: ₹3,000 an evening, paid in cash at the door.",
+    "You pay the dhobi ₹300 for the washing.",
+    "Ramesh is here."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "papers",
+    "listings",
+    "offer:exits_course",
+    "purse",
+    "here"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, Tughlak Road se IIC tak subah ki bheed mein ghanta lagta hai, par shaam ko bus aaram se milega. Cash at the door matlab ticket kharid kar hi andar jaana hai, koi advance booking nahi hai.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 20.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§219",
+     "id": "dyde-right:527"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§322",
+     "id": "dyde-right:814"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§219",
+     "text": "The recognition and realization of right in each special case without the subjective instigation of private interests, is the office of a public power, the court of justice. Note. — The office of judge and the court of justice may have originated historically in the patriarchal relation, in force, or in voluntary choice."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§322",
+     "text": "Individuality, as exclusive and independent existence, appears as a relation to other self-dependent states. The independent existence of the actual spirit finds an embodiment in this general self-dependence, which is, therefore, the first freedom and highest dignity of a people."
+    }
+   ],
+   "beat": "exits_course"
+  }
+ ],
+ "funnel": {
+  "saxena_reply": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  },
+  "malhotra_vouch": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  },
+  "bank_account": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  },
+  "exits_course": {
+   "live": 1,
+   "eligible": 1,
+   "shown": 1,
+   "yes": 0,
+   "no": 1
+  },
+  "exits_essay_again": {
+   "live": 1,
+   "eligible": 1,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  },
+  "exits_gift": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  }
+ },
  "owl": null,
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T09:10+05:30",
-  "asleep": true,
-  "imprest": 6356,
+  "until": "2026-12-05T09:20+05:30",
+  "asleep": false,
+  "imprest": 6056,
   "wearing": "kurta",
   "wardrobe": [
    {
@@ -346,7 +568,14 @@
    }
   ],
   "depesche_n": 5,
-  "today": {},
+  "today": {
+   "woke": "09:10",
+   "seen": {
+    "home": [
+     "ramesh"
+    ]
+   }
+  },
   "account": {
    "advance": 15000,
    "vouchers": [],
@@ -401,7 +630,8 @@
     "2026-11-29",
     "2026-11-30",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
    ],
    "lodhi": [
     "2026-10-02",
@@ -502,14 +732,14 @@
     "pay": 1000,
     "cancel_after": 2,
     "from": "2026-11-26",
-    "checked": "2026-12-04",
+    "checked": "2026-12-05",
     "missed": 0
    }
   ],
   "costs": {
    "wage": "2026-12-01",
    "groceries": "2026-11-29",
-   "dhobi": "2026-11-28",
+   "dhobi": "2026-12-05",
    "electricity": "2026-11-10",
    "data": "2026-10-12"
   },
@@ -551,7 +781,8 @@
     "2026-11-29",
     "2026-11-30",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
    ],
    "malhotra": [
     "2026-10-02",
@@ -655,7 +886,8 @@
    "sell_frock_again": "2026-11-14",
    "ramesh_parttime": "2026-11-05",
    "saxena_reply": "2026-11-25",
-   "bank_account": "2026-11-25"
+   "bank_account": "2026-11-25",
+   "exits_course": "2026-12-05"
   },
   "tech": {
    "phone": false,
@@ -792,7 +1024,8 @@
    "cost:dhobi:2026-11-28",
    "charge:14",
    "cost:groceries:2026-11-29",
-   "cost:wage:2026-12-01"
+   "cost:wage:2026-12-01",
+   "cost:dhobi:2026-12-05"
   ],
   "charge_seq": 16,
   "street": {
@@ -811,78 +1044,369 @@
    "home_wall_ball": "2026-11-29",
    "home_star_lantern": "2026-12-03",
    "home_winter_beds": "2026-12-04"
-  }
+  },
+  "plain": {
+   "from": "2026-12-05",
+   "days": []
+  },
+  "public_on": "2026-12-05"
  },
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "5321ea99c4144e5f9673f16232dd8c658f583cd0fc12d5ffc6ef58530fc7545b",
+  "source_sha256": "dccbf9f390cc3681c2525e474ffc01bb9ee783e18f034ad609d4a3c24607c761",
   "complete": false,
   "steps_present": true,
   "records": [
    {
-    "id": "2026-12-05:event:91605128de14876c:1",
+    "id": "2026-12-05:event:c56793a78504ba1f:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 0,
+     "sha256": "c56793a78504ba1fc866d8853ddac5b0654f42e7ccbbd6e3217c8fde0ef4afe5"
+    },
+    "type": "world",
+    "text": "Morning papers: “Telangana eyes ₹6.3 lakh crore investments, 11 lakh jobs with new, updated policies” · “Congress workers now deface Telangana Bhavan, KTR has a message for Rahul: ‘Can’t force people to love you’” · “Senior-most IPS officer appointed DGP, apex court order complied with: Odisha Govt to Supreme Court”",
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:c3b8ad02d21a40f8:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 1,
+     "sha256": "c3b8ad02d21a40f88fd336a34222d22dff4d7d8d052dcbd28e2e93a27832298c"
+    },
+    "type": "world",
+    "text": "Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300; 18:30 at the Habitat Centre: a Kathak evening: dance with tabla and sarangi, free. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30.",
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:payment:59d8622d23d13a4f:1",
+    "kind": "payment",
+    "source": {
+     "collection": "entries",
+     "index": 2,
+     "sha256": "59d8622d23d13a4f8b702b158f147e4a3a4615d113186b9590bc1e35f0f33e11"
+    },
+    "canonical_id": "cost:dhobi:2026-12-05",
+    "item": "The dhobi",
+    "amount": 300,
+    "direction": "out",
+    "settled": true,
+    "medium": "cash",
+    "creditor": "the dhobi",
+    "payer": null,
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:b203f6ded648684b:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 3,
+     "sha256": "b203f6ded648684b228727f27b747c2643ec0fe065530952752cb36d2897580c"
+    },
+    "type": "world",
+    "text": "The programme officer of the IIC offers him a course of four evenings, one a week at 18:30, at ₹3,000 an evening in cash at the door.",
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:66a0bff4715adbdd:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 4,
+     "sha256": "66a0bff4715adbdd201059cff8809f03426325cbbfb78e3eee30d50e4336ade8"
+    },
+    "type": "world",
+    "text": "He declines the course.",
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:20ed66ecfddab59e:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 7,
+     "sha256": "20ed66ecfddab59e4c32fa9dd755eb1339fb09d3317618165b83fbb88ea4673a"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, read this note to me again. They want a course of four evenings. At the IIC lecture hall, half past six. Is the travel time manageable from here? And what do they mean by 'paid in cash at the door'? I prefer to know the terms before I agree to the burden.",
+    "verified": false,
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:d38747970a3f0b20:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 8,
+     "sha256": "d38747970a3f0b2035e00472938421ec434e20389df2a5943d9bd8947cc970c2"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, Tughlak Road se IIC tak subah ki bheed mein ghanta lagta hai, par shaam ko bus aaram se milega. Cash at the door matlab ticket kharid kar hi andar jaana hai, koi advance booking nahi hai.",
+    "verified": false,
+    "time": "09:10",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:db79a24760fdd1d6:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 0,
+     "sha256": "db79a24760fdd1d6f81e8819c28bd5f838bf1f25baa604dc5bbea4efda77fd99"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "09:20",
+    "place": null,
+    "text": "Discuss the IIC course proposal with Ramesh and prepare for breakfast."
+   },
+   {
+    "id": "2026-12-05:event:46e438900c49a9de:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 1,
+     "sha256": "46e438900c49a9deae3651b392f726e14c9bda85b40a9053a30d06e3e56bc9bb"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "10:30",
+    "place": null,
+    "text": "Walk to Lodhi Gardens to observe the tombs and the overcast light."
+   },
+   {
+    "id": "2026-12-05:event:a0eacca7c6bca6b0:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 2,
+     "sha256": "a0eacca7c6bca6b09b5128f47a2ffc59d1b5bd5df527a2f88ceea1ceaabd36d0"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "12:30",
+    "place": null,
+    "text": "Return home for lunch and review the Directorate query files."
+   },
+   {
+    "id": "2026-12-05:event:fbb2db1b6b8de74d:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 3,
+     "sha256": "fbb2db1b6b8de74d571074a1c7819164234b6a2b099c46253a4e868713504b2f"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "18:30",
+    "place": null,
+    "text": "Attend the free Kathak evening at the Habitat Centre."
+   },
+   {
+    "id": "2026-12-05:event:c0a6e51b1d58d281:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 4,
+     "sha256": "c0a6e51b1d58d2811241752ac4f92f8e967a5904fe21cc614ecefd99ac5eabd5"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:10",
+    "intended_time": "20:00",
+    "place": null,
+    "text": "Return home to rest and plan the German lesson for Ananya."
+   },
+   {
+    "id": "2026-12-05:event:223d0c7554fbd1f8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 0,
+     "sha256": "223d0c7554fbd1f8ac1d6cdde3846fce870a2708bfdd2b3be44bb6512f03972d"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "09:10",
+    "end": "09:20",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:dbc127416db8da7e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      0
+     ],
+     "sha256": "dbc127416db8da7ef96f0a4504d5b614548a44f337eb177adf6ff95a33271d9f"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "Weather: 17 °C, overcast. Air quality index: 324."
+   },
+   {
+    "id": "2026-12-05:event:934f113b5f24a071:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      1
+     ],
+     "sha256": "934f113b5f24a071451d2019d315844bf0df2100f1d5071c1d391098241a8b2f"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "You wake. Overcast, 17 °C. Ramesh has left the papers on the verandah. Headlines: Telangana eyes ₹6.3 lakh crore investments, 11 lakh jobs with new, updated policies; Congress workers now deface Telangana Bhavan, KTR has a message for Rahul: ‘Can’t force people to love you’; Senior-most IPS officer appointed DGP, apex court order complied with: Odisha Govt to Supreme Court."
+   },
+   {
+    "id": "2026-12-05:event:f82299cd80500c0e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      2
+     ],
+     "sha256": "f82299cd80500c0e14839fc6e7bbbecd4a4811dcfdd34cfb3f33c75d20a774d2"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300; 18:30 at the Habitat Centre: a Kathak evening: dance with tabla and sarangi, free. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30."
+   },
+   {
+    "id": "2026-12-05:event:d0627579ffe65c70:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      3
+     ],
+     "sha256": "d0627579ffe65c7061362899d7df96d93825377795709129310bc5eab88b1edc"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "Ramesh brings a note from the India International Centre. The Centre was glad of your talk, the programme officer writes. It would like a course of four evenings, one a week, in the lecture hall at half past six: ₹3,000 an evening, paid in cash at the door."
+   },
+   {
+    "id": "2026-12-05:event:a7aba6846a54ab3a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      4
+     ],
+     "sha256": "a7aba6846a54ab3a17c4951cd7299d40ba962c309221f6595f3892987755a73b"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "You pay the dhobi ₹300 for the washing."
+   },
+   {
+    "id": "2026-12-05:event:7484978535b3016a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      5
+     ],
+     "sha256": "7484978535b3016a1b3d5eed5ad84ca87ae93f3f2d90914df6d3ff88b95c2cbd"
+    },
+    "type": "observation",
+    "time": "09:10",
+    "place": "home",
+    "text": "Ramesh is here."
+   },
+   {
+    "id": "2026-12-05:event:4eb03294a4098bc1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "91605128de14876cc005e01ed2432629657aea93de3fbfb098af5c45b01b2927"
+     "sha256": "4eb03294a4098bc1de5e5d04ff086dec82d866308a8bf3b058fbe841179b5ca6"
     },
     "type": "cash",
-    "time": "09:10",
-    "amount": 6356,
+    "time": "09:20",
+    "amount": 6056,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:ee873bd60a3971aa:1",
+    "id": "2026-12-05:event:410f2c2e266edc3b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "ee873bd60a3971aa47df485e3bf0954bc0076cd34b3f2b0ea5cf60ad38b292b8"
+     "sha256": "410f2c2e266edc3bff0bc4f296c80af193549e809b293d3f4126cd38a98bdef1"
     },
     "type": "location",
-    "time": "09:10",
+    "time": "09:20",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:d4a31c39a774886e:1",
+    "id": "2026-12-05:event:d88efec757b0ae2d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d4a31c39a774886ea80747d6085f7508e407f20e914a56bcbeb682b36ef4f9bc"
+     "sha256": "d88efec757b0ae2d22c06fe4e4d617772d37cd7ac6ac5f9d9217ce88e2520fbf"
     },
     "type": "inventory",
-    "time": "09:10",
+    "time": "09:20",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:4cfcd8cd77579763:1",
+    "id": "2026-12-05:event:11bb8174abf2f0b7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "4cfcd8cd77579763a7be303c860143030f0e1075e33521839915c5a387b73b71"
+     "sha256": "11bb8174abf2f0b77d0f71f670ec4156a1349a36d5bfff8284b1b5f6dfef708e"
     },
     "type": "inventory",
-    "time": "09:10",
+    "time": "09:20",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:de9f2cc91f4baf9b:1",
+    "id": "2026-12-05:event:574f998b677d4c3d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "de9f2cc91f4baf9bcb2935e37232543cbbfc4a2fc360723fcb5eda1b970a0893"
+     "sha256": "574f998b677d4c3d987c5de4516930aabcc5d79e07222e2b6970505c913428bb"
     },
     "type": "inventory",
-    "time": "09:10",
+    "time": "09:20",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
    },
@@ -901,8 +1425,33 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "09:10",
+    "time": "09:20",
     "place": null
+   }
+  ]
+ },
+ "plan": {
+  "written": "09:10",
+  "items": [
+   {
+    "time": "09:20",
+    "intention": "Discuss the IIC course proposal with Ramesh and prepare for breakfast."
+   },
+   {
+    "time": "10:30",
+    "intention": "Walk to Lodhi Gardens to observe the tombs and the overcast light."
+   },
+   {
+    "time": "12:30",
+    "intention": "Return home for lunch and review the Directorate query files."
+   },
+   {
+    "time": "18:30",
+    "intention": "Attend the free Kathak evening at the Habitat Centre."
+   },
+   {
+    "time": "20:00",
+    "intention": "Return home to rest and plan the German lesson for Ananya."
    }
   ]
  }
