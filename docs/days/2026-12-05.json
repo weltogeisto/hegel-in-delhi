@@ -302,6 +302,13 @@
    "mode": "stroll",
    "at": "lodhi",
    "now": "Talking with Mr. R. K. Malhotra and Sunil in Lodhi Gardens."
+  },
+  {
+   "from": "10:55",
+   "to": "11:25",
+   "mode": "stroll",
+   "at": "lodhi",
+   "now": "Walking the paths of Lodhi Gardens."
   }
  ],
  "entries": [
@@ -612,6 +619,22 @@
    "price": 20,
    "charge_id": "charge:17",
    "t": "10:40",
+   "place": "lodhi"
+  },
+  {
+   "k": "diary",
+   "text": "Malhotra is gone, leaving me with the pragmatic instruction: keep it brief, and wait for action, not gratitude. The air is still thick, but the overcast light makes the white domes of the tombs look like ghosts rather than monuments. I have time before lunch, so I will walk the perimeter to clear my head and observe the silence of the place.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§33"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt"
+    }
+   ],
+   "t": "10:55",
    "place": "lodhi"
   }
  ],
@@ -1108,6 +1131,69 @@
     }
    ],
    "beat": "malhotra_vouch"
+  },
+  {
+   "t": "10:55",
+   "end": "11:25",
+   "event": "Mr. R. K. Malhotra says: “Two lines, not a letter. And do not thank me until the Directorate actually opens the file.” Mr. R. K. Malhotra has gone.",
+   "present": [
+    "Sunil, who sells chai"
+   ],
+   "decision": {
+    "thought": "Malhotra is gone, leaving me with the pragmatic instruction: keep it brief, and wait for action, not gratitude. The air is still thick, but the overcast light makes the white domes of the tombs look like ghosts rather than monuments. I have time before lunch, so I will walk the perimeter to clear my head and observe the silence of the place.",
+    "action": "stay",
+    "place": "lodhi",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 325."
+   ],
+   "observed_at": "lodhi",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.3,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    },
+    "warnings": [
+     "walks to where he already is; treated as stay"
+    ]
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§33",
+     "id": "dyde-right:127"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "id": "welt-1:528"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§33",
+     "text": "c. The unity and truth of these two abstract elements. The thought idea of the good is realized both in the will turned back into itself, and also in the external world. Thus freedom exists as real substance, which is quite as much actuality and necessity as it is subjective will. The idea here is its absolutely universal existence, viz., ethical observance."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1158,7 +1244,7 @@
  "complete": false,
  "state": {
   "place": "lodhi",
-  "until": "2026-12-05T10:55+05:30",
+  "until": "2026-12-05T11:25+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -1753,7 +1839,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "69570dfec3b6b4f79ebf0b0e8c0f06c8d5e0ddf52c7cdd69b9b9b9069fac3c1e",
+  "source_sha256": "b81aaf358dddf1bf08c52a5253f6e4f30216bd2bb2db372711c88487f07e4948",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2562,68 +2648,98 @@
     "text": "Mr. R. K. Malhotra is here. Sunil is here."
    },
    {
-    "id": "2026-12-05:event:0ec8be3b1b67afcc:1",
+    "id": "2026-12-05:event:5549774ec066377a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 7,
+     "sha256": "5549774ec066377a6dcf5b7fe588a4037011fb7fd47441534f4fb12af7d2e286"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "10:55",
+    "end": "11:25",
+    "place": "lodhi"
+   },
+   {
+    "id": "2026-12-05:event:c52621fe19f56084:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      0
+     ],
+     "sha256": "c52621fe19f5608431b4678c5c36dcf01795a3c5e3ec8c84f0ba5a8916cecf73"
+    },
+    "type": "observation",
+    "time": "10:55",
+    "place": "lodhi",
+    "text": "Weather: 19 °C, overcast. Air quality index: 325."
+   },
+   {
+    "id": "2026-12-05:event:9964a5ad7359bbea:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "0ec8be3b1b67afcc098ee3fbd84d9ab4350d50136c4f298fa65f2fe7eedeffec"
+     "sha256": "9964a5ad7359bbeada588185ccd21ff8f338541cef1111fd3a67b0370e3a61e4"
     },
     "type": "cash",
-    "time": "10:55",
+    "time": "11:25",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:4e4fe04ff737416a:1",
+    "id": "2026-12-05:event:661a6edc903aeb65:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "4e4fe04ff737416a17d33ada16f8bd47a13b61343102bea1b11dd128a6879816"
+     "sha256": "661a6edc903aeb65c693a5588cd92bd86e28f6002b88131e50bfa756b98a805d"
     },
     "type": "location",
-    "time": "10:55",
+    "time": "11:25",
     "place": "lodhi",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:b77ba169c849f768:1",
+    "id": "2026-12-05:event:b631071c7eb8e944:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b77ba169c849f7689dcdd83692cbc3d053dd9d59a55b5ba6fa73fd42c04887c5"
+     "sha256": "b631071c7eb8e94421a1ba59b1a948dc2f83131306e45e81bf37be3f926f33f2"
     },
     "type": "inventory",
-    "time": "10:55",
+    "time": "11:25",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:4b8d096fc7b3334f:1",
+    "id": "2026-12-05:event:8868593be2c50e27:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "4b8d096fc7b3334f05efa438d1fd6c58024daea637e1524195612066f0f6b7c6"
+     "sha256": "8868593be2c50e27f2e4980ba7d296991a2749f3583c125eea256aa8f997c920"
     },
     "type": "inventory",
-    "time": "10:55",
+    "time": "11:25",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:cd4b683103b96493:1",
+    "id": "2026-12-05:event:6847ddd62c730e2a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "cd4b683103b964931a1d5cd81ca95b8ab9d8d659aaff2347114e94671cc8f223"
+     "sha256": "6847ddd62c730e2ae06fad8311d2b234551883c58cb71521a67cfef3dc49f25f"
     },
     "type": "inventory",
-    "time": "10:55",
+    "time": "11:25",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2642,7 +2758,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "10:55",
+    "time": "11:25",
     "place": null
    }
   ]
