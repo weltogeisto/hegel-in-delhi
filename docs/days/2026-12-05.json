@@ -386,6 +386,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "17:00",
+   "to": "17:45",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -1003,6 +1010,37 @@
    "k": "world",
    "text": "Ramesh puts a plate together: rice, the day's dal and a fried egg.",
    "t": "16:30",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The tea is ready, though the heat is already breaking. I have an hour before the Kathak performance at the Habitat Centre, and the air outside is thick with dust, AQI 335. It is not the time to walk; I will sit with the cup and let the day settle in the quiet of the bungalow.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Explanatory Remarks Upon the Definition of the…"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Epicurus, Physics"
+    }
+   ],
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. I will take it here.",
+   "to": "Ramesh",
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, here it is. Be careful, it is hot.",
+   "t": "17:00",
    "place": "home"
   }
  ],
@@ -2248,6 +2286,71 @@
      "text": "The Mediterranean is thus the heart of the Old World, for it is that which conditioned and vitalized it. Without it the History of the World could not be conceived: it would be like ancient Home or Athens without the forum, where all the life of the city came together."
     }
    ]
+  },
+  {
+   "t": "17:00",
+   "end": "17:45",
+   "event": "Ramesh says: “Ji sir. The tea is just off the boil. Take your time, I will be at the gate until the light changes.” He tucks the white cotton kurta hem into his waistband and steps back towards the door.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The tea is ready, though the heat is already breaking. I have an hour before the Kathak performance at the Habitat Centre, and the air outside is thick with dust, AQI 335. It is not the time to walk; I will sit with the cup and let the day settle in the quiet of the bungalow.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 45,
+    "says": "Thank you, Ramesh. I will take it here.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, overcast. Air quality index: 335."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, here it is. Be careful, it is hot.",
+    "does": "He hands over the warm cup."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.3,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Explanatory Remarks Upon the Definition of the…",
+     "id": "haldane-1:113"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Epicurus, Physics",
+     "id": "haldane-2:742"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Explanatory Remarks Upon the Definition of the…",
+     "text": "A long time is undoubtedly required by Mind in working out Philosophy, and when one first reflects on it, the length of the time may seem astonishing, like the immensity of the space spoken of in astronomy. But it must be considered in regard to the slow progress of the world-spirit, that there is no need for it to hasten:—“A thousand years are in Thy sight as one day.”"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Epicurus, Physics",
+     "text": "This method of Epicurus has been attacked and derided, but on this score no one need be ashamed of or fight shy of it, if he is a physicist; for what Epicurus says is not a whit worse than what the moderns assert."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2298,7 +2401,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T17:00+05:30",
+  "until": "2026-12-05T17:45+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -2907,7 +3010,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "ee797c5a5523311fe1631d60d2fdf9eaa8866e3e4a17431ef081e532a457ca5d",
+  "source_sha256": "7cb9fdbda85d4cfb6ee9074b9c3375285816de88d70c2aec7eb4cf24c3e3f0e1",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3474,6 +3577,36 @@
     "type": "world",
     "text": "Ramesh puts a plate together: rice, the day's dal and a fried egg.",
     "time": "16:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:4b6c0267db7beb10:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 59,
+     "sha256": "4b6c0267db7beb1037ec470012039062a9caedae883567ac02cd43c646356a3f"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. I will take it here.",
+    "verified": false,
+    "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:f742761e256cbeca:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 60,
+     "sha256": "f742761e256cbecabca761aecfae46f09d1559bd8a2f8c8c8f82699eb80bb86a"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, here it is. Be careful, it is hot.",
+    "verified": false,
+    "time": "17:00",
     "place": "home"
    },
    {
@@ -4414,68 +4547,98 @@
     "text": "Ramesh brings tea: tea and toast with butter."
    },
    {
-    "id": "2026-12-05:event:925d2d02fc82cc25:1",
+    "id": "2026-12-05:event:df7e23badbe125c4:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 19,
+     "sha256": "df7e23badbe125c47517f3a201abb36d49c948fd4a9354e845b60d6220b06403"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "17:00",
+    "end": "17:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:c91637e16ba2b9dd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      19,
+      0
+     ],
+     "sha256": "c91637e16ba2b9dd3403d956add29b113eb6a40458d37dd656fa558cfcbbf344"
+    },
+    "type": "observation",
+    "time": "17:00",
+    "place": "home",
+    "text": "Weather: 20 °C, overcast. Air quality index: 335."
+   },
+   {
+    "id": "2026-12-05:event:742254c2838450f7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "925d2d02fc82cc25fedde06e7875bbbe30aee785a3fbbcd536d4249cdb7538aa"
+     "sha256": "742254c2838450f724c2e09fb9f0da80fd3a5e5001f39ca0bfa28a7b20eefd7f"
     },
     "type": "cash",
-    "time": "17:00",
+    "time": "17:45",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:4014e8f951163fda:1",
+    "id": "2026-12-05:event:885d8ea327aba7a6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "4014e8f951163fda70e43db76fc9ef504ecb5a87480e29d9894d6eb2a90d10eb"
+     "sha256": "885d8ea327aba7a63996d65e0093be0214ea88f3cb80608c077498e0b3b0ea1b"
     },
     "type": "location",
-    "time": "17:00",
+    "time": "17:45",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:41900067171d5ad3:1",
+    "id": "2026-12-05:event:6bb2d256d36322c6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "41900067171d5ad3dbb08456059445b897dd8aa66ee36c59571d7b1d08152743"
+     "sha256": "6bb2d256d36322c6695b16ddc12ffc5f59cf31a9cfee11ccdf3a47241013cace"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "17:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:77e62ec4c70767b5:1",
+    "id": "2026-12-05:event:9f979f68e7e2e021:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "77e62ec4c70767b5e3e78640758b3cf2ab4d6cfc32737f170582e43d1899d216"
+     "sha256": "9f979f68e7e2e02160a8bf195606a867c2edd2f1a404cb09faaab0041b4bc394"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "17:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:d7a3e0f38522b6fc:1",
+    "id": "2026-12-05:event:d069d9fdaf68e2a5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "d7a3e0f38522b6fcb40d9b8e1d1fe864b5ce2205314d90ee7ca0f44c6481dd28"
+     "sha256": "d069d9fdaf68e2a505b62c8c73026a388cb124c4d901205e6c4576c0807cc1ac"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "17:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -4494,7 +4657,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "17:00",
+    "time": "17:45",
     "place": null
    }
   ]
