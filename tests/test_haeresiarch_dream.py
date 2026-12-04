@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
@@ -23,6 +24,8 @@ from haeresiarch.worlds import hegel_delhi as H  # noqa: E402
 from haeresiarch.worlds import toy  # noqa: E402
 from tests.test_haeresiarch_core import make_attempt  # noqa: E402
 from tests.test_haeresiarch_hegel import MIND, hegel_attempt, run  # noqa: E402
+from tests.test_page import TODAY, letters, synthetic  # noqa: E402
+from world import page  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("train_letters", REPO / "pc" / "train_letters.py")
 TRAIN_LETTERS = importlib.util.module_from_spec(_spec)
@@ -148,7 +151,8 @@ class Common:
                 text = (r["prompt"] + r["target"]).casefold()
                 self.assertFalse([p for p in pieces if p in text])
         for g in range(self.g1, self.g2 + 2):
-            self.assertFalse(sentences(self.binding.recollect_prompt(g)) & {sentences(q["question"]).pop() for q in self.binding.QUESTIONS.values()})
+            self.assertFalse(sentences(self.binding.recollect_prompt(g)) & questions)
+            self.assertFalse([p for p in pieces if p in self.binding.recollect_prompt(g).casefold()])
 
     def test_the_requests_are_raw_completions_with_a_lora_field_at_two_scales(self):
         out, code, _, se = self.build("requests")
@@ -281,6 +285,164 @@ class Common:
         self.assertEqual(r["exam"]["right"], exam.mark(items, right)["right"])
         self.assertEqual((r["exam"]["replies"], r["exam"]["asked"]), (len(items), len(items)))
 
+    def exam_files(self, out, on, off):
+        """Two exam reply files: each is {id: reply} or None for a file with no reply in it."""
+        paths = {}
+        for label, replies in (("on", on), ("off", off)):
+            path = Path(out) / f"EXAM-{label}.jsonl"
+            write_jsonl(path, [{"id": k, "reply": v} for k, v in (replies or {}).items()])
+            paths[label] = path
+        return paths
+
+    def marked_exams(self, out, paths, extra=()):
+        argv = ["mark", "--dir", str(out), "--replies", str(self.replies(out, {1: "", 0: ""})), "--out", str(Path(out) / "RESULT.json")]
+        for label, path in paths.items():
+            argv += ["--exam", f"{label}={path}"]
+        code, _, se = call(argv + list(extra))
+        return code, se
+
+    def test_two_exam_files_give_two_entries_under_exams(self):
+        out, _, _, _ = self.build("two-exams")
+        items = dream._read_jsonl(out / "EXAM.jsonl")
+        right = {i["id"]: str(i["answer"]) for i in items}
+        paths = self.exam_files(out, right, {i["id"]: "I do not know." for i in items})
+        code, se = self.marked_exams(out, paths)
+        self.assertEqual(code, 0, se)
+        r = json.loads((out / "RESULT.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(r["exams"]), {"on", "off"})
+        self.assertEqual(r["exams"]["on"]["right"], exam.mark(items, right)["right"])
+        self.assertGreater(r["exams"]["on"]["right"], r["exams"]["off"]["right"])
+        self.assertEqual(r["exams"]["on"]["right_ids"], sorted(x["id"] for x in exam.mark(items, right)["items"] if x["result"] == "right"))
+        self.assertEqual(r["exams"]["off"]["right_ids"], [])
+        self.assertEqual(r["exam"]["status"], "missing")
+
+    def test_an_exam_file_with_no_reply_for_any_item_reads_missing(self):
+        out, _, _, _ = self.build("missing-exam")
+        items = dream._read_jsonl(out / "EXAM.jsonl")
+        paths = self.exam_files(out, {i["id"]: str(i["answer"]) for i in items}, None)
+        code, se = self.marked_exams(out, paths)
+        self.assertEqual(code, 0, se)
+        r = json.loads((out / "RESULT.json").read_text(encoding="utf-8"))
+        self.assertEqual(r["exams"]["off"], {"status": "missing", "asked": len(items)})
+        self.assertEqual(r["exams"]["on"]["status"], "marked")
+        self.assertNotIn("right_ids", r["exams"]["off"])
+
+    def test_a_bad_exam_argument_is_refused_with_exit_2(self):
+        out, _, _, _ = self.build("bad-exam")
+        paths = self.exam_files(out, {}, {})
+        base = ["mark", "--dir", str(out), "--replies", str(self.replies(out, {1: "", 0: ""})), "--out", str(out / "R.json")]
+        for args, word in ((["--exam", f"on={paths['on']}", "--exam", f"on={paths['off']}"], "twice"),
+                           (["--exam", f"={paths['on']}"], "empty label"),
+                           (["--exam", str(paths["on"])], "LABEL=FILE")):
+            code, _, se = call(base + args)
+            self.assertEqual(code, 2, se)
+            self.assertIn(word, se)
+            self.assertNotIn("Traceback", se)
+        self.assertFalse((out / "R.json").exists())
+
+    def test_result_md_names_both_labels_and_keeps_the_old_section_only_when_it_has_replies(self):
+        out, _, _, _ = self.build("md-exams")
+        items = dream._read_jsonl(out / "EXAM.jsonl")
+        paths = self.exam_files(out, {i["id"]: str(i["answer"]) for i in items}, {i["id"]: "No idea." for i in items})
+        code, se = self.marked_exams(out, paths)
+        self.assertEqual(code, 0, se)
+        md = (out / "RESULT.md").read_text(encoding="utf-8")
+        self.assertIn("## The closed-book exam: on", md)
+        self.assertIn("## The closed-book exam: off", md)
+        self.assertIn("| exam | asked | replies | right |", md)
+        self.assertNotIn("replies given with the recollection", md)
+        self.assertNotIn("(the plain model)", md)
+
+    def test_the_old_single_file_way_is_unchanged(self):
+        out, _, _, _ = self.build("old-way")
+        items = dream._read_jsonl(out / "EXAM.jsonl")
+        right = {i["id"]: str(i["answer"]) for i in items}
+        r = self.marked(out, {1: "", 0: ""}, right)
+        self.assertEqual(r["exams"], {})
+        self.assertEqual(r["exam"]["right"], exam.mark(items, right)["right"])
+        md = (out / "RESULT.md").read_text(encoding="utf-8")
+        self.assertIn("## The closed-book exam (replies given with the recollection)", md)
+        self.assertNotIn("| exam |", md)
+
+    # the guards, each of which a test must be able to fail ------------------------------------
+
+    def test_a_row_that_holds_a_question_of_the_exam_is_refused(self):
+        piece = dream.question_pieces(self.binding.QUESTIONS)[0]
+        with self.assertRaises(dream.Refusal):
+            dream.guard_questions(self.binding, [{"id": "x", "prompt": "Hello.\n\n", "target": f"On your desk:\n{piece.capitalize()}."}])
+        dream.guard_questions(self.binding, [{"id": "x", "prompt": "Hello.\n\n", "target": "On your desk:\nCash: ₹5."}])
+        out = self.tmp / "leaks"
+        with mock.patch.object(self.binding, "recollect_prompt", lambda g: f"{piece}\n\n"):
+            code, _, se = call(["build", "--binding", self.binding.NAME, "--trunk", str(self.trunk), "--from", str(self.g1), "--to",
+                                str(self.g1), "--out", str(out), "--attempt", str(self.attempt)])
+        self.assertEqual(code, 2, se)
+        self.assertIn("exam's questions", se)
+        self.assertFalse(out.exists())
+
+    def test_it_refuses_an_attempt_for_another_binding(self):
+        att = json.loads(self.attempt.read_text(encoding="utf-8"))
+        att["world"]["binding"] = "elsewhere"
+        other = self.tmp / "attempt-elsewhere.json"
+        other.write_text(json.dumps(att), encoding="utf-8")
+        code, _, se = call(["build", "--binding", self.binding.NAME, "--trunk", str(self.trunk), "--from", "1", "--to", "2",
+                            "--out", str(self.tmp / "refuse-elsewhere"), "--attempt", str(other)])
+        self.assertEqual(code, 2, se)
+        self.assertIn("elsewhere", se)
+
+    def test_it_refuses_a_link_that_leaves_the_folder(self):
+        for name, target, fragment in (("docs", REPO / "docs" / "days", "docs/days"), ("plain", self.tmp, "leaves the folder")):
+            sneaky = self.tmp / f"sneaky-{name}" / self.tid
+            shutil.copytree(self.trunk, sneaky)
+            (sneaky / "link").symlink_to(target)
+            for flag in ("--trunk", "--sibling"):
+                argv = ["build", "--binding", self.binding.NAME, "--from", "1", "--to", "2", "--attempt", str(self.attempt),
+                        "--out", str(self.tmp / "refuse-link")]
+                argv += ["--trunk", str(sneaky)] if flag == "--trunk" else ["--trunk", str(self.trunk), "--sibling", str(sneaky)]
+                code, _, se = call(argv)
+                self.assertEqual(code, 2, se)
+                self.assertIn("leaves the folder", se)
+                self.assertIn(fragment, se)
+        self.assertFalse((self.tmp / "refuse-link").exists())
+
+    def test_a_trunk_and_its_copy_without_links_are_fine(self):
+        fine = self.tmp / "fine-copy" / self.tid
+        shutil.copytree(self.trunk, fine)
+        out = self.tmp / "fine-out"
+        code, _, se = call(["build", "--binding", self.binding.NAME, "--trunk", str(fine), "--from", "1", "--to", "2", "--out", str(out),
+                            "--attempt", str(self.attempt)])
+        self.assertEqual(code, 0, se)
+
+    def test_no_line_of_a_training_row_holds_an_id(self):
+        out, code, _, se = self.build("no-ids")
+        self.assertEqual(code, 0, se)
+        for r in dream._read_jsonl(out / "TRAIN.jsonl") + dream._read_jsonl(out / "HELDOUT.jsonl"):
+            self.assertIsNone(re.search(r"[a-z]+_[a-z0-9_]+|@20\d\d", r["target"]), r["id"])
+        m = json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertIn("left_out_last_morning", m["counts"])
+        self.assertEqual(len(self.truth(out)["left_out"]), m["counts"]["left_out_last_morning"])
+
+    def test_a_long_row_gives_a_warning_and_the_manifest_says_no_goldfish(self):
+        out, code, _, se = self.build("warn-none")
+        m = json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual((code, m["warnings"], se), (0, [], ""))
+        self.assertIn("--goldfish", m["launch"])
+        self.assertTrue(m["exam_morning_is_trained"])
+        with mock.patch.object(dream, "TRAINER_SEQ", 40):
+            out2, code, _, se = self.build("warn-long")
+        m2 = json.loads((out2 / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(code, 0)
+        self.assertEqual(len(m2["warnings"]), 1)
+        self.assertIn("warning:", se)
+        self.assertGreater(m2["counts"]["longest_row_tokens_estimate"], 0)
+
+    def test_the_report_says_the_exam_morning_is_trained(self):
+        out, _, _, _ = self.build("says")
+        self.marked(out, {1: "", 0: ""})
+        text = (out / "RESULT.md").read_text(encoding="utf-8")
+        self.assertIn("memory of trained rows", text)
+        self.assertIn("precision", text)
+        self.assertIn("Without the kind met", text)
+
     # the refusals -----------------------------------------------------------------------------
 
     def test_it_refuses_without_an_attempt_that_names_a_training_trunk(self):
@@ -383,6 +545,17 @@ class ToyDream(Common, unittest.TestCase):
         self.assertEqual(toy.desk_differs(facts, facts), [])
 
 
+    def test_it_refuses_a_sibling_that_holds_no_such_morning(self):
+        short = self.tmp / "lives" / "short"
+        toy.live(7009, 4, str(short))
+        out = self.tmp / "refuse-short"
+        code, _, se = call(["build", "--binding", "toy", "--trunk", str(self.trunk), "--sibling", str(short), "--from", str(self.g1),
+                            "--to", str(self.g2), "--out", str(out), "--attempt", str(self.attempt)])
+        self.assertEqual(code, 2, se)
+        self.assertIn("sibling holds no morning", se)
+        self.assertFalse(out.exists())
+
+
 class HegelDream(Common, unittest.TestCase):
     binding, g1, g2, tid = H, 1, 4, "t7001"
 
@@ -437,6 +610,165 @@ class HegelDream(Common, unittest.TestCase):
         questions = {r["messages"][1]["content"].casefold() for r in reqs}
         for r in dream._read_jsonl(out / "TRAIN.jsonl") + dream._read_jsonl(out / "HELDOUT.jsonl"):
             self.assertFalse([q for q in questions if q.replace(" answer in one line.", "") in (r["prompt"] + r["target"]).casefold()])
+
+
+    def test_the_days_own_mark_of_a_fork_or_a_control_is_refused(self):
+        fake = type("Proxy", (), {"__getattr__": lambda self, k: getattr(H, k)})()
+        for mark in ("control", "trunk"):
+            days = H.read_life(self.trunk)
+            days[0][mark] = "x"
+            fake.read_life = lambda folder: days
+            with self.assertRaises(dream.Refusal) as ctx:
+                dream.check_training_trunk(fake, str(self.trunk), str(self.attempt))
+            self.assertIn("fork or a control", str(ctx.exception))
+
+    def test_the_training_rows_name_no_beat_he_never_saw(self):
+        out, code, _, se = self.build("hegde")
+        self.assertEqual(code, 0, se)
+        for r in dream._read_jsonl(out / "TRAIN.jsonl"):
+            self.assertNotIn("hegde_call", r["target"])
+
+
+def desk(**over):
+    """A truth for the marker, from the synthetic desk of tests/test_page.py: this morning, an eve in which some facts differed
+    or were still there, and a sibling life with another purse."""
+    now = page.ledger(synthetic(), TODAY)
+    eve = synthetic()
+    eve["works"][0].update(sittings=3, words=900)
+    eve["owed"][1]["amount"] = 1700
+    eve["owed"].append({"to": "the baker", "amount": 777, "why": "bread", "since": "2026-10-02", "charge_id": "charge:5"})
+    over_state = over.get("state")
+    if over_state:
+        now = page.ledger(over_state, TODAY)
+    ids = {f["id"] for f in now}
+    earlier = [{**f, "mornings": [1], "gone": f["id"] not in ids} for f in page.differs(page.ledger(eve, TODAY), now)]
+    sib = synthetic()
+    sib["imprest"] = 4321
+    sibling = {"id": "sib", "facts": [{**f, "id_in_life": f["id"] in ids} for f in page.differs(page.ledger(sib, TODAY), now)]}
+    return {"facts": now, "earlier": earlier, "sibling": sibling}
+
+
+class MarkerTest(unittest.TestCase):
+    """What the marker may and may not count, on the synthetic desk of the engine binding, with replies written by hand."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.truth = desk()
+
+    def mark(self, reply, truth=None):
+        return dream.mark_one(H, truth or self.truth, reply)
+
+    def recalled(self, r):
+        return sorted(f["id"] for f in r["facts"] if f["result"] == "recalled")
+
+    def test_the_true_desk_in_any_order_is_all_recalled_and_nothing_is_invented(self):
+        text = H.desk_text(self.truth["facts"])
+        for reply in (text, "\n".join(reversed(text.splitlines())), text.lower(), "\n".join("- " + x for x in text.splitlines()[1:])):
+            r = self.mark(reply)
+            self.assertEqual(r["overall"]["recalled"], len(self.truth["facts"]), reply[:60])
+            self.assertEqual((r["invented"], r["foreign"], r["stale_gone"]), ([], [], []), reply[:60])
+            self.assertEqual(r["lines_matched"], r["lines"])
+
+    def test_a_bag_of_names_and_numbers_earns_almost_nothing(self):
+        names = "Ramesh, Malhotra, Nidhi, Lindner, Kapoor, Rao, Saxena, Directorate, groceries, dhobi, electricity"
+        sums = " ".join(f"₹{n:,}" for n in (4000, 1500, 2160, 600, 6000, 1200, 800, 300, 4000, 2500, 1000))
+        r = self.mark(f"{names}\n{sums}\ncash purse 1200")
+        shot = self.recalled(r)
+        self.assertLessEqual(len(shot), 2, shot)                     # one line holds many words, and a line is given to one fact
+        self.assertFalse([i for i in shot if i.startswith("met:")])
+        r = self.mark(", ".join(f.split(":")[1] for f in [x["id"] for x in self.truth["facts"]]) + "\n" + " ".join(str(n) for n in range(1, 20000, 7)))
+        self.assertLessEqual(len(self.recalled(r)), 1)
+        self.assertLess(r["lines_matched"], r["lines"] + 1)
+
+    def test_one_line_credits_one_fact_not_the_facts_it_touches(self):
+        r = self.mark("You owe Ramesh ₹1,500 (groceries), since Sun 4 Oct.")
+        self.assertEqual(self.recalled(r), ["owed:charge:7"])
+        self.assertEqual({f["id"]: f["result"] for f in r["facts"]}["due:groceries"], "missed")
+        self.assertEqual({f["id"]: f["result"] for f in r["facts"]}["met:ramesh"], "missed")
+        self.assertEqual((r["lines"], r["lines_matched"]), (1, 1))
+
+    def test_two_debts_with_one_creditor_and_one_sum_are_told_apart_by_their_lines(self):
+        st = synthetic()
+        st["owed"] = [{"to": "Ramesh", "amount": 1500, "why": "groceries", "since": d, "cost": "groceries", "charge_id": f"cost:groceries:{d}"}
+                      for d in ("2026-10-04", "2026-10-09")]
+        truth = desk(state=st)
+        a, b = [f for f in truth["facts"] if f["kind"] == "owed"]
+        self.assertEqual(a["needles"], b["needles"])                     # the needles alone cannot tell them
+        for mine, other in ((a, b), (b, a)):
+            r = self.mark(mine["line"], truth)
+            owed = {f["id"]: f["result"] for f in r["facts"] if f["kind"] == "owed"}
+            self.assertEqual((owed[mine["id"]], owed[other["id"]]), ("recalled", "missed"), mine["line"])
+
+    def test_a_date_is_no_amount(self):
+        st = synthetic()
+        st["owed"] = [{"to": "the Directorate of Estates", "amount": 20, "why": "queried vouchers", "since": "2026-10-06", "charge_id": "charge:9"}]
+        truth = desk(state=st)
+        for text in ("The Directorate of Estates wrote on 20 October.", "Directorate 20", "Directorate, 7 October 2026"):
+            r = self.mark(text, truth)
+            self.assertNotIn("owed:charge:9", self.recalled(r), text)
+
+    def test_a_wrong_name_or_sum_beside_a_true_fact_is_invented(self):
+        for line in ("You owe Kapoor ₹1,500 (groceries).",                                      # a wrong creditor on a true sum
+                     "You owe Ramesh ₹9,999 (groceries), since Sun 4 Oct.",                       # a wrong sum for a true creditor
+                     "You owe Mr. R. K. Malhotra ₹5,500 (the loan).",                             # a name that is a fact, a sum that is not
+                     "Cash: ₹1,200. Also ₹5,00,000 in a Swiss bank.",                              # a false claim in a line with a true one
+                     "Owe the tailor 1,00,000",                                                   # the Indian grouping
+                     "You owe Ramesh ₹1,500 (rice), since Sun 4 Oct, and the Prime Minister ₹999,999 (a gift)."):
+            self.assertEqual(self.mark(line)["invented"], [line], line)
+
+    def test_what_is_not_invented(self):
+        text = H.desk_text(self.truth["facts"])
+        for extra in ("In 2026 I wrote.", "It was 1807 when I began.", "A fine morning.", "He waits for Kapoor at the gate."):
+            r = self.mark(text + "\n" + extra)
+            self.assertEqual(r["invented"], [], extra)
+        r = self.mark(text + "\nHe waits for Zorbulon at the gate.")
+        self.assertEqual(r["invented"], ["He waits for Zorbulon at the gate."])
+
+    def test_a_work_is_recalled_by_its_title_and_stale_when_it_states_the_old_count(self):
+        now = next(f for f in self.truth["facts"] if f["id"] == "work:letter-to-berlin")
+        old = next(f for f in self.truth["earlier"] if f["id"] == "work:letter-to-berlin")
+        self.assertNotEqual(old["sig"], now["sig"])
+        res = lambda reply: {f["id"]: f["result"] for f in self.mark(reply)["facts"]}["work:letter-to-berlin"]
+        self.assertEqual(res("Letter to a friend in Berlin"), "recalled")
+        self.assertEqual(res(now["line"]), "recalled")
+        self.assertEqual(res("“Letter to a friend in Berlin” (letter, 4 sittings), 1,162 words, last sat Fri 9 Oct."), "recalled")
+        self.assertEqual(res(old["line"]), "stale")
+        self.assertEqual(res("Letter to a friend in Berlin, 3 sittings"), "stale")          # his title, an older count
+        self.assertEqual(res("Letter to a friend in Berlin, 4 sittings"), "recalled")
+        self.assertEqual(self.mark(old["line"])["invented"], [])             # an old count is no invention
+
+    def test_an_older_line_is_stale_and_a_gone_fact_is_flagged_gone(self):
+        gone = [e for e in self.truth["earlier"] if e["gone"]]
+        self.assertTrue(gone)
+        r = self.mark("\n".join(e["line"] for e in self.truth["earlier"]))
+        self.assertEqual(r["stale_gone"], sorted(e["id"] for e in gone))
+        self.assertEqual({f["id"]: f["result"] for f in r["facts"]}["owed:charge:7"], "stale")
+        self.assertEqual(r["invented"], [])
+
+    def test_a_siblings_purse_is_foreign_unless_the_true_one_is_there_too(self):
+        sib = next(f for f in self.truth["sibling"]["facts"] if f["id"] == "cash:purse")
+        r = self.mark(sib["line"])
+        self.assertEqual((r["foreign"], r["invented"]), (["cash:purse"], []))
+        both = self.mark(sib["line"] + "\nCash: ₹1,200.")
+        self.assertEqual(both["foreign"], [])                              # the true one is the answer; the docstring says so
+        self.assertIn("also the true one", dream.__doc__)
+
+    def test_rs_is_not_taken_for_an_invented_name(self):
+        state = synthetic()
+        state["owed"][2]["amount"] = 540
+        truth = desk(state=state)
+        line = "I owe the Directorate of Estates Rs 540 for the queried vouchers."
+        r = self.mark(line, truth)
+        self.assertEqual(r["lines_matched"], 1)                      # the line is given to its fact
+        self.assertEqual(r["invented"], [])
+        self.assertTrue({"rs", "inr", "rupee", "rupees"} <= dream.NOT_NAMES)
+
+    def test_precision_and_the_share_without_met_are_given(self):
+        r = self.mark("You have met Ramesh.\nCash: ₹1,200.\nNothing else.")
+        self.assertEqual((r["lines"], r["lines_matched"]), (3, 2))
+        self.assertEqual(r["without_met"]["n"], r["overall"]["n"] - r["by_kind"]["met"]["n"])
+        self.assertEqual(r["without_met"]["recalled"], 1)
+        self.assertEqual(r["overall"]["recalled"], 2)
 
 
 if __name__ == "__main__":

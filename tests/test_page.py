@@ -122,7 +122,7 @@ NAMES = {                # kind: for each id, words its line must hold
     "out:essay-fee:2026-10-07": ["Notes from the verandah", "Wed 7 Oct"],
     "missed:tutoring_german@2026-10-06": ["German lesson", "Tue 6 Oct"],
     "missed:iic_talk_day": ["your talk at the IIC"],
-    "refused:sell_frock": ["sell_frock", "Mon 5 Oct"],
+    "refused:sell_frock": ["On Mon 5 Oct you declined: ", "Masterji says a dealer in Sunder Nagar"],
     "met:nidhi": ["Nidhi Rao", "Mon 5 Oct"],
     "thesis:india": ["India stands outside world history", "unshaken"],
     "cash:purse": ["Cash", "₹1,200"],
@@ -316,12 +316,162 @@ class MatchTest(unittest.TestCase):
         self.assertIn("amount written out in words", page.match.__doc__)
         self.assertIn("paraphrase", page.match.__doc__)
 
+    def test_a_name_and_an_amount_from_two_lines_are_no_fact(self):
+        f = self.owed()
+        self.assertTrue(page.match("Nothing today.\nI owe Ramesh ₹1,200.", f))
+        self.assertFalse(page.match("Ramesh\n₹1,200", f))
+        bag = "Ramesh, Malhotra, Nidhi\n" + " ".join(str(n) for n in range(100, 1300, 100)) + " 1200 cash purse"
+        self.assertFalse(page.match(bag, f))
+
+    def test_a_date_is_no_amount(self):
+        f = self.owed(amount=20, to="the Directorate of Estates")
+        self.assertTrue(page.match("The Directorate of Estates: ₹20", f))
+        self.assertTrue(page.match("the Directorate, 20 rupees", f))
+        for text in ("The Directorate of Estates wrote on 20 October.", "Directorate 20", "the Directorate, October 20th",
+                     "the Directorate, 2026-10-20", "the Directorate, at 20:00"):
+            self.assertFalse(page.match(text, f), text)
+        st = synthetic()
+        st["imprest"] = 26
+        c = next(x for x in page.ledger(st, TODAY) if x["id"] == "cash:purse")
+        self.assertTrue(page.match("Cash: ₹26.", c))
+        self.assertFalse(page.match("His desk, Saturday 26 December 2026. Cash in the purse, 26 Dec", c))
+
+    def test_the_indian_grouping_is_an_amount(self):
+        f = self.owed(amount=100000)
+        self.assertTrue(page.match("Ramesh ₹1,00,000", f))
+        self.assertTrue(page.match("Ramesh 100000", f))
+        self.assertFalse(page.match("Ramesh 1,00,0000", f))
+        self.assertFalse(page.match("Ramesh 5,00,000", f))
+        self.assertEqual(page._indian(1234567), "12,34,567")
+
+    def test_a_met_fact_needs_the_word_or_the_day(self):
+        f = next(x for x in page.ledger(synthetic(), TODAY) if x["id"] == "met:ramesh")
+        self.assertTrue(page.match("You have met Ramesh", f))
+        self.assertTrue(page.match("Ramesh, first on 2 October", f))
+        self.assertFalse(page.match("You owe Ramesh ₹1,500 (groceries)", f))
+        self.assertFalse(page.match("Ramesh", f))
+
+    def test_a_letter_in_is_not_a_letter_out(self):
+        st = synthetic()
+        st["post"] = letters("in")
+        into = next(x for x in page.ledger(st, TODAY) if x["kind"] == "letter")
+        st["post"] = letters("sent")
+        out = next(x for x in page.ledger(st, TODAY) if x["kind"] == "letter")
+        self.assertTrue(page.match(into["line"], into))
+        self.assertTrue(page.match(out["line"], out))
+        self.assertFalse(page.match("Your letter to Dr. Lindner went to the post on 2026-10-09", into))
+        self.assertFalse(page.match("Dr. Lindner's letter from Munich of 2026-10-04 awaits your answer.", out))
+
+    def test_due_names_its_day(self):
+        f = next(x for x in page.ledger(synthetic(), TODAY) if x["id"] == "due:groceries")
+        self.assertTrue(page.match(f["line"], f))
+        self.assertFalse(page.match("groceries ₹1,500 on Sunday 25 October", f))
+
+    def test_a_work_is_its_title_and_states_its_count(self):
+        st = synthetic()
+        old = next(x for x in page.ledger(st, TODAY) if x["id"] == "work:letter-to-berlin")
+        st["works"][0].update(sittings=5, words=1400)
+        new = next(x for x in page.ledger(st, TODAY) if x["id"] == "work:letter-to-berlin")
+        self.assertNotEqual(old["sig"], new["sig"])
+        self.assertEqual(new["needles"], [["Letter to a friend in Berlin"]])
+        line = "“Letter to a friend in Berlin” (letter, 4 sittings), 1,162 words, last sat Fri 9 Oct."
+        self.assertTrue(page.match(line, new))
+        self.assertTrue(page.states(line, old))
+        self.assertFalse(page.states(line, new))
+        self.assertFalse(page.states("Letter to a friend in Berlin", old))
+        self.assertTrue(page.states("Letter to a friend in Berlin, 5 sittings", new))
+
+
     def test_a_day_of_an_appointment_in_any_form(self):
         f = next(f for f in page.ledger(synthetic(), TODAY) if f["id"] == "appt:iic_talk_day")
         for text in ("My talk at the IIC is on 14 October.", "the talk at the IIC, Wednesday", "talk at the IIC on October 14th", "your talk at the IIC, 14 Oct"):
             self.assertTrue(page.match(text, f), text)
         self.assertFalse(page.match("My talk at the IIC is on 15 October.", f))
         self.assertFalse(page.match("14 October", f))
+
+
+class NoIdsTest(unittest.TestCase):
+    """He cannot recall what he was never shown: no line of the desk holds an id, and what has no plain words is left out."""
+    IDLIKE = re.compile(r"[a-z]+_[a-z0-9_]+|@20")
+
+    def odd(self):
+        st = synthetic()
+        st["missed"] = list(st["missed"]) + ["nonesuch_beat", "nonesuch_session@2026-10-08"]
+        st["refused"] = dict(st["refused"], nonesuch_offer="2026-10-04", ramesh_parttime="2026-10-02")
+        st["commissions"] = list(st["commissions"]) + [
+            {"id": "saxena_proofs", "every": 7, "pay": {"from": "Mr. Saxena", "amount": 400, "item": "Proofs"}, "ask": None, "next": None},
+            {"id": "bare_work", "every": 7, "pay": {"amount": 400}, "ask": None, "next": None}]
+        st["out"] = list(st["out"]) + [{"id": "essay_2", "date": "2026-10-04"}, {"id": "iic_talk_day", "date": "2026-10-05"}]
+        return st
+
+    def test_no_line_holds_an_id_and_the_left_out_are_listed(self):
+        st = self.odd()
+        facts, left = page.ledger(st, TODAY), page.left_out(st, TODAY)
+        for f in facts:
+            self.assertNotRegex(f["line"], self.IDLIKE, f["id"])
+        ids = {x["id"] for x in left}
+        self.assertEqual(ids, {"commission:bare_work", "out:essay_2:2026-10-04", "missed:nonesuch_beat", "missed:nonesuch_session@2026-10-08",
+                               "refused:nonesuch_offer"})
+        self.assertTrue(all(set(x) == {"id", "kind", "why"} and x["kind"] == x["id"].split(":")[0] for x in left))
+        self.assertFalse(ids & {f["id"] for f in facts})
+        by = {f["id"]: f["line"] for f in facts}
+        self.assertEqual(by["commission:saxena_proofs"], "Recurring work, Proofs: ₹400 a piece, one every 7 days.")
+        self.assertEqual(by["out:iic_talk_day:2026-10-05"], "Sent out: your talk at the IIC, Mon 5 Oct.")
+        self.assertTrue(by["refused:ramesh_parttime"].startswith("On Fri 2 Oct you declined: "))
+        self.assertEqual(left, page.left_out(st, TODAY))                       # same bytes twice
+        self.assertEqual(page.left_out(synthetic(), TODAY), [])
+
+    def test_the_real_days_show_no_id(self):
+        for d, st in run_days():
+            for f in page.ledger(st, d + timedelta(days=1)):
+                self.assertNotRegex(f["line"], self.IDLIKE, f"{d}: {f['id']}")
+            self.assertIsInstance(page.left_out(st, d + timedelta(days=1)), list)
+
+    def test_the_state_is_not_changed_by_left_out(self):
+        st = self.odd()
+        before = copy.deepcopy(st)
+        page.left_out(st, TODAY)
+        self.assertEqual(st, before)
+
+
+class ShapesTest(unittest.TestCase):
+    """Every line is the engine's own words or a form listed in NEW_FORMS."""
+    SHAPES = {          # kind: a pattern of the line, and whether the shape is the engine's own (None) or a key of NEW_FORMS
+        "owed": (r"You owe .+ ₹[\d,]+ \(.+\)(, since \w{3} \d+ \w{3})?\.", "owed"),
+        "due": (r"Due within the fortnight: .+ ₹[\d,]+ on \w+ \d+ \w+( and \w+ \d+ \w+)*\.", "due"),
+        "receipt": (r".+ owes you ₹[\d,]+ \(.+\)(, .+)?\.", "receipt"),
+        "cheque": (r"Cheque from .+, ₹[\d,]+, uncashed since .+\.", "cheque"),
+        "commission": (r"Recurring work, .+: (₹[\d,]+ a piece, )?one every \d+ days\.", "commission"),
+        "appt": (r"\w+ \d+ \w+( \d\d:\d\d)?: .+\.", None),
+        "engage": (r".+ for .+\.", None),
+        "letter": (r".+(goes to the post tomorrow morning|went to the post on .+|awaits your answer)\.|.+; an answer may come in about \d+ days\.", None),
+        "work": (r"“.+” \(\w+, \d+ sittings?\), [\d,]+ words, last sat .+\.", "work"),
+        "out": (r"Sent out: .+, .+\.", "out"),
+        "missed": (r"Not kept: .+\.", "missed"),
+        "refused": (r"On \w{3} \d+ \w{3} you declined: .+", "refused"),
+        "met": (r"You have met .+, first on .+\.", "met"),
+        "thesis": (r"Your theses: .+ \(.+\)\.", "thesis"),
+        "cash": (r"Cash: ₹[\d,]+\.", "cash"),
+    }
+
+    def test_every_line_has_its_shape_and_every_new_shape_is_listed(self):
+        self.assertEqual(set(self.SHAPES), set(page.ORDER))
+        facts = []
+        for which in ("in", "sent", "box"):
+            st = synthetic()
+            st["post"] = letters(which)
+            facts += page.ledger(st, TODAY)
+        st = synthetic()
+        st["owed"] = st["owed"] + [{"to": "Ramesh", "amount": 90, "why": "soap", "charge_id": "charge:3"}]
+        facts += page.ledger(st, TODAY)
+        for _, s in run_days():
+            facts += page.ledger(s, TODAY)
+        for f in facts:
+            self.assertRegex(f["line"], "^(?:" + self.SHAPES[f["kind"]][0] + ")$", f["id"])
+        for kind, (_, key) in self.SHAPES.items():
+            if key:
+                self.assertTrue(any(k.split(" ")[0] == key for k in page.NEW_FORMS), f"{kind} has a form of its own and is not in NEW_FORMS")
+        self.assertIn("owed (no since)", page.NEW_FORMS)
 
 
 class DeskTest(unittest.TestCase):

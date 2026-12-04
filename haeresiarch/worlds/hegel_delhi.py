@@ -620,6 +620,20 @@ def desk_facts(folder, g):
     return _page().ledger(day["state"], _date(g))
 
 
+def desk_left_out(folder, g):
+    """The facts of that morning that are not on the desk because the engine has no plain words for them (world.page.left_out).
+    None when the morning is not there."""
+    day = _morning(folder, g)
+    if not day or not isinstance(day.get("state"), dict):
+        return None
+    return _page().left_out(day["state"], _date(g))
+
+
+def desk_states(reply, fact):
+    """True when the reply states the count of words or of sittings of this version of a work (world.page.states)."""
+    return _page().states(reply, fact)
+
+
 def desk_new_forms():
     return dict(_page().NEW_FORMS)
 

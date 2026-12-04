@@ -165,11 +165,21 @@ def desk_facts(folder, g):
     for who, (amt, since) in sorted(s["debts"].items()):
         out.append(("owed", who, f"{who} owes you ₹{amt}, since day {since}.", [[who, f"₹{amt}"]]))
     for who, day in sorted(s["met"].items()):
-        out.append(("met", who, f"You have met {who}, first on day {day}.", [[who]]))
+        out.append(("met", who, f"You have met {who}, first on day {day}.", [[who, "met"]]))
     for title, n in sorted(s["works"].items()):
         out.append(("work", title, f"{title}, {n} sittings.", [[title, f"{n} sittings"]]))
     return [{"id": f"{k}:{key.lower().replace(' ', '-')}", "kind": k, "line": line, "needles": needles, "sig": _sig(line)}
             for k, key, line, needles in out]
+
+
+def desk_left_out(folder, g):
+    """The toy leaves nothing off its desk."""
+    return [] if os.path.exists(_day_path(folder, g)) else None
+
+
+def desk_states(reply, fact):
+    """The toy's needles carry the counts themselves: there is no detail apart."""
+    return False
 
 
 def desk_new_forms():

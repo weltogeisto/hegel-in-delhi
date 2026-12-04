@@ -11,8 +11,13 @@ A fact is a plain dict:
   needles  alternatives, each a list of strings that must all be in a reply for the fact to count as recalled
   sig      a short digest of the content: the same id with another sig is the same fact, changed
 
-Public: ORDER, DESK_HEAD, NEW_FORMS, ledger, desk, match, differs."""
+Nothing on the desk is an id he never saw. An offer, a beat or a commission is named by the words the engine showed him when it
+happened (an offer's public text, a beat's "what", a commission's item). A fact with no such words is not on the desk: it is in
+left_out(), so that the caller can count what was left off.
+
+Public: ORDER, DESK_HEAD, NEW_FORMS, ledger, left_out, desk, reply_lines, match, states, differs."""
 import datetime as dt
+import functools
 import hashlib
 import json
 import re
@@ -32,14 +37,17 @@ ORDER = ("owed", "due", "receipt", "cheque", "commission", "appt", "engage", "le
 # {nice} is a date as the engine prints it ('Sat 10 Oct'); the rest are fields of the record.
 NEW_FORMS = {
     "owed": "You owe {to} ₹{amount} ({why}), since {nice(since)}.",                     # the row words {to} ₹{n} ({why}) are money_line's
+    "owed (no since)": "You owe {to} ₹{amount} ({why}).",                               # when the record has no day
+    "due": "Due within the fortnight: {short} ₹{amount} on {weekday day Month}[ and ...].",   # World.dues_line's part; one line for each cost, not one joined line
     "receipt": "{From} owes you ₹{amount} ({item}), {place}.",                          # ', {place}' is left out when the money is not due at a place
     "cheque": "Cheque from {from}, ₹{amount}, uncashed since {nice(since)}.",
-    "commission": "Recurring work, {id}: ₹{amount} a piece, one every {every} days.",
+    "commission": "Recurring work, {name}: ₹{amount} a piece, one every {every} days.",      # {name}: the commission's own word, else the payment's item
     "work": "{item form of works.manuscripts}, {words} words, last sat {nice(last)}.",  # the first part is the engine's
-    "out": "Sent out: {title or id}, {nice(date)}.",
+    "out": "Sent out: {title}, {nice(date)}.",                                           # {title}: the piece's title, or the engine's plain word for it
     "missed": "Not kept: {what}, {nice(date)}.",                                        # ', {date}' is left out when the record has no date (a beat, not a session)
-    "refused": "You declined {offer id} on {nice(date)}.",
+    "refused": "On {nice(date)} you declined: {the offer's public text}",                # the offer's words, as the page showed them to him
     "met": "You have met {name}, first on {nice(day)}.",
+    "thesis": "Your theses: {text} ({status}).",                                         # World.situation's theses line, one thesis to a line
     "cash": "Cash: ₹{amount}.",                                                         # the words of the page header; no sentence of the engine says it alone
     "engage (only if no session is near)": "{what} for {name}, {days} at {t}, ₹{pay} in cash.",
 }
@@ -66,8 +74,27 @@ def _json(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
+_FILES = ("offers.json", "plot.json", "plot_file_act.json")        # the files of offers and beats
+_IDLIKE = re.compile(r"[a-z]+_[a-z0-9_]+|@20\d\d")                     # a token that is an id, not a word he saw
+
+
+def _idlike(s):
+    return bool(_IDLIKE.search(str(s)))
+
+
+def _publics():
+    """The words the page showed him when an offer was made or a beat fell, by offer id or beat id."""
+    out = {}
+    for name in _FILES:
+        data = _json(name)
+        for o in data.get("offers") or data.get("beats") or []:
+            if isinstance(o.get("id"), str) and isinstance(o.get("public"), str) and o["public"].strip():
+                out.setdefault(o["id"], " ".join(o["public"].split()))
+    return out
+
+
 def _whats():
-    """What an appointment, a session or a beat is called, by beat id or engagement id, from the offers' schedules."""
+    """What an appointment, a session or a beat is called, by beat id or engagement id, from the schedules of the offers and beats."""
     out = {}
 
     def walk(x):
@@ -81,20 +108,23 @@ def _whats():
         elif isinstance(x, list):
             for v in x:
                 walk(v)
-    for o in _json("offers.json")["offers"]:
-        walk(o)
+    for name in _FILES:
+        data = _json(name)
+        for o in data.get("offers") or data.get("beats") or []:
+            walk(o)
     return out
 
 
 def _static(world):
-    """(economy, card, whats). From `world` when it has the data (a World does); else loaded from world/data, once."""
+    """(economy, card, whats, publics). From `world` when it has the data (a World does); else loaded from world/data, once."""
     if not _STATIC:
-        _STATIC.append((_json("cast.json")["cast"], _json("costs.json")["costs"], _json("places.json")["places"], _post.card(), _whats()))
-    cast, costs, places, card, whats = _STATIC[0]
+        _STATIC.append((_json("cast.json")["cast"], _json("costs.json")["costs"], _json("places.json")["places"], _post.card(), _whats(),
+                        _publics()))
+    cast, costs, places, card, whats, publics = _STATIC[0]
     if world is not None:
         cast, costs, places = (getattr(world, k, None) or v for k, v in (("cast", cast), ("costs", costs), ("places", places)))
         card = world.post_card() if hasattr(world, "post_card") else card
-    return _Eco(cast, costs, places), card, whats
+    return _Eco(cast, costs, places), card, whats, publics
 
 
 # ── small helpers ─────────────────────────────────────────────────────────────────────────────
@@ -173,16 +203,27 @@ def _fact(kind, key, line, needles, when="", sort=""):
 def ledger(state, date, world=None):
     """The facts of this state on this morning, in ORDER, within a kind by date and then id. `date` is a date or 'YYYY-MM-DD'.
     `world` is a World (or anything with cast, costs, places and post_card); with None the data in world/data is used.
-    State is never changed."""
+    A fact for which the engine has no plain words (see left_out) is not in the list. State is never changed."""
+    return _make(state, date, world)[0]
+
+
+def left_out(state, date, world=None):
+    """The facts of this state that are not on the desk because the engine has no words of its own for them that he ever saw
+    (an offer, a beat or a piece known by its id alone). A list of {id, kind, why} in ORDER, within a kind by id."""
+    return _make(state, date, world)[1]
+
+
+def _make(state, date, world):
     d = date if isinstance(date, dt.date) else dt.date.fromisoformat(str(date)[:10])
-    eco, card, whats = _static(world)
+    eco, card, whats, publics = _static(world)
     cast, st = eco.cast, dict(state)               # a shallow copy: the economy's helpers may look for keys a day-one state lacks
     st.setdefault("tech", {})
     st.setdefault("costs", {})
     st.setdefault("beats", [])
     st.setdefault("flags", {})
-    t, out = at_dt(d, 0), []
+    t, out, left = at_dt(d, 0), [], []
     get = lambda k: st.get(k) or []
+    skip = lambda kind, key: left.append({"id": f"{kind}:{_key(key)}", "kind": kind, "why": "the engine has no plain words for it"})
 
     for o in get("owed"):                                                  # money he owes: one fact per charge
         cid = o.get("charge_id") or (f"cost:{o['cost']}:{o['since']}" if o.get("cost") and o.get("since") else
@@ -199,7 +240,8 @@ def ledger(state, date, world=None):
         n = _amount(c["amount"])
         part = f"{c['short']} {n} on " + " and ".join(f"{WEEKDAYS[x.weekday()]} {x.day} {x.strftime('%B')}" for x in xs)   # World.dues_line's part
         names = _uniq(_phrases(c["short"]) + _names(cast, c["to"]) + _phrases(re.sub(r"^the\s+", "", c["short"], flags=re.I)))
-        out.append(_fact("due", cid, f"Due within the fortnight: {part}.", [[v, n] for v in names], xs[0].isoformat(), cid))
+        out.append(_fact("due", cid, f"Due within the fortnight: {part}.", [[v, n, f] for v in names for f in _day_forms(xs[0], False)],
+                         xs[0].isoformat(), cid))
 
     for r in get("receipts"):                                              # money owed to him
         place = (eco.places.get(r.get("at")) or {}).get("at")
@@ -217,9 +259,13 @@ def ledger(state, date, world=None):
     for c in get("commissions"):                                           # recurring work
         pay = c.get("pay") or {}
         n = _amount(pay["amount"]) if pay.get("amount") is not None else None
-        names = _uniq([c["id"]] + ([v for k in ("from", "item") if pay.get(k) for v in _phrases(pay[k]) + _names(cast, pay[k])]))
-        out.append(_fact("commission", c["id"], f"Recurring work, {c['id']}: {n} a piece, one every {c['every']} days." if n else
-                         f"Recurring work, {c['id']}: one every {c['every']} days.", [[v, n] if n else [v] for v in names], c.get("next"), c["id"]))
+        name = c["id"] if not _idlike(c["id"]) else pay.get("item")        # his own word for it: the id if it is a word, else what is paid for
+        if not name or _idlike(name):
+            skip("commission", c["id"])
+            continue
+        names = _uniq([name] + [v for k in ("from", "item") if pay.get(k) for v in _phrases(pay[k]) + _names(cast, pay[k])])
+        out.append(_fact("commission", c["id"], f"Recurring work, {name}: {n} a piece, one every {c['every']} days." if n else
+                         f"Recurring work, {name}: one every {c['every']} days.", [[v, n] if n else [v] for v in names], c.get("next"), c["id"]))
 
     for a in get("appointments"):                                          # dated appointments
         w = _day(a["date"])
@@ -248,12 +294,13 @@ def ledger(state, date, world=None):
             x = sent[-1]
             out.append(_fact("letter", f"out:{x['posted']}",
                              f"Your letter to {name} went to the post on {x['posted']}; an answer may come in about {2 * who['days_each_way']} days.",
-                             [[name, f] for f in _day_forms(_day(x["posted"]), False)] if _day(x["posted"]) else [[name]], x["posted"], "out"))
+                             [[name, f, w] for f in _day_forms(_day(x["posted"]), False) for w in ("post", "went")]
+                             if _day(x["posted"]) else [[name, "post"]], x["posted"], "out"))
         if last_in and (last_out is None or last_out["date"] < last_in["date"]) and not box:
             who_ = _uniq([name, who["full_name"]])
             forms = _day_forms(_day(last_in["date"]), False) if _day(last_in["date"]) else [last_in["date"]]
             out.append(_fact("letter", f"in:{last_in['date']}", f"{name}'s letter from {who['city']} of {last_in['date']} awaits your answer.",
-                             [[v, f] for v in who_ for f in forms], last_in["date"], "in"))
+                             [[v, f, w] for v in who_ for f in forms for w in ("awaits", "from", "reply")], last_in["date"], "in"))
 
     for w in get("works"):                                                 # manuscripts with their sittings
         k = w["sittings"]
@@ -262,14 +309,20 @@ def ledger(state, date, world=None):
         out.append(_fact("work", w["id"], line, [[p] for p in _phrases(w["title"])], w.get("last"), w["id"]))
 
     for o in get("out"):                                                   # pieces sent out
-        title = o.get("title") or o["id"]
+        title = o.get("title") or (whats.get(o["id"]) if _idlike(o["id"]) else o["id"])
+        if not title:
+            skip("out", f"{o['id']}:{o.get('date', '')}")
+            continue
         out.append(_fact("out", f"{o['id']}:{o.get('date', '')}", f"Sent out: {title}, {_nice(o.get('date'))}.",
-                         [[p] for p in _uniq(_phrases(title) + _phrases(o["id"]))], o.get("date"), o["id"]))
+                         [[p] for p in _uniq(_phrases(title) + ([] if _idlike(o["id"]) else _phrases(o["id"])))], o.get("date"), o["id"]))
 
     sess = {e["id"]: e for e in get("engagements")}
     for m in sorted(set(get("missed"))):                                   # engagements and appointments he let pass
         eid, _, day = m.partition("@")
-        what = (sess.get(eid) or {}).get("what") or whats.get(eid) or whats.get(m) or m
+        what = (sess.get(eid) or {}).get("what") or whats.get(eid) or whats.get(m)
+        if not what:
+            skip("missed", m)
+            continue
         when = _day(day) if day else None
         line = f"Not kept: {what}" + (f", {nice(when)}." if when else ".")
         forms = _day_forms(when) if when else []
@@ -277,19 +330,30 @@ def ledger(state, date, world=None):
                          when.isoformat() if when else "", m))
 
     refused = st.get("refused") or {}
-    for b in sorted(refused):                                              # offers he declined
+    for b in sorted(refused):                                              # offers he declined: in the words the page showed him
+        said = publics.get(b)
+        if not said:
+            skip("refused", b)
+            continue
         w = _day(refused[b])
-        out.append(_fact("refused", b, f"You declined {b} on {_nice(refused[b])}.",
-                         [[v] for v in _uniq([b, b.replace("_", " ")])], str(refused[b]), b))
+        head = " ".join(said.split()[:5])
+        forms = _day_forms(w, False) if w else []
+        out.append(_fact("refused", b, f"On {_nice(refused[b])} you declined: {said}",
+                         [[head]] + [[" ".join(said.split()[:3]), f] for f in forms], str(refused[b]), b))
 
     met_days = st.get("met_days") if isinstance(st.get("met_days"), dict) else {}
     for c in sorted(set(get("people")) | set(met_days)):                   # people he has met
         who = cast.get(c)
         if who and who.get("background"):
             continue
+        if not who:
+            skip("met", c)
+            continue
         days = sorted(met_days.get(c) or [DAY_ONE.isoformat()])
-        names = sorted(names_of(who) | {who["name"]}) if who else [c]
-        out.append(_fact("met", c, f"You have met {who['name'] if who else c}, first on {_nice(days[0])}.", [[v] for v in names], days[0], c))
+        names = sorted(names_of(who) | {who["name"]})
+        first = _day(days[0])
+        out.append(_fact("met", c, f"You have met {who['name']}, first on {_nice(days[0])}.",
+                         [[v, "met"] for v in names] + ([[v, f] for v in names for f in _day_forms(first, False)] if first else []), days[0], c))
 
     for x in get("theses"):                                                # his theses
         out.append(_fact("thesis", x["id"], f"Your theses: {x['text']} ({x['status']}).",          # the item form of World.situation's theses line
@@ -299,14 +363,21 @@ def ledger(state, date, world=None):
         n = _amount(st["imprest"])
         out.append(_fact("cash", "purse", f"Cash: {n}.", [[w, n] for w in ("cash", "purse", "imprest")], "", "purse"))
 
+    kept = []
+    for f in out:                                                          # the last guard: no line shows an id he never saw
+        if _idlike(f["line"]):
+            left.append({"id": f["key"], "kind": f["kind"], "why": "the engine has no plain words for it"})
+        else:
+            kept.append(f)
     order = {k: i for i, k in enumerate(ORDER)}
-    out.sort(key=lambda f: (order[f["kind"]], f["when"], f["key"], f["line"]))
+    kept.sort(key=lambda f: (order[f["kind"]], f["when"], f["key"], f["line"]))
+    left.sort(key=lambda x: (order[x["kind"]], x["id"]))
     seen, facts = {}, []
-    for f in out:                                                          # an id is one fact: a second of the same id is numbered
+    for f in kept:                                                         # an id is one fact: a second of the same id is numbered
         seen[f["key"]] = seen.get(f["key"], 0) + 1
         fid = f["key"] if seen[f["key"]] == 1 else f"{f['key']}#{seen[f['key']]}"
         facts.append({"id": fid, "kind": f["kind"], "line": f["line"], "needles": f["needles"], "sig": _sig(f["line"])})
-    return facts
+    return facts, left
 
 
 # ── the desk, the match, the difference ───────────────────────────────────────────────────────
@@ -327,29 +398,96 @@ def desk(facts, chars=None):
 
 
 def _plain(s):
-    s = str(s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace(" ", " ")
+    s = str(s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace(" ", " ")
     return " ".join(s.split()).casefold()
 
 
-def _has(text, needle):
-    """One needle in a normalised text. '₹1,200' is an amount: it matches 1,200 and 1200, with or without ₹, and no longer number
-    around it. Anything else is a phrase on word boundaries, in any case."""
+_MON = "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec"
+_DATE = re.compile(rf"\d{{4}}-\d{{2}}-\d{{2}}|(?<!\d)\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?\b(?:{_MON})\b\.?(?:,?\s+\d{{4}})?"
+                   rf"|\b(?:{_MON})\b\.?\s+\d{{1,2}}(?!\d)(?:st|nd|rd|th)?(?:,?\s+\d{{4}})?|(?<!\d)\d{{1,2}}:\d{{2}}(?!\d)")
+_BULLET = re.compile(r"^\s*(?:[-*•]+|\d+[.)])\s+")
+
+
+def reply_lines(reply_text):
+    """The lines of a reply, without bullets or numbers, the empty ones left out. A fact is marked by one line at a time."""
+    return [x for x in (_BULLET.sub("", r).strip() for r in str(reply_text).splitlines()) if x]
+
+
+def _indian(n):
+    """The Indian grouping of a number: 1,00,000."""
+    s = str(n)
+    if len(s) <= 3:
+        return s
+    head, parts = s[:-3], []
+    while len(head) > 2:
+        parts.insert(0, head[-2:])
+        head = head[:-2]
+    return ",".join(([head] if head else []) + parts + [s[-3:]])
+
+
+@functools.lru_cache(maxsize=4096)
+def _amount_re(n):
+    forms = "|".join(re.escape(x) for x in _uniq([f"{n:,}", str(n), _indian(n)]))
+    core = rf"(?<!\d)(?<!\d,)(?<!\d\.)(?:{forms})(?!\d)(?!,\d)(?!\.\d)"
+    if n >= 1000:
+        return re.compile(core)                       # a long number is an amount with or without a sign
+    return re.compile(rf"(?:(?:₹|rs\.?|rupees?)\s*{core}|{core}\s*(?:rupees?|\brs\b|/-))")      # a short one needs its sign or its word
+
+
+@functools.lru_cache(maxsize=4096)
+def _phrase_re(n):
+    return re.compile(r"(?<!\w)" + r"\s+".join(re.escape(w) for w in n.split()) + r"(?!\w)")
+
+
+def _has(text, needle, undated=None):
+    """One needle in a normalised text. '₹1,200' is an amount: it matches 1,200, 1200 and 1,200 in the Indian grouping, with or
+    without ₹, and no longer number around it; an amount under 1,000 needs ₹, Rs or 'rupees'. It is looked for in `undated`
+    (the text without its dates and clock times), so that '20 October' is no ₹20. Anything else is a phrase on word boundaries."""
     m = re.fullmatch(r"₹(\d[\d,]*)", needle)
     if m:
-        n = int(m.group(1).replace(",", ""))
-        forms = "|".join(re.escape(x) for x in _uniq([f"{n:,}", str(n)]))
-        return re.search(rf"(?<!\d)(?<!\d,)(?<!\d\.)(?:{forms})(?!\d)(?!,\d)(?!\.\d)", text) is not None
+        return _amount_re(int(m.group(1).replace(",", ""))).search(_DATE.sub(" ", text) if undated is None else undated) is not None
     n = _plain(needle)
-    return bool(n) and re.search(r"(?<!\w)" + r"\s+".join(re.escape(w) for w in n.split()) + r"(?!\w)", text) is not None
+    return bool(n) and _phrase_re(n).search(text) is not None
+
+
+def _line_match(line, fact):
+    text = _plain(line)
+    undated = _DATE.sub(" ", text)
+    return any(a and all(_has(text, n, undated) for n in a) for a in fact["needles"])
 
 
 def match(reply_text, fact):
-    """True when one alternative of the fact's needles is wholly present in the reply. Names and phrases match on word
-    boundaries, in any case, with curly quotes and plain quotes alike. Amounts match as the engine prints them (₹1,200) and
-    without the sign or the comma (1,200 and 1200), never inside a longer number. It cannot see an amount written out in words
-    ('twelve hundred'), a short form ('1.2k'), a paraphrase of a title or of what an appointment is, or a date said as 'next week'."""
-    text = _plain(reply_text)
-    return any(a and all(_has(text, n) for n in a) for a in fact["needles"])
+    """True when one line of the reply holds one alternative of the fact's needles wholly. A fact is judged line by line (a
+    desk has one line to a fact): a name from one line and an amount from another do not make a fact. Names and phrases match
+    on word boundaries, in any case, with curly quotes and plain quotes alike. Amounts match as the engine prints them (₹1,200)
+    and without the sign or the comma (1,200 and 1200), in the Indian grouping too, never inside a longer number and never in
+    a date; under 1,000 an amount needs ₹, Rs or 'rupees'. It cannot see an amount written out in words ('twelve hundred'), a
+    short form ('1.2k'), a paraphrase of a title or of what an appointment is, or a date said as 'next week'. 'Matches' means
+    that the right thing is named (a debt by its creditor and its sum, a work by its title); for a work, states() sees the
+    detail that changes. Two facts may match one line: the caller must give a line to one fact only (haeresiarch.dream does)."""
+    return any(_line_match(line, fact) for line in reply_lines(reply_text))
+
+
+def _details(fact):
+    """The alternatives that carry what changes in a fact while its id stays the same: for a work, its count of words and of
+    sittings, read from its own line. Other kinds have none."""
+    if fact.get("kind") != "work":
+        return []
+    out = []
+    m = re.search(r", (\d[\d,]*) words, last sat", fact["line"])
+    if m:
+        n = int(m.group(1).replace(",", ""))
+        out += [[f"{n:,} words"], [f"{n} words"]]
+    m = re.search(r", (\d+) sittings?\)", fact["line"])
+    if m:
+        out.append([f"{m.group(1)} sitting" + ("s" if m.group(1) != "1" else "")])
+    return out
+
+
+def states(reply_text, fact):
+    """True when a line of the reply states the count of words or of sittings of this version of a work. With the title that
+    names a work, it tells which version he remembers: a changed count in an older version is not the current one."""
+    return any(any(all(_has(_plain(line), n) for n in a) for a in _details(fact)) for line in reply_lines(reply_text))
 
 
 def differs(a, b):
