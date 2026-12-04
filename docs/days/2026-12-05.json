@@ -295,6 +295,13 @@
    "mode": "walk",
    "a": "home",
    "b": "lodhi"
+  },
+  {
+   "from": "10:40",
+   "to": "10:55",
+   "mode": "stroll",
+   "at": "lodhi",
+   "now": "Talking with Mr. R. K. Malhotra and Sunil in Lodhi Gardens."
   }
  ],
  "entries": [
@@ -547,6 +554,65 @@
    "text": "Ji, the tea is getting cold, sir. You can walk inside first; the gate is locked anyway.",
    "t": "10:20",
    "place": "home"
+  },
+  {
+   "k": "file",
+   "text": "Mr. Malhotra offers to write to the Directorate that he knows him, and since when.",
+   "t": "10:40",
+   "place": "lodhi"
+  },
+  {
+   "k": "file",
+   "text": "He accepts. Mr. Malhotra will post it in the morning.",
+   "t": "10:40",
+   "place": "lodhi"
+  },
+  {
+   "k": "said",
+   "by": "Mr. R. K. Malhotra",
+   "to": "Hegel",
+   "text": "Hm, you are here. I suppose we should not waste the morning light on pleasantries.",
+   "t": "10:40",
+   "place": "lodhi"
+  },
+  {
+   "k": "diary",
+   "text": "Malhotra is right; the light is overcast and the air is thick, so there is no point in wasting time on formalities. His offer to vouch for me is the practical key to unlocking the file, and I should accept it without delay. I will buy a cup of chai to steady my nerves before we speak properly.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "First Division, Descartes"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§544"
+    }
+   ],
+   "t": "10:40",
+   "place": "lodhi"
+  },
+  {
+   "k": "said",
+   "text": "You are right, Mr. Malhotra. I have no use for pleasantries when the matter is so urgent. Please, write those two lines. I accept your help with gratitude. Sunil, a cup of chai, please.",
+   "to": "Mr. R. K. Malhotra and Sunil",
+   "t": "10:40",
+   "place": "lodhi"
+  },
+  {
+   "k": "said",
+   "by": "Mr. R. K. Malhotra",
+   "to": "Hegel",
+   "text": "Two lines, not a letter. And do not thank me until the Directorate actually opens the file.",
+   "t": "10:40",
+   "place": "lodhi"
+  },
+  {
+   "k": "bag",
+   "item": "Chai from the stall at the Lodhi Road gate",
+   "price": 20,
+   "charge_id": "charge:17",
+   "t": "10:40",
+   "place": "lodhi"
   }
  ],
  "steps": [
@@ -964,6 +1030,84 @@
      "text": "For “when Antisthenes turned outside a hole in his cloak, Socrates said to him, I see thy vanity through the hole in thy cloak.” Clothing is not a thing of rational import, but is regulated through needs that arise of themselves. In the North the clothing must be different from that in Central Africa; and in winter we do not wear cotton garments."
     }
    ]
+  },
+  {
+   "t": "10:40",
+   "end": "10:55",
+   "event": "You arrive at Lodhi Gardens. It closes at 19:30. Mr. Malhotra has heard of the query. In thirty-five years he saw many such files, he says. On paper you are a spelling mistake; a file likes a name it knows. He would write two lines to the Directorate: that he knows you, and since when. Mr. R. K. Malhotra is here. Sunil is here. Mr. R. K. Malhotra says: “Hm, you are here. I suppose we should not waste the morning light on pleasantries.”",
+   "present": [
+    "Mr. R. K. Malhotra, retired IAS",
+    "Sunil, who sells chai"
+   ],
+   "decision": {
+    "thought": "Malhotra is right; the light is overcast and the air is thick, so there is no point in wasting time on formalities. His offer to vouch for me is the practical key to unlocking the file, and I should accept it without delay. I will buy a cup of chai to steady my nerves before we speak properly.",
+    "action": "talk",
+    "place": "lodhi",
+    "minutes": 15,
+    "says": "You are right, Mr. Malhotra. I have no use for pleasantries when the matter is so urgent. Please, write those two lines. I accept your help with gratitude. Sunil, a cup of chai, please.",
+    "buys": [
+     {
+      "item": "Chai from the stall at the Lodhi Road gate",
+      "price_inr": 20
+     }
+    ],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 325.",
+    "You arrive at Lodhi Gardens. It closes at 19:30.",
+    "Mr. Malhotra has heard of the query. In thirty-five years he saw many such files, he says. On paper you are a spelling mistake; a file likes a name it knows. He would write two lines to the Directorate: that he knows you, and since when.",
+    "Mr. R. K. Malhotra is here. Sunil is here."
+   ],
+   "observed_at": "lodhi",
+   "opened": [
+    "arrive",
+    "beat:malhotra_vouch",
+    "here",
+    "greeting:malhotra"
+   ],
+   "voice": {
+    "by": "Mr. R. K. Malhotra",
+    "says": "Two lines, not a letter. And do not thank me until the Directorate actually opens the file.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 16.2,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "First Division, Descartes",
+     "id": "haldane-3:533"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§544",
+     "id": "wallace-mind:321"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "First Division, Descartes",
+     "text": "But as he here found no satisfaction, he soon left society and returned to his studies. He retired to a suburb of Paris and there occupied himself principally with mathematics, remaining quite concealed from all his former friends. At last, after the lapse of two years, he was discovered by them, drawn forth from his retirement, and again introduced to the great world."
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§544",
+     "text": "Thus, it may be—if we look only to the fact that the will of one individual stands at the head of the state—oriental despotism is included under the vague name monarchy,—as also feudal monarchy, to which indeed even the favourite name of “constitutional monarchy” cannot be refused."
+    }
+   ],
+   "beat": "malhotra_vouch"
   }
  ],
  "funnel": {
@@ -976,9 +1120,9 @@
   },
   "malhotra_vouch": {
    "live": 1,
-   "eligible": 0,
-   "shown": 0,
-   "yes": 0,
+   "eligible": 1,
+   "shown": 1,
+   "yes": 1,
    "no": 0
   },
   "bank_account": {
@@ -1014,9 +1158,9 @@
  "complete": false,
  "state": {
   "place": "lodhi",
-  "until": "2026-12-05T10:40+05:30",
+  "until": "2026-12-05T10:55+05:30",
   "asleep": false,
-  "imprest": 6056,
+  "imprest": 6036,
   "wearing": "kurta",
   "wardrobe": [
    {
@@ -1055,7 +1199,7 @@
    "kapoor",
    "saxena"
   ],
-  "file": "The query stands unanswered: proof of identity as Shri G. Hegde.",
+  "file": "A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.",
   "beats": [
    "allotment",
    "hegde_guesthouse",
@@ -1075,14 +1219,16 @@
    "allotment_letter",
    "tutoring_german",
    "tutoring_german@2026-11-27",
-   "tutoring_german@2026-12-04"
+   "tutoring_german@2026-12-04",
+   "malhotra_vouch"
   ],
   "flags": {
    "bandhgala": "collected",
    "hegde_lodger": true,
    "ramesh_parttime": false,
    "file_hegde": "with_guest",
-   "allotment_letter": true
+   "allotment_letter": true,
+   "file_vouched": "malhotra"
   },
   "appointments": [],
   "theses": [
@@ -1105,6 +1251,10 @@
      "dhobi",
      "hegde",
      "ramesh"
+    ],
+    "lodhi": [
+     "malhotra",
+     "sunil"
     ]
    },
    "breakfast": true,
@@ -1114,7 +1264,15 @@
   },
   "account": {
    "advance": 15000,
-   "vouchers": [],
+   "vouchers": [
+    {
+     "date": "2026-12-05",
+     "t": "10:40",
+     "item": "Chai from the stall at the Lodhi Road gate",
+     "price": 20,
+     "office": false
+    }
+   ],
    "admitted": 820,
    "queried": 11824
   },
@@ -1182,7 +1340,8 @@
     "2026-11-19",
     "2026-11-21",
     "2026-11-25",
-    "2026-11-28"
+    "2026-11-28",
+    "2026-12-05"
    ],
    "gandhi": [
     "2026-10-02",
@@ -1323,7 +1482,8 @@
    "malhotra": [
     "2026-10-02",
     "2026-10-13",
-    "2026-10-15"
+    "2026-10-15",
+    "2026-12-05"
    ],
    "masterji": [
     "2026-10-02",
@@ -1356,7 +1516,8 @@
     "2026-11-17",
     "2026-11-18",
     "2026-11-20",
-    "2026-11-25"
+    "2026-11-25",
+    "2026-12-05"
    ],
    "hegde": [
     "2026-10-02",
@@ -1562,9 +1723,10 @@
    "charge:14",
    "cost:groceries:2026-11-29",
    "cost:wage:2026-12-01",
-   "cost:dhobi:2026-12-05"
+   "cost:dhobi:2026-12-05",
+   "charge:17"
   ],
-  "charge_seq": 16,
+  "charge_seq": 17,
   "street": {
    "home_vegetable_cart": "2026-11-20",
    "estates_bench": "2026-11-20",
@@ -1591,7 +1753,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "53521716cf9b80e82809b2087fe09ac7ef494b7aa796980a462440f8e840cfe1",
+  "source_sha256": "69570dfec3b6b4f79ebf0b0e8c0f06c8d5e0ddf52c7cdd69b9b9b9069fac3c1e",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1845,6 +2007,96 @@
     "verified": false,
     "time": "10:20",
     "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:71eb60c2cc6bfb2e:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 24,
+     "sha256": "71eb60c2cc6bfb2e515783fb857e3b94e72a16d438b7e76cb06a1682f724bab6"
+    },
+    "type": "file",
+    "text": "Mr. Malhotra offers to write to the Directorate that he knows him, and since when.",
+    "time": "10:40",
+    "place": "lodhi"
+   },
+   {
+    "id": "2026-12-05:event:2c66fdbac31423fb:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 25,
+     "sha256": "2c66fdbac31423fbc929ab49abba66d59c55cc6c132d53c42f72d99fa974a790"
+    },
+    "type": "file",
+    "text": "He accepts. Mr. Malhotra will post it in the morning.",
+    "time": "10:40",
+    "place": "lodhi"
+   },
+   {
+    "id": "2026-12-05:statement:18620de5e684d02f:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 26,
+     "sha256": "18620de5e684d02f37e43b162710ee689b4ae7e325d07f7ec65d20ec89679b09"
+    },
+    "speaker": "Mr. R. K. Malhotra",
+    "recipient": "Hegel",
+    "words": "Hm, you are here. I suppose we should not waste the morning light on pleasantries.",
+    "verified": false,
+    "time": "10:40",
+    "place": "lodhi"
+   },
+   {
+    "id": "2026-12-05:statement:02351548368bc1ea:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 28,
+     "sha256": "02351548368bc1ea46d47a957f78ad0a92616ed4c2cc6c0b04399ecd01b00e9e"
+    },
+    "speaker": "Hegel",
+    "recipient": "Mr. R. K. Malhotra and Sunil",
+    "words": "You are right, Mr. Malhotra. I have no use for pleasantries when the matter is so urgent. Please, write those two lines. I accept your help with gratitude. Sunil, a cup of chai, please.",
+    "verified": false,
+    "time": "10:40",
+    "place": "lodhi"
+   },
+   {
+    "id": "2026-12-05:statement:1db6a3c0ddcfbe9b:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 29,
+     "sha256": "1db6a3c0ddcfbe9bf5ac582cb5f77cc69a9bdad10b5185fe54898de5ed155a7a"
+    },
+    "speaker": "Mr. R. K. Malhotra",
+    "recipient": "Hegel",
+    "words": "Two lines, not a letter. And do not thank me until the Directorate actually opens the file.",
+    "verified": false,
+    "time": "10:40",
+    "place": "lodhi"
+   },
+   {
+    "id": "2026-12-05:payment:9c66ee86837557f7:1",
+    "kind": "payment",
+    "source": {
+     "collection": "entries",
+     "index": 30,
+     "sha256": "9c66ee86837557f787ac3fe38ed110c05500e813473cb41b2809b59f9c627c02"
+    },
+    "canonical_id": "charge:17",
+    "item": "Chai from the stall at the Lodhi Road gate",
+    "amount": 20,
+    "direction": "out",
+    "settled": true,
+    "medium": "cash",
+    "creditor": null,
+    "payer": null,
+    "time": "10:40",
+    "place": "lodhi"
    },
    {
     "id": "2026-12-05:event:db79a24760fdd1d6:1",
@@ -2232,70 +2484,148 @@
     "text": "Weather: 19 °C, overcast. Air quality index: 325."
    },
    {
-    "id": "2026-12-05:event:0034d1ca488bc54d:1",
+    "id": "2026-12-05:event:5c7ad4909ccbd0d8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 6,
+     "sha256": "5c7ad4909ccbd0d881d53b8212baffe3010dad2aa02ede278a5df1d828a069cb"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "10:40",
+    "end": "10:55",
+    "place": "lodhi"
+   },
+   {
+    "id": "2026-12-05:event:c52621fe19f56084:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      0
+     ],
+     "sha256": "c52621fe19f5608431b4678c5c36dcf01795a3c5e3ec8c84f0ba5a8916cecf73"
+    },
+    "type": "observation",
+    "time": "10:40",
+    "place": "lodhi",
+    "text": "Weather: 19 °C, overcast. Air quality index: 325."
+   },
+   {
+    "id": "2026-12-05:event:c5fde5a7b058005b:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      1
+     ],
+     "sha256": "c5fde5a7b058005b0fd2c5beda490598a396c89cee6534961cabb31f62874020"
+    },
+    "type": "observation",
+    "time": "10:40",
+    "place": "lodhi",
+    "text": "You arrive at Lodhi Gardens. It closes at 19:30."
+   },
+   {
+    "id": "2026-12-05:event:0d248f7d337042fa:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      2
+     ],
+     "sha256": "0d248f7d337042fa6cb664782e1de8a5d1fdd47e14adeedf3f074b112ef610b2"
+    },
+    "type": "observation",
+    "time": "10:40",
+    "place": "lodhi",
+    "text": "Mr. Malhotra has heard of the query. In thirty-five years he saw many such files, he says. On paper you are a spelling mistake; a file likes a name it knows. He would write two lines to the Directorate: that he knows you, and since when."
+   },
+   {
+    "id": "2026-12-05:event:68ae07e16c435dd5:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      3
+     ],
+     "sha256": "68ae07e16c435dd5bb532e5191de3a8587d5f3cd954385b01be167acf0d0d6e6"
+    },
+    "type": "observation",
+    "time": "10:40",
+    "place": "lodhi",
+    "text": "Mr. R. K. Malhotra is here. Sunil is here."
+   },
+   {
+    "id": "2026-12-05:event:0ec8be3b1b67afcc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "0034d1ca488bc54da78acf834f65cadd3ae32e0df2c2142d652c82bb07f9a76e"
+     "sha256": "0ec8be3b1b67afcc098ee3fbd84d9ab4350d50136c4f298fa65f2fe7eedeffec"
     },
     "type": "cash",
-    "time": "10:40",
-    "amount": 6056,
+    "time": "10:55",
+    "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:054d01aeadca5ab0:1",
+    "id": "2026-12-05:event:4e4fe04ff737416a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "054d01aeadca5ab075c1b242641c4369b0aa62fb212d5d9381d79d0117da073c"
+     "sha256": "4e4fe04ff737416a17d33ada16f8bd47a13b61343102bea1b11dd128a6879816"
     },
     "type": "location",
-    "time": "10:40",
+    "time": "10:55",
     "place": "lodhi",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:e095328342446dbd:1",
+    "id": "2026-12-05:event:b77ba169c849f768:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "e095328342446dbd678dcc16221e61ac844fb4fdf6533acb56af9c92321e1891"
+     "sha256": "b77ba169c849f7689dcdd83692cbc3d053dd9d59a55b5ba6fa73fd42c04887c5"
     },
     "type": "inventory",
-    "time": "10:40",
+    "time": "10:55",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:b6362e3eb8e2f45b:1",
+    "id": "2026-12-05:event:4b8d096fc7b3334f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "b6362e3eb8e2f45b43a8164b77471703a0ee9ac5598b97d8f2634df520591a0a"
+     "sha256": "4b8d096fc7b3334f05efa438d1fd6c58024daea637e1524195612066f0f6b7c6"
     },
     "type": "inventory",
-    "time": "10:40",
+    "time": "10:55",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:5141fd7925b903f8:1",
+    "id": "2026-12-05:event:cd4b683103b96493:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "5141fd7925b903f8ad2ed325fa956b5c5dc4185ea32b3c518d52037b5df34035"
+     "sha256": "cd4b683103b964931a1d5cd81ca95b8ab9d8d659aaff2347114e94671cc8f223"
     },
     "type": "inventory",
-    "time": "10:40",
+    "time": "10:55",
     "place": null,
-    "text": "Recorded file at this horizon only: \"The query stands unanswered: proof of identity as Shri G. Hegde.\""
+    "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
    {
     "id": "2026-12-05:payment:d16def922788ed94:1",
@@ -2312,7 +2642,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "10:40",
+    "time": "10:55",
     "place": null
    }
   ]
