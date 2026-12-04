@@ -149,10 +149,10 @@ As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-even/r1
 Welt, 4 December, about 22:55 Berlin: "use the entire nifht now and the entire day tomorrow and update me. hegel will have to wait for one day. we need to progress." This entry sets the order and the times of W35 to W37, W32 and W33 for tonight and Saturday 5 December. Their steps stay as written under them; where a time there differs from this entry, this entry holds.
 
 **Tonight**
-1. **W35, the lives,** run until their thirtieth day or 07:30 Berlin, whichever comes first, no longer only to 05:30. If they were already stopped at 05:30, that stands.
+1. **W35, the lives,** next, now that W29, W31, W32 and W33 are done (PR #1, 23:15). They run until their thirtieth day or 07:30 Berlin, whichever comes first, no longer only to 05:30. If they were already stopped at 05:30, that stands.
 2. **W36, the rows,** at once after W35's count, no GPU, in the checkout W35 ran in: main at `48eb80c3`, as pulled on Friday evening. Main has moved since (#212 changed `world/`), so read this file from `origin/main` without moving that checkout: the rows are built with the code the lives were lived with, and W37 runs from W36's commit. Push to `codex/dream-1-20261205` and post DONE on PR #1 with `N` and the counts of `MANIFEST.json` as soon as it is pushed. The cloud compares the hashes when the DONE comes and writes GO or HOLD under W37.
 3. **W37's rehearsal** in the night, if its intent can be written by 06:30 Berlin and a power receipt with status VERIFIED shows the Guard's cutoff at 08:30 Berlin or later. It takes about 30 minutes, and the launcher keeps 30 minutes in reserve before the deadline. Its deadline is `--restore-by 2026-12-05T07:15:00Z`. If either condition fails, the rehearsal goes first on Saturday (step 7). That is not BLOCKED.
-4. **W32, then W33,** in what is left of the night, as declared. What does not fit goes to Saturday (step 9).
+4. **W32 and W33** are done.
 5. 8082 back with its pin by 08:15 Berlin, as after every night. He wakes on it, and the owl writes Friday up with it.
 
 **Saturday 5 December**
@@ -178,7 +178,7 @@ Welt, 4 December, about 22:55 Berlin: "use the entire nifht now and the entire d
    - The power receipt: Welt renews the Guard on Saturday morning, before the run, so that its cutoff is 20:15 Berlin or later. Without a VERIFIED receipt there is no run by day.
    - The run's intent is written by 15:00 Berlin at the latest. If it cannot be, post BLOCKED. The run then goes to Saturday night, as first declared, with `--restore-by 2026-12-06T07:15:00Z` and the Guard renewed to 08:30 Berlin on Sunday or later.
    - The ten minutes after the rehearsal's restoration hold as written. Then the asking, W37's steps 4 and 5. Push and post DONE, as W37 says, as soon as the three reply files are pushed.
-9. **W32 and W33** by day, if they are left, after the asking. Then 8082 back with its pin; he needs it again only on Sunday morning.
+9. **After the asking,** 8082 back with its pin. He needs it again only on Sunday morning.
 10. **The hold stays** through Saturday and the night to Sunday, even when the card is free.
 
 **Sunday 6 December**

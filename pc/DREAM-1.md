@@ -116,7 +116,7 @@ What each outcome leads to, the first that applies:
 
 Three tasks: W35, W36, W37 in `pc/TASKS.md`, in the order and at the times of W38 there (`DECISIONS.md` 79): the run by day on Saturday, Hegel held that day. `ROOM` below is `pc/exports/haeresiarch-dream-1/room`.
 
-**W35 · the two lives · from his sleep on Friday 4 December, after W29 and W31, until their thirtieth day or 07:30 Berlin.** They go ahead of W32 and W33, which take what is left of the night. If the night has no room after W29 and W31, W35 is first on Saturday night, and W36 and W37 move a day. Every command runs from the checkout's root.
+**W35 · the two lives · from his sleep on Friday 4 December, after W29 and W31, until their thirtieth day or 07:30 Berlin.** W32 and W33 ran before them, in the night's first chain (PR #1, 23:15). If the night has no room after W29 and W31, W35 is first on Saturday night, and W36 and W37 move a day. Every command runs from the checkout's root.
 
 1. `python3 -m haeresiarch check pc/exports/haeresiarch-dream-1/ATTEMPT.json` must print "The attempt is sound."
 2. `python3 -m haeresiarch declare pc/exports/haeresiarch-dream-1/ATTEMPT.json --mind http://127.0.0.1:8082 --out pc/exports/haeresiarch-dream-1/room`
