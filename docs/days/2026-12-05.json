@@ -365,6 +365,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Resting at home."
+  },
+  {
+   "from": "15:30",
+   "to": "15:45",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -892,6 +899,37 @@
     }
    ],
    "t": "14:30",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The afternoon stretches out in a brown haze, the air thick with the dust of the city. Ramesh stands by the door, waiting for instructions or perhaps just the permission to leave. I have finished my review of the files, and the next appointment is hours away. It is a moment of suspension, where the mind can turn inward without the pressure of immediate action.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289"
+    }
+   ],
+   "t": "15:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, you may take your leave. I shall sit here a while longer with my thoughts. Ensure the gate is locked when you go.",
+   "to": "Ramesh",
+   "t": "15:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, the gate will be locked. I will leave the tea on the stove so it stays warm for you.",
+   "t": "15:30",
    "place": "home"
   }
  ],
@@ -1947,6 +1985,70 @@
      "text": "Jacobi was a man of the highest character and culture. He was long occupied with State affairs, and in Düsseldorf he held a public office which was connected with the administration of the finance department in the State. At the time of the French Revolution he was obliged to retire."
     }
    ]
+  },
+  {
+   "t": "15:30",
+   "end": "15:45",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The afternoon stretches out in a brown haze, the air thick with the dust of the city. Ramesh stands by the door, waiting for instructions or perhaps just the permission to leave. I have finished my review of the files, and the next appointment is hours away. It is a moment of suspension, where the mind can turn inward without the pressure of immediate action.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Ramesh, you may take your leave. I shall sit here a while longer with my thoughts. Ensure the gate is locked when you go.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 332.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, the gate will be locked. I will leave the tea on the stove so it stays warm for you.",
+    "does": "He straightens his kurta and turns toward the door."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 11.4,
+    "draws": {
+     "n": 2,
+     "refused": 0,
+     "echo": 1,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:23"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289",
+     "id": "dyde-right:740"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "With us philosophy is not practised as a private art, as it was by the GTreeks, but has a public place, and should therefore be employed only in the service of the state. The government has, up till now, shown such confidence in the scholars in this department as to leave the subject matter of philosophy wholly in their hands."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289",
+     "text": "The lower concrete civil life must be governed from below in a concrete way. And yet the work must be divided into its abstract branches, specially officered by middlemen, whose activity in connection with those below them must from the lowest to the highest executive offices take the form of a continuous concrete oversight."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1997,7 +2099,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T15:30+05:30",
+  "until": "2026-12-05T15:45+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -2605,7 +2707,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "4cf2f9bb2a50d15df107917b3ebb3c87660bc0275a34c32571e07e45e53f4c5a",
+  "source_sha256": "8604017b08f97bf843ee966d29d23cb52df0242038c1d9dc0d291257281e8794",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3086,6 +3188,36 @@
     "words": "Ji sir, thank you. I will be back before the evening light goes. The tea is already on the stove, I will bring it when I return.",
     "verified": false,
     "time": "13:40",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:fe533fd27c3779b4:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 50,
+     "sha256": "fe533fd27c3779b4d5d4125e7ff443fc8e2b3ee9e95acda4466144b33e19accc"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, you may take your leave. I shall sit here a while longer with my thoughts. Ensure the gate is locked when you go.",
+    "verified": false,
+    "time": "15:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:6cde0751cc0ed715:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 51,
+     "sha256": "6cde0751cc0ed715bb2fec740c49b8b6e33e356674f199362ff1485ec97346f8"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, the gate will be locked. I will leave the tea on the stove so it stays warm for you.",
+    "verified": false,
+    "time": "15:30",
     "place": "home"
    },
    {
@@ -3904,68 +4036,114 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-05:event:a9cc9d39b3cdf405:1",
+    "id": "2026-12-05:event:4431d8a63cbc8e5f:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 16,
+     "sha256": "4431d8a63cbc8e5f2c7986afa625f4761bae9e8d329314371cb31e77413515ce"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "15:30",
+    "end": "15:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:b8a2b371abac54b3:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      0
+     ],
+     "sha256": "b8a2b371abac54b385e1d61e1d06837223bbb6ad7c63b4ab6e71b827d324bb78"
+    },
+    "type": "observation",
+    "time": "15:30",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 332."
+   },
+   {
+    "id": "2026-12-05:event:a77f13cd004dc58e:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "15:30",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-12-05:event:c12fe30cef1de32b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a9cc9d39b3cdf405447c579dabc81a45072df020b4d945c6a2711ee403eb8a2d"
+     "sha256": "c12fe30cef1de32b89c907464a278a5126b32878c5a73ea2b228f0825db0c2a1"
     },
     "type": "cash",
-    "time": "15:30",
+    "time": "15:45",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:3a984b97eab5ccd2:1",
+    "id": "2026-12-05:event:23880399c82415ef:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "3a984b97eab5ccd2ed5d716fcc77091be32f32f82838ca756ef4f39e5dc5e639"
+     "sha256": "23880399c82415ef00445ddd59ed2a911e6ce0248982c75f138cf77f46ec2fca"
     },
     "type": "location",
-    "time": "15:30",
+    "time": "15:45",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:2c502db5946e04d8:1",
+    "id": "2026-12-05:event:ede3261513a965f7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "2c502db5946e04d8411f7435b8f1399ccfea95d0483be573929b5b3e91674f7f"
+     "sha256": "ede3261513a965f71a3ca83145e4a649d325e748899c96396bcb858b40b14b90"
     },
     "type": "inventory",
-    "time": "15:30",
+    "time": "15:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:7cd6bbaedf0cf74c:1",
+    "id": "2026-12-05:event:0670354707fdb465:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "7cd6bbaedf0cf74cc2078e764a7fe19e2815026dad469e471c4cea1d0af01b7c"
+     "sha256": "0670354707fdb4651838e469090bf92eebeea766870c9dbb611c1e3df3cc22d4"
     },
     "type": "inventory",
-    "time": "15:30",
+    "time": "15:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:0cdb24e94aa6486a:1",
+    "id": "2026-12-05:event:c76a64c31231e2a9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "0cdb24e94aa6486ab2aad62b09bd6b909bccdd407c5f958f646b676fbe5e9fe5"
+     "sha256": "c76a64c31231e2a90d54ebbd3bda0a23413d549880bbdec8af9e60efb3774948"
     },
     "type": "inventory",
-    "time": "15:30",
+    "time": "15:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -3984,7 +4162,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "15:30",
+    "time": "15:45",
     "place": null
    }
   ]
