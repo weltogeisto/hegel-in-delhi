@@ -7,7 +7,7 @@ Written by Claude in the cloud on 4 December 2026, on Welt's word of that day (`
 **A day has gone into the weights when he can say what stands on his desk with nothing of it in front of him.**
 
 - Two lives are lived in the room by the plain model: one to be dreamed, and a sibling beside it that he never lived.
-- Each morning of the first life, code compiles his desk from the engine's ledger (`world/page.py`): what he owes and is owed, what falls due, whom he is to meet, the letters that wait, the works in hand, his theses. Code makes every line from the engine's record. The only words in it that a model wrote are the titles of his works: the local model named each work as it wrote it, and the desk quotes the name.
+- Each morning of the first life, code compiles his desk from the engine's ledger (`world/page.py`): what he owes and is owed, what falls due, whom he is to meet, the letters that wait, the works in hand, his theses. Code makes every line from the engine's record. In two places a line quotes words the local model wrote in that life: the title it gave a work, and its name for a thing bought on Sunil's slate. No other model's words are in a line.
 - One adapter is trained on those mornings (`haeresiarch/dream.py` builds the rows, `pc/run_training4.py` runs them under the recipe `dream`).
 - Then he is asked for the desk of the last morning, with only the date in the prompt. Code marks every line.
 - The plain model is asked the same on the same server. That is the floor.
@@ -62,7 +62,7 @@ The attempt is `pc/exports/haeresiarch-dream-1/ATTEMPT.json`, and the room finds
 - **`REQUESTS-recollect.jsonl`**: the request for the last morning, at scale 1 and at scale 0.
 - **`REQUESTS-exam.jsonl`** and **`EXAM.jsonl`**: the exam and its answers. Evaluation material, never a row.
 - **`TRUTH.json`**: the last morning's facts, their earlier versions, and the facts true only in the sibling's life.
-- **`MANIFEST.json`**: counts, the hash of every file and of the code that wrote it, and this sentence: "Targets are the engine's own ledger lines, each made by code from its record. The only words in a line that a model wrote are the titles of his works, which the local model gave them. Training from this folder needs the owner's word."
+- **`MANIFEST.json`**: counts, the hash of every file and of the code that wrote it, and this sentence: "Targets are the engine's own ledger lines, each made by code from its record. Where a line quotes words a model wrote, they are the local model's own from that life: the title it gave a work, and its name for a thing bought on Sunil's slate. Training from this folder needs the owner's word."
 
 **The sentence forms.** Where the engine has its own words for a fact, the desk uses them. Where the engine only keeps a record and never says it to him, the desk needs a sentence of its own. Decision 78 says these are listed for Welt. They are at the end of this file, drawn from the code.
 

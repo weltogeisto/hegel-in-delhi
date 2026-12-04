@@ -595,6 +595,54 @@ class RealDaysTest(unittest.TestCase):
             self.assertTrue(len(a & b) >= len(a) // 2)            # a debt stays one fact from day to day
 
 
+class ModelWords(unittest.TestCase):
+    """These tests hold the two places where a desk line quotes words the local model wrote: a work's title, and the name the
+    model gave a thing bought off the catalogue on Sunil's slate. If a third appears, or one goes, the sentence DESK_MODEL_WORDS
+    in haeresiarch/worlds/hegel_delhi.py must change with it."""
+    TITLE = "Zorgblat on the Ethical Substance"
+
+    def slate(self, item):
+        """The engine's own route: a buy at Khan, Sunil there, cash short; returns the state and the desk's lines."""
+        from test_exits import LATER, ON, There, act, fresh  # noqa: E402
+        from test_exits import D  # noqa: E402
+        from test_world import answer  # noqa: E402
+        st = fresh(settled=LATER, imprest=5)
+        with There(khan=["sunil"]):
+            errors, _ = act(ON, at_dt(D(12), 14 * 60), st, "khan",
+                            answer(action="buy", place="khan", minutes=10, buys=[{"item": item, "price_inr": 20}]))
+        self.assertEqual(errors, [])
+        return st, [f["line"] for f in page.ledger(st, D(12)) if f["kind"] == "owed"]
+
+    def test_a_work_line_quotes_the_title_the_model_gave(self):
+        st = synthetic()
+        st["works"] = [{"id": "zorgblat", "title": self.TITLE, "kind": "essay", "to": None, "started": "2026-10-05",
+                        "words": 1234, "sittings": 2, "last": "2026-10-09", "tail": ""}]
+        st["out"] = [{"id": "zorgblat", "date": "2026-10-09", "title": self.TITLE}]
+        facts = page.ledger(st, TODAY)
+        (work,) = [f["line"] for f in facts if f["kind"] == "work"]
+        self.assertIn(self.TITLE, work)
+        (out,) = [f["line"] for f in facts if f["kind"] == "out"]
+        self.assertTrue(out.startswith("Sent out: "), out)
+        self.assertIn(self.TITLE, out)
+
+    def test_a_slate_debt_quotes_the_models_name_for_the_thing(self):
+        st, lines = self.slate("Zorgblat steaming tea")
+        (o,) = st["owed"]
+        self.assertIs(o["slate"], True)
+        mine = [l for l in lines if l.startswith("You owe Sunil")]
+        self.assertEqual(len(mine), 1, lines)
+        self.assertIn("zorgblat steaming tea on the slate", mine[0])
+
+    def test_a_catalogue_purchase_on_the_slate_uses_the_stalls_word(self):
+        st, lines = self.slate("a cup of chai, hot")
+        (o,) = st["owed"]
+        self.assertIs(o["slate"], True)
+        mine = [l for l in lines if l.startswith("You owe Sunil")]
+        self.assertEqual(len(mine), 1, lines)
+        self.assertNotIn("hot", mine[0])
+        self.assertIn("chai, a cup on the slate", mine[0])
+
+
 class ApartTest(unittest.TestCase):
     def test_nothing_in_world_imports_the_desk(self):
         for path in sorted((REPO / "world").glob("*.py")):

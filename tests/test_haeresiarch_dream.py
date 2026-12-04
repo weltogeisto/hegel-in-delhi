@@ -633,11 +633,11 @@ class HegelDream(Common, unittest.TestCase):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def test_the_real_binding_says_which_words_a_model_wrote(self):
-        self.assertEqual(H.DESK_MODEL_WORDS, "The only words in a line that a model wrote are the titles of his works, "
-                                             "which the local model gave them.")
-        self.assertEqual(dream.note(H), "Targets are the engine's own ledger lines, each made by code from its record. The only words "
-                                        "in a line that a model wrote are the titles of his works, which the local model gave them. "
-                                        "Training from this folder needs the owner's word.")
+        words = ("Where a line quotes words a model wrote, they are the local model's own from that life: the title it gave a work, "
+                 "and its name for a thing bought on Sunil's slate.")
+        self.assertEqual(H.DESK_MODEL_WORDS, words)
+        self.assertEqual(dream.note(H), "Targets are the engine's own ledger lines, each made by code from its record. " + words
+                         + " Training from this folder needs the owner's word.")
 
     def test_the_desk_of_a_morning_is_the_ledger_of_the_evening_before(self):
         facts = H.desk_facts(self.trunk, 3)

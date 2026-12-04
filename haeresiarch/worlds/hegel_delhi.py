@@ -600,7 +600,8 @@ def _met(state, since):
 
 SOUL_FILE = "mind/soul-ordinary.md"     # his instructions: the closed-book exam's system message
 DESK_CODE = ("world/page.py",)          # code files the desk is made by, hashed into a dream's manifest
-DESK_MODEL_WORDS = "The only words in a line that a model wrote are the titles of his works, which the local model gave them."   # said in a dream's manifest
+DESK_MODEL_WORDS = ("Where a line quotes words a model wrote, they are the local model's own from that life: the title it gave a work, "
+                    "and its name for a thing bought on Sunil's slate.")     # said in a dream's manifest; both paths are pinned by tests
 
 RECOLLECT_QUESTION = ("What stands on your desk this morning? Write it down from memory, one line each: what you owe and what you "
                       "are owed, what falls due, whom you are to meet, the letters that wait for your answer, the works you have "

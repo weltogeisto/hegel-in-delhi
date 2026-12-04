@@ -77,7 +77,7 @@ Turned on 4 December (`DECISIONS.md` 78). Until then the dream stood fourth, beh
 **1. The first dream: he writes his own desk from memory.**
 - A training trunk is lived by the plain model, with a sibling life beside it.
 - Code compiles each morning's desk from the engine's ledger (`world/page.py`): what he owes and is owed, what falls due, whom he is to meet, the letters awaiting his answer, the works he has in hand, his theses.
-- One adapter is trained on those mornings (`haeresiarch/dream.py`). Nobody writes a target: code makes each line from the engine's record. The only words in a line that a model wrote are the titles the local model gave his works.
+- One adapter is trained on those mornings (`haeresiarch/dream.py`). Nobody writes a target: code makes each line from the engine's record. Where a line quotes words a model wrote, they are the local model's own from that life: the title it gave a work, and its name for a thing bought on Sunil's slate.
 - Then he is asked what stands on his desk, with nothing of it in the prompt. Code marks each line: recalled, missed, stale, invented, or taken from the sibling's life, which he did not live. The plain model answers the same question as the floor. The room's closed-book exam asks again in wordings no row was trained on.
 - It needs no core. Whether days go into the weights does not depend on his voice.
 - Declared in `pc/DREAM-1.md`. One run has his word.
@@ -247,7 +247,7 @@ Each step opens when the one before has been read and Welt gives his word.
 ## What of the room may train
 
 - **Of a life's model calls, only its decision calls, as preference pairs by Training 3's labels** as Welt revised them on 7 November. Never a voice's reply, a letter from Munich, the owl's texts, a notebook or a writing of his.
-- **And, since 4 December, a dream's rows:** the desk that code compiles from the ledger of a training trunk, morning by morning (`DECISIONS.md` 78). The targets are the engine's lines, each made by code from its record. The only words in them that a model wrote are the titles of his works, which the local model gave them.
+- **And, since 4 December, a dream's rows:** the desk that code compiles from the ledger of a training trunk, morning by morning (`DECISIONS.md` 78). The targets are the engine's lines, each made by code from its record. Where a line quotes words a model wrote, they are the local model's own from that life: the title it gave a work, and its name for a thing bought on Sunil's slate.
 - **One class a life,** declared before it runs. A training trunk's forks are never scouted, and a scouted fork never trains.
 - **The fast lane's nights, his live record and every fork made for a test stay evaluation only.** That is how the room reads the closing rule of `WORLD-3.md`.
 - **The plain model lives every life that yields material,** the first dream's among them. The machine's table at the head has him live with his adapter on: that is where it is going, and it is not yet allowed. A resident that learns from its own lives is the on-policy loop the standing rules forbid (`pc/TRAINING-4.md`: no adapter is ever trained from another adapter's output). The device can run it; here it is off, and only Welt's word by name turns it on.
