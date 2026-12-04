@@ -129,3 +129,37 @@ Evaluation only. No card, letter, translation or judgment of this night is ever 
 - **One thing the rule leaves, counted before any reading:** after evening, the first sentence is a short date line in 4 of the 43 `T4@0.5` letters and 2 of `T4@1` ("Vienna, 4 October."), against 1 of his 43 passages and none of P0 to P2's. The rule drops a date line only when it stands on its own line. Left as declared: it can only make the adapter easier to tell, not harder.
 - **Invented particulars a letter** (`particulars`, no key needed): `T4@0.5` 1.67, `T4@1` 1.86. The bar is P1's 2.14 + 0.25 = 2.39; his own passages against their cards stand at 1.95. **Both scales meet the facts bar.**
 - **To read:** the Claude family, four fresh sessions, one folder each. The second family on the PC as before. Ballots `<family>-t4-rN.jsonl`, sealed before the keys.
+
+## The adapter, read (4 December, the Claude family)
+
+The four ballots were sealed on main (#196) before the key was applied. The keys and texts matched `PACKET-T4.json`. The 26 November read of the evened plain rungs, sealed then and never scored, was scored with it: its keys matched `PACKET-EVEN.json`.
+
+| Arm (form evened) | Readers right | 95% interval | Passages right both ways / wrong both ways |
+|---|---|---|---|
+| P0, P1, P2 | 86 of 86 each | 95.7 to 100 | 43 / 0 each |
+| **T4@0.5** | 86 of 86 | 95.7 to 100 | 43 / 0 |
+| **T4@1** | **79 of 86 (91.9%)** | 84.1 to 96.0 | 38 / 2 |
+
+- **The first fall from 100%.** On five passages of 43, at full scale, a reader took the adapter's letter for his. On two of them both readers did. No plain rung ever moved a reader, before or after evening the form.
+- **Short of the bar.** The bar is 15 points lower, with the interval of the difference clear of zero. `T4@1` stands 8.1 points lower (interval 2.2 to 15.9): clear of zero, short of 15. **`T4@1` fails the voice bar; `T4@0.5` does not move at all.** As declared, the adapter stays off.
+- **Facts pass at both scales:** 1.67 and 1.86 invented particulars a letter, under the 2.39 bar and under his own passages' 1.95.
+- **No copied run of prose.** Their German shares no run of 12 words with his real passage except one, at both scales: a list of names the card itself gave ("glänzender Pallast voll Blumenvasen, silbernen Blättern; Amor und Psyche; Sgra Torelli und Sgra Brugnoli", 14 words). The plain rungs' longest run is 11. The trained file is byte for byte the one whose leak check passed (`271cef9f…`: no run of 12 words shared with Vienna or Paris).
+- **What moved the readers is his sentence.** Counted after the key, on the evened English:
+
+| | his | P0 to P2 | T4@0.5 | T4@1 |
+|---|---:|---:|---:|---:|
+| dashes a passage | 9.3 | 0.1 to 0.3 | 2.4 | 6.4 |
+| semicolons a passage | 2.8 | 0.8 to 1.4 | 3.1 | 2.7 |
+| words a sentence | 33 | 14 to 15 | 22 | 28 |
+
+  On 25 November these were the two marks of his voice that no plain rung could reach. The adapter at full scale nearly has them.
+- **The second family** reads the same four folders (W30). Until it has, the keys stay outside the repository.
+
+## Checkpoint 100, declared 4 December before it is converted
+
+- **Why this is the next step and not a new idea.** `pc/TRAINING-4.md` chose the checkpoint and the scale by the instrument's numbers on the development journey. The night's held-out loss was best at step 100 (1.744) and rose from the second epoch on (1.949 at step 250): the final weights are overtrained on his other letters. The declaration of 29 November held the other checkpoints back unless the final one failed narrowly. It failed at 8 of the 15 points needed, with a clear fall. Step 100 is converted and read, and no other checkpoint.
+- **The letters:** `REQUESTS-adapter-c100.jsonl` (`16287319…`), made by `tools/voice4.py adapter-requests --tag c100`. They are the final's 86 requests byte for byte, except the arm names: `T4c100@0.5` and `T4c100@1`. Same trial server, same `--lora-init-without-apply`, each request naming its own scale.
+- **Their English:** `translate-adapter --tag c100`, on plain Qwen.
+- **The read:** exactly as above. Four evened sheets with a new salt, keys outside the repository, packed and hashed before any reading. Four fresh Claude sessions, then the second family. The same bars: voice 15 points lower with the interval clear of zero; particulars no more than 2.39 a letter; no copied run of prose.
+- **Two looks, one guard.** Reading a second checkpoint gives the adapter a second chance to pass by luck. The guard stands as `pc/TRAINING-4.md` set it: a candidate that passes on Vienna is confirmed once on the sealed Paris journey before anything else follows.
+- **If neither passes,** Training 4 is reported as it stands, and the next training is declared on what this read showed: the adapter learned his sentence but not enough of it.

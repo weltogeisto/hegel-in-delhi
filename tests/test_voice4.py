@@ -241,6 +241,18 @@ class AdapterRequestsTest(unittest.TestCase):
             self.assertEqual(rows["letter|T4@0.5|p1"]["prompt"], rows["letter|T4@1|p1"]["prompt"])  # the scale is all that differs
             (f / "REPLIES-adapter.jsonl").write_text(json.dumps({"id": "letter|T4@1|p1", "reply": "Wir kamen an."}) + "\n")
             self.assertEqual(v.cmd_translate(f, "REPLIES-adapter.jsonl", "REQUESTS-translate-adapter.jsonl")["rows"], 1)
+            # another checkpoint: its own files and arm names, the requests otherwise the same; its English is read beside the final's
+            v.main(["adapter-requests", "--folder", str(f), "--tag", "c100"])
+            tagged = {r["id"]: r for r in v.rows(f / "REQUESTS-adapter-c100.jsonl")}
+            self.assertEqual({k.replace("T4c100@", "T4@"): {**r, "id": r["id"].replace("T4c100@", "T4@")} for k, r in tagged.items()}, rows)
+            (f / "REPLIES-adapter-c100.jsonl").write_text(json.dumps({"id": "letter|T4c100@1|p1", "reply": "Wir kamen an."}) + "\n")
+            v.main(["translate-adapter", "--folder", str(f), "--tag", "c100"])
+            self.assertEqual([r["id"] for r in v.rows(f / "REQUESTS-translate-adapter-c100.jsonl")], ["english|T4c100@1|p1"])
+            (f / "REPLIES-arms.jsonl").write_text(json.dumps({"id": "real|p1", "reply": "We arrived."}) + "\n")
+            for name, arm in (("REPLIES-translate-adapter.jsonl", "T4@1"), ("REPLIES-translate-adapter-c100.jsonl", "T4c100@1")):
+                (f / name).write_text(json.dumps({"id": f"english|{arm}|p1", "reply": "We came."}) + "\n")
+            self.assertEqual(v.english(f)[1]["T4c100@1"], {"p1": "We came."})
+            self.assertEqual(v.english(f)[1]["T4@1"], {"p1": "We came."})
 
     def test_the_adapter_arms_are_counted_and_packed_like_the_plain_ones(self):
         import tempfile
