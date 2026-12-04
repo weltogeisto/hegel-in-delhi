@@ -309,6 +309,13 @@
    "mode": "stroll",
    "at": "lodhi",
    "now": "Walking the paths of Lodhi Gardens."
+  },
+  {
+   "from": "11:25",
+   "to": "11:45",
+   "mode": "walk",
+   "a": "lodhi",
+   "b": "home"
   }
  ],
  "entries": [
@@ -635,6 +642,22 @@
     }
    ],
    "t": "10:55",
+   "place": "lodhi"
+  },
+  {
+   "k": "diary",
+   "text": "The air quality is a disaster, a brown soup that stings the eyes and makes the tombs look like ghosts in a fog. I have been walking since ten, and the path is empty; there is no one here to discuss with, only the dust and the silence. It is time to turn back towards the bungalow and the files that await me.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§251"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§64"
+    }
+   ],
+   "t": "11:25",
    "place": "lodhi"
   }
  ],
@@ -1194,6 +1217,63 @@
      "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
     }
    ]
+  },
+  {
+   "t": "11:25",
+   "end": "11:45",
+   "event": "Nothing in particular happens. The morning goes on.",
+   "present": [],
+   "decision": {
+    "thought": "The air quality is a disaster, a brown soup that stings the eyes and makes the tombs look like ghosts in a fog. I have been walking since ten, and the path is empty; there is no one here to discuss with, only the dust and the silence. It is time to turn back towards the bungalow and the files that await me.",
+    "action": "walk",
+    "place": "home",
+    "minutes": 45,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "home",
+   "observations": [
+    "Weather: 20 °C, overcast. Air quality index: 326.",
+    "Nothing in particular happens. The morning goes on."
+   ],
+   "observed_at": "lodhi",
+   "opened": [],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 6.6,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§251",
+     "id": "dyde-right:571"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§64",
+     "id": "dyde-right:189"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§251",
+     "text": "In general it must stand to its members as a second family, a position which remains more indefinite than the family relation, because the general civic community is at a farther remove from indi viduals and their special needs."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§64",
+     "text": "It is founded on the reality of property, in other words upon the necessity that the will, in order to keep a thing, must manifest itself in it. — Public monuments are property of the nation, or rather they, like all works of art intended for use, are living and self-sufficient ends because of their indwelling soul of remembrance and honour."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1243,8 +1323,8 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "lodhi",
-  "until": "2026-12-05T11:25+05:30",
+  "place": "home",
+  "until": "2026-12-05T11:45+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -1345,8 +1425,9 @@
    },
    "breakfast": true,
    "bad_air": true,
-   "walked": 1500,
-   "strain": 1500
+   "walked": 3000,
+   "strain": 3000,
+   "sights": {}
   },
   "account": {
    "advance": 15000,
@@ -1839,7 +1920,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "b81aaf358dddf1bf08c52a5253f6e4f30216bd2bb2db372711c88487f07e4948",
+  "source_sha256": "2bef97d49fdb9a46beba01ed0720e7ce9a303cc968ad5c0c3a0e8638dbc8533c",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2678,68 +2759,116 @@
     "text": "Weather: 19 °C, overcast. Air quality index: 325."
    },
    {
-    "id": "2026-12-05:event:9964a5ad7359bbea:1",
+    "id": "2026-12-05:event:9c86c494968d9081:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 8,
+     "sha256": "9c86c494968d9081d0d8b5691cd60cccb3efdc1a99ad272e32d351c19b383115"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "11:25",
+    "end": "11:45",
+    "place": null,
+    "origin": "lodhi",
+    "destination": "home"
+   },
+   {
+    "id": "2026-12-05:event:d165076d1de2e5f2:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      8,
+      0
+     ],
+     "sha256": "d165076d1de2e5f2b2088592d0e002e817db3a55492057259302b89a84df7a5b"
+    },
+    "type": "observation",
+    "time": "11:25",
+    "place": "lodhi",
+    "text": "Weather: 20 °C, overcast. Air quality index: 326."
+   },
+   {
+    "id": "2026-12-05:event:8323bf6d941fbde8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      8,
+      1
+     ],
+     "sha256": "8323bf6d941fbde8ec8205e0dea55e42b640c2c5c010e35edd2cb0a7e77b6f34"
+    },
+    "type": "observation",
+    "time": "11:25",
+    "place": "lodhi",
+    "text": "Nothing in particular happens. The morning goes on."
+   },
+   {
+    "id": "2026-12-05:event:71ac6ccd9f694872:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "9964a5ad7359bbeada588185ccd21ff8f338541cef1111fd3a67b0370e3a61e4"
+     "sha256": "71ac6ccd9f694872f40d2f1d6b8d2ccb92c6dfb38ee93f32c40611591a1bd734"
     },
     "type": "cash",
-    "time": "11:25",
+    "time": "11:45",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:661a6edc903aeb65:1",
+    "id": "2026-12-05:event:e7116b74ac667903:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "661a6edc903aeb65c693a5588cd92bd86e28f6002b88131e50bfa756b98a805d"
+     "sha256": "e7116b74ac667903fb9b4c37f88b14436a0f12022fe81d53ab7f0ed0af387f59"
     },
     "type": "location",
-    "time": "11:25",
-    "place": "lodhi",
+    "time": "11:45",
+    "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:b631071c7eb8e944:1",
+    "id": "2026-12-05:event:ea85ce8c9158490e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b631071c7eb8e94421a1ba59b1a948dc2f83131306e45e81bf37be3f926f33f2"
+     "sha256": "ea85ce8c9158490efac92c08767c806f32320f7f2a409b37c10e7cb148047286"
     },
     "type": "inventory",
-    "time": "11:25",
+    "time": "11:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:8868593be2c50e27:1",
+    "id": "2026-12-05:event:650ba6151a3544bc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "8868593be2c50e27f2e4980ba7d296991a2749f3583c125eea256aa8f997c920"
+     "sha256": "650ba6151a3544bc15793a81936dd258f37b2ce6a80ee501b8b69bbd52c3691a"
     },
     "type": "inventory",
-    "time": "11:25",
+    "time": "11:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:6847ddd62c730e2a:1",
+    "id": "2026-12-05:event:fdb78491406605e7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "6847ddd62c730e2ae06fad8311d2b234551883c58cb71521a67cfef3dc49f25f"
+     "sha256": "fdb78491406605e72a60f507375b0daba407027332bc6c338963006b5816ecde"
     },
     "type": "inventory",
-    "time": "11:25",
+    "time": "11:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2758,7 +2887,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:25",
+    "time": "11:45",
     "place": null
    }
   ]
