@@ -337,6 +337,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "13:30",
+   "to": "13:40",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -770,6 +777,37 @@
    "to": "Hegel",
    "text": "Ji sir, I can stand right here. My legs are tired from the garden, but I will listen.",
    "t": "13:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh stands rigid with his hands behind his back, a posture that speaks of a discipline he has internalized to the point of self-denial. It is a strange mirror to my own ideas: the individual will must be broken by obedience before it can find its place in the universal, yet here the servant seems to have broken himself entirely, leaving no room for the spirit to breathe. I will not lecture him on ethics while he stands like a statue; I will simply give him the errand and let the silence do the work.",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Enlightenment and the Revolution"
+    }
+   ],
+   "t": "13:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "You may sit, Ramesh. Your legs are part of your body, and your body is part of your freedom, however small that freedom may be in this house. I need you to go to Khan Market this evening. The air is thick, but I require a bottle of red wine and a pack of good snuff. Do not buy the cheap stuff; I am not a beggar, I am a philosopher, even if the Directorate thinks I am a clerk.",
+   "to": "Ramesh",
+   "t": "13:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, I will go, but it is getting dark already. For the snuff, I will keep it to the same brand you had last time; if you want something else, you must tell me now, or I will just buy the usual.",
+   "t": "13:30",
    "place": "home"
   }
  ],
@@ -1576,6 +1614,71 @@
      "text": "Xenophon says: \" Who does not stand in need of Athens? Is she not indispensable to all lands that are rich in corn and herds, in oil and wine — to all who wish to traffic either in money or in mind? — to craftsmen, sophists, philosophers, poets, and all who desire what is worth seeing or hearing in sacred and public matters?\""
     }
    ]
+  },
+  {
+   "t": "13:30",
+   "end": "13:40",
+   "event": "Ramesh says: “Ji sir, I can stand right here. My legs are tired from the garden, but I will listen.” He remains standing by the desk, hands clasped behind his back, not moving to sit.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh stands rigid with his hands behind his back, a posture that speaks of a discipline he has internalized to the point of self-denial. It is a strange mirror to my own ideas: the individual will must be broken by obedience before it can find its place in the universal, yet here the servant seems to have broken himself entirely, leaving no room for the spirit to breathe. I will not lecture him on ethics while he stands like a statue; I will simply give him the errand and let the silence do the work.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "You may sit, Ramesh. Your legs are part of your body, and your body is part of your freedom, however small that freedom may be in this house. I need you to go to Khan Market this evening. The air is thick, but I require a bottle of red wine and a pack of good snuff. Do not buy the cheap stuff; I am not a beggar, I am a philosopher, even if the Directorate thinks I am a clerk.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 330."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, I will go, but it is getting dark already. For the snuff, I will keep it to the same brand you had last time; if you want something else, you must tell me now, or I will just buy the usual.",
+    "does": "Ramesh shifts his weight on his aching feet, keeping his hands clasped behind his back."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 11.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "id": "sibree-history:479"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Enlightenment and the Revolution",
+     "id": "sibree-history:1411"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "text": "The second grade required him to keep his hands clasped together over his head for twelve years in succession. Already his nails had almost grown into his hands. The third grade is not always passed through in the same way; generally the Yogi has to spend a day between five fires, that is, between four tires occupying the four quarters of heaven, and the Sun."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Enlightenment and the Revolution",
+     "text": "The first Constitutional form of Government in France was one which recognized Royalty; the monarch was to stand at the head of the State, and on him in conjunction with his Mimisters was to devolve the executive power; the legislative body on the other hand were to make the laws."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1626,7 +1729,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T13:30+05:30",
+  "until": "2026-12-05T13:40+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -2234,7 +2337,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "60f09fe5434a383ec352e625c1652d700ffc55c39ca952c7924a953429f6ec8f",
+  "source_sha256": "5e51d809bc77efc8ac4d7f216a57726c562eb65cd3077eda7b1bf819cff7e891",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2655,6 +2758,36 @@
     "words": "Ji sir, I can stand right here. My legs are tired from the garden, but I will listen.",
     "verified": false,
     "time": "13:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:840f4fecb88b447b:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 42,
+     "sha256": "840f4fecb88b447b2b303073d69a5a7d87b2c78ab0d2e0ddfe3981726615c4a3"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "You may sit, Ramesh. Your legs are part of your body, and your body is part of your freedom, however small that freedom may be in this house. I need you to go to Khan Market this evening. The air is thick, but I require a bottle of red wine and a pack of good snuff. Do not buy the cheap stuff; I am not a beggar, I am a philosopher, even if the Directorate thinks I am a clerk.",
+    "verified": false,
+    "time": "13:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:3a30050058132a0b:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 43,
+     "sha256": "3a30050058132a0b4ab0d31c0e8a09246b907b2b22ba7208de76e4aba1f7b42d"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, I will go, but it is getting dark already. For the snuff, I will keep it to the same brand you had last time; if you want something else, you must tell me now, or I will just buy the usual.",
+    "verified": false,
+    "time": "13:30",
     "place": "home"
    },
    {
@@ -3337,68 +3470,98 @@
     "text": "Ramesh has laid out lunch: chhole, rotis and onions in lemon."
    },
    {
-    "id": "2026-12-05:event:2b371ffc6930960f:1",
+    "id": "2026-12-05:event:04e0d8808a335bb3:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 12,
+     "sha256": "04e0d8808a335bb3dfa662df758f9826e47b7f0ca210904bb250641574662941"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "13:30",
+    "end": "13:40",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:4de55c30378dca2e:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      0
+     ],
+     "sha256": "4de55c30378dca2e311c54e982fa045c3ce6ac123f0e6a8fb7118088b703cf31"
+    },
+    "type": "observation",
+    "time": "13:30",
+    "place": "home",
+    "text": "Weather: 22 °C, overcast. Air quality index: 330."
+   },
+   {
+    "id": "2026-12-05:event:b5c8592e45d5a4a1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "2b371ffc6930960f15b96897c34ef56336d47ef1e19b9f6147b48757a83e8b5f"
+     "sha256": "b5c8592e45d5a4a1d9f057fd2dfeae04374dbe4f5b7a2f5b3e4b8e4223f6a5a3"
     },
     "type": "cash",
-    "time": "13:30",
+    "time": "13:40",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:b6389fc03b2e5dbd:1",
+    "id": "2026-12-05:event:5a76995dbcb4df58:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "b6389fc03b2e5dbde2508a4189ccebff604f51c23ed5858667772a4d3012f62c"
+     "sha256": "5a76995dbcb4df58ee017a4ac22ee1cfe8cb27e2d6d206b671c3d3440979c8e3"
     },
     "type": "location",
-    "time": "13:30",
+    "time": "13:40",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:ed512688de7a1b03:1",
+    "id": "2026-12-05:event:b062481724989a51:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "ed512688de7a1b03031fe6ea87c977f3868ca3156890e2e27237da242ce0f2c7"
+     "sha256": "b062481724989a51d654c75f855b88a58a889d1a9f8f46200c7d4869cd8a1d8a"
     },
     "type": "inventory",
-    "time": "13:30",
+    "time": "13:40",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:35b9181d21681a0d:1",
+    "id": "2026-12-05:event:d4bbec126bebd4fe:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "35b9181d21681a0d61b9d7e9ffe945097c72d019125a8c9ccf244081c0a50850"
+     "sha256": "d4bbec126bebd4fe570f95976868575635de52cf8ea17c594dbfef4674490b0e"
     },
     "type": "inventory",
-    "time": "13:30",
+    "time": "13:40",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:a89247ac1e225de9:1",
+    "id": "2026-12-05:event:e7b599e9546f2425:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "a89247ac1e225de97b4db8adbea292662dbf12e91a0ef9fb940afce31c85adbb"
+     "sha256": "e7b599e9546f2425eeaef813f4b04d9af4a4cc87a8765e8d8c35242546971272"
     },
     "type": "inventory",
-    "time": "13:30",
+    "time": "13:40",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -3417,7 +3580,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:30",
+    "time": "13:40",
     "place": null
    }
   ]
