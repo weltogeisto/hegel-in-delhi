@@ -37,7 +37,7 @@ Every mark is counted at adapter scale 1 and at scale 0, by kind of fact and ove
 
 ## The lives
 
-The attempt is `pc/exports/dream-1/ATTEMPT.json` (sha256 `8db4e78e…`), and the room finds it sound. Its passport is `pc/exports/dream-1/PASSPORT.json`: the birth, and Welt's word of 4 December, `train:dream1`. Its head that day is `cd6f7ffafb3a993b6e23587f57018c3a29c850639ce34fa043ccb7cb8fe2e3a4`. The world's code is at commit `3da21572`.
+The attempt is `pc/exports/haeresiarch-dream-1/ATTEMPT.json` (sha256 `8db4e78e…`), and the room finds it sound. Its passport is `pc/exports/haeresiarch-dream-1/PASSPORT.json`: the birth, and Welt's word of 4 December, `train:dream1`. Its head that day is `cd6f7ffafb3a993b6e23587f57018c3a29c850639ce34fa043ccb7cb8fe2e3a4`. The world's code is at commit `3da21572`.
 
 | Life | Class | Seed | Lived now |
 |---|---|---|---|
@@ -109,12 +109,12 @@ What each outcome leads to:
 
 ## For the PC seat
 
-Three tasks: W34, W35, W36 in `pc/TASKS.md`. `ROOM` below is `pc/exports/dream-1/room`.
+Three tasks: W34, W35, W36 in `pc/TASKS.md`. `ROOM` below is `pc/exports/haeresiarch-dream-1/room`.
 
 **W34 · the two lives · from his sleep on Friday 4 December, after W29 and W31, until 05:30 Berlin.** They go ahead of W32 and W33, which take the rest of the night.
 
-1. `python3 -m haeresiarch check pc/exports/dream-1/ATTEMPT.json` must print "The attempt is sound."
-2. `python3 -m haeresiarch declare pc/exports/dream-1/ATTEMPT.json --mind http://127.0.0.1:8082/v1 --out pc/exports/dream-1/room`
+1. `python3 -m haeresiarch check pc/exports/haeresiarch-dream-1/ATTEMPT.json` must print "The attempt is sound."
+2. `python3 -m haeresiarch declare pc/exports/haeresiarch-dream-1/ATTEMPT.json --mind http://127.0.0.1:8082/v1 --out pc/exports/haeresiarch-dream-1/room`
 3. From `ROOM/PLAN.md`, run the trunk commands of `t7101` and `d7102`, side by side, as they stand. Not `d7103`, `s7104`, `s7105`, and no fork, control or exam of the plan.
 4. Stop both at 05:30 Berlin, wherever they are. A life is as long as the night allowed. Check that 8082 answers and the pin matches.
 5. If the shorter life has fewer than 14 complete days, post BLOCKED with the two counts. The lives are then lived again whole on the next night, in a new room folder.
@@ -124,9 +124,9 @@ Do not read the days.
 **W35 · the build · by day on Saturday 5 December, no GPU.**
 
 1. `N` is the number of complete days of the shorter life.
-2. `python3 -m haeresiarch.dream build --binding hegel_delhi --attempt pc/exports/dream-1/ATTEMPT.json --trunk ROOM/lives/t7101 --sibling ROOM/lives/d7102 --from 1 --to N --out pc/exports/dream-1/build`
+2. `python3 -m haeresiarch.dream build --binding hegel_delhi --attempt pc/exports/haeresiarch-dream-1/ATTEMPT.json --trunk ROOM/lives/t7101 --sibling ROOM/lives/d7102 --from 1 --to N --out pc/exports/haeresiarch-dream-1/build`
    Exit 2 is a refusal and says why: post BLOCKED with the sentence.
-3. Commit `pc/exports/dream-1/build` and the two lives' day files, push to `codex/dream-1-20261205`, and post DONE on PR #1 with `N` and the counts of `MANIFEST.json`.
+3. Commit `pc/exports/haeresiarch-dream-1/build` and the two lives' day files, push to `codex/dream-1-20261205`, and post DONE on PR #1 with `N` and the counts of `MANIFEST.json`.
 
 The cloud builds the folder again from the pushed lives and compares the hashes. If `pc/TASKS.md` on main says HOLD under W36 at the evening's pull, W36 does not run.
 
@@ -135,14 +135,14 @@ The cloud builds the folder again from the pushed lives and compares the hashes.
 As W25 and W27 ran Training 4, with these differences:
 
 1. The source is a clean checkout at the commit pushed in W35.
-2. The machine configuration is W27's, with `"recipe_name": "dream"`, `train` and `heldout` pointing at that checkout's `pc/exports/dream-1/build/TRAIN.jsonl` and `HELDOUT.jsonl`, a new `pi_receipts` folder for the rehearsal and another for the run, and the day's power receipt. The power cap at about 75% before, and back after.
+2. The machine configuration is W27's, with `"recipe_name": "dream"`, `train` and `heldout` pointing at that checkout's `pc/exports/haeresiarch-dream-1/build/TRAIN.jsonl` and `HELDOUT.jsonl`, a new `pi_receipts` folder for the rehearsal and another for the run, and the day's power receipt. The power cap at about 75% before, and back after.
 3. **The rehearsal first** (`--rehearsal`). It must end `LETTERS_REHEARSAL_PASSED`, and its `training/RESULT.json` must list no excluded example. If either fails: no run tonight, BLOCKED with the error.
 4. **The run**, with `passed_rehearsal` set. It must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run. If it fails, it is not tried again.
 5. **The asking.** Serve the converted adapter as W27's letters were served: the trial build, port 18803, `--lora … --lora-init-without-apply`. `JOB` is a job folder of your own, outside the checkout.
-   - `python3 pc/exports/training4-run-20261203/complete.py pc/exports/dream-1/build/REQUESTS-recollect.jsonl 18803 JOB/recollect pc/exports/dream-1/REPLIES-recollect.jsonl 1`
+   - `python3 pc/exports/training4-run-20261203/complete.py pc/exports/haeresiarch-dream-1/build/REQUESTS-recollect.jsonl 18803 JOB/recollect pc/exports/haeresiarch-dream-1/REPLIES-recollect.jsonl 1`
      Two calls, each with its own scale in the request.
    - Set the adapter on for every call: `curl -s -X POST http://127.0.0.1:18803/lora-adapters -H 'Content-Type: application/json' -d '[{"id":0,"scale":1}]'`, and check that `GET /lora-adapters` shows scale 1. Then
-     `python3 tools/run_requests.py --requests pc/exports/dream-1/build/REQUESTS-exam.jsonl --server http://127.0.0.1:18803 --job JOB/exam-on --out pc/exports/dream-1/REPLIES-exam-on.jsonl`
+     `python3 tools/run_requests.py --requests pc/exports/haeresiarch-dream-1/build/REQUESTS-exam.jsonl --server http://127.0.0.1:18803 --job JOB/exam-on --out pc/exports/haeresiarch-dream-1/REPLIES-exam-on.jsonl`
    - Set it off the same way with `"scale":0`, check, and run the same file into `REPLIES-exam-off.jsonl` with `--job JOB/exam-off`.
    - If the server refuses the POST, start it once without `--lora-init-without-apply` for `exam-on` and once with it for `exam-off`, and write down that you did.
 6. Stop the trial server. Restore 8082 with the saved command and check the pin by 08:15 Berlin, whatever failed.
