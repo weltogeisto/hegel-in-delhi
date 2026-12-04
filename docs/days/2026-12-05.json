@@ -379,6 +379,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "16:30",
+   "to": "17:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -953,6 +960,49 @@
     }
    ],
    "t": "15:45",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Ramesh brings tea.",
+   "t": "16:30",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh sets the tray on the low table, the steam from the tea rising into the heavy, dusty air. It is a simple repast, yet the act of serving it marks a pause in the day’s labor. I accept the hospitality of the house, for even a philosopher must tend to the body that carries the spirit through this foreign, overcast world.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: the Geographical Basis of History"
+    }
+   ],
+   "t": "16:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. The house is quiet now; I will take a moment to rest before the evening.",
+   "to": "Ramesh",
+   "t": "16:30",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir. The tea is just off the boil. Take your time, I will be at the gate until the light changes.",
+   "t": "16:30",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Ramesh puts a plate together: rice, the day's dal and a fried egg.",
+   "t": "16:30",
    "place": "home"
   }
  ],
@@ -2132,6 +2182,72 @@
      "text": "The end of trees is said to be that their fruit may be consumed and that they should give us wood for heat; many animals have skins for warm clothing; the sea in northern climates floats timber to the shores because on these shores themselves no wood grows, and the inhabitants can hence obtain it, and so on."
     }
    ]
+  },
+  {
+   "t": "16:30",
+   "end": "17:00",
+   "event": "Ramesh brings tea: tea and toast with butter.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh sets the tray on the low table, the steam from the tea rising into the heavy, dusty air. It is a simple repast, yet the act of serving it marks a pause in the day’s labor. I accept the hospitality of the house, for even a philosopher must tend to the body that carries the spirit through this foreign, overcast world.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "Thank you, Ramesh. The house is quiet now; I will take a moment to rest before the evening.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 334.",
+    "Ramesh brings tea: tea and toast with butter."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "tea"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir. The tea is just off the boil. Take your time, I will be at the gate until the light changes.",
+    "does": "He tucks the white cotton kurta hem into his waistband and steps back towards the door."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.6,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "id": "dyde-right:763"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: the Geographical Basis of History",
+     "id": "sibree-history:292"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: the Geographical Basis of History",
+     "text": "The Mediterranean is thus the heart of the Old World, for it is that which conditioned and vitalized it. Without it the History of the World could not be conceived: it would be like ancient Home or Athens without the forum, where all the life of the city came together."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2182,7 +2298,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T16:30+05:30",
+  "until": "2026-12-05T17:00+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -2286,7 +2402,8 @@
    "walked": 3000,
    "strain": 3000,
    "sights": {},
-   "lunch": true
+   "lunch": true,
+   "tea": true
   },
   "account": {
    "advance": 15000,
@@ -2617,7 +2734,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-05T13:00+05:30",
+  "last_meal": "2026-12-05T16:30+05:30",
   "snacks": 0,
   "works": [
    {
@@ -2790,7 +2907,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "2ccdab0a62596bb96f9a2fb14b8e2765a1a9441cc8758954ad4d23b463e00ee9",
+  "source_sha256": "ee797c5a5523311fe1631d60d2fdf9eaa8866e3e4a17431ef081e532a457ca5d",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3301,6 +3418,62 @@
     "words": "Ji sir, the gate will be locked. I will leave the tea on the stove so it stays warm for you.",
     "verified": false,
     "time": "15:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:3f4c3341c48d566e:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 53,
+     "sha256": "3f4c3341c48d566ea5a7e5a57f792aecd0403136b877b5039df9af93763283bf"
+    },
+    "type": "world",
+    "text": "Ramesh brings tea.",
+    "time": "16:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:d5c8dbd23026af28:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 55,
+     "sha256": "d5c8dbd23026af280b158458cfe43c3907ddcdab3da135a7d52adf56b52116c4"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. The house is quiet now; I will take a moment to rest before the evening.",
+    "verified": false,
+    "time": "16:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:3f5b1797f71043c7:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 56,
+     "sha256": "3f5b1797f71043c78a026ba614defaca18b8cf3b509a06c90736d7ceb9dd6c2c"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir. The tea is just off the boil. Take your time, I will be at the gate until the light changes.",
+    "verified": false,
+    "time": "16:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:2289904febd73c3e:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 57,
+     "sha256": "2289904febd73c3e1265009a622df9df2b147d6eabd95952516c6ccd36a531a4"
+    },
+    "type": "world",
+    "text": "Ramesh puts a plate together: rice, the day's dal and a fried egg.",
+    "time": "16:30",
     "place": "home"
    },
    {
@@ -4195,68 +4368,114 @@
     "text": "Weather: 23 °C, overcast. Air quality index: 332."
    },
    {
-    "id": "2026-12-05:event:a62ec8c28ab443b2:1",
+    "id": "2026-12-05:event:773247b7199859fd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 18,
+     "sha256": "773247b7199859fd6b05cbd54730a80ffb3c48ad00d51217fed00b2af9b43e4f"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "16:30",
+    "end": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:617a004abe74001a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      18,
+      0
+     ],
+     "sha256": "617a004abe74001a2e043e91f82928e2fc604743e4b1aba3d46a52591f529ba1"
+    },
+    "type": "observation",
+    "time": "16:30",
+    "place": "home",
+    "text": "Weather: 22 °C, overcast. Air quality index: 334."
+   },
+   {
+    "id": "2026-12-05:event:20c56943d2643254:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      18,
+      1
+     ],
+     "sha256": "20c56943d2643254067a0847bc18ea810b54e737cfbddf19481659023c1367d0"
+    },
+    "type": "observation",
+    "time": "16:30",
+    "place": "home",
+    "text": "Ramesh brings tea: tea and toast with butter."
+   },
+   {
+    "id": "2026-12-05:event:925d2d02fc82cc25:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a62ec8c28ab443b2b781bb66c73aa03690f7d54aa99db0d2ce200567c15e33e8"
+     "sha256": "925d2d02fc82cc25fedde06e7875bbbe30aee785a3fbbcd536d4249cdb7538aa"
     },
     "type": "cash",
-    "time": "16:30",
+    "time": "17:00",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:de7e58255e5bbf5c:1",
+    "id": "2026-12-05:event:4014e8f951163fda:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "de7e58255e5bbf5c5a5690da2fa88be77b7045e8d78e8931c3a70235c2069bd9"
+     "sha256": "4014e8f951163fda70e43db76fc9ef504ecb5a87480e29d9894d6eb2a90d10eb"
     },
     "type": "location",
-    "time": "16:30",
+    "time": "17:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:4ff5d82d67d08d57:1",
+    "id": "2026-12-05:event:41900067171d5ad3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "4ff5d82d67d08d5752e92739be870099f7a8720723b82fd6d5717c1bdb9ce3db"
+     "sha256": "41900067171d5ad3dbb08456059445b897dd8aa66ee36c59571d7b1d08152743"
     },
     "type": "inventory",
-    "time": "16:30",
+    "time": "17:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:abf5f46df58e1002:1",
+    "id": "2026-12-05:event:77e62ec4c70767b5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "abf5f46df58e1002f88402150ce5d10094028337c58c0f94a833c3e263ba9a1d"
+     "sha256": "77e62ec4c70767b5e3e78640758b3cf2ab4d6cfc32737f170582e43d1899d216"
     },
     "type": "inventory",
-    "time": "16:30",
+    "time": "17:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:92f72bb912081240:1",
+    "id": "2026-12-05:event:d7a3e0f38522b6fc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "92f72bb912081240258e78ff78a1fdab0f84a1fb27897784939a5a4330d7befb"
+     "sha256": "d7a3e0f38522b6fcb40d9b8e1d1fe864b5ce2205314d90ee7ca0f44c6481dd28"
     },
     "type": "inventory",
-    "time": "16:30",
+    "time": "17:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -4275,7 +4494,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "16:30",
+    "time": "17:00",
     "place": null
    }
   ]
