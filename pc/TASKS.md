@@ -163,6 +163,9 @@ Declared in `pc/TRAINING-4-INSTRUMENT.md` ("Checkpoint 100, declared 4 December"
 3. On plain Qwen: `python3 tools/voice4.py translate-adapter --folder pc/exports/voice4-instrument-20261124 --tag c100`, then run `REQUESTS-translate-adapter-c100.jsonl` (86) into `REPLIES-translate-adapter-c100.jsonl`.
 Restore 8082 with the saved command and check the pin by 08:15 Berlin, whatever failed. Push to `codex/training4-c100-20261204`, post DONE on PR #1. Do not read the replies. Never loaded for him.
 
+### W32 · PC seat · the ladder's sixth arm, Q4M (Qwen4-35B-A3B) · after W29 and W31, the same night if it fits, else the next
+Declared in `pc/WRITER-LADDER.md` ("Q4M, declared 4 December"). By day: the download checked against the listing, the newest build checked against its digests, the box's self-checks passed with the new file, as W24's day part. By night, as W27's arms: `pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q4M.jsonl` (44, sha256 `56c5b7ca…`) into `REPLIES-ladder-Q4M.jsonl`, in the sealed box, the embedding table on the CPU as the card says. Write down the server's arguments and the number of replies cut off. Restore 8082 and check the pin by 08:15 Berlin. Push to `codex/writer-ladder-20261129`, post DONE on PR #1. Do not read the replies.
+
 ### W26 · PC seat · two jobs moved from the night to the day · by day from 2 December, in the spare slot (`pc/TRAINING-5.md`, `pc/WRITER-LADDER.md`)
 Welt, 2 December: "make up for it" (two days lost to the Pi). Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot with the latency guard, as the instrument's 1,030 calls ran on 24 November. Nothing reaches his world.
 1. **The ladder's band arm D2:** `pc/exports/writer-ladder-20261202/REQUESTS-ladder-D2.jsonl`, 44 calls. These are D's requests with each seed plus one (sha256 `50aa2a26…`), made by `tools/ceiling.py rearm --seed-offset 1`. Replies go in `REPLIES-ladder-D2.jsonl`. This takes D2 off tonight's list.
