@@ -1,0 +1,40 @@
+{
+  "adapters": [
+    {
+      "id": 0,
+      "path": "/home/ai/w27/jobs/t4-rehearsal/converted/adapter-f16.gguf",
+      "prompt_prefix": "",
+      "scale": 0.0,
+      "task_name": ""
+    }
+  ],
+  "identity": {
+    "argv_sha256": "3ee9e4fb6ab713f5e5581332569829c1b92206239bb71370e4d5887dd715b211",
+    "boot": "60cab520-611c-41ea-a341-43a0f1e3a2cd",
+    "cwd": "/home/ai/w27/src",
+    "exe": "/home/ai/local-ai/llama/release-b11429/llama-b11429/llama-server",
+    "pid": 5660,
+    "start_ticks": "3138911"
+  },
+  "slots": [
+    {
+      "id": 0,
+      "is_processing": false,
+      "n_ctx": 16384,
+      "speculative": false
+    },
+    {
+      "id": 1,
+      "is_processing": false,
+      "n_ctx": 16384,
+      "speculative": false
+    },
+    {
+      "id": 2,
+      "is_processing": false,
+      "n_ctx": 16384,
+      "speculative": false
+    }
+  ],
+  "utc": "2026-12-03T21:33:45.042197+00:00"
+}

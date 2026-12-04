@@ -1,0 +1,114 @@
+{
+ "general.architecture": "qwen35",
+ "general.type": "model",
+ "general.sampling.top_k": 20,
+ "general.sampling.top_p": 0.949999988079071,
+ "general.sampling.temp": 1.0,
+ "general.name": "Hemmingway 1",
+ "general.version": "1",
+ "general.basename": "Hemmingway",
+ "general.size_label": "27B",
+ "general.license": "apache-2.0",
+ "general.base_model.count": 1,
+ "general.base_model.0.name": "Qwen3.8 27B",
+ "general.base_model.0.organization": "Qwen",
+ "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+ "general.tags": {
+  "array_of": 8,
+  "length": 5,
+  "first": [
+   "qwen3.8",
+   "chat",
+   "creative-writing"
+  ]
+ },
+ "general.languages": {
+  "array_of": 8,
+  "length": 1,
+  "first": [
+   "en"
+  ]
+ },
+ "qwen35.block_count": 65,
+ "qwen35.context_length": 262144,
+ "qwen35.embedding_length": 5120,
+ "qwen35.feed_forward_length": 17408,
+ "qwen35.attention.head_count": 24,
+ "qwen35.attention.head_count_kv": 4,
+ "qwen35.rope.dimension_sections": {
+  "array_of": 5,
+  "length": 4,
+  "first": [
+   11,
+   11,
+   10
+  ]
+ },
+ "qwen35.rope.freq_base": 10000000.0,
+ "qwen35.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+ "qwen35.attention.key_length": 256,
+ "qwen35.attention.value_length": 256,
+ "qwen35.nextn_predict_layers": 1,
+ "qwen35.ssm.conv_kernel": 4,
+ "qwen35.ssm.state_size": 128,
+ "qwen35.ssm.group_count": 16,
+ "qwen35.ssm.time_step_rank": 48,
+ "qwen35.ssm.inner_size": 6144,
+ "qwen35.attention.recurrent_layers": {
+  "array_of": 7,
+  "length": 65,
+  "first": [
+   true,
+   true,
+   true
+  ]
+ },
+ "qwen35.full_attention_interval": 4,
+ "qwen35.rope.dimension_count": 64,
+ "tokenizer.ggml.model": "gpt2",
+ "tokenizer.ggml.pre": "qwen35",
+ "tokenizer.ggml.tokens": {
+  "array_of": 8,
+  "length": 248320,
+  "first": [
+   "!",
+   "\"",
+   "#"
+  ]
+ },
+ "tokenizer.ggml.token_type": {
+  "array_of": 5,
+  "length": 248320,
+  "first": [
+   1,
+   1,
+   1
+  ]
+ },
+ "tokenizer.ggml.merges": {
+  "array_of": 8,
+  "length": 247587,
+  "first": [
+   "Ġ Ġ",
+   "ĠĠ ĠĠ",
+   "i n"
+  ]
+ },
+ "tokenizer.ggml.eos_token_id": 248046,
+ "tokenizer.ggml.padding_token_id": 248044,
+ "tokenizer.ggml.bos_token_id": 248044,
+ "general.quantization_version": 2,
+ "general.file_type": 15,
+ "quantize.imatrix.file": "/models_out/Hemmingway-1-GGUF/Altworld_Hemmingway-1-imatrix.gguf",
+ "quantize.imatrix.dataset": "/models_out/Hemmingway-1-GGUF/Altworld_Hemmingway-1-calibration-v6.txt",
+ "quantize.imatrix.entries_count": 496,
+ "quantize.imatrix.chunks_count": 582,
+ "_file": {
+  "gguf_version": 3,
+  "tensors": 866,
+  "keys": 51,
+  "chat_template_chars": 8952,
+  "chat_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+  "other_templates": []
+ }
+}
