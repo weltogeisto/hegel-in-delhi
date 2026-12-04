@@ -109,9 +109,9 @@ What each outcome leads to:
 
 ## For the PC seat
 
-Three tasks: W34, W35, W36 in `pc/TASKS.md`. `ROOM` below is `pc/exports/haeresiarch-dream-1/room`.
+Three tasks: W35, W36, W37 in `pc/TASKS.md`. `ROOM` below is `pc/exports/haeresiarch-dream-1/room`.
 
-**W34 · the two lives · from his sleep on Friday 4 December, after W29 and W31, until 05:30 Berlin.** They go ahead of W32 and W33, which take the rest of the night.
+**W35 · the two lives · from his sleep on Friday 4 December, after W29 and W31, until 05:30 Berlin.** They go ahead of W32 and W33, which take the rest of the night.
 
 1. `python3 -m haeresiarch check pc/exports/haeresiarch-dream-1/ATTEMPT.json` must print "The attempt is sound."
 2. `python3 -m haeresiarch declare pc/exports/haeresiarch-dream-1/ATTEMPT.json --mind http://127.0.0.1:8082/v1 --out pc/exports/haeresiarch-dream-1/room`
@@ -121,20 +121,20 @@ Three tasks: W34, W35, W36 in `pc/TASKS.md`. `ROOM` below is `pc/exports/haeresi
 
 Do not read the days.
 
-**W35 · the build · by day on Saturday 5 December, no GPU.**
+**W36 · the build · by day on Saturday 5 December, no GPU.**
 
 1. `N` is the number of complete days of the shorter life.
 2. `python3 -m haeresiarch.dream build --binding hegel_delhi --attempt pc/exports/haeresiarch-dream-1/ATTEMPT.json --trunk ROOM/lives/t7101 --sibling ROOM/lives/d7102 --from 1 --to N --out pc/exports/haeresiarch-dream-1/build`
    Exit 2 is a refusal and says why: post BLOCKED with the sentence.
 3. Commit `pc/exports/haeresiarch-dream-1/build` and the two lives' day files, push to `codex/dream-1-20261205`, and post DONE on PR #1 with `N` and the counts of `MANIFEST.json`.
 
-The cloud builds the folder again from the pushed lives and compares the hashes. If `pc/TASKS.md` on main says HOLD under W36 at the evening's pull, W36 does not run.
+The cloud builds the folder again from the pushed lives and compares the hashes. If `pc/TASKS.md` on main says HOLD under W37 at the evening's pull, W37 does not run.
 
-**W36 · the dream · from his sleep on Saturday 5 December, first.**
+**W37 · the dream · from his sleep on Saturday 5 December, first.**
 
 As W25 and W27 ran Training 4, with these differences:
 
-1. The source is a clean checkout at the commit pushed in W35.
+1. The source is a clean checkout at the commit pushed in W36.
 2. The machine configuration is W27's, with `"recipe_name": "dream"`, `train` and `heldout` pointing at that checkout's `pc/exports/haeresiarch-dream-1/build/TRAIN.jsonl` and `HELDOUT.jsonl`, a new `pi_receipts` folder for the rehearsal and another for the run, and the day's power receipt. The power cap at about 75% before, and back after.
 3. **The rehearsal first** (`--rehearsal`). It must end `LETTERS_REHEARSAL_PASSED`, and its `training/RESULT.json` must list no excluded example. If either fails: no run tonight, BLOCKED with the error.
 4. **The run**, with `passed_rehearsal` set. It must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run. If it fails, it is not tried again.
@@ -197,4 +197,4 @@ In the cloud on 4 December, with no model and no GPU.
 - **The desk,** compiled from the 295 mornings of the 17 recorded lives, to read its lines. Those lives are evaluation material and nothing was built from them. No line holds an internal id. The longest desk is 4,418 characters, on a morning ninety days in; a life of thirty days stays far below the trainer's limit, and the build warns if a row comes near it.
 - **The launcher's second recipe:** its tests, with the letters' command line held to the letter it had before.
 
-Not rehearsed, because it needs the card: a training run under the recipe `dream`; the trial server's `POST /lora-adapters`; a room life lived by the real model, which W34 does for the first time.
+Not rehearsed, because it needs the card: a training run under the recipe `dream`; the trial server's `POST /lora-adapters`; a room life lived by the real model, which W35 does for the first time.
