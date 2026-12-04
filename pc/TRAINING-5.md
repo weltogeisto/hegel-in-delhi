@@ -25,3 +25,9 @@ A card goes in and his real passage comes out. The targets are his own German wo
 2. **The check and the copy rule, by the cloud.** These are Training 4's: a card that hands him his own words (twelve words in a row, or German) is dropped, and the symmetry check and its two rounds are kept.
 3. **The declaration, by the cloud, once Training 4 is read.** It covers the training prompt, the dose, and the measure: the writer's ladder (`pc/WRITER-LADDER.md`), with the adapter as an arm against D. The briefs touch neither the Gita review nor the Gymnasial-Reden. Training 4's reading shapes the schedule.
 4. **Welt's word** for the run.
+
+## What Training 4's night teaches the schedule (4 December)
+
+- **One card order a passage.** Training 4 built two rows from each passage, the card's lines in order and shuffled. So one epoch passed over each target twice. Held-out loss was best at step 100, about 1.4 passes, and rose after (Gemini 4 Neon's audit, on Welt's request). Training 5 builds one row a passage, the order drawn by the seed, and counts its epochs as passes.
+- **The weights converted are the best by held-out loss,** not the last. The launcher's fix for this is reviewed (`gemini/best-checkpoint-selection-20261204`, tests pass) and waits only to be merged.
+- **The double bracket `))` is kept.** It is the edition's mark, not OCR: it stands in 78 of Training 4's 1,177 targets and in 2 of his 43 Vienna passages, and the adapter writes it at that rate.
