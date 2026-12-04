@@ -344,6 +344,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "13:40",
+   "to": "13:45",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -808,6 +815,37 @@
    "to": "Hegel",
    "text": "Ji sir, I will go, but it is getting dark already. For the snuff, I will keep it to the same brand you had last time; if you want something else, you must tell me now, or I will just buy the usual.",
    "t": "13:30",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The light is failing, and Ramesh’s feet ache with the weight of his duty. I shall not trouble him with new desires; the familiar is a comfort in a city that is otherwise so strange. He has the usual brand in mind, and that is sufficient for the moment.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi"
+    }
+   ],
+   "t": "13:40",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "The usual will do, Ramesh. You may go.",
+   "to": "Ramesh",
+   "t": "13:40",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, thank you. I will be back before the evening light goes. The tea is already on the stove, I will bring it when I return.",
+   "t": "13:40",
    "place": "home"
   }
  ],
@@ -1679,6 +1717,71 @@
      "text": "The first Constitutional form of Government in France was one which recognized Royalty; the monarch was to stand at the head of the State, and on him in conjunction with his Mimisters was to devolve the executive power; the legislative body on the other hand were to make the laws."
     }
    ]
+  },
+  {
+   "t": "13:40",
+   "end": "13:45",
+   "event": "Ramesh says: “Ji sir, I will go, but it is getting dark already. For the snuff, I will keep it to the same brand you had last time; if you want something else, you must tell me now, or I will just buy the usual.” Ramesh shifts his weight on his aching feet, keeping his hands clasped behind his back.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The light is failing, and Ramesh’s feet ache with the weight of his duty. I shall not trouble him with new desires; the familiar is a comfort in a city that is otherwise so strange. He has the usual brand in mind, and that is sufficient for the moment.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 5,
+    "says": "The usual will do, Ramesh. You may go.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 330."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, thank you. I will be back before the evening light goes. The tea is already on the stove, I will bring it when I return.",
+    "does": "He straightens his kurta and turns towards the main gate."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.6,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "id": "haldane-1:967"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi",
+     "id": "haldane-3:1087"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "text": "This is not a moderation which exists in the least possible enjoyment, no aimless abstemiousness and self-mortification, but a power belonging to consciousness, which keeps its self-possession in bodily excess. We see from this that we have not to think of Socrates throughout after the fashion of the litany of moral virtues."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacobi",
+     "text": "It depends, however, on how the world is looked at; but experience and observation of the world mean nothing else for Kant than a candlestick standing here, and a snuff-box standing there."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1729,7 +1832,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-05T13:40+05:30",
+  "until": "2026-12-05T13:45+05:30",
   "asleep": false,
   "imprest": 6036,
   "wearing": "kurta",
@@ -2337,7 +2440,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-05",
-  "source_sha256": "5e51d809bc77efc8ac4d7f216a57726c562eb65cd3077eda7b1bf819cff7e891",
+  "source_sha256": "885b80c023bdf39f5b53983cc2f311598ce9031744150df5e383e756c7c7fa31",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2788,6 +2891,36 @@
     "words": "Ji sir, I will go, but it is getting dark already. For the snuff, I will keep it to the same brand you had last time; if you want something else, you must tell me now, or I will just buy the usual.",
     "verified": false,
     "time": "13:30",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:900424a44a5350bf:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 45,
+     "sha256": "900424a44a5350bf2b8cd972a129b67a2b037dfc8bfc302591a4fe8dd1adf76a"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "The usual will do, Ramesh. You may go.",
+    "verified": false,
+    "time": "13:40",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:statement:f6a02bf4e5221eb7:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 46,
+     "sha256": "f6a02bf4e5221eb70ffb59253c1bdee285dba3f4fd3c0c5d13562c5b86185f7b"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, thank you. I will be back before the evening light goes. The tea is already on the stove, I will bring it when I return.",
+    "verified": false,
+    "time": "13:40",
     "place": "home"
    },
    {
@@ -3500,68 +3633,98 @@
     "text": "Weather: 22 °C, overcast. Air quality index: 330."
    },
    {
-    "id": "2026-12-05:event:b5c8592e45d5a4a1:1",
+    "id": "2026-12-05:event:6dc8408f735abd0d:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 13,
+     "sha256": "6dc8408f735abd0db46117e94ad81c4429bdaf3ce8dbc2c28f4d0ce27b6ffc30"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "13:40",
+    "end": "13:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-05:event:4de55c30378dca2e:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      13,
+      0
+     ],
+     "sha256": "4de55c30378dca2e311c54e982fa045c3ce6ac123f0e6a8fb7118088b703cf31"
+    },
+    "type": "observation",
+    "time": "13:40",
+    "place": "home",
+    "text": "Weather: 22 °C, overcast. Air quality index: 330."
+   },
+   {
+    "id": "2026-12-05:event:e306c82a09519941:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "b5c8592e45d5a4a1d9f057fd2dfeae04374dbe4f5b7a2f5b3e4b8e4223f6a5a3"
+     "sha256": "e306c82a09519941d5a923ab1d69c398cc767b78e78b9d9486c2fe9ea01bb645"
     },
     "type": "cash",
-    "time": "13:40",
+    "time": "13:45",
     "amount": 6036,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-05:event:5a76995dbcb4df58:1",
+    "id": "2026-12-05:event:74a79cf48599c482:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "5a76995dbcb4df58ee017a4ac22ee1cfe8cb27e2d6d206b671c3d3440979c8e3"
+     "sha256": "74a79cf48599c4822c386e484be1b5e22bc15b7b317d7b664fe7367b25881264"
     },
     "type": "location",
-    "time": "13:40",
+    "time": "13:45",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-05:event:b062481724989a51:1",
+    "id": "2026-12-05:event:f6be2a0b2b49f5cf:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b062481724989a51d654c75f855b88a58a889d1a9f8f46200c7d4869cd8a1d8a"
+     "sha256": "f6be2a0b2b49f5cfe3a55baf99bc78cf2b38fe17ffcd73a65b51fcb6fb516cd6"
     },
     "type": "inventory",
-    "time": "13:40",
+    "time": "13:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-05:event:d4bbec126bebd4fe:1",
+    "id": "2026-12-05:event:54f33aa225ebe385:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "d4bbec126bebd4fe570f95976868575635de52cf8ea17c594dbfef4674490b0e"
+     "sha256": "54f33aa225ebe3851c991f4cab55772927eedc537ba8684dbc9af5c8f496e677"
     },
     "type": "inventory",
-    "time": "13:40",
+    "time": "13:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-05:event:e7b599e9546f2425:1",
+    "id": "2026-12-05:event:6000f364052030e3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "e7b599e9546f2425eeaef813f4b04d9af4a4cc87a8765e8d8c35242546971272"
+     "sha256": "6000f364052030e3b27f9d0e33481d41c1069532d01bf31e3d2d7174ae1c9554"
     },
     "type": "inventory",
-    "time": "13:40",
+    "time": "13:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -3580,7 +3743,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:40",
+    "time": "13:45",
     "place": null
    }
   ]
