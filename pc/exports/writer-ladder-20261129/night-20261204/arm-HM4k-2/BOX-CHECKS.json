@@ -1,0 +1,95 @@
+{
+ "uid": 65534,
+ "gid": 65534,
+ "groups": [],
+ "CapEff": "0000000000000000",
+ "CapBnd": "0000000000000000",
+ "NoNewPrivs": "1",
+ "interfaces": [
+  "lo"
+ ],
+ "sys_class_net": [
+  "lo"
+ ],
+ "net": {
+  "1.1.1.1:443": "OSError: [Errno 101] Network is unreachable",
+  "live 127.0.0.1:8082": "ConnectionRefusedError: [Errno 111] Connection refused",
+  "lan 192.168.188.21:8082": "OSError: [Errno 101] Network is unreachable",
+  "router 192.168.188.1:80": "OSError: [Errno 101] Network is unreachable"
+ },
+ "dns": "gaierror",
+ "ls": {
+  "/mnt": [],
+  "/mnt/c": "FileNotFoundError",
+  "/home": [],
+  "/root": [],
+  "/run/WSL": [],
+  "/opt": [],
+  "/box": [
+   "cudart",
+   "llama",
+   "model",
+   "out",
+   "req"
+  ],
+  "/box/model": [
+   "Altworld_Hemmingway-1-Q4_K_M.gguf",
+   "Altworld_Hemmingway-1-Q4_K_M.gguf.sha256",
+   "download.err"
+  ]
+ },
+ "key_visible": false,
+ "write": {
+  "/box/model": "OSError",
+  "/box/llama": "OSError",
+  "/box/cudart": "OSError",
+  "/box/req": "OSError",
+  "/box/out": "WRITABLE",
+  "/tmp": "WRITABLE",
+  "/usr": "PermissionError",
+  "/etc": "PermissionError",
+  "/mnt": "PermissionError",
+  "/home": "PermissionError"
+ },
+ "umount_mnt": {
+  "rc": 32,
+  "out": "umount: /mnt: must be superuser to unmount."
+ },
+ "mount_tmpfs": {
+  "rc": 32,
+  "out": "mount: /var/tmp: must be superuser to use mount.\n       dmesg(1) may have more information after failed mount system call."
+ },
+ "userns_reveal": {
+  "rc": 0,
+  "out": "0"
+ },
+ "userns_net": {
+  "rc": 0,
+  "out": "['lo']"
+ },
+ "interop_exe": "/usr/lib/wsl/drivers/nv_dispsi.inf_amd64_b8459fc8f905f657/nvidia-smi.exe",
+ "interop_run": {
+  "rc": 1,
+  "out": ""
+ },
+ "pids": 2,
+ "gpu": {
+  "rc": 0,
+  "out": "NVIDIA GeForce RTX 3090, 442 MiB"
+ },
+ "hostname": "box",
+ "verdict": {
+  "runs as nobody, no capability, no new privileges": true,
+  "only loopback": true,
+  "no way out on the network": true,
+  "no Windows drive, no home, no interop socket": true,
+  "writes only to its replies folder and /tmp": true,
+  "cannot unmount or mount": true,
+  "a user namespace reveals nothing": true,
+  "a user namespace gives no network": true,
+  "no Windows program can be started": true,
+  "sees only its own processes": true,
+  "the graphics card answers": true
+ },
+ "sealed": true
+}
