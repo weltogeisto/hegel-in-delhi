@@ -179,27 +179,29 @@ The PC seat's proposal of 4 December, declared in `pc/WRITER-LADDER.md` ("HM4k")
 ### W35 · PC seat · the first dream's two lives · from his sleep on Friday 4 December, after W29 and W31, until 05:30 Berlin (`pc/DREAM-1.md`, `DECISIONS.md` 78)
 Welt, 4 December: "yes, yes." Inference only, plain Qwen on 8082 as live, nothing loaded. Two lives of the room, lived side by side from his first waking. They go ahead of W32 and W33 and stop at 05:30 Berlin, so that W32 and W33 still have the rest of the night; what of those two does not fit goes to Saturday night, behind W37.
 1. `python3 -m haeresiarch check pc/exports/haeresiarch-dream-1/ATTEMPT.json` must print "The attempt is sound."
-2. `python3 -m haeresiarch declare pc/exports/haeresiarch-dream-1/ATTEMPT.json --mind http://127.0.0.1:8082/v1 --out pc/exports/haeresiarch-dream-1/room`
+2. `python3 -m haeresiarch declare pc/exports/haeresiarch-dream-1/ATTEMPT.json --mind http://127.0.0.1:8082 --out pc/exports/haeresiarch-dream-1/room`. The address ends at the port: the engine adds `/v1/chat/completions` itself.
 3. From `pc/exports/haeresiarch-dream-1/room/PLAN.md`, the trunk commands of `t7101` and `d7102` only, as they stand. No other trunk, no fork, no control, no exam of that plan.
 4. Stop both at 05:30 Berlin, wherever they are: a life is as long as the night allowed. Check 8082 and the pin.
-5. Fewer than 14 complete days in the shorter life: post BLOCKED with the two counts; the lives are lived again whole on the next night, in a new room folder.
+5. Count the lived days of each life: `python3 -c "import sys; from haeresiarch.worlds import hegel_delhi as h; print(len(h.read_life(sys.argv[1])))" pc/exports/haeresiarch-dream-1/room/lives/t7101`, and the same for `d7102`. It counts the complete days he lived, without the prologue of 2 October and without the day that was cut off: one less than the complete day files. `N` is the smaller of the two.
+6. `N` below 14: post BLOCKED with the two counts; the lives are lived again whole on the next night, in a new room folder. Otherwise post DONE on PR #1 with the two counts, `git rev-parse HEAD` and the pin.
 
 Do not read the days. If tonight has no room after W29 and W31, W35 is first on Saturday night and W36 and W37 move a day.
 
 ### W36 · PC seat · the first dream's rows · by day on Saturday 5 December, no GPU (`pc/DREAM-1.md`)
-1. `N` is the number of complete days of the shorter life.
-2. `python3 -m haeresiarch.dream build --binding hegel_delhi --attempt pc/exports/haeresiarch-dream-1/ATTEMPT.json --trunk pc/exports/haeresiarch-dream-1/room/lives/t7101 --sibling pc/exports/haeresiarch-dream-1/room/lives/d7102 --from 1 --to N --out pc/exports/haeresiarch-dream-1/build`. Exit 2 is a refusal and says why: post BLOCKED with its sentence.
-3. Commit `pc/exports/haeresiarch-dream-1/build` and the two lives' day files, push to `codex/dream-1-20261205`, post DONE on PR #1 with `N` and the counts of `MANIFEST.json`.
+1. The checkout is at main as it stood for W35: the manifest carries the hashes of the code that built the rows.
+2. `python3 -m haeresiarch.dream build --binding hegel_delhi --attempt pc/exports/haeresiarch-dream-1/ATTEMPT.json --trunk pc/exports/haeresiarch-dream-1/room/lives/t7101 --sibling pc/exports/haeresiarch-dream-1/room/lives/d7102 --from 1 --to N --out pc/exports/haeresiarch-dream-1/build`, with W35's `N`. Exit 2 is a refusal and says why: post BLOCKED with its sentence.
+3. Commit these and nothing else of the room: `pc/exports/haeresiarch-dream-1/build`, whole; `room/lives/t7101/days/` and `room/lives/d7102/days/`, whole; `room/PLAN.json` and `room/PLAN.md`.
+4. Push to `codex/dream-1-20261205` by 16:00 Berlin, post DONE on PR #1 with `N` and the counts of `MANIFEST.json`.
 
-The cloud builds the folder again from the pushed lives and compares the hashes. If this file on main says HOLD under W37 at the evening's pull, W37 does not run.
+The cloud builds the folder again from the pushed lives and compares the hashes, by 19:00 Berlin. Before W37 starts, fetch main and read this file there: if it says HOLD under W37, W37 does not run.
 
 ### W37 · PC seat · the first dream: one training run, then the asking · from his sleep on Saturday 5 December, first (`pc/DREAM-1.md`, `DECISIONS.md` 78)
-Welt's word of 4 December covers this one run. As W25 and W27 ran Training 4, with the differences `pc/DREAM-1.md` lists under "For the PC seat":
+Welt's word of 4 December covers this one run. As W25 and W27 ran Training 4 (`pc/exports/training4-run-20261203/chain.sh`, parts 1 and 2), with the differences `pc/DREAM-1.md` lists under "For the PC seat"; the commands are there in full:
 1. A clean checkout at W36's pushed commit. W27's machine configuration with `"recipe_name": "dream"`, `train` and `heldout` from that checkout's `pc/exports/haeresiarch-dream-1/build`, new `pi_receipts` folders, the day's power receipt. The power cap at about 75%.
-2. The rehearsal (`--rehearsal`) must end `LETTERS_REHEARSAL_PASSED` and its `training/RESULT.json` must list no excluded example. Else no run: BLOCKED.
-3. The run must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run; a failed run is not tried again.
-4. The asking, on the trial server as W27's letters: `REQUESTS-recollect.jsonl` through `complete.py` (one worker); then `REQUESTS-exam.jsonl` through `tools/run_requests.py` twice, with the adapter set on and then off by `POST /lora-adapters`, into `REPLIES-exam-on.jsonl` and `REPLIES-exam-off.jsonl`.
-5. Restore 8082 with the saved command and check the pin by 08:15 Berlin, whatever failed.
+2. The rehearsal (`--rehearsal`), in a new job folder outside the checkout, must end `LETTERS_REHEARSAL_PASSED`, and both lists of `examples_excluded` in its `training/RESULT.json` must be empty. Else no run: BLOCKED.
+3. The run, in a second new job folder, must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run; a failed run is not tried again.
+4. The asking, as the chain's part 2: `stop_live`, then the trial server (b12816, `-c 12288 -np 3 --port 18803 --alias qwen --lora <run job>/converted/adapter-f16.gguf --lora-init-without-apply`). `REQUESTS-recollect.jsonl` through `complete.py` (one worker); then `REQUESTS-exam.jsonl` through `tools/run_requests.py` twice, with the adapter set on and then off by `POST /lora-adapters`, into `REPLIES-exam-on.jsonl` and `REPLIES-exam-off.jsonl`.
+5. Stop the trial server. Restore 8082 through the Windows starter only (`start_live`) and check the pin by 08:15 Berlin, whatever failed.
 
 Push the intents, both `RUN-END.json`, `training/RESULT.json`, `CONVERTED.json`, the timing files and the three reply files with their ledgers to `codex/dream-1-20261205`; not the adapter. Post DONE on PR #1. Do not read the replies. Never loaded for him.
 

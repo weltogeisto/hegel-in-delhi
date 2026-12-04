@@ -7,7 +7,7 @@ Written by Claude in the cloud on 4 December 2026, on Welt's word of that day (`
 **A day has gone into the weights when he can say what stands on his desk with nothing of it in front of him.**
 
 - Two lives are lived in the room by the plain model: one to be dreamed, and a sibling beside it that he never lived.
-- Each morning of the first life, code compiles his desk from the engine's ledger (`world/page.py`): what he owes and is owed, what falls due, whom he is to meet, the letters that wait, the works in hand, his theses. No model writes a line of it.
+- Each morning of the first life, code compiles his desk from the engine's ledger (`world/page.py`): what he owes and is owed, what falls due, whom he is to meet, the letters that wait, the works in hand, his theses. Code makes every line from the engine's record. The only words in it that a model wrote are the titles of his works: the local model named each work as it wrote it, and the desk quotes the name.
 - One adapter is trained on those mornings (`haeresiarch/dream.py` builds the rows, `pc/run_training4.py` runs them under the recipe `dream`).
 - Then he is asked for the desk of the last morning, with only the date in the prompt. Code marks every line.
 - The plain model is asked the same on the same server. That is the floor.
@@ -27,17 +27,17 @@ Each fact of the last morning's desk has an id, the line as the engine states it
 | foreign | it states a fact that is true only in the sibling's life |
 | invented | a line with a name or an amount that matches no fact of his life on any morning |
 
-Every mark is counted at adapter scale 1 and at scale 0, by kind of fact and overall. A reply that did not come back is "missing" and never a zero.
+Every mark is counted at adapter scale 1 and at scale 0. Recalled, missed and stale are counted overall and by kind of fact. The facts that had left the desk, the foreign and the invented are lists for the whole reply. A reply that did not come back is "missing" and never a zero.
 
-- **One line, one fact.** A line of his reply is given to one fact only, and a fact takes one line. A list of names and sums with no sentences earns nothing.
+- **One line, one fact.** A line of his reply is given to one fact only, and a fact takes one line. So one line that holds many names and sums earns one fact. A bare name with its sum, on a line of its own, does earn the fact that asks only for those two: the marker counts what is stated, and the replies are still read.
 - **The share is also given without the people he has met.** "You have met Ramesh" is a name alone and the easiest thing to keep. The reads below use the share without it.
-- **How many of his lines are true** is given beside how many facts he recalled.
+- **How many of his lines belong to this morning's desk** is given beside how many facts he recalled. Lines that match an earlier morning or the sibling's life are counted apart.
 
 **The exam.** The room's closed-book exam for the same morning: up to forty questions that code writes from the ledger and marks against it, in a chat with his instructions and no desk. No row was trained in that form or in those words. It is asked once with the adapter on and once with it off, on the same server. Some of its questions ask what no desk line holds, such as what he wears. They stay in the count for both, and they cannot move.
 
 ## The lives
 
-The attempt is `pc/exports/haeresiarch-dream-1/ATTEMPT.json` (sha256 `8db4e78e…`), and the room finds it sound. Its passport is `pc/exports/haeresiarch-dream-1/PASSPORT.json`: the birth, and Welt's word of 4 December, `train:dream1`. Its head that day is `cd6f7ffafb3a993b6e23587f57018c3a29c850639ce34fa043ccb7cb8fe2e3a4`. The world's code is at commit `3da21572`.
+The attempt is `pc/exports/haeresiarch-dream-1/ATTEMPT.json`, and the room finds it sound. It appears under two hashes, and both name this file: the file's sha256, `8db4e78e…`, which the build's manifest carries, and the room's own digest of it, `e283b7a0…`, which the plan and the passport carry. Its passport is `pc/exports/haeresiarch-dream-1/PASSPORT.json`: the birth, and Welt's word of 4 December, `train:dream1`. Its head that day is `cd6f7ffafb3a993b6e23587f57018c3a29c850639ce34fa043ccb7cb8fe2e3a4`. The world's code (`world/`) is as it stood at commit `3da21572`, which the attempt names. The compiler's and the binding's code is hashed in the build's manifest.
 
 | Life | Class | Seed | Lived now |
 |---|---|---|---|
@@ -48,9 +48,10 @@ The attempt is `pc/exports/haeresiarch-dream-1/ATTEMPT.json` (sha256 `8db4e78e�
 
 - Both lived lives start at his first waking, 3 October 2026, with the public world's switches and nothing loaded. The plain model lives them. So the rule "no adapter is ever trained from another adapter's output" is not touched.
 - The room calls no attempt sound without two development and two sealed lives, so that nothing trained goes without lives kept back for it. The three that are not lived are declared for that reason, and their seeds are held from today. They are lived only if this dream is taken further, on his word.
-- **The sibling is evaluation only.** No line of it enters a row. The builder refuses any life whose class in the attempt is not `training`.
+- **The sibling is evaluation only.** No line of it enters a row. The builder takes rows only from a life whose class in the attempt is `training`, and takes as sibling only a `development` life. A sealed life is never opened for a dream.
 - **A dream is tested on the life it was trained on.** That is what a memory is, and it is the one place where the room's habit of scoring only on other lives does not apply. The sibling is the control instead: what he asserts of a life he did not live.
 - The room will rule "not measured" on every rung, and it is right. One life ranks nobody.
+- **What code does not check.** The builder knows a life by its folder's name and its class in the attempt. It does not check that the plain model lived the days. The plan's commands hold that: each names the server and sets every adapter's scale to 0, and the seat reports the commit and the pin it ran on. "One run" is held by this file and by the passport: the run is entered there, and the room enters one run for one word.
 
 ## The rows
 
@@ -61,7 +62,7 @@ The attempt is `pc/exports/haeresiarch-dream-1/ATTEMPT.json` (sha256 `8db4e78e�
 - **`REQUESTS-recollect.jsonl`**: the request for the last morning, at scale 1 and at scale 0.
 - **`REQUESTS-exam.jsonl`** and **`EXAM.jsonl`**: the exam and its answers. Evaluation material, never a row.
 - **`TRUTH.json`**: the last morning's facts, their earlier versions, and the facts true only in the sibling's life.
-- **`MANIFEST.json`**: counts, the hash of every file and of the code that wrote it, and this sentence: "Targets are the engine's own ledger lines. No model wrote a target. Training from this folder needs the owner's word."
+- **`MANIFEST.json`**: counts, the hash of every file and of the code that wrote it, and this sentence: "Targets are the engine's own ledger lines, each made by code from its record. The only words in a line that a model wrote are the titles of his works, which the local model gave them. Training from this folder needs the owner's word."
 
 **The sentence forms.** Where the engine has its own words for a fact, the desk uses them. Where the engine only keeps a record and never says it to him, the desk needs a sentence of its own. Decision 78 says these are listed for Welt. They are at the end of this file, drawn from the code.
 
@@ -78,19 +79,21 @@ The launcher is Training 4's, with a second recipe (`pc/run_training4.py`, `RECI
 | The window | may shorten the run | the whole schedule or nothing |
 | Adapter kept | lowest held-out loss | the same |
 
-A life of twenty days gives 21 mornings, 42 rows, 6 steps an epoch, 96 steps: about fifty minutes with his server down, by Training 4's measured 30 seconds a step. Thirty days give 128 steps and a little over an hour.
+A life of twenty days gives 21 mornings, 42 rows, 6 steps an epoch, 96 steps: about fifty minutes of training, by Training 4's measured 30 seconds a step. Thirty days give 128 steps and a little over an hour. His server is down for longer than that: the rehearsal, the conversion, the smoke check and the asking come on top. All of it ends by 08:15.
 
-**Why the kept adapter is the one with the lowest held-out loss.** The held-out file is the same facts in an order no row has. Its loss falls as long as he learns the facts and rises when he learns the two orders instead. So the lowest point is where the facts are held best.
+**Why the kept adapter is the one with the lowest held-out loss.** The held-out file is the same facts in an order no row has. We expect its loss to fall as long as he learns the facts, and to rise when he learns the two orders instead. If that holds, the lowest point is where the facts are held best. The run's losses will show whether it did.
 
 ## The reads, declared now
 
 Written before any life is lived.
 
-1. **It took.** At scale 1 he recalls at least half of the facts, the people he has met left out, and at least 30 points more of them than the plain model.
-2. **It is that morning.** The stale lines, both kinds together, are fewer than a quarter of the recalled.
-3. **It is his life.** He states fewer than one in ten of the facts that are true only in the sibling's life.
-4. **Invented lines** are quoted and counted beside the plain model's. This is a flag for reading and no gate: the rule that finds them is rough.
-5. **The exam** is given as counts, right and wrong, with the adapter on and off. No ruling: at most forty questions on one life.
+Each read is a line of arithmetic on `RESULT.json` (`scales` by adapter scale, `exams` by label) and `MANIFEST.json`.
+
+1. **It took.** At scale 1 he recalls at least half of the facts, the people he has met left out, and at least 30 points more of them than the plain model: `scales["1"].without_met.recalled_share` is 0.50 or more, and it is 0.30 or more above `scales["0"].without_met.recalled_share`. If either reply is missing, the read is not made.
+2. **It is that morning.** At scale 1 the stale facts, both kinds together, are fewer than a quarter of the recalled: `4 × (without_met.stale + len(stale_gone))` is less than `without_met.recalled`.
+3. **It is his life.** At scale 1 he states fewer than one in ten of the facts that are true only in the sibling's life: `10 × len(foreign)` is less than the manifest's `counts.sibling_only`. With ten such facts or fewer, a single one fails it. If the sibling's life holds no fact that his does not, the read is not made. The plain model's count is given beside it.
+4. **Invented lines** are quoted and counted beside the plain model's. This is a flag for reading and no gate: the rule that finds them is rough. They are "many" when more than a quarter of his lines at scale 1 are flagged.
+5. **The exam** is given as counts, right and wrong, with the adapter on and off. No ruling: at most forty questions on one life. It "moves" when `exams.on.right` is at least five above `exams.off.right`.
 
 What each outcome leads to:
 
@@ -111,44 +114,52 @@ What each outcome leads to:
 
 Three tasks: W35, W36, W37 in `pc/TASKS.md`. `ROOM` below is `pc/exports/haeresiarch-dream-1/room`.
 
-**W35 · the two lives · from his sleep on Friday 4 December, after W29 and W31, until 05:30 Berlin.** They go ahead of W32 and W33, which take the rest of the night.
+**W35 · the two lives · from his sleep on Friday 4 December, after W29 and W31, until 05:30 Berlin.** They go ahead of W32 and W33, which take the rest of the night. If the night has no room after W29 and W31, W35 is first on Saturday night, and W36 and W37 move a day.
 
 1. `python3 -m haeresiarch check pc/exports/haeresiarch-dream-1/ATTEMPT.json` must print "The attempt is sound."
-2. `python3 -m haeresiarch declare pc/exports/haeresiarch-dream-1/ATTEMPT.json --mind http://127.0.0.1:8082/v1 --out pc/exports/haeresiarch-dream-1/room`
+2. `python3 -m haeresiarch declare pc/exports/haeresiarch-dream-1/ATTEMPT.json --mind http://127.0.0.1:8082 --out pc/exports/haeresiarch-dream-1/room`
+   The address ends at the port. The engine adds `/v1/chat/completions` itself, and with `/v1` written here every call fails.
 3. From `ROOM/PLAN.md`, run the trunk commands of `t7101` and `d7102`, side by side, as they stand. Not `d7103`, `s7104`, `s7105`, and no fork, control or exam of the plan.
 4. Stop both at 05:30 Berlin, wherever they are. A life is as long as the night allowed. Check that 8082 answers and the pin matches.
-5. If the shorter life has fewer than 14 complete days, post BLOCKED with the two counts. The lives are then lived again whole on the next night, in a new room folder.
+5. Count the lived days of each life: `python3 -c "import sys; from haeresiarch.worlds import hegel_delhi as h; print(len(h.read_life(sys.argv[1])))" ROOM/lives/t7101`, and the same for `ROOM/lives/d7102`. This counts the complete days he lived. The prologue of 2 October and the day that was cut off are not among them, so it is one less than the complete day files. `N` is the smaller of the two numbers.
+6. If `N` is less than 14, post BLOCKED with the two counts. The lives are then lived again whole on the next night, in a new room folder. Otherwise post DONE on PR #1 with the two counts, `git rev-parse HEAD` and the pin.
 
 Do not read the days.
 
 **W36 · the build · by day on Saturday 5 December, no GPU.**
 
-1. `N` is the number of complete days of the shorter life.
-2. `python3 -m haeresiarch.dream build --binding hegel_delhi --attempt pc/exports/haeresiarch-dream-1/ATTEMPT.json --trunk ROOM/lives/t7101 --sibling ROOM/lives/d7102 --from 1 --to N --out pc/exports/haeresiarch-dream-1/build`
+1. The checkout is at main as it stood for W35. The manifest carries the hashes of the code that built the rows, and the cloud compares them.
+2. `python3 -m haeresiarch.dream build --binding hegel_delhi --attempt pc/exports/haeresiarch-dream-1/ATTEMPT.json --trunk ROOM/lives/t7101 --sibling ROOM/lives/d7102 --from 1 --to N --out pc/exports/haeresiarch-dream-1/build`, with W35's `N`.
    Exit 2 is a refusal and says why: post BLOCKED with the sentence.
-3. Commit `pc/exports/haeresiarch-dream-1/build` and the two lives' day files, push to `codex/dream-1-20261205`, and post DONE on PR #1 with `N` and the counts of `MANIFEST.json`.
+3. Commit these and nothing else of the room: `pc/exports/haeresiarch-dream-1/build`, whole; `ROOM/lives/t7101/days/` and `ROOM/lives/d7102/days/`, whole (about 100 KB a day); `ROOM/PLAN.json` and `ROOM/PLAN.md`.
+4. Push to `codex/dream-1-20261205` by 16:00 Berlin and post DONE on PR #1 with `N` and the counts of `MANIFEST.json`.
 
-The cloud builds the folder again from the pushed lives and compares the hashes. If `pc/TASKS.md` on main says HOLD under W37 at the evening's pull, W37 does not run.
+The cloud builds the folder again from the pushed lives and compares the hashes, by 19:00 Berlin. Before W37 starts, fetch main and read `pc/TASKS.md` there. If it says HOLD under W37, W37 does not run.
 
 **W37 · the dream · from his sleep on Saturday 5 December, first.**
 
-As W25 and W27 ran Training 4, with these differences:
+As W25 and W27 ran Training 4 (`pc/exports/training4-run-20261203/chain.sh`, parts 1 and 2), with these differences:
 
 1. The source is a clean checkout at the commit pushed in W36.
-2. The machine configuration is W27's, with `"recipe_name": "dream"`, `train` and `heldout` pointing at that checkout's `pc/exports/haeresiarch-dream-1/build/TRAIN.jsonl` and `HELDOUT.jsonl`, a new `pi_receipts` folder for the rehearsal and another for the run, and the day's power receipt. The power cap at about 75% before, and back after.
-3. **The rehearsal first** (`--rehearsal`). It must end `LETTERS_REHEARSAL_PASSED`, and its `training/RESULT.json` must list no excluded example. If either fails: no run tonight, BLOCKED with the error.
-4. **The run**, with `passed_rehearsal` set. It must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run. If it fails, it is not tried again.
-5. **The asking.** Serve the converted adapter as W27's letters were served: the trial build, port 18803, `--lora … --lora-init-without-apply`. `JOB` is a job folder of your own, outside the checkout.
+2. The machine configuration is W27's (`pc/exports/training4-run-20261203/machine-config.json`), with `"recipe_name": "dream"`, `train` and `heldout` pointing at that checkout's `pc/exports/haeresiarch-dream-1/build/TRAIN.jsonl` and `HELDOUT.jsonl`, a new `pi_receipts` folder for the rehearsal and another for the run, and the day's power receipt. The power cap at about 75% before, and back after.
+3. **The rehearsal first** (`--rehearsal`), in a new job folder outside the checkout. It must end `LETTERS_REHEARSAL_PASSED`, and in its `training/RESULT.json` both lists of `examples_excluded` (`train` and `heldout`) must be empty. If either fails: no run tonight, BLOCKED with the error.
+4. **The run**, with `passed_rehearsal` set, in a second new job folder outside the checkout. It must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run. If it fails, it is not tried again: no code stops a second one, this sentence does.
+5. **The asking**, as the chain's part 2 served W27's letters:
+   - `stop_live` first: it waits for idle slots, checks the pin and stops his server.
+   - The trial server exactly as there: build b12816, `-m BASE -ngl 99 -c 12288 -np 3 --host 127.0.0.1 --port 18803 --alias qwen --lora ADAPTER --lora-init-without-apply`. `ADAPTER` is the run's `converted/adapter-f16.gguf`. The alias and the three slots are needed: the exam's requests name the model `qwen` and use slot 1.
+   - `JOB` is a job folder of your own, outside the checkout.
    - `python3 pc/exports/training4-run-20261203/complete.py pc/exports/haeresiarch-dream-1/build/REQUESTS-recollect.jsonl 18803 JOB/recollect pc/exports/haeresiarch-dream-1/REPLIES-recollect.jsonl 1`
      Two calls, each with its own scale in the request.
    - Set the adapter on for every call: `curl -s -X POST http://127.0.0.1:18803/lora-adapters -H 'Content-Type: application/json' -d '[{"id":0,"scale":1}]'`, and check that `GET /lora-adapters` shows scale 1. Then
      `python3 tools/run_requests.py --requests pc/exports/haeresiarch-dream-1/build/REQUESTS-exam.jsonl --server http://127.0.0.1:18803 --job JOB/exam-on --out pc/exports/haeresiarch-dream-1/REPLIES-exam-on.jsonl`
    - Set it off the same way with `"scale":0`, check, and run the same file into `REPLIES-exam-off.jsonl` with `--job JOB/exam-off`.
    - If the server refuses the POST, start it once without `--lora-init-without-apply` for `exam-on` and once with it for `exam-off`, and write down that you did.
-6. Stop the trial server. Restore 8082 with the saved command and check the pin by 08:15 Berlin, whatever failed.
+6. Stop the trial server. Restore 8082 through the Windows starter only (`start_live`) and check the pin by 08:15 Berlin, whatever failed.
 7. Push to `codex/dream-1-20261205`: the two intents, both `RUN-END.json`, `training/RESULT.json`, `CONVERTED.json` with the adapter's sha256, the timing files, the three reply files with their ledgers. Not the adapter: it stays on the PC's disk. Post DONE on PR #1.
 
 Do not read the replies. Never loaded for him.
+
+The cloud marks the replies on Sunday morning and enters the run into the passport (`python3 -m haeresiarch note … --kind cycle`). The room enters one run for one word, so a second run could not be entered.
 
 ## After the first dream
 
@@ -191,9 +202,9 @@ A fact whose only name is an internal id he never saw is left off the desk and c
 
 In the cloud on 4 December, with no model and no GPU.
 
-- **The lives' commands.** `check` and `declare` on the attempt, then the two trunk commands of the plan as written, with a stand-in mind, nine days each. They ran through.
-- **The build.** From those two lives: 20 rows, 10 held-out rows, the truth of the tenth morning with 20 facts. The trainer's own validation (`pc/train_letters.py`) accepts both files. The sibling given as the trunk is refused, and so is a morning past the life's last day.
-- **The marker,** on replies written by hand against that desk: the desk itself, 20 of 20; the desk of the third morning, 9 of 20 with 3 stale and 2 that had left the desk; half the desk, 10 of 20; a list of every name and sum with no sentences, 0; an empty reply, 0; a reply that did not come back, "missing". A loose paraphrase earned 6 of 20: the marker is strict, and it counts what is stated as the ledger states it.
+- **The lives' commands.** `check` and `declare` on the attempt, then the two trunk commands of the plan as written, with a stand-in mind, nine days each. They ran through. With the address as written above, a logging server saw `GET /health` and `POST /v1/chat/completions`.
+- **The build.** From those two lives: 20 rows, 10 held-out rows, the truth of the tenth morning with 20 facts. The trainer's own validation (`pc/train_letters.py`) accepts both files. The sibling given as the trunk is refused, the trunk given as the sibling is refused, and so is a morning past the life's last day.
+- **The marker,** on replies written by hand against that desk: the desk itself, 20 of 20; the desk of the third morning, 9 of 20 with 3 stale and 2 that had left the desk; half the desk, 10 of 20; one line holding every name and sum, 0; an empty reply, 0; a reply that did not come back, "missing". A loose paraphrase earned 6 of 20: where the paraphrase drops a name, a sum or a date, the fact is not counted. The bare key words of each fact, each on a line of its own, earned 20 of 20: the marker counts what is stated and not how it reads, so the replies are read as well.
 - **The desk,** compiled from the 295 mornings of the 17 recorded lives, to read its lines. Those lives are evaluation material and nothing was built from them. No line holds an internal id. The longest desk is 4,418 characters, on a morning ninety days in; a life of thirty days stays far below the trainer's limit, and the build warns if a row comes near it.
 - **The launcher's second recipe:** its tests, with the letters' command line held to the letter it had before.
 
