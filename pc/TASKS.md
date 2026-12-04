@@ -192,7 +192,7 @@ Welt's word of 4 December covers this one run. As W25 and W27 ran Training 4, wi
 1. A clean checkout at W35's pushed commit. W27's machine configuration with `"recipe_name": "dream"`, `train` and `heldout` from that checkout's `pc/exports/dream-1/build`, new `pi_receipts` folders, the day's power receipt. The power cap at about 75%.
 2. The rehearsal (`--rehearsal`) must end `LETTERS_REHEARSAL_PASSED` and its `training/RESULT.json` must list no excluded example. Else no run: BLOCKED.
 3. The run must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run; a failed run is not tried again.
-4. The asking, on the trial server as W27's letters: `REQUESTS-recollect.jsonl` through `complete.py` (one worker); then `REQUESTS-exam.jsonl` through `tools/run_requests.py` twice, with the adapter set on and then off by `POST /lora-adapters`, into `REPLIES-exam-1.jsonl` and `REPLIES-exam-0.jsonl`.
+4. The asking, on the trial server as W27's letters: `REQUESTS-recollect.jsonl` through `complete.py` (one worker); then `REQUESTS-exam.jsonl` through `tools/run_requests.py` twice, with the adapter set on and then off by `POST /lora-adapters`, into `REPLIES-exam-on.jsonl` and `REPLIES-exam-off.jsonl`.
 5. Restore 8082 with the saved command and check the pin by 08:15 Berlin, whatever failed.
 
 Push the intents, both `RUN-END.json`, `training/RESULT.json`, `CONVERTED.json`, the timing files and the three reply files with their ledgers to `codex/dream-1-20261205`; not the adapter. Post DONE on PR #1. Do not read the replies. Never loaded for him.

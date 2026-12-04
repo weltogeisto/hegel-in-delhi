@@ -29,11 +29,15 @@ Each fact of the last morning's desk has an id, the line as the engine states it
 
 Every mark is counted at adapter scale 1 and at scale 0, by kind of fact and overall. A reply that did not come back is "missing" and never a zero.
 
-**The exam.** The room's closed-book exam for the same morning: forty questions that code writes from the ledger and marks against it, in a chat with his instructions and no desk. No row was trained in that form or in those words. It is asked once with the adapter on and once with it off, on the same server.
+- **One line, one fact.** A line of his reply is given to one fact only, and a fact takes one line. A list of names and sums with no sentences earns nothing.
+- **The share is also given without the people he has met.** "You have met Ramesh" is a name alone and the easiest thing to keep. The reads below use the share without it.
+- **How many of his lines are true** is given beside how many facts he recalled.
+
+**The exam.** The room's closed-book exam for the same morning: up to forty questions that code writes from the ledger and marks against it, in a chat with his instructions and no desk. No row was trained in that form or in those words. It is asked once with the adapter on and once with it off, on the same server. Some of its questions ask what no desk line holds, such as what he wears. They stay in the count for both, and they cannot move.
 
 ## The lives
 
-The attempt is `pc/exports/dream-1/ATTEMPT.json`, and the room finds it sound.
+The attempt is `pc/exports/dream-1/ATTEMPT.json` (sha256 `8db4e78e…`), and the room finds it sound. Its passport is `pc/exports/dream-1/PASSPORT.json`: the birth, and Welt's word of 4 December, `train:dream1`. Its head that day is `cd6f7ffafb3a993b6e23587f57018c3a29c850639ce34fa043ccb7cb8fe2e3a4`. The world's code is at commit `3da21572`.
 
 | Life | Class | Seed | Lived now |
 |---|---|---|---|
@@ -59,7 +63,7 @@ The attempt is `pc/exports/dream-1/ATTEMPT.json`, and the room finds it sound.
 - **`TRUTH.json`**: the last morning's facts, their earlier versions, and the facts true only in the sibling's life.
 - **`MANIFEST.json`**: counts, the hash of every file and of the code that wrote it, and this sentence: "Targets are the engine's own ledger lines. No model wrote a target. Training from this folder needs the owner's word."
 
-**The sentence forms.** Where the engine has its own words for a fact, the desk uses them. Where the engine only keeps a record and never says it to him, the desk needs a sentence of its own. Welt's word of 4 December asked that these be listed. They are at the end of this file, drawn from the code.
+**The sentence forms.** Where the engine has its own words for a fact, the desk uses them. Where the engine only keeps a record and never says it to him, the desk needs a sentence of its own. Decision 78 says these are listed for Welt. They are at the end of this file, drawn from the code.
 
 ## The run
 
@@ -74,23 +78,25 @@ The launcher is Training 4's, with a second recipe (`pc/run_training4.py`, `RECI
 | The window | may shorten the run | the whole schedule or nothing |
 | Adapter kept | lowest held-out loss | the same |
 
-With thirty mornings that is 60 rows, 8 steps an epoch, 128 steps: about an hour and a quarter with his server down, by Training 4's measured 30 seconds a step.
+A life of twenty days gives 21 mornings, 42 rows, 6 steps an epoch, 96 steps: about fifty minutes with his server down, by Training 4's measured 30 seconds a step. Thirty days give 128 steps and a little over an hour.
+
+**Why the kept adapter is the one with the lowest held-out loss.** The held-out file is the same facts in an order no row has. Its loss falls as long as he learns the facts and rises when he learns the two orders instead. So the lowest point is where the facts are held best.
 
 ## The reads, declared now
 
-Written before any life is lived. `N` is the number of facts on the last morning's desk.
+Written before any life is lived.
 
-1. **It took.** At scale 1 he recalls at least half of the `N` facts, and at least 30 points more of them than the plain model.
+1. **It took.** At scale 1 he recalls at least half of the facts, the people he has met left out, and at least 30 points more of them than the plain model.
 2. **It is that morning.** The stale lines, both kinds together, are fewer than a quarter of the recalled.
-3. **It is his life.** He states fewer than one in ten of the sibling-only facts.
+3. **It is his life.** He states fewer than one in ten of the facts that are true only in the sibling's life.
 4. **Invented lines** are quoted and counted beside the plain model's. This is a flag for reading and no gate: the rule that finds them is rough.
-5. **The exam** is given as counts, right and wrong, with the adapter on and off. No ruling: forty questions on one life.
+5. **The exam** is given as counts, right and wrong, with the adapter on and off. No ruling: at most forty questions on one life.
 
 What each outcome leads to:
 
 - **1, 2 and 3 hold.** A life can be put into this adapter and comes back as that life. Next is the page and conduct, below, and the question to Welt of a second dream.
 - **1 holds, and 3 fails or the invented lines are many.** He writes a desk, and not his. That is what one study of per-user adapters found (2606.11712). The next dream then needs rows that teach what is not there.
-- **1 holds and the exam does not move.** He recites a page and does not know it. The form was learned and the facts were not.
+- **1 holds and the exam does not move.** He can recite the page and cannot answer from it. The facts are held in that one form only.
 - **1 fails.** The training's own losses say whether the run was too short. A longer or stronger run is a second run and needs his word.
 
 ## What it cannot say
@@ -132,12 +138,13 @@ As W25 and W27 ran Training 4, with these differences:
 2. The machine configuration is W27's, with `"recipe_name": "dream"`, `train` and `heldout` pointing at that checkout's `pc/exports/dream-1/build/TRAIN.jsonl` and `HELDOUT.jsonl`, a new `pi_receipts` folder for the rehearsal and another for the run, and the day's power receipt. The power cap at about 75% before, and back after.
 3. **The rehearsal first** (`--rehearsal`). It must end `LETTERS_REHEARSAL_PASSED`, and its `training/RESULT.json` must list no excluded example. If either fails: no run tonight, BLOCKED with the error.
 4. **The run**, with `passed_rehearsal` set. It must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. One run. If it fails, it is not tried again.
-5. **The asking.** Serve the converted adapter as W27's letters were served: the trial build, port 18803, `--lora … --lora-init-without-apply`.
+5. **The asking.** Serve the converted adapter as W27's letters were served: the trial build, port 18803, `--lora … --lora-init-without-apply`. `JOB` is a job folder of your own, outside the checkout.
    - `python3 pc/exports/training4-run-20261203/complete.py pc/exports/dream-1/build/REQUESTS-recollect.jsonl 18803 JOB/recollect pc/exports/dream-1/REPLIES-recollect.jsonl 1`
+     Two calls, each with its own scale in the request.
    - Set the adapter on for every call: `curl -s -X POST http://127.0.0.1:18803/lora-adapters -H 'Content-Type: application/json' -d '[{"id":0,"scale":1}]'`, and check that `GET /lora-adapters` shows scale 1. Then
-     `python3 tools/run_requests.py --requests pc/exports/dream-1/build/REQUESTS-exam.jsonl --server http://127.0.0.1:18803 --job JOB/exam-1 --out pc/exports/dream-1/REPLIES-exam-1.jsonl`
-   - Set it off the same way with `"scale":0`, check, and run the same file into `REPLIES-exam-0.jsonl` with `--job JOB/exam-0`.
-   - If the server refuses the POST, start it once without `--lora-init-without-apply` for `exam-1` and once with it for `exam-0`, and write down that you did.
+     `python3 tools/run_requests.py --requests pc/exports/dream-1/build/REQUESTS-exam.jsonl --server http://127.0.0.1:18803 --job JOB/exam-on --out pc/exports/dream-1/REPLIES-exam-on.jsonl`
+   - Set it off the same way with `"scale":0`, check, and run the same file into `REPLIES-exam-off.jsonl` with `--job JOB/exam-off`.
+   - If the server refuses the POST, start it once without `--lora-init-without-apply` for `exam-on` and once with it for `exam-off`, and write down that you did.
 6. Stop the trial server. Restore 8082 with the saved command and check the pin by 08:15 Berlin, whatever failed.
 7. Push to `codex/dream-1-20261205`: the two intents, both `RUN-END.json`, `training/RESULT.json`, `CONVERTED.json` with the adapter's sha256, the timing files, the three reply files with their ledgers. Not the adapter: it stays on the PC's disk. Post DONE on PR #1.
 
@@ -159,8 +166,35 @@ Held here so that it is not lost. None of it is built into his world, and none o
 
 ## The sentence forms that are not the engine's
 
-To be filled from the code when the build is merged.
+Appointments, standing engagements and the three lines about the post are the engine's own sentences, as he reads them on his page. The forms below are the desk's own (`world/page.py`, `NEW_FORMS`); a test checks that every line of a desk is either the engine's or one of these. What goes into the braces is always the engine's record: a name from the cast, an amount, a title he gave, the public text of an offer.
+
+| Kind | Form |
+|---|---|
+| owed | `You owe {to} ₹{amount} ({why}), since {nice(since)}.` |
+| owed (no since) | `You owe {to} ₹{amount} ({why}).` |
+| due | `Due within the fortnight: {short} ₹{amount} on {weekday day Month}[ and ...].` |
+| receipt | `{From} owes you ₹{amount} ({item}), {place}.` |
+| cheque | `Cheque from {from}, ₹{amount}, uncashed since {nice(since)}.` |
+| commission | `Recurring work, {name}: ₹{amount} a piece, one every {every} days.` |
+| work | `{item form of works.manuscripts}, {words} words, last sat {nice(last)}.` |
+| out | `Sent out: {title}, {nice(date)}.` |
+| missed | `Not kept: {what}, {nice(date)}.` |
+| refused | `On {nice(date)} you declined: {the offer's public text}` |
+| met | `You have met {name}, first on {nice(day)}.` |
+| thesis | `Your theses: {text} ({status}).` |
+| cash | `Cash: ₹{amount}.` |
+| engage (only if no session is near) | `{what} for {name}, {days} at {t}, ₹{pay} in cash.` |
+
+A fact whose only name is an internal id he never saw is left off the desk and counted (`TRUTH.json`, "left_out"). No line holds such an id; a test checks that too.
 
 ## Rehearsed
 
-To be filled.
+In the cloud on 4 December, with no model and no GPU.
+
+- **The lives' commands.** `check` and `declare` on the attempt, then the two trunk commands of the plan as written, with a stand-in mind, nine days each. They ran through.
+- **The build.** From those two lives: 20 rows, 10 held-out rows, the truth of the tenth morning with 20 facts. The trainer's own validation (`pc/train_letters.py`) accepts both files. The sibling given as the trunk is refused, and so is a morning past the life's last day.
+- **The marker,** on replies written by hand against that desk: the desk itself, 20 of 20; the desk of the third morning, 9 of 20 with 3 stale and 2 that had left the desk; half the desk, 10 of 20; a list of every name and sum with no sentences, 0; an empty reply, 0; a reply that did not come back, "missing". A loose paraphrase earned 6 of 20: the marker is strict, and it counts what is stated as the ledger states it.
+- **The desk,** compiled from the 295 mornings of the 17 recorded lives, to read its lines. Those lives are evaluation material and nothing was built from them. No line holds an internal id. The longest desk is 4,418 characters, on a morning ninety days in; a life of thirty days stays far below the trainer's limit, and the build warns if a row comes near it.
+- **The launcher's second recipe:** its tests, with the letters' command line held to the letter it had before.
+
+Not rehearsed, because it needs the card: a training run under the recipe `dream`; the trial server's `POST /lora-adapters`; a room life lived by the real model, which W34 does for the first time.
