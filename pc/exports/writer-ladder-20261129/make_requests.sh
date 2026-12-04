@@ -20,4 +20,6 @@ for a in Q5 QN HM; do python3 tools/ceiling.py rearm --folder $F --from D --arm 
 #  Muse Glimmer: reasoning_strength, free text, the template's default "high"; "medium" sent.
 python3 tools/ceiling.py rearm --folder $F --from D --arm G4 --template '{"enable_thinking": true}' --out $O/REQUESTS-ladder-G4.jsonl
 python3 tools/ceiling.py rearm --folder $F --from D --arm MG --template '{"reasoning_strength": "medium"}' --out $O/REQUESTS-ladder-MG.jsonl
+#  Qwen4-35B-A3B (added 4 December, pc/WRITER-LADDER.md): reasoning_effort off/low/high/xhigh; of those that think, high is the middle.
+python3 tools/ceiling.py rearm --folder $F --from D --arm Q4M --template '{"reasoning_effort": "high"}' --out $O/REQUESTS-ladder-Q4M.jsonl
 sha256sum $O/REQUESTS-ladder-*.jsonl
