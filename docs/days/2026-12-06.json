@@ -310,6 +310,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "14:04",
+   "to": "15:04",
+   "mode": "inside",
+   "at": "home",
+   "now": "Writing at home."
   }
  ],
  "entries": [
@@ -598,6 +605,35 @@
    "to": "Hegel",
    "text": "Ji, the door stays open as it is. I will cover the files with the cloth so the dust does not stick.",
    "t": "13:34",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh has handled the dust with the same quiet competence he brings to the tea. The door stands open to the verandah, letting in the haze and the light. I have finished my rest; the essay for the Yamuna Review awaits its first true paragraph, and the silence of the study is the only thing I need now.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans"
+    }
+   ],
+   "t": "14:04",
+   "place": "home"
+  },
+  {
+   "k": "writing",
+   "title": "The State in the Dust",
+   "kind": "essay",
+   "to": null,
+   "sitting": 1,
+   "text": "I write from a bungalow on Tughlak Road that was allotted to another man. The file says Hegde; the key says Hegel. For six weeks the two names have been separated by a clerk's slip, a transfer from Bengaluru, and the ordinary Delhi habit of letting a mistake stand until someone finds it inconvenient.\n\nThis afternoon Ramesh, the caretaker, left the study with a small instruction: the door stays open as it is, and he will cover the files with cloth so the dust does not stick. Outside, the air is a brown haze, and the index stands at 331. The dust is not a metaphor, though it has become one. It settles on the papers, on the desk, on the white cotton kurta at the collar. It does not argue. It only accumulates.\n\nI have said, in my lectures, that the state is the actuality of the ethical idea. In this room that claim is shaken, not destroyed. The state is present, but not as a bright universal. It is present as a file, a query, a voucher, a door left open, and a servant's quiet care for the papers that decide whether a man may stay. The universal does not arrive here in a single act; it arrives through the particular: the cloth over the files, the tea on the low table, the electricity bill that will fall due on Thursday, the letter from a retired officer who knows the occupant.\n\nThis is not a failure of the state. It is the state at the level where it becomes life. A constitution is grown, not made; it grows in the habits of offices, households, and streets. The Directorate wants vouchers; Ramesh wants the dust kept off the record; I want the record to match the man sitting in it. Each particular is stubborn, and each is necessary. The ethical life of a country is not only its laws; it is the way a law is carried, corrected, and answered.\n\nAs for the larger history, I hold what I have held: India stands at the dawn of that movement, and outside its full self-development. That judgment is not changed by a bungalow or a haze. But the state's actuality, in my own experience, has become less abstract. It is no longer only the form of freedom; it is the cloth, the door, the file, and the waiting. If the ethical idea is to be actual, it must survive these small frictions. It must be able to contain a wrong name, a brown day, and a man who has not yet learned Hindi.",
+   "work": "the-state-in-the-dust",
+   "words": 433,
+   "mode": "chat",
+   "t": "14:04",
    "place": "home"
   }
  ],
@@ -1064,6 +1100,66 @@
      "text": "Thus it was after European manhood came to be at home with itself and to look upon the present, that the historical and that which is of foreign derivation was given. When man began to be at home with himself, he turned to the Greeks to find enjoyment in it. Let us leave the Latin and the Roman to the church and to jurisprudence."
     }
    ]
+  },
+  {
+   "t": "14:04",
+   "end": "15:04",
+   "event": "Ramesh says: “Ji, the door stays open as it is. I will cover the files with the cloth so the dust does not stick.” He nods once and steps out of the study, leaving the door slightly open as he goes.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh has handled the dust with the same quiet competence he brings to the tea. The door stands open to the verandah, letting in the haze and the light. I have finished my rest; the essay for the Yamuna Review awaits its first true paragraph, and the silence of the study is the only thing I need now.",
+    "action": "write",
+    "place": "home",
+    "minutes": 60,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 24 °C, a brown haze. Air quality index: 331."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 72.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "id": "haldane-1:1189"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "id": "haldane-1:533"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "text": "For “when Antisthenes turned outside a hole in his cloak, Socrates said to him, I see thy vanity through the hole in thy cloak.” Clothing is not a thing of rational import, but is regulated through needs that arise of themselves. In the North the clothing must be different from that in Central Africa; and in winter we do not wear cotton garments."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "text": "The Greeks are above having particular clothing, maintaining special customs of washing, rising, practising music, and distinguishing between pure and impure foods. This, they say, is partly the affair of the particular individual and of his personal freedom, and has no common end in view, and partly it is a general custom and usage for everybody alike."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1100,7 +1196,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-06T14:04+05:30",
+  "until": "2026-12-06T15:04+05:30",
   "asleep": false,
   "imprest": 4536,
   "wearing": "kurta",
@@ -1610,6 +1706,17 @@
     "sittings": 3,
     "last": "2026-12-06",
     "tail": "bungalow is Hegde’s. He does not make me a master. He seals the windows against the haze, keeps the light on, and waits. That is not philosophy. It is the practical form in which a household recognizes its guest. The Directorate must learn the same thing: recognition is not a favor. It is the condition under which the office can continue.\n\nI will not write to the Directorate yet. First the leaf must settle. If Malhotra’s knowledge is to enter the file, it must enter as a fact, not as a plea. I will note the letter, the date, the sender, and the one sentence that matters: he knows the occupant. The rest I will leave to the file’s own movement. Noon will come. Lunch will come. The haze may lift or thicken. The file, for the moment, has become a presence in the room, and I am sitting with it."
+   },
+   {
+    "id": "the-state-in-the-dust",
+    "title": "The State in the Dust",
+    "kind": "essay",
+    "to": null,
+    "started": "2026-12-06",
+    "words": 433,
+    "sittings": 1,
+    "last": "2026-12-06",
+    "tail": "wants vouchers; Ramesh wants the dust kept off the record; I want the record to match the man sitting in it. Each particular is stubborn, and each is necessary. The ethical life of a country is not only its laws; it is the way a law is carried, corrected, and answered.\n\nAs for the larger history, I hold what I have held: India stands at the dawn of that movement, and outside its full self-development. That judgment is not changed by a bungalow or a haze. But the state's actuality, in my own experience, has become less abstract. It is no longer only the form of freedom; it is the cloth, the door, the file, and the waiting. If the ethical idea is to be actual, it must survive these small frictions. It must be able to contain a wrong name, a brown day, and a man who has not yet learned Hindi."
    }
   ],
   "missed": [
@@ -1705,7 +1812,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-06",
-  "source_sha256": "b764f449f7fde2a6ef953a6a2136ec68ca93fcf79faacdc99ab8e791fa0a18f2",
+  "source_sha256": "479cdef4be94e1c2c674ee4a45914b3bf0bbe309a0679b8d22272abc63bac0db",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1977,6 +2084,24 @@
     "words": "Ji, the door stays open as it is. I will cover the files with the cloth so the dust does not stick.",
     "verified": false,
     "time": "13:34",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:work:a04d4a5ee690d431:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 27,
+     "sha256": "a04d4a5ee690d43132a612b8ff0364a6855fa252d602a8dbb811422f76099e36"
+    },
+    "work_id": "the-state-in-the-dust",
+    "title": "The State in the Dust",
+    "genre": "essay",
+    "recipient": null,
+    "text": "I write from a bungalow on Tughlak Road that was allotted to another man. The file says Hegde; the key says Hegel. For six weeks the two names have been separated by a clerk's slip, a transfer from Bengaluru, and the ordinary Delhi habit of letting a mistake stand until someone finds it inconvenient.\n\nThis afternoon Ramesh, the caretaker, left the study with a small instruction: the door stays open as it is, and he will cover the files with cloth so the dust does not stick. Outside, the air is a brown haze, and the index stands at 331. The dust is not a metaphor, though it has become one. It settles on the papers, on the desk, on the white cotton kurta at the collar. It does not argue. It only accumulates.\n\nI have said, in my lectures, that the state is the actuality of the ethical idea. In this room that claim is shaken, not destroyed. The state is present, but not as a bright universal. It is present as a file, a query, a voucher, a door left open, and a servant's quiet care for the papers that decide whether a man may stay. The universal does not arrive here in a single act; it arrives through the particular: the cloth over the files, the tea on the low table, the electricity bill that will fall due on Thursday, the letter from a retired officer who knows the occupant.\n\nThis is not a failure of the state. It is the state at the level where it becomes life. A constitution is grown, not made; it grows in the habits of offices, households, and streets. The Directorate wants vouchers; Ramesh wants the dust kept off the record; I want the record to match the man sitting in it. Each particular is stubborn, and each is necessary. The ethical life of a country is not only its laws; it is the way a law is carried, corrected, and answered.\n\nAs for the larger history, I hold what I have held: India stands at the dawn of that movement, and outside its full self-development. That judgment is not changed by a bungalow or a haze. But the state's actuality, in my own experience, has become less abstract. It is no longer only the form of freedom; it is the cloth, the door, the file, and the waiting. If the ethical idea is to be actual, it must survive these small frictions. It must be able to contain a wrong name, a brown day, and a man who has not yet learned Hindi.",
+    "status": "draft",
+    "sitting": 1,
+    "time": "14:04",
     "place": "home"
    },
    {
@@ -2456,68 +2581,98 @@
     "text": "Weather: 24 °C, a brown haze. Air quality index: 332."
    },
    {
-    "id": "2026-12-06:event:6820d618a4fbd271:1",
+    "id": "2026-12-06:event:0cd6b5ab073e786b:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 7,
+     "sha256": "0cd6b5ab073e786b6f001229dedf91aa9ccc848881c93fab4651d849f6570ab7"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "14:04",
+    "end": "15:04",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:35358320b2106bd3:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      0
+     ],
+     "sha256": "35358320b2106bd3a32fd759043afc754572bc89e56b37b1aced86974cf6d84d"
+    },
+    "type": "observation",
+    "time": "14:04",
+    "place": "home",
+    "text": "Weather: 24 °C, a brown haze. Air quality index: 331."
+   },
+   {
+    "id": "2026-12-06:event:0690b25dd5f0c32e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "6820d618a4fbd27166c609fb147d43b44b43438733690dfa7fcab1c8f7ac9581"
+     "sha256": "0690b25dd5f0c32e091a13c5e29cead2c4e7f46f0e1790dec931865acf7cdc82"
     },
     "type": "cash",
-    "time": "14:04",
+    "time": "15:04",
     "amount": 4536,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-06:event:7c3fff40f8eb9bd9:1",
+    "id": "2026-12-06:event:2b1b6299da75fd61:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "7c3fff40f8eb9bd950f0f72913ea3a8895eb46e7931d99c8bb0778c3a3566c2f"
+     "sha256": "2b1b6299da75fd61078e2cad2ded443a8e76f8579438e376917ecffed0a2d1d2"
     },
     "type": "location",
-    "time": "14:04",
+    "time": "15:04",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-06:event:15a57a4f50c4db3e:1",
+    "id": "2026-12-06:event:eb93bbe14d0d8f0c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "15a57a4f50c4db3e17d4bb01775c5a1643a658fb76b24d32c9ba07eb0e190701"
+     "sha256": "eb93bbe14d0d8f0c4b2fb61a064d7ac183407599c9bfac47cfea48636d077218"
     },
     "type": "inventory",
-    "time": "14:04",
+    "time": "15:04",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-06:event:75320ac15b657faf:1",
+    "id": "2026-12-06:event:8d044910c6afa482:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "75320ac15b657fafea793f857fb6764421383e2bd8deb58828c86d84fdeeabc3"
+     "sha256": "8d044910c6afa4820ad782e68f94705b849d58e5de3b8b2606a4ef0165ccac28"
     },
     "type": "inventory",
-    "time": "14:04",
+    "time": "15:04",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-06:event:78c4637473d8bedc:1",
+    "id": "2026-12-06:event:8d1b12787f972527:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "78c4637473d8bedcf64676e3d796b5ce78e2f17c9c6c06e66c35a6f51bbd9eeb"
+     "sha256": "8d1b12787f972527c948623182aa765e21d7aefeabfa208bb436062e5e1c18ba"
     },
     "type": "inventory",
-    "time": "14:04",
+    "time": "15:04",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2536,7 +2691,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "14:04",
+    "time": "15:04",
     "place": null
    }
   ]
