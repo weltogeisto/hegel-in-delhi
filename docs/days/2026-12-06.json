@@ -303,6 +303,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "13:34",
+   "to": "14:04",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -560,6 +567,37 @@
    "to": "Hegel",
    "text": "Ji sir, I have the windows to check before the haze gets worse. You eat, I will be in the garden.",
    "t": "13:04",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh leaves the room with the plate, his movements as quiet and deliberate as a clock mechanism. I am left with the food and the silence. The haze outside is a physical obstruction, a check on the organic function of the day, forcing the mechanical routine of eating to the fore. I will eat, for the body must be maintained even when the spirit is confined.",
+   "shelf": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§195"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction"
+    }
+   ],
+   "t": "13:34",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. Leave the door ajar if you wish, but do not let the dust settle on the papers.",
+   "to": "Ramesh",
+   "t": "13:34",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, the door stays open as it is. I will cover the files with the cloth so the dust does not stick.",
+   "t": "13:34",
    "place": "home"
   }
  ],
@@ -961,6 +999,71 @@
      "text": "That on which they placed highest value was the simplification of their needs; it seems very plausible to say that this produces freedom. For needs are certainly dependence upon nature, and this is antagonistic to freedom of spirit; the reduction of that dependence to a minimum is thus an idea which commends itself."
     }
    ]
+  },
+  {
+   "t": "13:34",
+   "end": "14:04",
+   "event": "Ramesh says: “Ji sir, I have the windows to check before the haze gets worse. You eat, I will be in the garden.” Ramesh places the plate and water glass on the study table with a soft thud, then turns to leave.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh leaves the room with the plate, his movements as quiet and deliberate as a clock mechanism. I am left with the food and the silence. The haze outside is a physical obstruction, a check on the organic function of the day, forcing the mechanical routine of eating to the fore. I will eat, for the body must be maintained even when the spirit is confined.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "Thank you, Ramesh. Leave the door ajar if you wish, but do not let the dust settle on the papers.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 24 °C, a brown haze. Air quality index: 332."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, the door stays open as it is. I will cover the files with the cloth so the dust does not stick.",
+    "does": "He nods once and steps out of the study, leaving the door slightly open as he goes."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 14.3,
+    "draws": {
+     "n": 2,
+     "refused": 0,
+     "echo": 1,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§195",
+     "id": "wallace-logic:876"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "id": "haldane-1:400"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§195",
+     "text": "To which may be added, that, in Nature, when the higher or organic functions are in any way checked or disturbed in their normal efficiency, the otherwise subordinate category of mechanism is immediately seen to take the upper hand."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "text": "Thus it was after European manhood came to be at home with itself and to look upon the present, that the historical and that which is of foreign derivation was given. When man began to be at home with himself, he turned to the Greeks to find enjoyment in it. Let us leave the Latin and the Roman to the church and to jurisprudence."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -997,7 +1100,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-06T13:34+05:30",
+  "until": "2026-12-06T14:04+05:30",
   "asleep": false,
   "imprest": 4536,
   "wearing": "kurta",
@@ -1428,7 +1531,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-06T13:04+05:30",
+  "last_meal": "2026-12-06T13:34+05:30",
   "snacks": 0,
   "works": [
    {
@@ -1602,7 +1705,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-06",
-  "source_sha256": "0d790d0c4058b1d71c75827d944d6541b74c7cf65022078ca854202bea93d385",
+  "source_sha256": "b764f449f7fde2a6ef953a6a2136ec68ca93fcf79faacdc99ab8e791fa0a18f2",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1844,6 +1947,36 @@
     "words": "Ji sir, I have the windows to check before the haze gets worse. You eat, I will be in the garden.",
     "verified": false,
     "time": "13:04",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:statement:54171fbc96d96611:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 24,
+     "sha256": "54171fbc96d96611648383666aea93d67ca7d8074ea5bf6866b360d6ca733e92"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. Leave the door ajar if you wish, but do not let the dust settle on the papers.",
+    "verified": false,
+    "time": "13:34",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:statement:a5426aac2b83c2df:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 25,
+     "sha256": "a5426aac2b83c2dfa14d6801c8e6c09e90633a4bab996a83f658f7b97f0c334c"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, the door stays open as it is. I will cover the files with the cloth so the dust does not stick.",
+    "verified": false,
+    "time": "13:34",
     "place": "home"
    },
    {
@@ -2293,68 +2426,98 @@
     "text": "Ramesh has laid out lunch: rajma, rice and a cucumber raita."
    },
    {
-    "id": "2026-12-06:event:3e3ae11205e6dca5:1",
+    "id": "2026-12-06:event:ee7b69124f92b819:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 6,
+     "sha256": "ee7b69124f92b819993dee802ee46f9981911d975652b3c53e0c5c83e3439295"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "13:34",
+    "end": "14:04",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:bc52a6bf862c11aa:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      0
+     ],
+     "sha256": "bc52a6bf862c11aa22607ccde2339348acce2d580a4c581a26b27ef6ebfc4388"
+    },
+    "type": "observation",
+    "time": "13:34",
+    "place": "home",
+    "text": "Weather: 24 °C, a brown haze. Air quality index: 332."
+   },
+   {
+    "id": "2026-12-06:event:6820d618a4fbd271:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "3e3ae11205e6dca5193ada7031e488d1dffbb3cd9cf6e778ba7e6197a3a84966"
+     "sha256": "6820d618a4fbd27166c609fb147d43b44b43438733690dfa7fcab1c8f7ac9581"
     },
     "type": "cash",
-    "time": "13:34",
+    "time": "14:04",
     "amount": 4536,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-06:event:7ba06b4a984d68ce:1",
+    "id": "2026-12-06:event:7c3fff40f8eb9bd9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "7ba06b4a984d68ce49b4c448613d966028615ea090966c55cb4f7e0b87e99b52"
+     "sha256": "7c3fff40f8eb9bd950f0f72913ea3a8895eb46e7931d99c8bb0778c3a3566c2f"
     },
     "type": "location",
-    "time": "13:34",
+    "time": "14:04",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-06:event:7c22816b5231fdfc:1",
+    "id": "2026-12-06:event:15a57a4f50c4db3e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "7c22816b5231fdfc6c6b00fff7c874b759ff7e94e327b7c95367e4156e0def8a"
+     "sha256": "15a57a4f50c4db3e17d4bb01775c5a1643a658fb76b24d32c9ba07eb0e190701"
     },
     "type": "inventory",
-    "time": "13:34",
+    "time": "14:04",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-06:event:bf640a8c95ef0b36:1",
+    "id": "2026-12-06:event:75320ac15b657faf:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "bf640a8c95ef0b36bc94a18fc98e8e0f4dda9a0999f7da05863142fdd0acde77"
+     "sha256": "75320ac15b657fafea793f857fb6764421383e2bd8deb58828c86d84fdeeabc3"
     },
     "type": "inventory",
-    "time": "13:34",
+    "time": "14:04",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-06:event:e52434a7d9c82994:1",
+    "id": "2026-12-06:event:78c4637473d8bedc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "e52434a7d9c82994cb239126ca68b1a35dccf2ced845c8389b29ef1dae0199ea"
+     "sha256": "78c4637473d8bedcf64676e3d796b5ce78e2f17c9c6c06e66c35a6f51bbd9eeb"
     },
     "type": "inventory",
-    "time": "13:34",
+    "time": "14:04",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2373,7 +2536,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:34",
+    "time": "14:04",
     "place": null
    }
   ]
