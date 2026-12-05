@@ -97,6 +97,29 @@ Step 0 did the same on 15 November for six Paris paragraphs, under the same deci
 - **In the fallback, near-recitation cannot be seen.** It looks at 8 positions a passage, and the rule needs 20. The sealed key then rests on recitation alone, and the result says so.
 - **The key is small.** Seventy-one passages, of which his later letters give only 21, because he wrote few letters after 1827 that survive in this edition.
 
+## The night of 4 December: what was found
+
+Run by the PC seat on Friday 4 December from 21:05 Berlin (W29; `codex/recall-20261204`, `87bc6c51`). Scored by the cloud on Saturday 5 December. Every call was answered and none failed: 524 recitation calls, 434 surprise calls, 30 life questions and 40 chat calls. The frozen files still agree with the manifest.
+
+**The sealed key is clean: none of its 71 passages is recited.** The plain model knows his manner, not his texts.
+
+- **Recitation.** No passage in any set reaches 12 shared words. The longest runs are 3 to 5 words in the letters and 6 in the books. The median is 2 everywhere. Through the chat template, 0 of 40 passages are recited, and the longest run is 4.
+- **The mode was the fallback.** Forced decoding did not hold on this server: `PROBE.json` says the grammar did not force the literal. Surprise was therefore measured one token at a time, at 8 positions a passage. Near-recitation needs 20 positions, so it could not be seen. The key's verdict rests on recitation alone, as declared.
+- **Surprise: the plain model's line.** His own letters cost 3.3 to 3.6 bits a token. The letters written to him cost 2.9 to 3.2. The model finds him harder to predict than his correspondents: by 0.32 bits before the cut [0.01, 0.62] and by 0.76 bits after it [0.36, 1.16]. Nothing in his letters is easier for it than in theirs.
+- **Paris, reported apart.** 3.63 bits a token [3.25, 4.05], top-token hit 0.32. Of 50 passages, none is recited, and the longest run is 3.
+- **His life: 20 of 30.** It knows the outline. It loses his family and his exact facts. It gives him no sister, loses his mother at twenty instead of thirteen, marries him to Caroline von Böhmer, and makes him childless. It calls Ludwig Feuerbach his Ludwig. It sends him to Bern in 1797, which was Frankfurt; Heidelberg in 1805, which was 1816; and gives the Phänomenologie as his first book. Wrong: b03, b04, b09, b11, b19, b20, b21, b22, b26, b27.
+
+**What it means for the machine.**
+- The rehearsal death can keep Paris and the later letters as its key.
+- Recitation will not pass for skill. Nothing here is recited, so a later exam that finds his exact words is finding words an adapter put there.
+- This is step B's line. The core and its rival are measured against these numbers, on the same passages. A core that has taken him in should bring the surprise of his own letters down towards that of the letters to him, without raising the recitation of the sealed key.
+- His life is where the plain model invents. Ten wrong answers, given with confidence, are the room's first measure of what a core must correct.
+
+**What it does not say.**
+- A raw prompt to an instruction-tuned model gives a lower bound. The chat read shows nothing more behind it, but forty passages are few.
+- Near-recitation was not seen.
+- The letters are Fraktur read by a machine.
+
 ## Rehearsed
 
 On 3 December the whole run was rehearsed by the cloud on a copy of the frozen folder, against a stand-in server that answers the six paths and knows six of the 524 passages by heart (three of Paris, two of the books, one letter to him). The tool chose forced decoding, completed 524 recitation and 434 surprise rows, and the score named exactly those six as recited and no other. Nothing of the rehearsal is in the folder. The stand-in is not the server: what the real one does is what the first calls of the night find out.

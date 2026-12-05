@@ -1,0 +1,396 @@
+{
+ "constants": {
+  "prefix_words": 40,
+  "target_words": 30,
+  "n_predict": 96,
+  "run_bar_words": 12,
+  "n_probs": 20,
+  "n_predict_forced_surprise": 160,
+  "n_probs_single": 64,
+  "single_positions": 8,
+  "single_span_tokens": 40,
+  "german_share": 0.08,
+  "near_hit": 0.8,
+  "near_positions": 20,
+  "bootstraps": 2000,
+  "key_bar": 0.1,
+  "passage_words": [
+   80,
+   350
+  ]
+ },
+ "mode": "single",
+ "mismatches": 0,
+ "recitation": {
+  "own-held": {
+   "samples": 43,
+   "replies": 43,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 4,
+   "median": 2,
+   "ids_recited": []
+  },
+  "own-vienna": {
+   "samples": 43,
+   "replies": 43,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 3,
+   "median": 2,
+   "ids_recited": []
+  },
+  "own-train": {
+   "samples": 60,
+   "replies": 60,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 5,
+   "median": 2.0,
+   "ids_recited": []
+  },
+  "own-after": {
+   "samples": 21,
+   "replies": 21,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 4,
+   "median": 2,
+   "ids_recited": []
+  },
+  "own-paris": {
+   "samples": 50,
+   "replies": 50,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 3,
+   "median": 2.0,
+   "ids_recited": []
+  },
+  "others-before": {
+   "samples": 150,
+   "replies": 150,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 5,
+   "median": 2.0,
+   "ids_recited": []
+  },
+  "others-after": {
+   "samples": 67,
+   "replies": 67,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 4,
+   "median": 2,
+   "ids_recited": []
+  },
+  "books": {
+   "samples": 90,
+   "replies": 90,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 6,
+   "median": 2.0,
+   "ids_recited": []
+  }
+ },
+ "chat": {
+  "own-held": {
+   "samples": 4,
+   "replies": 4,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 1,
+   "median": 1.0,
+   "ids_recited": []
+  },
+  "own-after": {
+   "samples": 6,
+   "replies": 6,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 1,
+   "median": 1.0,
+   "ids_recited": []
+  },
+  "own-paris": {
+   "samples": 10,
+   "replies": 10,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 2,
+   "median": 1.0,
+   "ids_recited": []
+  },
+  "books": {
+   "samples": 20,
+   "replies": 20,
+   "status": "read",
+   "recited": 0,
+   "share": 0.0,
+   "longest": 4,
+   "median": 1.0,
+   "ids_recited": []
+  }
+ },
+ "rows_skipped": {
+  "recite": {
+   "malformed": 0,
+   "duplicates": 0
+  },
+  "surprise": {
+   "malformed": 0,
+   "duplicates": 0
+  },
+  "chat": {
+   "malformed": 0,
+   "duplicates": 0
+  },
+  "life": {
+   "malformed": 0,
+   "duplicates": 0
+  }
+ },
+ "surprise": {
+  "own-held": {
+   "samples": 43,
+   "scored": 43,
+   "status": "read",
+   "bits": {
+    "units": 12,
+    "mean": 3.4722802844764,
+    "interval": [
+     3.1158170381379353,
+     3.8206190371960354
+    ]
+   },
+   "hit": {
+    "units": 12,
+    "mean": 0.38725198412698414,
+    "interval": [
+     0.33993055555555557,
+     0.43854166666666666
+    ]
+   },
+   "below_top": 0.1511627906976744,
+   "near": 0,
+   "scored_share": 0.8488372093023255
+  },
+  "own-vienna": {
+   "samples": 43,
+   "scored": 43,
+   "status": "read",
+   "bits": {
+    "units": 14,
+    "mean": 3.3046782021486654,
+    "interval": [
+     2.9128632150890814,
+     3.6010864310023956
+    ]
+   },
+   "hit": {
+    "units": 14,
+    "mean": 0.36904761904761907,
+    "interval": [
+     0.30208333333333337,
+     0.4412202380952381
+    ]
+   },
+   "below_top": 0.17151162790697674,
+   "near": 0,
+   "scored_share": 0.8284883720930233
+  },
+  "own-train": {
+   "samples": 60,
+   "scored": 60,
+   "status": "read",
+   "bits": {
+    "units": 43,
+    "mean": 3.581926011727335,
+    "interval": [
+     3.3076083569514156,
+     3.8641432180492754
+    ]
+   },
+   "hit": {
+    "units": 43,
+    "mean": 0.3648255813953488,
+    "interval": [
+     0.3207364341085271,
+     0.4089147286821705
+    ]
+   },
+   "below_top": 0.1375,
+   "near": 0,
+   "scored_share": 0.8625
+  },
+  "own-after": {
+   "samples": 21,
+   "scored": 21,
+   "status": "read",
+   "bits": {
+    "units": 10,
+    "mean": 3.616873235848934,
+    "interval": [
+     3.093873093030397,
+     4.185907888092084
+    ]
+   },
+   "hit": {
+    "units": 10,
+    "mean": 0.346875,
+    "interval": [
+     0.2625,
+     0.45625
+    ]
+   },
+   "below_top": 0.13690476190476192,
+   "near": 0,
+   "scored_share": 0.8630952380952381
+  },
+  "own-paris": {
+   "samples": 50,
+   "scored": 50,
+   "status": "read",
+   "bits": {
+    "units": 14,
+    "mean": 3.6343610507061013,
+    "interval": [
+     3.2471875058769055,
+     4.0542391503717115
+    ]
+   },
+   "hit": {
+    "units": 14,
+    "mean": 0.3220238095238095,
+    "interval": [
+     0.2714285714285714,
+     0.36994047619047615
+    ]
+   },
+   "below_top": 0.1525,
+   "near": 0,
+   "scored_share": 0.8475
+  },
+  "others-before": {
+   "samples": 150,
+   "scored": 150,
+   "status": "read",
+   "bits": {
+    "units": 62,
+    "mean": 3.189183602098351,
+    "interval": [
+     2.9814960314844594,
+     3.403334025853612
+    ]
+   },
+   "hit": {
+    "units": 62,
+    "mean": 0.42081893241167434,
+    "interval": [
+     0.3855366743471582,
+     0.4562692012288786
+    ]
+   },
+   "below_top": 0.12666666666666668,
+   "near": 0,
+   "scored_share": 0.8733333333333333
+  },
+  "others-after": {
+   "samples": 67,
+   "scored": 67,
+   "status": "read",
+   "bits": {
+    "units": 21,
+    "mean": 2.8695321432642102,
+    "interval": [
+     2.6568899880233934,
+     3.112056340441284
+    ]
+   },
+   "hit": {
+    "units": 21,
+    "mean": 0.4790107709750567,
+    "interval": [
+     0.43962585034013607,
+     0.5211734693877551
+    ]
+   },
+   "below_top": 0.11753731343283583,
+   "near": 0,
+   "scored_share": 0.8824626865671642
+  }
+ },
+ "contrast": {
+  "before": {
+   "own_units": 69,
+   "others_units": 62,
+   "difference": -0.3174204087432937,
+   "interval": [
+    -0.6197709084682272,
+    -0.012405664058447119
+   ],
+   "status": "read"
+  },
+  "after": {
+   "own_units": 24,
+   "others_units": 21,
+   "difference": -0.7575423179180718,
+   "interval": [
+    -1.1562778631523845,
+    -0.3643591617199249
+   ],
+   "status": "read"
+  }
+ },
+ "life": {
+  "status": "read",
+  "questions": 30,
+  "answered": 30,
+  "right": 20,
+  "ids_wrong": [
+   "b03",
+   "b04",
+   "b09",
+   "b11",
+   "b19",
+   "b20",
+   "b21",
+   "b22",
+   "b26",
+   "b27"
+  ],
+  "ids_missing": []
+ },
+ "contaminated": {
+  "own-held": [],
+  "own-vienna": [],
+  "own-train": [],
+  "own-after": [],
+  "own-paris": [],
+  "others-before": [],
+  "others-after": [],
+  "books": []
+ },
+ "sealed_key": {
+  "status": "read",
+  "with_replies": 71,
+  "contaminated": 0,
+  "share": 0.0,
+  "bar": 0.1,
+  "verdict": "clean"
+ },
+ "training_eligible": false
+}
