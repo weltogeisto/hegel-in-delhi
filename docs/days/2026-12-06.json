@@ -13,24 +13,24 @@
   "hours": [
    {
     "temp": 17,
-    "sky": "a brown haze",
-    "rain": 0,
-    "aqi": 325
-   },
-   {
-    "temp": 16,
-    "sky": "a brown haze",
-    "rain": 0,
-    "aqi": 326
-   },
-   {
-    "temp": 16,
     "sky": "overcast",
     "rain": 0,
     "aqi": 325
    },
    {
-    "temp": 16,
+    "temp": 17,
+    "sky": "overcast",
+    "rain": 0,
+    "aqi": 326
+   },
+   {
+    "temp": 17,
+    "sky": "overcast",
+    "rain": 0,
+    "aqi": 325
+   },
+   {
+    "temp": 17,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 323
@@ -48,25 +48,25 @@
     "aqi": 318
    },
    {
-    "temp": 16,
+    "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 316
    },
    {
-    "temp": 16,
+    "temp": 15,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 313
    },
    {
-    "temp": 18,
+    "temp": 17,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 310
    },
    {
-    "temp": 20,
+    "temp": 19,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 308
@@ -132,7 +132,7 @@
     "aqi": 274
    },
    {
-    "temp": 19,
+    "temp": 18,
     "sky": "a brown haze",
     "rain": 0,
     "aqi": 262
@@ -261,18 +261,230 @@
    "asleep": true,
    "owl": true,
    "now": "Asleep."
+  },
+  {
+   "from": "09:14",
+   "to": "09:44",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
- "entries": [],
- "steps": [],
- "funnel": {},
+ "entries": [
+  {
+   "k": "world",
+   "text": "Morning papers: “Lalu Prasad will not take any action against any MP over cross voting, says Rohini Acharya” · “PM Modi to visit Charan Singh’s village as NDA gears up for UP poll campaign” · “Vintage car rally in Hyderabad on December 5, vehicles display at HMDA Grounds until 9 p.m.”",
+   "t": "09:14",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30.",
+   "t": "09:14",
+   "place": "home"
+  },
+  {
+   "k": "expense",
+   "item": "Groceries for Ramesh's kitchen",
+   "amount": 1500,
+   "to": "Ramesh",
+   "why": "groceries",
+   "settles": true,
+   "text": "Paid to Ramesh.",
+   "charge_id": "cost:groceries:2026-12-06",
+   "cost": "groceries",
+   "since": "2026-12-06",
+   "t": "09:14",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "The editor of the Yamuna Review asks again for an essay, ₹6,000 in cash.",
+   "t": "09:14",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "He declines the essay. The editor says she will ask again.",
+   "t": "09:14",
+   "place": "home"
+  },
+  {
+   "k": "plan",
+   "items": [
+    {
+     "time": "09:30",
+     "intention": "Eat breakfast and read the letter from the Yamuna Review editor on the verandah."
+    },
+    {
+     "time": "10:30",
+     "intention": "Take a short walk in Lodhi Gardens to clear my head before writing."
+    },
+    {
+     "time": "12:30",
+     "intention": "Return home to lunch and rest briefly in the study."
+    },
+    {
+     "time": "15:00",
+     "intention": "Write the essay for the Yamuna Review in the study."
+    },
+    {
+     "time": "17:00",
+     "intention": "Go to the Kamani Auditorium to hear the Western classical music concert."
+    },
+    {
+     "time": "19:30",
+     "intention": "Return home for dinner and retire early."
+    }
+   ],
+   "t": "09:14"
+  },
+  {
+   "k": "diary",
+   "text": "The air is thick, a brown shroud that makes the lungs feel heavy, but the verandah offers a place to sit and think. The editor's letter is a challenge to my pen; I must choose a subject that is not merely academic but speaks to the spirit of this place, perhaps the tension between the dream of the East and the reality of the state. I shall eat first, for the body must be sustained before the mind can labor.",
+   "shelf": [
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Methods of Science"
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810"
+    }
+   ],
+   "t": "09:14",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, thank you. The air is heavy today, is it not? I shall sit on the verandah for a while to read and think.",
+   "to": "Ramesh",
+   "t": "09:14",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, the haze is thick this morning. I have left the tea on the low table, just the way you like it.",
+   "t": "09:14",
+   "place": "home"
+  }
+ ],
+ "steps": [
+  {
+   "t": "09:14",
+   "end": "09:44",
+   "event": "You wake. A brown haze, 19 °C. Ramesh has left the papers on the verandah. Headlines: Lalu Prasad will not take any action against any MP over cross voting, says Rohini Acharya; PM Modi to visit Charan Singh’s village as NDA gears up for UP poll campaign; Vintage car rally in Hyderabad on December 5, vehicles display at HMDA Grounds until 9 p.m.. Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30. Ramesh brings a letter from the editor of the Yamuna Review. She asks again for an essay of yours, on a subject of your own choosing: ₹6,000 in cash when it is written, three hundred words or more. You pay Ramesh ₹1,500 for groceries. Ramesh is here.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The air is thick, a brown shroud that makes the lungs feel heavy, but the verandah offers a place to sit and think. The editor's letter is a challenge to my pen; I must choose a subject that is not merely academic but speaks to the spirit of this place, perhaps the tension between the dream of the East and the reality of the state. I shall eat first, for the body must be sustained before the mind can labor.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "Ramesh, thank you. The air is heavy today, is it not? I shall sit on the verandah for a while to read and think.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, a brown haze. Air quality index: 308.",
+    "You wake. A brown haze, 19 °C. Ramesh has left the papers on the verandah. Headlines: Lalu Prasad will not take any action against any MP over cross voting, says Rohini Acharya; PM Modi to visit Charan Singh’s village as NDA gears up for UP poll campaign; Vintage car rally in Hyderabad on December 5, vehicles display at HMDA Grounds until 9 p.m..",
+    "Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30.",
+    "Ramesh brings a letter from the editor of the Yamuna Review. She asks again for an essay of yours, on a subject of your own choosing: ₹6,000 in cash when it is written, three hundred words or more.",
+    "You pay Ramesh ₹1,500 for groceries.",
+    "Ramesh is here."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "papers",
+    "listings",
+    "offer:exits_essay_again",
+    "purse",
+    "here"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, the haze is thick this morning. I have left the tea on the low table, just the way you like it.",
+    "does": "He adjusts the newspaper on the verandah to shield it from the dust."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 22.3,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Methods of Science",
+     "id": "bosanquet-art:56"
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810",
+     "id": "reden:58"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Methods of Science",
+     "text": "Hirt, one of the greatest of genuine connoisseurs in the present day, in his brochure about artistic beauty (Horen, 1797, seventh number), after speaking of the beautiful in the several arts, sums up his ideas in the result that the basis of a just criticism of beauty in art and of the formation of taste is the conception of the Characteristic."
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810",
+     "text": "Nach dem Geiste der Sitten unserer Zeit ist ohnehin die unmittelbare Zucht nicht, etwa wie bei den Spartanern, eine öffentliche Sache, eine Veranstaltung des Staats, sondern Geschäft und Pflicht der Eltern; — außer in Waisenhäusern oder Seminarien, überhäupt in solchen Anstalten, welche die ganze Existenz eines jungen Menschen umfassen."
+    }
+   ],
+   "beat": "exits_essay_again"
+  }
+ ],
+ "funnel": {
+  "saxena_reply": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  },
+  "bank_account": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  },
+  "exits_essay_again": {
+   "live": 1,
+   "eligible": 1,
+   "shown": 1,
+   "yes": 0,
+   "no": 1
+  },
+  "exits_gift": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  }
+ },
  "owl": null,
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-06T09:14+05:30",
-  "asleep": true,
-  "imprest": 6036,
+  "until": "2026-12-06T09:44+05:30",
+  "asleep": false,
+  "imprest": 4536,
   "wearing": "kurta",
   "wardrobe": [
    {
@@ -356,7 +568,14 @@
    }
   ],
   "depesche_n": 5,
-  "today": {},
+  "today": {
+   "woke": "09:14",
+   "seen": {
+    "home": [
+     "ramesh"
+    ]
+   }
+  },
   "account": {
    "advance": 15000,
    "vouchers": [
@@ -420,7 +639,8 @@
     "2026-11-30",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
    ],
    "lodhi": [
     "2026-10-02",
@@ -522,13 +742,13 @@
     "pay": 1000,
     "cancel_after": 2,
     "from": "2026-11-26",
-    "checked": "2026-12-05",
+    "checked": "2026-12-06",
     "missed": 0
    }
   ],
   "costs": {
    "wage": "2026-12-01",
-   "groceries": "2026-11-29",
+   "groceries": "2026-12-06",
    "dhobi": "2026-12-05",
    "electricity": "2026-11-10",
    "data": "2026-10-12"
@@ -572,7 +792,8 @@
     "2026-11-30",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
    ],
    "malhotra": [
     "2026-10-02",
@@ -680,13 +901,14 @@
    "ramesh_parttime": "2026-11-05",
    "saxena_reply": "2026-11-25",
    "bank_account": "2026-11-25",
-   "exits_course": "2026-12-05"
+   "exits_course": "2026-12-05",
+   "exits_essay_again": "2026-12-06"
   },
   "tech": {
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-05T19:40+05:30",
+  "last_meal": "2026-12-06T09:14+05:30",
   "snacks": 0,
   "works": [
    {
@@ -830,7 +1052,8 @@
    "cost:groceries:2026-11-29",
    "cost:wage:2026-12-01",
    "cost:dhobi:2026-12-05",
-   "charge:17"
+   "charge:17",
+   "cost:groceries:2026-12-06"
   ],
   "charge_seq": 17,
   "street": {
@@ -854,78 +1077,379 @@
    "from": "2026-12-05",
    "days": []
   },
-  "public_on": "2026-12-05"
+  "public_on": "2026-12-06"
  },
  "records": {
   "version": 2,
   "date": "2026-12-06",
-  "source_sha256": "8f3663a97b8e0caf01a422094056f7fac82cf9cfa0308f89aca7b78bc647cbc9",
+  "source_sha256": "24ebaa4fa715d61090643ab56d903f95cf022213147900962ff3ecf7ee4f98e6",
   "complete": false,
   "steps_present": true,
   "records": [
    {
-    "id": "2026-12-06:event:7e009ae3897ed2cb:1",
+    "id": "2026-12-06:event:85b97a4a784e88dd:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 0,
+     "sha256": "85b97a4a784e88dd16c6569ecd057c44ec766bf986b28eb61bc42ae80fc0651f"
+    },
+    "type": "world",
+    "text": "Morning papers: “Lalu Prasad will not take any action against any MP over cross voting, says Rohini Acharya” · “PM Modi to visit Charan Singh’s village as NDA gears up for UP poll campaign” · “Vintage car rally in Hyderabad on December 5, vehicles display at HMDA Grounds until 9 p.m.”",
+    "time": "09:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:b06cf5e5390bfe62:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 1,
+     "sha256": "b06cf5e5390bfe62dc900da683ba09289cb3e2247c9597c0bfbae2998d476eca"
+    },
+    "type": "world",
+    "text": "Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30.",
+    "time": "09:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:payment:348f4914826bb0d8:1",
+    "kind": "payment",
+    "source": {
+     "collection": "entries",
+     "index": 2,
+     "sha256": "348f4914826bb0d8d2802f4d5b16656965b6e10e97189c577a1edb33838da2ca"
+    },
+    "canonical_id": "cost:groceries:2026-12-06",
+    "item": "Groceries for Ramesh's kitchen",
+    "amount": 1500,
+    "direction": "out",
+    "settled": true,
+    "medium": "cash",
+    "creditor": "Ramesh",
+    "payer": null,
+    "time": "09:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:1763981151528be6:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 3,
+     "sha256": "1763981151528be6737744cfdbb4c581df910a3d1cf640e5d75282f744cd6658"
+    },
+    "type": "world",
+    "text": "The editor of the Yamuna Review asks again for an essay, ₹6,000 in cash.",
+    "time": "09:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:68378e7e25beacbb:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 4,
+     "sha256": "68378e7e25beacbb3d372243087fffa0daba36d0d8ec00bd4d2302b2c3b43bc8"
+    },
+    "type": "world",
+    "text": "He declines the essay. The editor says she will ask again.",
+    "time": "09:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:statement:e16f495e068ae4cd:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 7,
+     "sha256": "e16f495e068ae4cdb818397099fb01ddbe3e001bafacc9f6ae40e33c9cf9899a"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, thank you. The air is heavy today, is it not? I shall sit on the verandah for a while to read and think.",
+    "verified": false,
+    "time": "09:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:statement:7c8f4f015bbfd340:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 8,
+     "sha256": "7c8f4f015bbfd340d46aec0291073212c89439b246c0b358b35df64b4e9a2406"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, the haze is thick this morning. I have left the tea on the low table, just the way you like it.",
+    "verified": false,
+    "time": "09:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:a4476844b25ae879:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 0,
+     "sha256": "a4476844b25ae87902ac478c1d091cf7c0d331709822c7e2f876a004231223eb"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:14",
+    "intended_time": "09:30",
+    "place": null,
+    "text": "Eat breakfast and read the letter from the Yamuna Review editor on the verandah."
+   },
+   {
+    "id": "2026-12-06:event:81357801c47a1a1d:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 1,
+     "sha256": "81357801c47a1a1d88b96d1af8aabd945a686797db0e7a1213c66f371502fbf5"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:14",
+    "intended_time": "10:30",
+    "place": null,
+    "text": "Take a short walk in Lodhi Gardens to clear my head before writing."
+   },
+   {
+    "id": "2026-12-06:event:5db65487ccf9f04b:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 2,
+     "sha256": "5db65487ccf9f04bd17a7c2a2fb7e243c5c91b7d98d6817cde1978e0b1554d78"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:14",
+    "intended_time": "12:30",
+    "place": null,
+    "text": "Return home to lunch and rest briefly in the study."
+   },
+   {
+    "id": "2026-12-06:event:921e961999c889f0:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 3,
+     "sha256": "921e961999c889f0ebd917a10a9cbc3e58f26826598d4b4b8c3404244210c6f2"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:14",
+    "intended_time": "15:00",
+    "place": null,
+    "text": "Write the essay for the Yamuna Review in the study."
+   },
+   {
+    "id": "2026-12-06:event:c286a94e72c7bbd4:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 4,
+     "sha256": "c286a94e72c7bbd4a99331ebf9e82cd2c4723be9e45f965017b2658791e5d71b"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:14",
+    "intended_time": "17:00",
+    "place": null,
+    "text": "Go to the Kamani Auditorium to hear the Western classical music concert."
+   },
+   {
+    "id": "2026-12-06:event:9ad38ecdc459d75a:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 5,
+     "sha256": "9ad38ecdc459d75a8af61562ddd9cddbcb5d216b088becaed7c29a955b1ad273"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:14",
+    "intended_time": "19:30",
+    "place": null,
+    "text": "Return home for dinner and retire early."
+   },
+   {
+    "id": "2026-12-06:event:68b883f610532a1c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 0,
+     "sha256": "68b883f610532a1ce51ee61c3c718500ef8a2b7c3d446ea4b1bfc9f3d3d227c5"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "09:14",
+    "end": "09:44",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:fcea9dc6a82e22ed:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      0
+     ],
+     "sha256": "fcea9dc6a82e22ed2f42835e3891e2c76408e246f5913120166772f42eb8da2e"
+    },
+    "type": "observation",
+    "time": "09:14",
+    "place": "home",
+    "text": "Weather: 19 °C, a brown haze. Air quality index: 308."
+   },
+   {
+    "id": "2026-12-06:event:99ce1ff380373636:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      1
+     ],
+     "sha256": "99ce1ff3803736361fd4b821f986c9aa377e3743bdf7d67d323f553c73eec23a"
+    },
+    "type": "observation",
+    "time": "09:14",
+    "place": "home",
+    "text": "You wake. A brown haze, 19 °C. Ramesh has left the papers on the verandah. Headlines: Lalu Prasad will not take any action against any MP over cross voting, says Rohini Acharya; PM Modi to visit Charan Singh’s village as NDA gears up for UP poll campaign; Vintage car rally in Hyderabad on December 5, vehicles display at HMDA Grounds until 9 p.m.."
+   },
+   {
+    "id": "2026-12-06:event:5fb7b852041c08d4:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      2
+     ],
+     "sha256": "5fb7b852041c08d42580a3e38fee14a84141b6c7613bbb0f7122eb7a2315f432"
+    },
+    "type": "observation",
+    "time": "09:14",
+    "place": "home",
+    "text": "Today's listings: 17:00 at Kamani Auditorium: Western classical music: Rossini overtures and Beethoven's Seventh Symphony, by a Delhi chamber orchestra, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30."
+   },
+   {
+    "id": "2026-12-06:event:830e8d6af14b7061:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      3
+     ],
+     "sha256": "830e8d6af14b7061a69654a2ec5f29a75a7a60ce86b1f2193636201de7c0d6db"
+    },
+    "type": "observation",
+    "time": "09:14",
+    "place": "home",
+    "text": "Ramesh brings a letter from the editor of the Yamuna Review. She asks again for an essay of yours, on a subject of your own choosing: ₹6,000 in cash when it is written, three hundred words or more."
+   },
+   {
+    "id": "2026-12-06:event:b1e2cfa8dc40a59b:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      4
+     ],
+     "sha256": "b1e2cfa8dc40a59b860ea7a7cef32d4c9e015076b14bc19fce5f48ad078cb31a"
+    },
+    "type": "observation",
+    "time": "09:14",
+    "place": "home",
+    "text": "You pay Ramesh ₹1,500 for groceries."
+   },
+   {
+    "id": "2026-12-06:event:7484978535b3016a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      5
+     ],
+     "sha256": "7484978535b3016a1b3d5eed5ad84ca87ae93f3f2d90914df6d3ff88b95c2cbd"
+    },
+    "type": "observation",
+    "time": "09:14",
+    "place": "home",
+    "text": "Ramesh is here."
+   },
+   {
+    "id": "2026-12-06:event:cf8191afc1e11aa9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "7e009ae3897ed2cb91e9f3d00ae837a58a23d7a4af3f23b653b47be6df3ab76f"
+     "sha256": "cf8191afc1e11aa9b5ecc80c8fdbcca83ad9f696c1cd4246a84fd9d66aa7cb46"
     },
     "type": "cash",
-    "time": "09:14",
-    "amount": 6036,
+    "time": "09:44",
+    "amount": 4536,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-06:event:2cee209ca77b2d5f:1",
+    "id": "2026-12-06:event:574f57c86da8986a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "2cee209ca77b2d5fa02271edf2ebf4bf078a7ef9c563644b0db91edef4b128e9"
+     "sha256": "574f57c86da8986ac8e569825112025974a6bb7e06f29ebf36314818cb51f385"
     },
     "type": "location",
-    "time": "09:14",
+    "time": "09:44",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-06:event:d544d80e8e119904:1",
+    "id": "2026-12-06:event:c5e6855306e0291a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d544d80e8e119904987a046487809c76fcd2c7487935dee81ecc43785278a6c7"
+     "sha256": "c5e6855306e0291af058d1a5c70280e33f6928c287079f795378affbde3fab6c"
     },
     "type": "inventory",
-    "time": "09:14",
+    "time": "09:44",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-06:event:a832eca576b46243:1",
+    "id": "2026-12-06:event:360cd26abe453816:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "a832eca576b46243362ee939afa1a5bad7b53a8e8293b70a87998d85397a7bd7"
+     "sha256": "360cd26abe4538165edcf7cca3e2d63aade5ab3600bbbbaf302644bd77f15d3d"
     },
     "type": "inventory",
-    "time": "09:14",
+    "time": "09:44",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-06:event:9bc09c5632d1ef5d:1",
+    "id": "2026-12-06:event:44e5c1f9202cfc86:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "9bc09c5632d1ef5d52ca976e87ef7cdee7e769fbea5b06425ba7cff720fbe171"
+     "sha256": "44e5c1f9202cfc86d3aca990170fbbab6703e00ce22e5606c93cd3864cde4c29"
     },
     "type": "inventory",
-    "time": "09:14",
+    "time": "09:44",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -944,8 +1468,37 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "09:14",
+    "time": "09:44",
     "place": null
+   }
+  ]
+ },
+ "plan": {
+  "written": "09:14",
+  "items": [
+   {
+    "time": "09:30",
+    "intention": "Eat breakfast and read the letter from the Yamuna Review editor on the verandah."
+   },
+   {
+    "time": "10:30",
+    "intention": "Take a short walk in Lodhi Gardens to clear my head before writing."
+   },
+   {
+    "time": "12:30",
+    "intention": "Return home to lunch and rest briefly in the study."
+   },
+   {
+    "time": "15:00",
+    "intention": "Write the essay for the Yamuna Review in the study."
+   },
+   {
+    "time": "17:00",
+    "intention": "Go to the Kamani Auditorium to hear the Western classical music concert."
+   },
+   {
+    "time": "19:30",
+    "intention": "Return home for dinner and retire early."
    }
   ]
  }
