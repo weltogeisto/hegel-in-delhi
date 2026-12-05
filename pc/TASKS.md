@@ -145,7 +145,7 @@ As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-even/r1
 ### W23 · PC seat · two switches on, at the next day boundary · OPEN, 29 November (`DECISIONS.md` 74)
 `HEGEL_EXITS=1` and `HEGEL_TALK_SCENE=1` on the Pi, with main at the commit that holds `DECISIONS.md` 74 or later. At a day boundary, never mid-day, and before his 1 December. Backup of the env first; report the first day's health.
 
-### W38 · PC seat · the dream takes tonight and Saturday; Hegel waits Saturday · now, ahead of every other task (`DECISIONS.md` 79)
+### W38 · PC seat · the dream takes tonight and Saturday; Hegel waits until Welt's word · now, ahead of every other task (`DECISIONS.md` 79, 80)
 Welt, 4 December, about 22:55 Berlin: "use the entire nifht now and the entire day tomorrow and update me. hegel will have to wait for one day. we need to progress." This entry sets the order and the times of W35 to W37, W32 and W33 for tonight and Saturday 5 December. Their steps stay as written under them; where a time there differs from this entry, this entry holds.
 
 **Tonight**
@@ -163,7 +163,7 @@ Welt, 4 December, about 22:55 Berlin: "use the entire nifht now and the entire d
 - **The rehearsal at once,** then **the run** ten minutes after its restoration, then **the asking** (W37's steps 4 and 5), pushed, with DONE on PR #1. Each uses the day window if it can be restored by 20:00 (`--restore-by 2026-12-05T19:00:00Z`), and otherwise the night window from 20:00 (`--restore-by 2026-12-06T07:15:00Z`). Lives started after 14:00 end after 20:00, so both take the night window, straight after the rows.
 - **The run does not wait for the cloud.** It starts unless HOLD is written under W37. Step 8's 15:00 limit does not apply.
 - **The Guard** must show a cutoff of 08:30 Berlin on Sunday or later. Welt renews it.
-- Then 8082 back with its pin (step 9). The hold stays to Sunday (step 10).
+- Then 8082 back with its pin (step 9). The hold stays past Sunday, until Welt's word (steps 10 and 11, `DECISIONS.md` 80).
 
 **Saturday 5 December**
 
@@ -189,17 +189,17 @@ Welt, 4 December, about 22:55 Berlin: "use the entire nifht now and the entire d
    - The run's intent is written by 15:00 Berlin at the latest. If it cannot be, post BLOCKED. The run then goes to Saturday night, as first declared, with `--restore-by 2026-12-06T07:15:00Z` and the Guard renewed to 08:30 Berlin on Sunday or later.
    - The ten minutes after the rehearsal's restoration hold as written. Then the asking, W37's steps 4 and 5. Push and post DONE, as W37 says, as soon as the three reply files are pushed.
 9. **After the asking,** 8082 back with its pin. He needs it again only on Sunday morning.
-10. **The hold stays** through Saturday and the night to Sunday, even when the card is free.
+10. **The hold stays** through Saturday, the night and past Sunday, even when the card is free (`DECISIONS.md` 80).
 
 **Sunday 6 December**
 
-11. By 08:30 Berlin: 8082 with its pin. Then release the hold on the Pi:
+11. By 08:30 Berlin: 8082 with its pin. **The hold stays** (`DECISIONS.md` 80, Welt, 5 December: "Keep him held"). Post one line on PR #1 that the hold still stands, with the time it began. He is released only on Welt's word, and then with these commands:
 
         rm ~/.config/hegel/HOLD ~/.config/systemd/user/hegel-world.service.d/hold.conf
         rmdir --ignore-fail-on-non-empty ~/.config/systemd/user/hegel-world.service.d
         systemctl --user daemon-reload
 
-    `systemctl --user show hegel-world.service -p DropInPaths` must no longer name `hold.conf`. Check that the next tick runs and that his first step uses the mind. Post one line on PR #1 with the times the hold began and ended.
+    On that day, `systemctl --user show hegel-world.service -p DropInPaths` must no longer name `hold.conf`. Check that the next tick runs and that his first step uses the mind Welt named. Post one line on PR #1 with the times the hold began and ended.
 
 ### W29 · PC seat · what the plain model already recalls of him · DONE, the night of 4 December (`codex/recall-20261204`, `87bc6c51`); read 5 December in `pc/RECALL.md`: the sealed key is clean, 0 of 71 recited; his life 20 of 30; surprise in the fallback mode
 Welt, 3 December: "we must test. tomorrow night." Inference only, plain Qwen on 8082 as live, no adapter, no swap, the spare slot. Nothing is trained and nothing reaches his world. It runs before anything of W27's chain if that chain falls on the same night; if the Pi is still down, it runs as soon as 8082 answers with the plain model.
