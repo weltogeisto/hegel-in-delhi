@@ -1,0 +1,21 @@
+{
+  "material": [
+    {"name": "build/TRAIN.jsonl", "rows": 62, "sha256": "ffad88b301f738e2109762f111ebebc53e98e868942b5590d938d38795c4bef8"},
+    {"name": "build/HELDOUT.jsonl", "rows": 31, "sha256": "7df393bfdd1bc9a2eec707c365ec5d0b9c80c36da8e021bdbb774750cb0fb630"}
+  ],
+  "rule": "python3 -m haeresiarch.dream build --binding hegel_delhi --from 1 --to 30, code at 48eb80c3: each morning's desk of the training trunk t7101, compiled by code from the engine's ledger, in two orders to train and a third held out; the sibling d7102 only for the facts true in its life alone. Rebuilt by the cloud byte for byte from the pushed lives (b5579e65).",
+  "real": [],
+  "run": {
+    "id": "dream-1-20261205",
+    "word": "train:dream1 (Welt, 2026-12-04)",
+    "steps": 128,
+    "best_step": 40,
+    "best_heldout_loss": 0.2012,
+    "kept": "checkpoint-40, lowest held-out loss, chosen by the machine",
+    "trained_adapter_sha256": "615ae36be756c6c8b0a08547aa3ba74bdb8788ea59c0aae33cb18ae9fdcd7590",
+    "converted_sha256": "23716946995a210f63afce1dfaafa8acc29baff510a8676ff54c2af4decca645",
+    "intent_sha256": "4268bd5da090d4dfb84c8104da089fe4a5b52fc34f8d01a6f0e329358ef80fde",
+    "pushed": "codex/dream-1-20261205 f12f251f",
+    "loaded_for_him": false
+  }
+}
