@@ -155,10 +155,15 @@ Welt, 4 December, about 22:55 Berlin: "use the entire nifht now and the entire d
 4. **W32 and W33** are done.
 5. 8082 back with its pin by 08:15 Berlin, as after every night. He wakes on it, and the owl writes Friday up with it.
 
-**If the lives did not run in the night** (none had been pushed by 09:00 on Saturday), the day takes them, in this order:
-- Hold his world at once (step 6), whether or not the owl has landed.
-- W35 by day, with the same commands, in a checkout of `48eb80c3` and not of the moved main (step 2). The room does not check the world's commit itself, and `ATTEMPT.json` names `3da21572`, whose `world/` is the same as `48eb80c3`'s. The lives stop at their thirtieth day or at 14:00 Berlin, whichever comes first. If they start after about 11:15, they cannot reach 14 days by 14:00. Then they run on to their thirtieth day, about six hours, and the run goes to Saturday night (step 8). The rows follow at once. The rehearsal follows by day if it can be restored by 20:00 (step 7). If it cannot, it goes to Saturday night as well: started from 20:00, with `--restore-by 2026-12-06T07:15:00Z`, and the run follows once its ten minutes have passed. Both need the Guard renewed to 08:30 Berlin on Sunday. If the lives cannot start by 20:00 on Saturday, post BLOCKED.
-- Then W36 at once, the rehearsal (step 7) and the run (step 8). The run's latest intent is 15:00, as there.
+**If the lives did not run in the night** (none had been pushed by 09:00 on Saturday). Welt, 5 December, about 14:00 Berlin: "i am not waiting for the night." The whole chain runs now. Each step starts the moment the one before it ends, and nothing else uses the GPU until the asking is pushed.
+- **First, one line on PR #1:** the time, and "W38 chain: hold, W35, W36, rehearsal, run, asking". The cloud reads it to see that the chain is this order.
+- **Hold his world** (step 6), whether or not the owl has landed.
+- **W35 at once,** with the same commands, in a checkout of `48eb80c3` and not of the moved main (step 2). The room does not check the world's commit itself, and `ATTEMPT.json` names `3da21572`, whose `world/` is the same as `48eb80c3`'s. Post the lives' start time on PR #1. They run to their thirtieth day, about six hours. If they cannot start by 20:00, post BLOCKED.
+- **W36 at once,** in the same checkout (step 2), pushed.
+- **The rehearsal at once,** then **the run** ten minutes after its restoration, then **the asking** (W37's steps 4 and 5), pushed, with DONE on PR #1. Each uses the day window if it can be restored by 20:00 (`--restore-by 2026-12-05T19:00:00Z`), and otherwise the night window from 20:00 (`--restore-by 2026-12-06T07:15:00Z`). Lives started after 14:00 end after 20:00, so both take the night window, straight after the rows.
+- **The run does not wait for the cloud.** It starts unless HOLD is written under W37. Step 8's 15:00 limit does not apply.
+- **The Guard** must show a cutoff of 08:30 Berlin on Sunday or later. Welt renews it.
+- Then 8082 back with its pin (step 9). The hold stays to Sunday (step 10).
 
 **Saturday 5 December**
 
