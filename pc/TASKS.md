@@ -155,6 +155,11 @@ Welt, 4 December, about 22:55 Berlin: "use the entire nifht now and the entire d
 4. **W32 and W33** are done.
 5. 8082 back with its pin by 08:15 Berlin, as after every night. He wakes on it, and the owl writes Friday up with it.
 
+**If the lives did not run in the night** (none had been pushed by 09:00 on Saturday), the day takes them, in this order:
+- Hold his world at once (step 6), whether or not the owl has landed.
+- W35 by day, with the same commands, in a checkout of `48eb80c3` and not of the moved main (step 2). The room does not check the world's commit itself, and `ATTEMPT.json` names `3da21572`, whose `world/` is the same as `48eb80c3`'s. The lives stop at their thirtieth day or at 14:00 Berlin, whichever comes first. If they would have fewer than 14 days by 14:00, they run on to 14, and the run goes to Saturday night.
+- Then W36 at once, the rehearsal (step 7) and the run (step 8). The run's latest intent is 15:00, as there.
+
 **Saturday 5 December**
 
 6. **Hegel waits.** When `Day 65: nightly report` is on `shadow` (about 09:10 Berlin), hold his world on the Pi, as user `faqts`:
