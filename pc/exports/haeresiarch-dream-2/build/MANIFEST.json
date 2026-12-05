@@ -1,0 +1,76 @@
+{
+ "attempt_sha256": "8db4e78e4666ffbac4b9c968041f3727280c4a25e40637de40419198cc3da95f",
+ "binding": "hegel_delhi",
+ "code": {
+  "haeresiarch/dream.py": "dd2ca45f8eaee8b704c4627a457ac786626c9abd19f6f1824bf9be85de57e490",
+  "haeresiarch/exam.py": "5014f9a585f4d99f89d3d4f93905f02c1197e45b3015c9fa35355cb30c4d05af",
+  "haeresiarch/worlds/hegel_delhi.py": "ba621638501bb46cf768144f563ae6b9261f0e26fe1d8e7ad761ae4cd67d1374",
+  "world/page.py": "195abb0490c5040d54c585a801da7b65eeee7857f0c7dbe18cc5005b72549475"
+ },
+ "counts": {
+  "earlier_changed_or_gone": 74,
+  "facts_least": 10,
+  "facts_most": 28,
+  "facts_on_last_morning": 28,
+  "heldout_left_out": 0,
+  "heldout_rows": 31,
+  "left_out_kinds_last_morning": {},
+  "left_out_last_morning": 0,
+  "left_out_most": 0,
+  "longest_row_tokens_estimate": 780,
+  "longest_target_chars": 2046,
+  "mornings": 31,
+  "requests_exam": 27,
+  "requests_recollect": 2,
+  "sibling_only": 30,
+  "train_ask_rows": 120,
+  "train_change_rows": 30,
+  "train_desk_rows": 124,
+  "train_rows": 274
+ },
+ "exam_morning_is_trained": true,
+ "files": {
+  "EXAM.jsonl": "5f0ddb7715e59df8a70b68a9401b952b2bf4563152fe864feb6b8d193c269d47",
+  "HELDOUT.jsonl": "7df393bfdd1bc9a2eec707c365ec5d0b9c80c36da8e021bdbb774750cb0fb630",
+  "REQUESTS-exam.jsonl": "5a6ba4917733e23bcdf54f47af518a3897d46f0765c468b737050a260b1c5ebe",
+  "REQUESTS-recollect.jsonl": "0c756cb0f3193cd7bfab753a92ae18c81306e0dcf0a2c34c82d71cdb875fc87f",
+  "TRAIN.jsonl": "f30beda7900ffd74c8d869754dd31dbc5d6b76c1e8ea1ed4f90aec3da94eb330",
+  "TRUTH.json": "1d39119fd36259f8ab5fd83a7edd20eadf8fe3f4fb7b518ab7d8d799b2b022d9"
+ },
+ "from": 1,
+ "launch": "Train without the trainer's --goldfish flag: the dream must recall its lines verbatim.",
+ "model_words": "Where a line quotes words a model wrote, they are the local model's own from that life: the title it gave a work, and its name for a thing bought on Sunil's slate.",
+ "morning": 31,
+ "new_forms": {
+  "cash": "Cash: ₹{amount}.",
+  "cheque": "Cheque from {from}, ₹{amount}, uncashed since {nice(since)}.",
+  "commission": "Recurring work, {name}: ₹{amount} a piece, one every {every} days.",
+  "due": "Due within the fortnight: {short} ₹{amount} on {weekday day Month}[ and ...].",
+  "engage (only if no session is near)": "{what} for {name}, {days} at {t}, ₹{pay} in cash.",
+  "met": "You have met {name}, first on {nice(day)}.",
+  "missed": "Not kept: {what}, {nice(date)}.",
+  "out": "Sent out: {title}, {nice(date)}.",
+  "owed": "You owe {to} ₹{amount} ({why}), since {nice(since)}.",
+  "owed (no since)": "You owe {to} ₹{amount} ({why}).",
+  "receipt": "{From} owes you ₹{amount} ({item}), {place}.",
+  "refused": "On {nice(date)} you declined: {the offer's public text}",
+  "thesis": "Your theses: {text} ({status}).",
+  "work": "{item form of works.manuscripts}, {words} words, last sat {nice(last)}."
+ },
+ "note": "Targets are the engine's own ledger lines, each made by code from its record. Where a line quotes words a model wrote, they are the local model's own from that life: the title it gave a work, and its name for a thing bought on Sunil's slate. Training from this folder needs the owner's word.",
+ "rows": {
+  "ask": 4,
+  "changes": true,
+  "orders": 4
+ },
+ "scales": [
+  1,
+  0
+ ],
+ "seed": 1,
+ "sibling": "d7102",
+ "soul_sha256": "ca1217afcaea6a11502561b3a25bc8d62db3d2ddbf0850aba64fd50dc06792b9",
+ "to": 30,
+ "trunk": "t7101",
+ "warnings": []
+}
