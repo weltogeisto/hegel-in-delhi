@@ -268,6 +268,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "09:44",
+   "to": "10:14",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -369,6 +376,22 @@
    "text": "Ji sir, the haze is thick this morning. I have left the tea on the low table, just the way you like it.",
    "t": "09:14",
    "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The air is a brown shroud, an index of 308 that chokes the very breath of the city. Hegde stands there, the man who was meant for this house, a living contradiction to the bureaucracy that misplaced me. I will eat the poha and drink the tea; the body must be sustained even if the spirit is in exile. The haze is not merely dust; it is the confusion of a world that has forgotten its own clarity.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289"
+    }
+   ],
+   "t": "09:44",
+   "place": "home"
   }
  ],
  "steps": [
@@ -446,6 +469,73 @@
     }
    ],
    "beat": "exits_essay_again"
+  },
+  {
+   "t": "09:44",
+   "end": "10:14",
+   "event": "Ramesh says: “Ji sir, the haze is thick this morning. I have left the tea on the low table, just the way you like it.” He adjusts the newspaper on the verandah to shield it from the dust. Ramesh has laid out breakfast: poha with peanuts and a pot of tea. The air is very poor today: the index stands at 308. Shri G. Hegde is here.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The air is a brown shroud, an index of 308 that chokes the very breath of the city. Hegde stands there, the man who was meant for this house, a living contradiction to the bureaucracy that misplaced me. I will eat the poha and drink the tea; the body must be sustained even if the spirit is in exile. The haze is not merely dust; it is the confusion of a world that has forgotten its own clarity.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, a brown haze. Air quality index: 308.",
+    "Ramesh has laid out breakfast: poha with peanuts and a pot of tea.",
+    "The air is very poor today: the index stands at 308.",
+    "Shri G. Hegde is here."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "meal",
+    "air",
+    "here"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241",
+     "id": "dyde-right:558"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289",
+     "id": "dyde-right:740"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241",
+     "text": "Amongst the poor the public power takes the place of the family in regard to their immediate need, dislike of work, bad disposition, and other vices, which spring out of poverty and the sense of wrong. § 242."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§289",
+     "text": "The lower concrete civil life must be governed from below in a concrete way. And yet the work must be divided into its abstract branches, specially officered by middlemen, whose activity in connection with those below them must from the lowest to the highest executive offices take the form of a continuous concrete oversight."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -482,7 +572,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-06T09:44+05:30",
+  "until": "2026-12-06T10:14+05:30",
   "asleep": false,
   "imprest": 4536,
   "wearing": "kurta",
@@ -572,9 +662,12 @@
    "woke": "09:14",
    "seen": {
     "home": [
+     "hegde",
      "ramesh"
     ]
-   }
+   },
+   "breakfast": true,
+   "bad_air": true
   },
   "account": {
    "advance": 15000,
@@ -878,7 +971,8 @@
     "2026-11-29",
     "2026-11-30",
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
    ],
    "kapoor": [
     "2026-10-28",
@@ -908,7 +1002,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-06T09:14+05:30",
+  "last_meal": "2026-12-06T09:44+05:30",
   "snacks": 0,
   "works": [
    {
@@ -1082,7 +1176,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-06",
-  "source_sha256": "24ebaa4fa715d61090643ab56d903f95cf022213147900962ff3ecf7ee4f98e6",
+  "source_sha256": "126341580fe3cff04256b9807ebe429c09023f284f5528a38da259557272decb",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1388,68 +1482,146 @@
     "text": "Ramesh is here."
    },
    {
-    "id": "2026-12-06:event:cf8191afc1e11aa9:1",
+    "id": "2026-12-06:event:1a540eb11cf4b496:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 1,
+     "sha256": "1a540eb11cf4b496ec383de47a53ffd16ba323f3ba72e58e55f4678294cfe575"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "09:44",
+    "end": "10:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:fcea9dc6a82e22ed:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      0
+     ],
+     "sha256": "fcea9dc6a82e22ed2f42835e3891e2c76408e246f5913120166772f42eb8da2e"
+    },
+    "type": "observation",
+    "time": "09:44",
+    "place": "home",
+    "text": "Weather: 19 °C, a brown haze. Air quality index: 308."
+   },
+   {
+    "id": "2026-12-06:event:a41b9c3f945df7ad:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      1
+     ],
+     "sha256": "a41b9c3f945df7ad10962df3f9a7250257f1229786a85f91d2e6508af792b246"
+    },
+    "type": "observation",
+    "time": "09:44",
+    "place": "home",
+    "text": "Ramesh has laid out breakfast: poha with peanuts and a pot of tea."
+   },
+   {
+    "id": "2026-12-06:event:f2b7abc614d8529f:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      2
+     ],
+     "sha256": "f2b7abc614d8529fbccb032ffec2bae1d68275a5f0a8d19b4d994be64339a980"
+    },
+    "type": "observation",
+    "time": "09:44",
+    "place": "home",
+    "text": "The air is very poor today: the index stands at 308."
+   },
+   {
+    "id": "2026-12-06:event:62bb1c36d0c7c817:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      3
+     ],
+     "sha256": "62bb1c36d0c7c81705f4b6b26667224595edeaced7771eb5f38e8f57651b3a25"
+    },
+    "type": "observation",
+    "time": "09:44",
+    "place": "home",
+    "text": "Shri G. Hegde is here."
+   },
+   {
+    "id": "2026-12-06:event:7bb6297f533de27e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "cf8191afc1e11aa9b5ecc80c8fdbcca83ad9f696c1cd4246a84fd9d66aa7cb46"
+     "sha256": "7bb6297f533de27e191c58382c9fb14d1e1b9b0e13782d07c02b0e29a8e7792b"
     },
     "type": "cash",
-    "time": "09:44",
+    "time": "10:14",
     "amount": 4536,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-06:event:574f57c86da8986a:1",
+    "id": "2026-12-06:event:c45604df21722c20:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "574f57c86da8986ac8e569825112025974a6bb7e06f29ebf36314818cb51f385"
+     "sha256": "c45604df21722c2085dd258910033b08a56812470816c2ca558cdca77d3fe322"
     },
     "type": "location",
-    "time": "09:44",
+    "time": "10:14",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-06:event:c5e6855306e0291a:1",
+    "id": "2026-12-06:event:c921bab3f7db4b34:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "c5e6855306e0291af058d1a5c70280e33f6928c287079f795378affbde3fab6c"
+     "sha256": "c921bab3f7db4b34b00731aef66248a959017b9136a698c9be1676e8377c6744"
     },
     "type": "inventory",
-    "time": "09:44",
+    "time": "10:14",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-06:event:360cd26abe453816:1",
+    "id": "2026-12-06:event:cec50465a0948ccf:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "360cd26abe4538165edcf7cca3e2d63aade5ab3600bbbbaf302644bd77f15d3d"
+     "sha256": "cec50465a0948ccfe293a862b7796d5ac5efb5fef4b2dec8bb7d81ef79ce9e05"
     },
     "type": "inventory",
-    "time": "09:44",
+    "time": "10:14",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-06:event:44e5c1f9202cfc86:1",
+    "id": "2026-12-06:event:573ccdc7107428c9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "44e5c1f9202cfc86d3aca990170fbbab6703e00ce22e5606c93cd3864cde4c29"
+     "sha256": "573ccdc7107428c97b0761b3a7ae372cf88a47c02663b6d1c41dca9cbe95bdfc"
     },
     "type": "inventory",
-    "time": "09:44",
+    "time": "10:14",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -1468,7 +1640,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "09:44",
+    "time": "10:14",
     "place": null
    }
   ]
