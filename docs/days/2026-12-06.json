@@ -282,6 +282,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Writing at home."
+  },
+  {
+   "from": "11:44",
+   "to": "12:44",
+   "mode": "inside",
+   "at": "home",
+   "now": "Writing at home."
   }
  ],
  "entries": [
@@ -442,6 +449,35 @@
    "words": 511,
    "mode": "chat",
    "t": "10:14",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh retreats, leaving the study to me. The air is still thick, a brown shroud that chokes the breath, but the windows sealed will keep the dust out of my papers. I have an hour before the walk in Lodhi; it is time to settle into the chair and let the mind move, even if the body sits still.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "First Division, Descartes"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy"
+    }
+   ],
+   "t": "11:44",
+   "place": "home"
+  },
+  {
+   "k": "writing",
+   "title": "Notes on the Directorate File",
+   "kind": "notes",
+   "to": null,
+   "sitting": 3,
+   "text": "6 December 2026, 11:44, home. Sitting 3.\n\nRamesh has gone to the gate, but his last words remain in the room: he will seal the windows tight, and he will not disturb me until noon. The air outside is a brown haze, the index now 304. I keep the shutters closed. What is at issue is not the dust, though the dust is there; it is the form in which the Directorate can receive what is already present in the house.\n\nThe file has added one leaf: a letter from Shri R. K. Malhotra, IAS (retired), to the effect that he knows the occupant. I must not let this become a story about a man who has come to my rescue. I do not know whether he knows Hegde, or Hegel, or the person who sits in the bungalow and eats at the appointed hour. The letter says only that he knows the occupant. That is enough to change the file’s movement. Before, the file was a thin parcel: allotment, query, representation, silence. Now there is a witness, however distant. The state has claimed to know the house; a retired officer claims to know the man. The two knowings must be brought into one record, or the record will remain a knot.\n\nThis is not yet a correction. A letter from a retired officer is not an order. It does not cancel the query, nor does it settle the ₹1,010 still hanging over my vouchers. It may lead to a visit, an interview, a fresh memo, or nothing. I will not build a house on that uncertainty. What I can say is this: the file is no longer merely asking for my name. It is beginning to ask for my place. A state that is the actuality of the ethical idea must have a place for a man who is present in fact but not yet in form. If it lacks that place, the defect is in the mechanism, not in the man’s patience.\n\nRamesh’s care is a small model of what a record ought to be. He does not pretend the bungalow is Hegde’s. He does not make me a master. He seals the windows against the haze, keeps the light on, and waits. That is not philosophy. It is the practical form in which a household recognizes its guest. The Directorate must learn the same thing: recognition is not a favor. It is the condition under which the office can continue.\n\nI will not write to the Directorate yet. First the leaf must settle. If Malhotra’s knowledge is to enter the file, it must enter as a fact, not as a plea. I will note the letter, the date, the sender, and the one sentence that matters: he knows the occupant. The rest I will leave to the file’s own movement. Noon will come. Lunch will come. The haze may lift or thicken. The file, for the moment, has become a presence in the room, and I am sitting with it.",
+   "work": "notes-on-the-directorate-file",
+   "words": 503,
+   "mode": "chat",
+   "t": "11:44",
    "place": "home"
   }
  ],
@@ -652,6 +688,66 @@
      "text": "Note. — The perfecting of the state into a constitutional monarchy is the work of the modern world, in which the substantive idea has attained the infinite form."
     }
    ]
+  },
+  {
+   "t": "11:44",
+   "end": "12:44",
+   "event": "Ramesh says: “Ji sir, I will seal the windows tight. I am just Ramesh, not Hegde, but I will not disturb you until noon.” He nods once and walks towards the study door.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh retreats, leaving the study to me. The air is still thick, a brown shroud that chokes the breath, but the windows sealed will keep the dust out of my papers. I have an hour before the walk in Lodhi; it is time to settle into the chair and let the mind move, even if the body sits still.",
+    "action": "write",
+    "place": "home",
+    "minutes": 60,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, a brown haze. Air quality index: 304."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 80.6,
+    "draws": {
+     "n": 2,
+     "refused": 1,
+     "echo": 0,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "First Division, Descartes",
+     "id": "haldane-3:554"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy",
+     "id": "haldane-1:386"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "First Division, Descartes",
+     "text": "For if I say ‘I see,’ or ‘I walk out,’ and ‘therefore I am,’ and understand by this the seeing and walking which is accomplished by the body, the conclusion is not absolutely certain, because, as often happens in a dream, I may imagine that I can see or walk even if I do not open my eyes nor move from my place, and I might also possibly do so supposing I had no body."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Indian Philosophy",
+     "text": "Colebrooke says:—“No department of science or of literature has taken up the attention of the Indians more than the Nyaya; and the fruit of this study is an infinite number of writings, included in which there may be found the works of very celebrated men of learning."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -688,7 +784,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-06T11:44+05:30",
+  "until": "2026-12-06T12:44+05:30",
   "asleep": false,
   "imprest": 4536,
   "wearing": "kurta",
@@ -1193,10 +1289,10 @@
     "kind": "notes",
     "to": null,
     "started": "2026-12-05",
-    "words": 1022,
-    "sittings": 2,
+    "words": 1525,
+    "sittings": 3,
     "last": "2026-12-06",
-    "tail": "the Directorate must decide what kind of thing I am in its books.\n\nI do not yet know what Malhotra’s letter will do. It may bring a visit. It may bring a correction. It may bring a new query. The waiting remains, but it has changed. Before, the file was thin and waiting. Now it has a voice in it. A state that is the actuality of the ethical idea must be able to take a known person into its record without breaking the record. If it cannot, the fault is not in me, nor in Hegde, nor in Malhotra. The fault is in the mechanism that has not yet found the form in which a man can be himself inside the office.\n\nLunch is not yet due. I will not open the shutters. I will write no letter yet. First I must let this leaf settle. The file is no longer only a parcel on a shelf. It is beginning to answer."
+    "tail": "bungalow is Hegde’s. He does not make me a master. He seals the windows against the haze, keeps the light on, and waits. That is not philosophy. It is the practical form in which a household recognizes its guest. The Directorate must learn the same thing: recognition is not a favor. It is the condition under which the office can continue.\n\nI will not write to the Directorate yet. First the leaf must settle. If Malhotra’s knowledge is to enter the file, it must enter as a fact, not as a plea. I will note the letter, the date, the sender, and the one sentence that matters: he knows the occupant. The rest I will leave to the file’s own movement. Noon will come. Lunch will come. The haze may lift or thicken. The file, for the moment, has become a presence in the room, and I am sitting with it."
    }
   ],
   "missed": [
@@ -1292,7 +1388,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-06",
-  "source_sha256": "66d1b603fe9f86a06d922c38b1918c2ac72ae46048aad6769c3ec899d88fc8f6",
+  "source_sha256": "d2802503aadaf3163aea8c8a97fc38f437c7e4bd6d7fcd2e4e01a682acd558dd",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1443,6 +1539,24 @@
     "status": "draft",
     "sitting": 2,
     "time": "10:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:work:7869e5bdefbd66ba:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 15,
+     "sha256": "7869e5bdefbd66ba5b514648a871fd2240ea07d9bc45e5a3e1c78c25d170b1d3"
+    },
+    "work_id": "notes-on-the-directorate-file",
+    "title": "Notes on the Directorate File",
+    "genre": "notes",
+    "recipient": null,
+    "text": "6 December 2026, 11:44, home. Sitting 3.\n\nRamesh has gone to the gate, but his last words remain in the room: he will seal the windows tight, and he will not disturb me until noon. The air outside is a brown haze, the index now 304. I keep the shutters closed. What is at issue is not the dust, though the dust is there; it is the form in which the Directorate can receive what is already present in the house.\n\nThe file has added one leaf: a letter from Shri R. K. Malhotra, IAS (retired), to the effect that he knows the occupant. I must not let this become a story about a man who has come to my rescue. I do not know whether he knows Hegde, or Hegel, or the person who sits in the bungalow and eats at the appointed hour. The letter says only that he knows the occupant. That is enough to change the file’s movement. Before, the file was a thin parcel: allotment, query, representation, silence. Now there is a witness, however distant. The state has claimed to know the house; a retired officer claims to know the man. The two knowings must be brought into one record, or the record will remain a knot.\n\nThis is not yet a correction. A letter from a retired officer is not an order. It does not cancel the query, nor does it settle the ₹1,010 still hanging over my vouchers. It may lead to a visit, an interview, a fresh memo, or nothing. I will not build a house on that uncertainty. What I can say is this: the file is no longer merely asking for my name. It is beginning to ask for my place. A state that is the actuality of the ethical idea must have a place for a man who is present in fact but not yet in form. If it lacks that place, the defect is in the mechanism, not in the man’s patience.\n\nRamesh’s care is a small model of what a record ought to be. He does not pretend the bungalow is Hegde’s. He does not make me a master. He seals the windows against the haze, keeps the light on, and waits. That is not philosophy. It is the practical form in which a household recognizes its guest. The Directorate must learn the same thing: recognition is not a favor. It is the condition under which the office can continue.\n\nI will not write to the Directorate yet. First the leaf must settle. If Malhotra’s knowledge is to enter the file, it must enter as a fact, not as a plea. I will note the letter, the date, the sender, and the one sentence that matters: he knows the occupant. The rest I will leave to the file’s own movement. Noon will come. Lunch will come. The haze may lift or thicken. The file, for the moment, has become a presence in the room, and I am sitting with it.",
+    "status": "draft",
+    "sitting": 3,
+    "time": "11:44",
     "place": "home"
    },
    {
@@ -1770,68 +1884,98 @@
     "text": "Nothing in particular happens. The morning goes on."
    },
    {
-    "id": "2026-12-06:event:0d37c1c409b52f28:1",
+    "id": "2026-12-06:event:444c717df6b46865:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 3,
+     "sha256": "444c717df6b46865b572af662f3f4d39d5ef98300e2367f861846b708c732952"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "11:44",
+    "end": "12:44",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:47ba1895efed8341:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      3,
+      0
+     ],
+     "sha256": "47ba1895efed8341cb8ee8cb674b5660407c5ce530045d7abf17bc6d65f98481"
+    },
+    "type": "observation",
+    "time": "11:44",
+    "place": "home",
+    "text": "Weather: 22 °C, a brown haze. Air quality index: 304."
+   },
+   {
+    "id": "2026-12-06:event:d6a28f86fb16b762:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "0d37c1c409b52f28341f3ffabaf62d97049c86dbd591c0fc6d3c3c8ed638956e"
+     "sha256": "d6a28f86fb16b762657f700b9133ff402e9f41d70f3f19b506d78ea900e22a49"
     },
     "type": "cash",
-    "time": "11:44",
+    "time": "12:44",
     "amount": 4536,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-06:event:9a89e9ab5ce86193:1",
+    "id": "2026-12-06:event:96ad959e6f27c99f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "9a89e9ab5ce86193e66acc44d5e3e6b1eaa4138816cb8d70bb6930f5a73bbc0a"
+     "sha256": "96ad959e6f27c99f40c50e75e5fe6bcf2db8e0251fdaf22a9dcc103a481cccde"
     },
     "type": "location",
-    "time": "11:44",
+    "time": "12:44",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-06:event:add6727096fbdf99:1",
+    "id": "2026-12-06:event:21cfb509dd65cb7f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "add6727096fbdf99955a23de2d89cc290da3594f15aa16c51b4ba243b104d4bb"
+     "sha256": "21cfb509dd65cb7fe28bd595c2e6552d66ac91f524e60588cde07fdd1fa70bb1"
     },
     "type": "inventory",
-    "time": "11:44",
+    "time": "12:44",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-06:event:ae55ebb37184f488:1",
+    "id": "2026-12-06:event:8856e1fcadbe199f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "ae55ebb37184f488b71b493a73f22737059491042855188f0348e08e67e190fa"
+     "sha256": "8856e1fcadbe199fcb52ba8d98638f5fa3af54de42babf51a1d33589bd571f0a"
     },
     "type": "inventory",
-    "time": "11:44",
+    "time": "12:44",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-06:event:5f04cf6b7c40c4c8:1",
+    "id": "2026-12-06:event:778c43449f32ded1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "5f04cf6b7c40c4c823c16d44193a51244fdce63f7086eae2ddf85c2fcb89bc01"
+     "sha256": "778c43449f32ded1e02db790f802f0ec0b5bc8b536d3035e14f3fa4ea22e7e66"
     },
     "type": "inventory",
-    "time": "11:44",
+    "time": "12:44",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -1850,7 +1994,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:44",
+    "time": "12:44",
     "place": null
    }
   ]
