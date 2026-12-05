@@ -286,6 +286,10 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **Covered.** The rows, one rehearsal, one run under the recipe `dream2`, the asking, on the night of 5 December.
     - **Not covered.** Loading any adapter for him (`DECISIONS.md` 80). New lives. A third run.
     - **On it, by the cloud:** `pc/DREAM-2.md`, W39 in `pc/TASKS.md`, the code of `--orders`, `--changes`, `--ask` and the recipe `dream2`.
+82. **The second dream's run stops for the night and starts again at 10:00** (Welt, 6 December, about 00:15 Berlin, in the cloud session, while the run was training: "yes, but psuse it as well until 10:00". He was told the launcher cannot pause a run past its 08:15 deadline, because it checks the deadline before every step. Asked whether the run should finish, around 00:40, or stop now and run again at 10:00, he chose "Stop it now, rerun at 10:00".)
+    - **What it allows.** The run of 5 December is stopped by the PC seat with the launcher's own interruption, which restores the PC. At 10:00 Berlin on 6 December the rehearsal, the run and the asking run again, exactly as W39 declares them and from the same rows (`5fd48144`, GO). One change: they restore by 13:50 Berlin, because the Guard's cutoff of 14:09 Berlin must come at least 15 minutes later.
+    - **The stopped run.** Its job directory and checkpoints stay on the PC, deleted by no one. Nothing from it is converted, pushed, asked or loaded, and its records are pushed under `D2/w39/stopped-1/`. It is not a cycle in the passport. The second word, dated 5 December, covers the run that finishes.
+    - **Until 10:00** nothing else runs on the PC. Hegel stays held (80).
 
 ## Ideas, not yet decided
 

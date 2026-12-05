@@ -44,6 +44,7 @@ One task, W39 in `pc/TASKS.md`, at once. `D1` below is `pc/exports/haeresiarch-d
 
 - The machine configuration has `"recipe_name": "dream2"`, and `train` and `heldout` point at `D2/build/TRAIN.jsonl` and `HELDOUT.jsonl`.
 - The window is the night's: `--restore-by 2026-12-06T07:15:00Z` (08:15 Berlin on Sunday) for both. The Guard's cutoff is Sunday 14:09 Berlin, renewed by Welt on 5 December.
+  **Changed on 6 December** (`DECISIONS.md` 82): the night's run was stopped at about 00:15 on Welt's word. It runs again from 10:00 Berlin with `--restore-by 2026-12-06T12:50:00Z` (13:50 Berlin) for both.
 - The asking reads `D2/build/REQUESTS-recollect.jsonl` and `REQUESTS-exam.jsonl` and writes `D2/REPLIES-recollect.jsonl`, `D2/REPLIES-exam-on.jsonl` and `D2/REPLIES-exam-off.jsonl`.
 - Everything is pushed to `codex/dream-2-20261205`, the records under `D2/w39/`. Not the adapter.
 - 8082 back with its pin after the asking. The hold on the Pi stays (`DECISIONS.md` 80).
