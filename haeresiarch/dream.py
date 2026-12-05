@@ -1,7 +1,7 @@
 """The first dream: rows that teach an adapter to write his own desk from memory, and a marker for what he writes.
 
     python3 -m haeresiarch.dream build --binding NAME --trunk FOLDER --from G1 --to G2 --out DIR --attempt ATTEMPT.json
-                                       [--sibling FOLDER] [--seed N] [--exam-n 40] [--soul FILE]
+                                       [--sibling FOLDER] [--seed N] [--exam-n 40] [--soul FILE] [--orders K] [--changes] [--ask N]
     python3 -m haeresiarch.dream mark  --dir DIR --replies REPLIES.jsonl [--exam LABEL=FILE ...] [--out RESULT.json]
 
 Plain code, standard library only. It calls no model, reads no clock and draws only from seeds it is given: the same
@@ -13,6 +13,18 @@ What build writes into DIR
                            with the desk's lines in the ledger's order and one with the lines shuffled. The prompt is the
                            binding's recollect_prompt: one raw text that ends in a blank line. The trainer takes one raw
                            prompt and no system message, so his soul file is not in it. The target is the desk.
+                           Three options add rows; with none of them the folder is the first dream's, byte for byte.
+                           --orders K (2 to 8, default 2): K orders of each morning's desk: the ledger's order (id ...|a) and K-1
+                           shuffled ones (ids ...|b, ...|c, and so on), each different from the others of that morning.
+                           --changes: for each morning from G1+1 to G2+1, one row that asks what is new on the desk since the
+                           morning before, or changed (binding.changes_prompt), and answers with only those lines
+                           (binding.changes_text), never a line that is gone. No row for a morning with nothing new. Id ...|new.
+                           --ask N (default 0): for each morning from G1 to G2 (not the last, which is the exam's), up to N lines of
+                           that desk drawn from the seed, each asked for alone (binding.line_prompt) and answered with its line.
+                           Id ...|ask|FACT-ID.
+                           The order of TRAIN.jsonl: the desk rows morning by morning, then the change rows in date order, then the
+                           ask rows in date order. The manifest then holds "rows" (the three settings) and the counts
+                           train_desk_rows, train_change_rows and train_ask_rows; without the options it holds neither.
   HELDOUT.jsonl            the same mornings, a third order of the same lines, for the trainer's held-out loss. No new fact.
   REQUESTS-recollect.jsonl the request that asks for the recollection on the morning of G2+1: a raw /completion request
                            with a per-request "lora" field, once at scale 1 and once at scale 0 (the plain model).
@@ -266,20 +278,38 @@ def question_pieces(questions):
     return pieces
 
 
-def build_rows(binding, trunk_id, mornings, seed):
-    """(train rows, held-out rows, held-out mornings left out). `mornings` is [(m, facts)] in order."""
+def build_rows(binding, trunk_id, mornings, seed, orders=2, changes=False, ask=0):
+    """(train rows, held-out rows, held-out mornings left out). `mornings` is [(m, facts)] in order.
+
+    The train rows come in a fixed order: the desk rows morning by morning (the ledger's order, then orders-1 shuffled ones), then
+    the change rows in date order, then the ask rows in date order."""
     train, targets = [], set()
     for m, facts in mornings:
         prompt = binding.recollect_prompt(m)
         a = binding.desk_text(facts)
         train.append({"id": f"dream|{trunk_id}|g{m}|a", "prompt": prompt, "target": a})
         targets.add(a)
-        for rows in _shuffled(facts, seed, trunk_id, m, "b"):
-            b = binding.desk_text(rows, keep_order=True)
-            if b not in (a,):
-                train.append({"id": f"dream|{trunk_id}|g{m}|b", "prompt": prompt, "target": b})
-                targets.add(b)
-                break
+        used = {a}
+        for k in range(1, orders):
+            tag = chr(ord("a") + k)
+            for rows in _shuffled(facts, seed, trunk_id, m, tag):
+                b = binding.desk_text(rows, keep_order=True)
+                if b not in used:
+                    train.append({"id": f"dream|{trunk_id}|g{m}|{tag}", "prompt": prompt, "target": b})
+                    targets.add(b)
+                    used.add(b)
+                    break
+    if changes:
+        for (_, before), (m, facts) in zip(mornings, mornings[1:]):
+            new = binding.desk_differs(facts, before)
+            if new:
+                train.append({"id": f"dream|{trunk_id}|g{m}|new", "prompt": binding.changes_prompt(m - 1, m),
+                              "target": binding.changes_text(new)})
+    if ask:
+        for m, facts in mornings[:-1]:
+            drawn = random.Random(f"{seed}|dream|{trunk_id}|g{m}|ask").sample(list(facts), min(ask, len(facts)))
+            for f in drawn:
+                train.append({"id": f"dream|{trunk_id}|g{m}|ask|{f['id']}", "prompt": binding.line_prompt(m, f), "target": f["line"]})
     held, left = [], []
     for m, facts in mornings:
         for rows in _shuffled(facts, seed, trunk_id, m, "h"):
@@ -372,7 +402,16 @@ def build(a):
         if sib is None:
             raise Refusal(f"the sibling holds no morning of G={last}")
 
-    train, held, left = build_rows(binding, tid, mornings, a.seed)
+    orders, changes, ask = a.orders, a.changes, a.ask
+    if not 2 <= orders <= 8:
+        raise Refusal("--orders must be from 2 to 8")
+    if ask < 0:
+        raise Refusal("--ask must not be negative")
+    for flag, on, hooks in (("--changes", changes, ("changes_prompt", "changes_text")), ("--ask", ask, ("line_prompt",))):
+        lacking = [h for h in hooks if not callable(getattr(binding, h, None))] if on else []
+        if lacking:
+            raise Refusal(f"{flag} needs the binding to have " + ", ".join(lacking))
+    train, held, left = build_rows(binding, tid, mornings, a.seed, orders, changes, ask)
     guard_questions(binding, train + held)
     text = binding.desk_text(now)
     soul_path = a.soul or (str(REPO / binding.SOUL_FILE) if getattr(binding, "SOUL_FILE", None) else None)
@@ -431,6 +470,11 @@ def build(a):
         "model_words": binding.DESK_MODEL_WORDS,
         "note": note(binding),
     }
+    if (orders, changes, ask) != (2, False, 0):         # only a build that asks for more says so: the default manifest is as before
+        manifest["rows"] = {"orders": orders, "changes": changes, "ask": ask}
+        manifest["counts"].update({"train_desk_rows": sum(1 for r in train if "|ask|" not in r["id"] and not r["id"].endswith("|new")),
+                                   "train_change_rows": sum(1 for r in train if r["id"].endswith("|new")),
+                                   "train_ask_rows": sum(1 for r in train if "|ask|" in r["id"])})
     mpath = Path(a.out) / "MANIFEST.json"
     if mpath.exists():
         old = _read_json(mpath)
@@ -734,6 +778,9 @@ def parser():
     b.add_argument("--attempt")
     b.add_argument("--exam-n", dest="exam_n", type=int, default=40)
     b.add_argument("--soul")
+    b.add_argument("--orders", type=int, default=2)
+    b.add_argument("--changes", action="store_true")
+    b.add_argument("--ask", type=int, default=0)
     b.set_defaults(fn=build)
     m = sub.add_parser("mark")
     m.add_argument("--dir", required=True)

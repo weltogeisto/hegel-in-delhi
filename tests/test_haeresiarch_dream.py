@@ -632,6 +632,129 @@ class HegelDream(Common, unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
+    # the second dream's rows (orders, changes, ask) ------------------------------------------
+
+    def manifest(self, out):
+        return json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
+
+    def build_argv(self, out, *more):
+        return ["build", "--binding", self.binding.NAME, "--trunk", str(self.trunk), "--from", str(self.g1), "--to", str(self.g2),
+                "--out", str(out), "--attempt", str(self.attempt), *more]
+
+    def test_the_defaults_write_the_first_dreams_bytes(self):
+        out, code, _, se = self.build("d2-default")
+        self.assertEqual(code, 0, se)
+        # the hashes of what the code before the second dream wrote on this fixture
+        pinned = {"TRAIN.jsonl": "a5bc08db734b21c38503bff6b85ea9d9da7352121160ff37a2e526f6aeb17d08",
+                  "HELDOUT.jsonl": "d1d04cdf6623ecf31c7684a427de274b303b0826c873fba0f62ae570e499bce5",
+                  "TRUTH.json": "995fa14173dc00ec9d862c697433267551dcfb85207e4662880d5bf3556b0e64"}
+        for name, sha in pinned.items():
+            self.assertEqual(dream._sha((out / name).read_bytes()), sha, name)
+        explicit, code2, _, se2 = self.build("d2-explicit", orders=2)
+        self.assertEqual(code2, 0, se2)
+        self.assertEqual(folder_bytes(out), folder_bytes(explicit))
+        m = self.manifest(out)
+        self.assertNotIn("rows", m)
+        self.assertFalse({"train_desk_rows", "train_change_rows", "train_ask_rows"} & set(m["counts"]))
+
+    def test_more_orders_give_distinct_targets_and_a_heldout_among_none(self):
+        base = dream._read_jsonl(self.build("o2")[0] / "TRAIN.jsonl")
+        out, code, _, se = self.build("o4", orders=4)
+        self.assertEqual(code, 0, se)
+        train, held = dream._read_jsonl(out / "TRAIN.jsonl"), dream._read_jsonl(out / "HELDOUT.jsonl")
+        targets = {r["target"] for r in train}
+        for m in range(self.g1, self.g2 + 2):
+            mine = [r for r in train if r["id"].startswith(f"dream|{self.tid}|g{m}|")]
+            self.assertEqual([r["id"].rsplit("|", 1)[1] for r in mine], ["a", "b", "c", "d"])
+            self.assertEqual(len({r["target"] for r in mine}), 4)
+        self.assertTrue(held)
+        for h in held:
+            self.assertNotIn(h["target"], targets)
+        self.assertEqual([r for r in train if r["id"].endswith(("|a", "|b"))], base)    # the first two rows of a morning are as before
+        info = self.manifest(out)
+        self.assertEqual(info["rows"], {"orders": 4, "changes": False, "ask": 0})
+        self.assertEqual((info["counts"]["train_desk_rows"], info["counts"]["train_rows"]), (len(train), len(train)))
+        for bad in (1, 9):
+            code, _, se = call(self.build_argv(self.tmp / "o-bad", "--orders", str(bad)))
+            self.assertEqual(code, 2, se)
+
+    def test_the_change_rows_hold_only_new_or_changed_lines(self):
+        out = self.tmp / "chg"
+        code, _, se = call(self.build_argv(out, "--changes"))
+        self.assertEqual(code, 0, se)
+        train = dream._read_jsonl(out / "TRAIN.jsonl")
+        rows = {r["id"]: r for r in train if r["id"].endswith("|new")}
+        base = dream._read_jsonl(self.build("chg-base")[0] / "TRAIN.jsonl")
+        self.assertEqual(train[:len(base)], base)                        # the desk rows come first, as before
+        expect_ids = []
+        for m in range(self.g1 + 1, self.g2 + 2):
+            before, now = self.binding.desk_facts(self.trunk, m - 1), self.binding.desk_facts(self.trunk, m)
+            new = self.binding.desk_differs(now, before)
+            rid = f"dream|{self.tid}|g{m}|new"
+            if not new:
+                self.assertNotIn(rid, rows)
+                continue
+            expect_ids.append(rid)
+            self.assertEqual(rows[rid]["target"], self.binding.changes_text(new))
+            self.assertEqual(rows[rid]["prompt"], self.binding.changes_prompt(m - 1, m))
+            lines = rows[rid]["target"].splitlines()[1:]
+            self.assertEqual(lines, [f["line"] for f in new])
+            self.assertFalse({f["line"] for f in before if f["id"] not in {x["id"] for x in now}} & set(lines))   # never what is gone
+        self.assertEqual([r["id"] for r in train[len(base):]], expect_ids)
+        info = self.manifest(out)
+        self.assertEqual(info["counts"]["train_change_rows"], len(expect_ids))
+        self.assertEqual(info["rows"]["changes"], True)
+
+    def test_a_morning_with_nothing_new_has_no_change_row(self):
+        facts = self.binding.desk_facts(self.trunk, self.g1)
+        self.assertGreater(len(facts), 1)
+        train, _, _ = dream.build_rows(self.binding, "t", [(1, facts), (2, facts)], 1, changes=True)
+        self.assertFalse([r for r in train if r["id"].endswith("|new")])
+        train, _, _ = dream.build_rows(self.binding, "t", [(1, facts[1:]), (2, facts)], 1, changes=True)
+        row = next(r for r in train if r["id"].endswith("|new"))
+        self.assertEqual(row["target"], self.binding.changes_text(facts[:1]))
+
+    def test_the_ask_rows_are_for_every_morning_but_the_last_and_name_their_subject(self):
+        a, b = self.tmp / "ask-a", self.tmp / "ask-b"
+        self.assertEqual(call(self.build_argv(a, "--ask", "3"))[0], 0)
+        self.assertEqual(call(self.build_argv(b, "--ask", "3"))[0], 0)
+        self.assertEqual(folder_bytes(a), folder_bytes(b))
+        train = dream._read_jsonl(a / "TRAIN.jsonl")
+        asks = [r for r in train if "|ask|" in r["id"]]
+        self.assertTrue(asks)
+        self.assertFalse([r for r in asks if f"|g{self.g2 + 1}|" in r["id"]])
+        self.assertEqual(len({r["id"] for r in asks}), len(asks))
+        for m in range(self.g1, self.g2 + 1):
+            facts = {f["id"]: f for f in self.binding.desk_facts(self.trunk, m)}
+            mine = [r for r in asks if f"|g{m}|" in r["id"]]
+            self.assertEqual(len(mine), min(3, len(facts)))
+            for r in mine:
+                f = facts[r["id"].split("|ask|", 1)[1]]
+                self.assertEqual(r["target"], f["line"])
+                self.assertEqual(r["prompt"], self.binding.line_prompt(m, f))
+        self.assertEqual(self.manifest(a)["counts"]["train_ask_rows"], len(asks))
+        other = self.tmp / "ask-seed"
+        self.assertEqual(call(self.build_argv(other, "--ask", "3", "--seed", "2"))[0], 0)
+        self.assertNotEqual((other / "TRAIN.jsonl").read_bytes(), (a / "TRAIN.jsonl").read_bytes())
+
+    def test_line_prompt_names_the_subject_or_the_kind(self):
+        fact = {"id": "x", "kind": "owed", "line": "You owe someone."}
+        self.assertIn("about a debt:\n\n", H.line_prompt(1, fact))
+        self.assertIn("about the baker:\n\n", H.line_prompt(1, dict(fact, subject="the baker")))
+        self.assertIn("about new kind:\n\n", H.line_prompt(1, dict(fact, kind="new_kind", subject="")))
+        self.assertTrue(H.changes_prompt(1, 2).endswith("\n\n"))
+        self.assertEqual(H.changes_text([fact]), H.CHANGES_HEAD + "\nYou owe someone.")
+
+    def test_the_guard_still_refuses_a_second_dream_row_with_an_exam_wording(self):
+        piece = dream.question_pieces(self.binding.QUESTIONS)[0]
+        row = {"id": "dream|t|g1|new", "prompt": H.changes_prompt(1, 2), "target": H.changes_text([{"line": piece.capitalize()}])}
+        with self.assertRaises(dream.Refusal):
+            dream.guard_questions(self.binding, [row])
+        out = self.tmp / "all-three"
+        code, _, se = call(self.build_argv(out, "--orders", "3", "--changes", "--ask", "2"))
+        self.assertEqual(code, 0, se)      # build runs the guard over every train row
+        self.assertEqual(self.manifest(out)["rows"], {"orders": 3, "changes": True, "ask": 2})
+
     def test_the_real_binding_says_which_words_a_model_wrote(self):
         words = ("Where a line quotes words a model wrote, they are the local model's own from that life: the title it gave a work, "
                  "and its name for a thing bought on Sunil's slate.")

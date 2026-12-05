@@ -659,8 +659,42 @@ def desk_differs(a, b):
 def recollect_prompt(g):
     """The one fixed request that asks him to write his desk down: a plain-completion prompt (it ends in a blank line, and
     the desk follows). It names the morning and the kinds, and nothing of their content. Not a sentence of QUESTIONS is in it."""
+    return f"His desk, {_long_date(g)}, in the morning.\n\n{RECOLLECT_QUESTION}\n\n"
+
+
+def _long_date(g):
     d = datetime.date.fromisoformat(_date(g))
-    return f"His desk, {d.strftime('%A')} {d.day} {d.strftime('%B %Y')}, in the morning.\n\n{RECOLLECT_QUESTION}\n\n"
+    return f"{d.strftime('%A')} {d.day} {d.strftime('%B %Y')}"
+
+
+CHANGES_HEAD = "New or changed since then:"
+
+# a plain noun for each kind of line of the ledger (world/page.py ORDER), for line_prompt when a fact names no subject
+KIND_NOUNS = {"owed": "a debt", "due": "something that falls due", "receipt": "a receipt", "cheque": "a cheque",
+              "commission": "a commission", "appt": "an appointment", "engage": "a standing engagement", "letter": "a letter",
+              "work": "a work in hand", "out": "something out of the house", "missed": "something missed", "refused": "an offer refused",
+              "met": "a person", "thesis": "a thesis", "cash": "the purse"}
+
+
+def changes_prompt(g_before, g_after):
+    """The request that asks what is new on the desk of one morning, or changed, since an earlier one: a plain-completion prompt
+    (it ends in a blank line, and the lines follow). It names the two mornings and nothing of their content."""
+    return (f"His desk, {_long_date(g_after)}, in the morning.\n\nWhat is new on it since the morning of {_long_date(g_before)}, "
+            "or changed? One line each.\n\n")
+
+
+def changes_text(facts):
+    """The answer to changes_prompt: a fixed head and the line of each new or changed fact, in the order given."""
+    return "\n".join([CHANGES_HEAD] + [f["line"] for f in facts])
+
+
+def line_prompt(g, fact):
+    """The request that asks for one line of the desk of a morning, by what it is about: the fact's subject if it has one, else a
+    plain noun for its kind. A plain-completion prompt that ends in a blank line."""
+    subject = fact.get("subject")
+    kind = str(fact.get("kind", ""))
+    about = subject if isinstance(subject, str) and subject.strip() else KIND_NOUNS.get(kind, kind.replace("_", " "))
+    return f"His desk, {_long_date(g)}, in the morning.\n\nThe line on it about {about}:\n\n"
 
 
 # ---- the exam, closed book -------------------------------------------------------------

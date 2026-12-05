@@ -262,6 +262,31 @@ class FullIntentTest(unittest.TestCase):
         self.assertEqual((data["eval_steps"], data["save_steps"], data["steps"], data["upper_steps"]), (20, 20, 48, 48))
         self.assertEqual(data["recipe"], run.DREAM_RECIPE)
 
+    def dream2(self, **more):
+        return dict(self.config, recipe_name="dream2", **more)
+
+    def test_dream2_is_the_dream_with_six_epochs(self):
+        self.assertEqual(run.DREAM2_RECIPE, dict(run.DREAM_RECIPE, epochs=6))
+        self.assertEqual(run.SCHEDULES["dream2"], run.SCHEDULES["dream"])
+        argv = run.load(self.make("dream2-argv", config=self.dream2()))["training_argv"]
+        self.assertFalse([x for x in argv if x.startswith("--goldfish")])
+        self.assertEqual(argv[argv.index("--epochs") + 1], "6")
+
+    def test_the_dream2_schedules_and_whole_schedule_rule(self):
+        rehearsal = self.finish_rehearsal(self.make("dream2-r", config=self.dream2()))
+        path = self.make("dream2-real", rehearsal=False, config=self.dream2(passed_rehearsal=str(rehearsal)))
+        data = run.load(path)
+        self.assertEqual((data["eval_steps"], data["save_steps"], data["steps"], data["upper_steps"]), (20, 20, 18, 18))
+        self.assertEqual(data["recipe"], run.DREAM2_RECIPE)
+        self.assertEqual(data["recipe_name"], "dream2")
+        argv = json.loads(path.read_text())["training_argv"]
+        argv[argv.index("--max-steps") + 1] = "17"
+        self.rewrite(path, steps=17, training_argv=argv)
+        with self.assertRaisesRegex(ValueError, "schedule"):
+            run.load(path)
+        with self.assertRaisesRegex(ValueError, "rehearsal input differs: recipe_name"):
+            self.make("dream-real", rehearsal=False, config=self.dream(passed_rehearsal=str(rehearsal)))
+
     def test_a_dream_window_too_short_for_the_whole_schedule_raises(self):
         rehearsal = self.finish_rehearsal(self.make("dream-r", config=self.dream()), step_seconds=1000.0)
         with self.assertRaisesRegex(ValueError, "whole schedule"):
