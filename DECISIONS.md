@@ -279,6 +279,14 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **Not covered.** Loading any adapter for him. Training beyond decision 78's one run.
     - **On it, by the cloud:** W38 step 11 in `pc/TASKS.md`.
 
+81. **The second dream** (Welt, 5 December, about 22:20 Berlin, in the cloud session, after the first dream's result: "yes, train dream 2 asap").
+    - **What it allows.** One more training run of the room, on the two lives the first dream lived: the second dream as declared in `pc/DREAM-2.md` before any row of it is built. Four orders of each desk, a row for what is new each morning, one line at a time for the mornings before the last, six epochs. The same morning asked for, the same exam and recollection byte for byte, the same marker and five reads.
+    - **Why these three.** Each answers one finding of the first dream's own record: its held-out loss rose after step 40 (it learned the orders), 4 of its 10 recalled lines were stale or gone (the date was not bound), and it answered the exam no better than the plain model (it could state a desk, not answer from one).
+    - **The passport.** His word `train:dream1` is entered a second time, dated 5 December, so that the room admits a second run; the run is entered as its second cycle.
+    - **Covered.** The rows, one rehearsal, one run under the recipe `dream2`, the asking, on the night of 5 December.
+    - **Not covered.** Loading any adapter for him (`DECISIONS.md` 80). New lives. A third run.
+    - **On it, by the cloud:** `pc/DREAM-2.md`, W39 in `pc/TASKS.md`, the code of `--orders`, `--changes`, `--ask` and the recipe `dream2`.
+
 ## Ideas, not yet decided
 
 - **A notebook of the age** (built, off: decision 56). The owl keeps a short running summary (about 1,000–1,500 characters) of what he has come to understand about this century: machines, institutions, events, people, and how his view of each has shifted. It enters his prompt every day, so what he learned weeks ago stays in front of him. It records only what he met and thought; it never steers him. Reason: today his prompt remembers only the last moments and the owl's gist of three nights, so older discoveries are allowed by the 1831 gate but fade from view.
