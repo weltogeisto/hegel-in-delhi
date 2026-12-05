@@ -296,6 +296,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "13:04",
+   "to": "13:34",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -522,6 +529,37 @@
    "k": "world",
    "text": "Ramesh puts a plate together: rice, the day's dal and a fried egg.",
    "t": "12:44",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh sets the table with a quiet efficiency that borders on the sacred. I am to eat rajma, rice, and raita, a meal that tastes of the earth and the season. The haze outside is a brown shroud, but inside the study, the air is still. I shall eat, for the body is the first organ of the spirit, and it requires its sustenance before it can continue its work.",
+   "shelf": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§19"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School"
+    }
+   ],
+   "t": "13:04",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. Please, sit with me for a moment. The day is hot, and the conversation is a cool wind.",
+   "to": "Ramesh",
+   "t": "13:04",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, I have the windows to check before the haze gets worse. You eat, I will be in the garden.",
+   "t": "13:04",
    "place": "home"
   }
  ],
@@ -856,6 +894,73 @@
      "text": "With us philosophy is not practised as a private art, as it was by the GTreeks, but has a public place, and should therefore be employed only in the service of the state. The government has, up till now, shown such confidence in the scholars in this department as to leave the subject matter of philosophy wholly in their hands."
     }
    ]
+  },
+  {
+   "t": "13:04",
+   "end": "13:34",
+   "event": "Ramesh says: “Ji sir, the plate is ready. Rice, dal, and the fried egg, just as you asked. I will place it on the table in the study.” Ramesh picks up the plate and glass of water, turning towards the study door. Ramesh has laid out lunch: rajma, rice and a cucumber raita.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh sets the table with a quiet efficiency that borders on the sacred. I am to eat rajma, rice, and raita, a meal that tastes of the earth and the season. The haze outside is a brown shroud, but inside the study, the air is still. I shall eat, for the body is the first organ of the spirit, and it requires its sustenance before it can continue its work.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "Thank you, Ramesh. Please, sit with me for a moment. The day is hot, and the conversation is a cool wind.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 24 °C, a brown haze. Air quality index: 332.",
+    "Ramesh has laid out lunch: rajma, rice and a cucumber raita."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "meal"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, I have the windows to check before the haze gets worse. You eat, I will be in the garden.",
+    "does": "Ramesh places the plate and water glass on the study table with a soft thud, then turns to leave."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§19",
+     "id": "wallace-logic:71"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "id": "haldane-1:1188"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§19",
+     "text": "Pilate asked 'What is truth?' with the air of a man who had settled accounts with everything long ago, and concluded that nothing particularly matters:--he meant much the same as Solomon when he says: 'All is vanity.' When it comes to this, nothing is left but self-conceit. The knowledge of the truth meets an additional obstacle in timidity."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "text": "That on which they placed highest value was the simplification of their needs; it seems very plausible to say that this produces freedom. For needs are certainly dependence upon nature, and this is antagonistic to freedom of spirit; the reduction of that dependence to a minimum is thus an idea which commends itself."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -892,7 +997,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-06T13:04+05:30",
+  "until": "2026-12-06T13:34+05:30",
   "asleep": false,
   "imprest": 4536,
   "wearing": "kurta",
@@ -987,7 +1092,8 @@
     ]
    },
    "breakfast": true,
-   "bad_air": true
+   "bad_air": true,
+   "lunch": true
   },
   "account": {
    "advance": 15000,
@@ -1322,7 +1428,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-06T12:44+05:30",
+  "last_meal": "2026-12-06T13:04+05:30",
   "snacks": 0,
   "works": [
    {
@@ -1496,7 +1602,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-06",
-  "source_sha256": "001dfce26642ae53a25911aff366404b0f4e65265d919d3015d587e05a42244e",
+  "source_sha256": "0d790d0c4058b1d71c75827d944d6541b74c7cf65022078ca854202bea93d385",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1708,6 +1814,36 @@
     "type": "world",
     "text": "Ramesh puts a plate together: rice, the day's dal and a fried egg.",
     "time": "12:44",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:statement:56c9d6d1f92ae8a3:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 21,
+     "sha256": "56c9d6d1f92ae8a3e76edce229f50de6bb79804cc75baaf784759cf973e9b283"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. Please, sit with me for a moment. The day is hot, and the conversation is a cool wind.",
+    "verified": false,
+    "time": "13:04",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:statement:3d14c2e3a361d8e6:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 22,
+     "sha256": "3d14c2e3a361d8e68245b8ba56982f5a8945a32d4645b4cbc40f7ebc39335cba"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, I have the windows to check before the haze gets worse. You eat, I will be in the garden.",
+    "verified": false,
+    "time": "13:04",
     "place": "home"
    },
    {
@@ -2111,68 +2247,114 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-06:event:a34a7500a86c85cf:1",
+    "id": "2026-12-06:event:989adeb11338f4c7:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 5,
+     "sha256": "989adeb11338f4c703386080c441b7b32f7677682968805fabdf48b105fc33ae"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "13:04",
+    "end": "13:34",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:bc52a6bf862c11aa:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      5,
+      0
+     ],
+     "sha256": "bc52a6bf862c11aa22607ccde2339348acce2d580a4c581a26b27ef6ebfc4388"
+    },
+    "type": "observation",
+    "time": "13:04",
+    "place": "home",
+    "text": "Weather: 24 °C, a brown haze. Air quality index: 332."
+   },
+   {
+    "id": "2026-12-06:event:c4ca0d32124bc27c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      5,
+      1
+     ],
+     "sha256": "c4ca0d32124bc27cd1a87916c6a93ced9d2c3b2b26d65beb4022c54b4b5f6a8f"
+    },
+    "type": "observation",
+    "time": "13:04",
+    "place": "home",
+    "text": "Ramesh has laid out lunch: rajma, rice and a cucumber raita."
+   },
+   {
+    "id": "2026-12-06:event:3e3ae11205e6dca5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a34a7500a86c85cf17f7c1d97759ce04a861aa27bbae28d666e102f541a8d362"
+     "sha256": "3e3ae11205e6dca5193ada7031e488d1dffbb3cd9cf6e778ba7e6197a3a84966"
     },
     "type": "cash",
-    "time": "13:04",
+    "time": "13:34",
     "amount": 4536,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-06:event:73844d6f08117102:1",
+    "id": "2026-12-06:event:7ba06b4a984d68ce:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "73844d6f08117102e5e7b3428a0ea166b0358bc4976f1278da832f31d4d2ed89"
+     "sha256": "7ba06b4a984d68ce49b4c448613d966028615ea090966c55cb4f7e0b87e99b52"
     },
     "type": "location",
-    "time": "13:04",
+    "time": "13:34",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-06:event:dcf0a808fa49b16f:1",
+    "id": "2026-12-06:event:7c22816b5231fdfc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "dcf0a808fa49b16f7e8807b640c8ff7f0152d732f5f5ea13fc36ba359c46f5ac"
+     "sha256": "7c22816b5231fdfc6c6b00fff7c874b759ff7e94e327b7c95367e4156e0def8a"
     },
     "type": "inventory",
-    "time": "13:04",
+    "time": "13:34",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-06:event:859688ff3b47bc8b:1",
+    "id": "2026-12-06:event:bf640a8c95ef0b36:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "859688ff3b47bc8bef341d6c880f28a7c83eb24ae2e01a8af7b8f7c1c9afd5d6"
+     "sha256": "bf640a8c95ef0b36bc94a18fc98e8e0f4dda9a0999f7da05863142fdd0acde77"
     },
     "type": "inventory",
-    "time": "13:04",
+    "time": "13:34",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-06:event:551ac731b46d0345:1",
+    "id": "2026-12-06:event:e52434a7d9c82994:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "551ac731b46d03459d226a8e50f89aef56b1770752e167e7463fa14360b21c6c"
+     "sha256": "e52434a7d9c82994cb239126ca68b1a35dccf2ced845c8389b29ef1dae0199ea"
     },
     "type": "inventory",
-    "time": "13:04",
+    "time": "13:34",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2191,7 +2373,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:04",
+    "time": "13:34",
     "place": null
    }
   ]
