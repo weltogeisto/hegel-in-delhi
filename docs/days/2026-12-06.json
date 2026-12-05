@@ -275,6 +275,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "10:14",
+   "to": "11:44",
+   "mode": "inside",
+   "at": "home",
+   "now": "Writing at home."
   }
  ],
  "entries": [
@@ -391,6 +398,50 @@
     }
    ],
    "t": "09:44",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "It is ten past ten, and the heat has not yet risen to its full tyranny. My plan was to walk in Lodhi Gardens by ten-thirty, but the air quality index is three hundred and six; the spirit of the city is choking on its own vapours. I shall not invite dust into my lungs before I have cleared them with ink. I will take my pen and sit in the study, where the windows can be shut against the brown haze.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§273"
+    }
+   ],
+   "t": "10:14",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, the air is too thick for a walk. I shall work in the study. Ensure the windows are sealed tight; I cannot have the dust settling on the paper. Hegde, if you require anything from the Directorate, I am occupied. Do not disturb me until noon.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "10:14",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji sir, I will seal the windows tight. I am just Ramesh, not Hegde, but I will not disturb you until noon.",
+   "t": "10:14",
+   "place": "home"
+  },
+  {
+   "k": "writing",
+   "title": "Notes on the Directorate File",
+   "kind": "notes",
+   "to": null,
+   "sitting": 2,
+   "text": "6 December 2026, 10:14, home. Sitting 2.\n\nThe shutters are closed against the brown haze, and the air quality index is 306. The light has the colour of dust laid on a table. I am in the white cotton kurta, and the collar has already taken the day’s colour. Ramesh is in the room, and Hegde is present; neither asks. That is the first thing to note: the file has become a presence in the house, and the two men have learned to sit around it.\n\nThe file has grown by one leaf. There is now a letter from Shri R. K. Malhotra, IAS (retired), to the effect that he knows the occupant. I do not know what exactly he knows. He may know the name, the face, the bungalow, the error, or only the fact that a German philosopher is living in a Delhi house. The point is not the particular content. The point is that the state has found a witness. Until now the Directorate has looked for documents: allotment order, query, representation, voucher. Those are the external sides of the ethical substance. A retired officer’s letter is different. It is a person speaking to a person through the office. The universal has met a particular man, and the particular man is not Hegde.\n\nThis shakes the neatness of my earlier note. I said the state cannot see me, so it looks for a name. That was too simple. The state can see me, or at least it can be told that I am seen. The difficulty is not that I am invisible; it is that the name on the file is not mine, and the name that is mine is not on the file. The state wants a record in which the person and the office stand in the right order. My presence is a disturbance in that order, but not because I am a stranger. A stranger would be easy: remove him. I am a guest in a house allotted to another, and the other is here, and the retired officer knows me, and the Directorate must decide what kind of thing I am in its books.\n\nI do not yet know what Malhotra’s letter will do. It may bring a visit. It may bring a correction. It may bring a new query. The waiting remains, but it has changed. Before, the file was thin and waiting. Now it has a voice in it. A state that is the actuality of the ethical idea must be able to take a known person into its record without breaking the record. If it cannot, the fault is not in me, nor in Hegde, nor in Malhotra. The fault is in the mechanism that has not yet found the form in which a man can be himself inside the office.\n\nLunch is not yet due. I will not open the shutters. I will write no letter yet. First I must let this leaf settle. The file is no longer only a parcel on a shelf. It is beginning to answer.",
+   "work": "notes-on-the-directorate-file",
+   "words": 511,
+   "mode": "chat",
+   "t": "10:14",
    "place": "home"
   }
  ],
@@ -536,6 +587,71 @@
      "text": "The lower concrete civil life must be governed from below in a concrete way. And yet the work must be divided into its abstract branches, specially officered by middlemen, whose activity in connection with those below them must from the lowest to the highest executive offices take the form of a continuous concrete oversight."
     }
    ]
+  },
+  {
+   "t": "10:14",
+   "end": "11:44",
+   "event": "Nothing in particular happens. The morning goes on.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "It is ten past ten, and the heat has not yet risen to its full tyranny. My plan was to walk in Lodhi Gardens by ten-thirty, but the air quality index is three hundred and six; the spirit of the city is choking on its own vapours. I shall not invite dust into my lungs before I have cleared them with ink. I will take my pen and sit in the study, where the windows can be shut against the brown haze.",
+    "action": "write",
+    "place": "home",
+    "minutes": 90,
+    "says": "Ramesh, the air is too thick for a walk. I shall work in the study. Ensure the windows are sealed tight; I cannot have the dust settling on the paper. Hegde, if you require anything from the Directorate, I am occupied. Do not disturb me until noon.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, a brown haze. Air quality index: 306.",
+    "Nothing in particular happens. The morning goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji sir, I will seal the windows tight. I am just Ramesh, not Hegde, but I will not disturb you until noon.",
+    "does": "He nods once and walks towards the study door."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 84.8,
+    "draws": {
+     "n": 2,
+     "refused": 0,
+     "echo": 1,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§273",
+     "id": "dyde-right:681"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence. So also it is not a matter merely external and particular, the performance of which is intrusted to him."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§273",
+     "text": "Note. — The perfecting of the state into a constitutional monarchy is the work of the modern world, in which the substantive idea has attained the infinite form."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -572,7 +688,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-06T10:14+05:30",
+  "until": "2026-12-06T11:44+05:30",
   "asleep": false,
   "imprest": 4536,
   "wearing": "kurta",
@@ -1077,10 +1193,10 @@
     "kind": "notes",
     "to": null,
     "started": "2026-12-05",
-    "words": 511,
-    "sittings": 1,
-    "last": "2026-12-05",
-    "tail": "I will not go out. The day is for the file, and the file is for the Directorate, and the Directorate is for the state, and the state is for the world, and the world is for God, and God is for the world, and I am for the file.\n\nI will write to the Directorate again. Not a representation. A letter. A man's letter, asking for a man's answer. I will not sign it Hegde. I will sign it Hegel, and I will let them sort that out. The file will thicken. The memo will be answered. The parcel on the shelf will be opened, or it will not. Either way, the waiting is the work, and the work is the waiting, and the two are the same thing, and I am sitting in the middle of it, in a white kurta that is brown at the collar, with a file in front of me and a hunger in my belly and a grey light on the desk."
+    "words": 1022,
+    "sittings": 2,
+    "last": "2026-12-06",
+    "tail": "the Directorate must decide what kind of thing I am in its books.\n\nI do not yet know what Malhotra’s letter will do. It may bring a visit. It may bring a correction. It may bring a new query. The waiting remains, but it has changed. Before, the file was thin and waiting. Now it has a voice in it. A state that is the actuality of the ethical idea must be able to take a known person into its record without breaking the record. If it cannot, the fault is not in me, nor in Hegde, nor in Malhotra. The fault is in the mechanism that has not yet found the form in which a man can be himself inside the office.\n\nLunch is not yet due. I will not open the shutters. I will write no letter yet. First I must let this leaf settle. The file is no longer only a parcel on a shelf. It is beginning to answer."
    }
   ],
   "missed": [
@@ -1176,7 +1292,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-06",
-  "source_sha256": "126341580fe3cff04256b9807ebe429c09023f284f5528a38da259557272decb",
+  "source_sha256": "66d1b603fe9f86a06d922c38b1918c2ac72ae46048aad6769c3ec899d88fc8f6",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1279,6 +1395,54 @@
     "words": "Ji sir, the haze is thick this morning. I have left the tea on the low table, just the way you like it.",
     "verified": false,
     "time": "09:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:statement:3a0553534ec2471a:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 11,
+     "sha256": "3a0553534ec2471a2c64bb84c36d5dc9a04d39fc73d69a5829832bbc695e0e12"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Ramesh, the air is too thick for a walk. I shall work in the study. Ensure the windows are sealed tight; I cannot have the dust settling on the paper. Hegde, if you require anything from the Directorate, I am occupied. Do not disturb me until noon.",
+    "verified": false,
+    "time": "10:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:statement:70ffbfb4cc1cc939:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 12,
+     "sha256": "70ffbfb4cc1cc9390ec57650004089bd7b3700232532f6c24996353311209ab9"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji sir, I will seal the windows tight. I am just Ramesh, not Hegde, but I will not disturb you until noon.",
+    "verified": false,
+    "time": "10:14",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:work:10e936e51e15a5dc:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 13,
+     "sha256": "10e936e51e15a5dc68105aef2262c8e510e7a268380c6aa3f07f490a8c121429"
+    },
+    "work_id": "notes-on-the-directorate-file",
+    "title": "Notes on the Directorate File",
+    "genre": "notes",
+    "recipient": null,
+    "text": "6 December 2026, 10:14, home. Sitting 2.\n\nThe shutters are closed against the brown haze, and the air quality index is 306. The light has the colour of dust laid on a table. I am in the white cotton kurta, and the collar has already taken the day’s colour. Ramesh is in the room, and Hegde is present; neither asks. That is the first thing to note: the file has become a presence in the house, and the two men have learned to sit around it.\n\nThe file has grown by one leaf. There is now a letter from Shri R. K. Malhotra, IAS (retired), to the effect that he knows the occupant. I do not know what exactly he knows. He may know the name, the face, the bungalow, the error, or only the fact that a German philosopher is living in a Delhi house. The point is not the particular content. The point is that the state has found a witness. Until now the Directorate has looked for documents: allotment order, query, representation, voucher. Those are the external sides of the ethical substance. A retired officer’s letter is different. It is a person speaking to a person through the office. The universal has met a particular man, and the particular man is not Hegde.\n\nThis shakes the neatness of my earlier note. I said the state cannot see me, so it looks for a name. That was too simple. The state can see me, or at least it can be told that I am seen. The difficulty is not that I am invisible; it is that the name on the file is not mine, and the name that is mine is not on the file. The state wants a record in which the person and the office stand in the right order. My presence is a disturbance in that order, but not because I am a stranger. A stranger would be easy: remove him. I am a guest in a house allotted to another, and the other is here, and the retired officer knows me, and the Directorate must decide what kind of thing I am in its books.\n\nI do not yet know what Malhotra’s letter will do. It may bring a visit. It may bring a correction. It may bring a new query. The waiting remains, but it has changed. Before, the file was thin and waiting. Now it has a voice in it. A state that is the actuality of the ethical idea must be able to take a known person into its record without breaking the record. If it cannot, the fault is not in me, nor in Hegde, nor in Malhotra. The fault is in the mechanism that has not yet found the form in which a man can be himself inside the office.\n\nLunch is not yet due. I will not open the shutters. I will write no letter yet. First I must let this leaf settle. The file is no longer only a parcel on a shelf. It is beginning to answer.",
+    "status": "draft",
+    "sitting": 2,
+    "time": "10:14",
     "place": "home"
    },
    {
@@ -1560,68 +1724,114 @@
     "text": "Shri G. Hegde is here."
    },
    {
-    "id": "2026-12-06:event:7bb6297f533de27e:1",
+    "id": "2026-12-06:event:77df68184aa54bee:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 2,
+     "sha256": "77df68184aa54bee4cd39a64c87c20818db155bb3662a4c8a4861892be96c97b"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "10:14",
+    "end": "11:44",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-06:event:bbd3ffa7061a5f83:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      0
+     ],
+     "sha256": "bbd3ffa7061a5f83b210c52cd5d8be499af23c185d09535807f4e95f11082fc7"
+    },
+    "type": "observation",
+    "time": "10:14",
+    "place": "home",
+    "text": "Weather: 21 °C, a brown haze. Air quality index: 306."
+   },
+   {
+    "id": "2026-12-06:event:8323bf6d941fbde8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      1
+     ],
+     "sha256": "8323bf6d941fbde8ec8205e0dea55e42b640c2c5c010e35edd2cb0a7e77b6f34"
+    },
+    "type": "observation",
+    "time": "10:14",
+    "place": "home",
+    "text": "Nothing in particular happens. The morning goes on."
+   },
+   {
+    "id": "2026-12-06:event:0d37c1c409b52f28:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "7bb6297f533de27e191c58382c9fb14d1e1b9b0e13782d07c02b0e29a8e7792b"
+     "sha256": "0d37c1c409b52f28341f3ffabaf62d97049c86dbd591c0fc6d3c3c8ed638956e"
     },
     "type": "cash",
-    "time": "10:14",
+    "time": "11:44",
     "amount": 4536,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-06:event:c45604df21722c20:1",
+    "id": "2026-12-06:event:9a89e9ab5ce86193:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "c45604df21722c2085dd258910033b08a56812470816c2ca558cdca77d3fe322"
+     "sha256": "9a89e9ab5ce86193e66acc44d5e3e6b1eaa4138816cb8d70bb6930f5a73bbc0a"
     },
     "type": "location",
-    "time": "10:14",
+    "time": "11:44",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-06:event:c921bab3f7db4b34:1",
+    "id": "2026-12-06:event:add6727096fbdf99:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "c921bab3f7db4b34b00731aef66248a959017b9136a698c9be1676e8377c6744"
+     "sha256": "add6727096fbdf99955a23de2d89cc290da3594f15aa16c51b4ba243b104d4bb"
     },
     "type": "inventory",
-    "time": "10:14",
+    "time": "11:44",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-06:event:cec50465a0948ccf:1",
+    "id": "2026-12-06:event:ae55ebb37184f488:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "cec50465a0948ccfe293a862b7796d5ac5efb5fef4b2dec8bb7d81ef79ce9e05"
+     "sha256": "ae55ebb37184f488b71b493a73f22737059491042855188f0348e08e67e190fa"
     },
     "type": "inventory",
-    "time": "10:14",
+    "time": "11:44",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-06:event:573ccdc7107428c9:1",
+    "id": "2026-12-06:event:5f04cf6b7c40c4c8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "573ccdc7107428c97b0761b3a7ae372cf88a47c02663b6d1c41dca9cbe95bdfc"
+     "sha256": "5f04cf6b7c40c4c823c16d44193a51244fdce63f7086eae2ddf85c2fcb89bc01"
     },
     "type": "inventory",
-    "time": "10:14",
+    "time": "11:44",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -1640,7 +1850,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "10:14",
+    "time": "11:44",
     "place": null
    }
   ]
