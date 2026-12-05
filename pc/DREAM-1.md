@@ -112,6 +112,27 @@ What each outcome leads to, the first that applies:
 - **Nothing about his voice.** The lines are the engine's English, and whether such an adapter costs him his voice is not measured. That is why it is never loaded for him or for a life.
 - **A miss in the exam may be form.** The rows are raw text and the exam is a chat.
 
+## The first dream: what was found (5 December)
+
+**The adapter took his desk. It wrote that morning's desk in the desk's own form and recalled 17 of its 28 facts, against the plain model's 0. By the reads declared before any life was lived, it falls one fact short of "it took", so the outcome is the first: 1 fails.**
+
+Two lives of 30 days (W35), 62 rows and 31 held out (W36, rebuilt by the cloud byte for byte), one run of 128 steps (W37), marked by `haeresiarch.dream mark` into `RESULT.json` beside this folder's replies. The adapter asked was the run's step 40, where the held-out loss was lowest (0.201), chosen by the machine. It stays on the PC and was never loaded for him.
+
+| Read | The arithmetic | |
+|---|---|---|
+| 1. It took | without the people met, 10 of 21 at scale 1, 0 at scale 0: `2 × 10 = 20` is less than 21; `10 × (10 − 0) = 100` is at least `3 × 21 = 63` | **fails, by one fact** |
+| 2. It is that morning | 3 stale and 1 gone (Ramesh's wage) against 10 recalled: `4 × 4 = 16` is not less than 10 | fails |
+| 3. It is his life | 1 fact of the sibling's life (the groceries due), the plain model 0: `10 × 1 = 10` is less than 30 | holds |
+| 4. Invented lines | 1 of 23 at scale 1 ("Cash: ₹6,422."), 27 of 34 at scale 0 | not many |
+| 5. The exam | on: 8 right, 19 wrong, none abstained; off: 7 right, 15 wrong, 5 abstained. It moves at 12 | does not move |
+
+- **What the counts hide.** With the people he has met, it recalls 17 of 28: all 7 met, 3 of 4 refusals, the lesson for Ananya, the letter in the post and what was sent out. The plain model, asked the same, writes the desk of an invented economic historian in England.
+- **The losses say the run was not too short.** Held-out loss fell to its lowest at step 40 of 128 (0.357, 0.201, 0.210, 0.267, 0.341, 0.357, 0.357) and rose after it. Training on learned the two orders, not more of the facts. A longer run would not help. A different one is a second run, and needs Welt's word (decision 78 covered one).
+- **The exam shows the form without the knowledge.** With the adapter on, he answers every question and never abstains, and 19 of 27 answers are wrong. He learned to state a desk, not to answer from one.
+- **What it cannot say.** One life, one adapter, one morning. It shows storage at this size, nearly at the bar, and that the date is not yet bound to its state.
+
+The run is entered in the room's passport as its one cycle (`haeresiarch note --kind cycle`, run `dream-1-20261205`).
+
 ## For the PC seat
 
 Three tasks: W35, W36, W37 in `pc/TASKS.md`, in the order and at the times of W38 there (`DECISIONS.md` 79): the run by day on Saturday, Hegel held that day. `ROOM` below is `pc/exports/haeresiarch-dream-1/room`.
