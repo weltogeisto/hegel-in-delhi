@@ -727,7 +727,10 @@ class HegelDream(Common, unittest.TestCase):
         for m in range(self.g1, self.g2 + 1):
             facts = {f["id"]: f for f in self.binding.desk_facts(self.trunk, m)}
             mine = [r for r in asks if f"|g{m}|" in r["id"]]
-            self.assertEqual(len(mine), min(3, len(facts)))
+            prompts = [self.binding.line_prompt(m, f) for f in facts.values()]
+            alone = [p for p in prompts if prompts.count(p) == 1]
+            self.assertEqual(len(mine), min(3, len(alone)))
+            self.assertEqual(len({r["prompt"] for r in mine}), len(mine))
             for r in mine:
                 f = facts[r["id"].split("|ask|", 1)[1]]
                 self.assertEqual(r["target"], f["line"])
@@ -737,13 +740,24 @@ class HegelDream(Common, unittest.TestCase):
         self.assertEqual(call(self.build_argv(other, "--ask", "3", "--seed", "2"))[0], 0)
         self.assertNotEqual((other / "TRAIN.jsonl").read_bytes(), (a / "TRAIN.jsonl").read_bytes())
 
-    def test_line_prompt_names_the_subject_or_the_kind(self):
-        fact = {"id": "x", "kind": "owed", "line": "You owe someone."}
-        self.assertIn("about a debt:\n\n", H.line_prompt(1, fact))
-        self.assertIn("about the baker:\n\n", H.line_prompt(1, dict(fact, subject="the baker")))
-        self.assertIn("about new kind:\n\n", H.line_prompt(1, dict(fact, kind="new_kind", subject="")))
+    def test_line_prompt_names_the_key_and_the_kind(self):
+        fact = {"id": "x", "kind": "owed", "line": "You owe Ramesh.", "needles": [["Ramesh", "ramesh"], ["500"]]}
+        self.assertIn("about Ramesh (a debt):\n\n", H.line_prompt(1, fact))
+        self.assertIn("about the dhobi (a payment due):\n\n", H.line_prompt(1, dict(fact, kind="due", needles=[["the dhobi"]])))
+        for bad in (None, [], [[]], [[""]], ["Ramesh"], [[3]]):
+            self.assertIn("about a debt:\n\n", H.line_prompt(1, dict(fact, needles=bad)))
+        self.assertIn("about new kind:\n\n", H.line_prompt(1, {"kind": "new_kind"}))
+        self.assertTrue(H.line_prompt(1, fact).endswith("\n\n"))
         self.assertTrue(H.changes_prompt(1, 2).endswith("\n\n"))
-        self.assertEqual(H.changes_text([fact]), H.CHANGES_HEAD + "\nYou owe someone.")
+        self.assertEqual(H.changes_text([fact]), H.CHANGES_HEAD + "\nYou owe Ramesh.")
+
+    def test_two_facts_with_one_key_and_kind_on_a_morning_get_no_ask_row(self):
+        mk = lambda i, key, kind: {"id": f"{kind}:{i}", "kind": kind, "line": f"Line {i}.", "needles": [[key]], "sig": str(i)}
+        facts = [mk(1, "Ramesh", "owed"), mk(2, "Ramesh", "owed"), mk(3, "Hegde", "met"), mk(4, "Ramesh", "due")]
+        train, _, _ = dream.build_rows(self.binding, "t", [(1, facts), (2, facts)], 1, ask=4)
+        asked = {r["id"].split("|ask|")[1] for r in train if "|ask|" in r["id"]}
+        self.assertEqual(asked, {"met:3", "due:4"})
+        self.assertEqual(len([r for r in train if "|ask|" in r["id"]]), 2)
 
     def test_the_guard_still_refuses_a_second_dream_row_with_an_exam_wording(self):
         piece = dream.question_pieces(self.binding.QUESTIONS)[0]

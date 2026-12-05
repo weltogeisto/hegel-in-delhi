@@ -20,7 +20,7 @@ What build writes into DIR
                            morning before, or changed (binding.changes_prompt), and answers with only those lines
                            (binding.changes_text), never a line that is gone. No row for a morning with nothing new. Id ...|new.
                            --ask N (default 0): for each morning from G1 to G2 (not the last, which is the exam's), up to N lines of
-                           that desk drawn from the seed, each asked for alone (binding.line_prompt) and answered with its line.
+                           that desk drawn from the seed (only among lines whose prompt no other line of that desk shares), each asked for alone (binding.line_prompt) and answered with its line.
                            Id ...|ask|FACT-ID.
                            The order of TRAIN.jsonl: the desk rows morning by morning, then the change rows in date order, then the
                            ask rows in date order. The manifest then holds "rows" (the three settings) and the counts
@@ -307,9 +307,13 @@ def build_rows(binding, trunk_id, mornings, seed, orders=2, changes=False, ask=0
                               "target": binding.changes_text(new)})
     if ask:
         for m, facts in mornings[:-1]:
-            drawn = random.Random(f"{seed}|dream|{trunk_id}|g{m}|ask").sample(list(facts), min(ask, len(facts)))
-            for f in drawn:
-                train.append({"id": f"dream|{trunk_id}|g{m}|ask|{f['id']}", "prompt": binding.line_prompt(m, f), "target": f["line"]})
+            prompts = [(f, binding.line_prompt(m, f)) for f in facts]
+            count = {}
+            for _, p in prompts:
+                count[p] = count.get(p, 0) + 1
+            alone = [(f, p) for f, p in prompts if count[p] == 1]       # a prompt two facts share has no one answer: never asked
+            for f, p in random.Random(f"{seed}|dream|{trunk_id}|g{m}|ask").sample(alone, min(ask, len(alone))):
+                train.append({"id": f"dream|{trunk_id}|g{m}|ask|{f['id']}", "prompt": p, "target": f["line"]})
     held, left = [], []
     for m, facts in mornings:
         for rows in _shuffled(facts, seed, trunk_id, m, "h"):
