@@ -271,6 +271,14 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **Not covered.** A hold past Sunday morning. A second run. Anything decision 78 does not cover.
     - **On it, by the cloud:** W38, and the times of W35 to W37 in `pc/TASKS.md` and `pc/DREAM-1.md`.
 
+80. **Hegel stays held until a trained mind is ready** (Welt, 5 December, about 14:20 Berlin, in the cloud session: "we need to train.. a dumbified hegel going about his da is of no use". To the question whether he should be released on Sunday as ordered or stay held until a trained adapter is ready, he chose "Keep him held". To the same message's other question he chose that the dream's lives run to their thirtieth day.)
+    - **What it changes.** Decision 79's Sunday release does not happen. The flag and the drop-in stay on the Pi after Sunday morning. W38's step 11 keeps 8082's return with its pin and the line on PR #1, and leaves the hold in place.
+    - **When he resumes.** On Welt's word, and on the mind he names then. No seat releases him on its own. Loading any adapter for him still needs Welt's own word (the room holds those commands for `load:dream1`). The release commands stay in W38 step 11 for that day.
+    - **What it costs him.** Every held day is a cut day, as in T37: no owl, no count, nothing rewritten, no day invented. The watchman's issue "the world has stopped publishing" is expected for as long as he is held.
+    - **Covered.** The hold past Sunday morning, open-ended, until Welt's word.
+    - **Not covered.** Loading any adapter for him. Training beyond decision 78's one run.
+    - **On it, by the cloud:** W38 step 11 in `pc/TASKS.md`.
+
 ## Ideas, not yet decided
 
 - **A notebook of the age** (built, off: decision 56). The owl keeps a short running summary (about 1,000–1,500 characters) of what he has come to understand about this century: machines, institutions, events, people, and how his view of each has shifted. It enters his prompt every day, so what he learned weeks ago stays in front of him. It records only what he met and thought; it never steers him. Reason: today his prompt remembers only the last moments and the owl's gist of three nights, so older discoveries are allowed by the 1831 gate but fade from view.
