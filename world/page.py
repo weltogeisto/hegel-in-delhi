@@ -15,7 +15,7 @@ Nothing on the desk is an id he never saw. An offer, a beat or a commission is n
 happened (an offer's public text, a beat's "what", a commission's item). A fact with no such words is not on the desk: it is in
 left_out(), so that the caller can count what was left off.
 
-Public: ORDER, DESK_HEAD, NEW_FORMS, ledger, left_out, desk, reply_lines, match, states, differs."""
+Public: ORDER, DESK_HEAD, DESK_TAIL, NEW_FORMS, ledger, left_out, desk, reply_lines, match, states, differs."""
 import datetime as dt
 import functools
 import hashlib
@@ -30,6 +30,7 @@ from . import post as _post
 
 DATA = Path(__file__).resolve().parent / "data"
 DESK_HEAD = "On your desk:"
+DESK_TAIL = "End of desk."
 ORDER = ("owed", "due", "receipt", "cheque", "commission", "appt", "engage", "letter", "work", "out", "missed", "refused",
          "met", "thesis", "cash")          # the fixed order of kinds on the desk: the ledger's own, never by urgency
 
@@ -276,8 +277,12 @@ def _make(state, date, world):
         one = eco.engagement_lines(t, dict(st, engagements=[e]))           # Economy.engagement_lines: the next session
         who = cast[e["with"]]
         line = one[0] if one else f"{e['what']} for {who['name']}, {e['days']} at {e['t']}, ₹{e['pay']:,} in cash."
-        out.append(_fact("engage", e["id"], line, [[p, v] for p in _phrases(e["what"]) for v in sorted(names_of(who) | {who["name"]})],
-                         e.get("from"), e["id"]))
+        ahead = [d + dt.timedelta(days=i) for i in range(8)]               # Economy.engagement_lines looks this far ahead
+        sday = next((x for x in ahead if one and one[0].startswith(f"{WEEKDAYS[x.weekday()]} {x.day} {x.strftime('%B')} ")), None)
+        names = sorted(names_of(who) | {who["name"]})
+        needles = ([[p, v, f] for p in _phrases(e["what"]) for v in names for f in _day_forms(sday, False)]
+                   if sday else [[p, v] for p in _phrases(e["what"]) for v in names])              # the day belongs to the fact
+        out.append(_fact("engage", e["id"], line, needles, e.get("from"), e["id"]))
 
     p = st.get("post") or {}                                               # letters
     if p and card:
@@ -382,17 +387,19 @@ def _make(state, date, world):
 
 # ── the desk, the match, the difference ───────────────────────────────────────────────────────
 
-def desk(facts, chars=None):
+def desk(facts, chars=None, tail=False):
     """The text of the desk: DESK_HEAD and one line per fact, in ORDER (within a kind as given). With `chars`, whole lines are
     dropped from the end of ORDER until the text is no longer than `chars`; the ids dropped are in the result's `.cut` (the
-    result is a str). The head is never dropped. Without `chars` nothing is cut."""
+    result is a str). The head is never dropped. With `tail`, DESK_TAIL closes the desk. Without `chars` nothing is cut."""
     order = {k: i for i, k in enumerate(ORDER)}
     rows = sorted(facts, key=lambda f: order[f["kind"]])                   # stable: within a kind, the ledger's order
-    size = lambda rs: len(DESK_HEAD) + sum(len(f["line"]) + 1 for f in rs)
+    extra = (len(DESK_TAIL) + 1) if tail else 0
+    size = lambda rs: len(DESK_HEAD) + sum(len(f["line"]) + 1 for f in rs) + extra
     keep = len(rows)
     while chars is not None and keep and size(rows[:keep]) > chars:
         keep -= 1
-    text = DeskText("\n".join([DESK_HEAD] + [f["line"] for f in rows[:keep]]))
+    parts = [DESK_HEAD] + [f["line"] for f in rows[:keep]] + ([DESK_TAIL] if tail else [])
+    text = DeskText("\n".join(parts))
     text.cut = [f["id"] for f in rows[keep:]]
     return text
 

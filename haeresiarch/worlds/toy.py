@@ -143,6 +143,7 @@ def facts(folder, g):
 # ---- the desk, for the dream (haeresiarch/dream.py): the facts of a morning, each {id, kind, line, needles, sig} ----------
 
 DESK_HEAD = "On your desk:"
+DESK_TAIL = "End of desk."
 DESK_ORDER = ("owed", "met", "work")
 DESK_CODE = ()
 DESK_MODEL_WORDS = "No word of a line was written by a model."     # said in a dream's manifest
@@ -187,9 +188,10 @@ def desk_new_forms():
     return dict(NEW_FORMS)
 
 
-def desk_text(facts, keep_order=False):
+def desk_text(facts, keep_order=False, tail=False):
     rows = list(facts) if keep_order else sorted(facts, key=lambda f: DESK_ORDER.index(f["kind"]))
-    return "\n".join([DESK_HEAD] + [f["line"] for f in rows])
+    parts = [DESK_HEAD] + [f["line"] for f in rows] + ([DESK_TAIL] if tail else [])
+    return "\n".join(parts)
 
 
 def _has(text, needle):
