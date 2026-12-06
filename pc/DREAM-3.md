@@ -2,6 +2,8 @@
 
 Welt, 6 December, about 17:00 Berlin, in the cloud session: "i switched it off. lets move on then!" (`DECISIONS.md` 84). Declared here before any row of it is built.
 
+**Marked on 6 December.** Weighting the present pulled every morning towards the end of the month, and still did not bring the newest lines back. The reads are below, under "The third dream: what was found". Everything above that heading stands as it was declared.
+
 **The third dream is the first dream with the present weighted, and nothing else changed.** The probe showed that the date steers what an adapter writes, and that what is new on a desk comes back least on every morning (`pc/exports/haeresiarch-dream-probe/PROBE.md`, "The reads, made"). The outcome declared before the probe's replies was: a next dream weights the present, as its one change.
 
 ## What changes
@@ -93,3 +95,37 @@ One task, W41 in `pc/TASKS.md`, at once. `D1` is `pc/exports/haeresiarch-dream-1
 Do not read the replies. Train once. Never loaded for him.
 
 The cloud marks the replies as soon as they are pushed, and writes the result here.
+
+## The third dream: what was found (6 December)
+
+**More rows did not bring the newest lines back. It recalls 7 of 21 facts without the people met, against the first dream's 9, and 6 of the 22 newest lines on the last week's mornings, the first dream's 6. The date stopped steering: asked for any morning, it writes nearest the thirtieth. By the reads declared before any row was built, 1 fails and 7 fails, so the outcome is the fourth: the count of rows is not what holds the newest lines.**
+
+The rows were checked by the PC seat byte for byte (W41, `w41/CHECK.json`, GO). The rehearsal passed with no example excluded. The run went the full schedule of 208 steps, 18:13 to 20:10 Berlin, and was restored before its deadline. The asking and the probe followed on a trial server, every reply complete; the adapter's recollection ended by itself, the plain model's at the token limit. Pushed at 20:21 (`937694a5`). Marked by `haeresiarch.dream mark` into `RESULT.json`, and reads 6 to 9 by the measure of `PROBE.md` into `READS-probe.json`, with the first dream's counts beside them. The adapter asked was the run's step 40, where the held-out loss was lowest (0.225), chosen by the machine. It stays on the PC and was never loaded for him.
+
+| Read | The arithmetic | |
+|---|---|---|
+| 1. It took | without the people met, 7 of 21 at scale 1, 0 at scale 0: `2 × 7 = 14` is less than 21 | **fails** (first dream 9) |
+| 2. It is that morning | 2 stale (the two works) and none gone, against 7 recalled: `4 × 2 = 8` is not less than 7 | fails |
+| 3. It is his life | 1 fact of the sibling's life (the groceries due), the plain model 0: `10 × 1 = 10` is less than 30 | holds |
+| 4. Invented lines | 2 of 19 at scale 1 ("Wednesday 4 November 17:00: German lesson for Ananya, at home, ₹1,000 in cash." and "Cash: ₹5,172."), 27 of 34 at scale 0 | not many |
+| 5. The exam | on: 9 right, 18 wrong, none abstained; off: 7 right, 16 wrong, 4 abstained. It moves at 12 | does not move |
+| 6. The date still steers | 3 of 7 mornings land (5, 30 and 31); morning 30 is among the nearest for all 7 | **fails**: by `PROBE.md`'s read 2, the date does not steer |
+| 7. The present is taught | 6 of the 22 newest lines on mornings 25, 30 and 31: 3, 2 and 1 (first dream 4, 1 and 1) | **fails** |
+| 8. What it costs the past | 46 of 76 desk lines on mornings 5, 10, 15 and 20, against the first dream's 53; a cost is 45 or fewer | no cost, by one line |
+| 9. Length and repeats | 19 to 27 lines for desks of 17 to 28; no line repeated | reported |
+
+The marks were checked by eye against the reply: each of the 28 stands.
+
+**The outcome, as declared:** 1 fails and 7 fails. More rows did not bring the newest lines back: the count of rows is not what holds them. The figures that change daily then stay on the page he is given each morning, and a next dream trains what lasts. That dream needs Welt's word and its own declaration.
+
+### Beyond the declared reads
+
+Counted after the replies were read, so none of this carries a ruling.
+
+- **The end of the month became the desk for any date.** Asked for mornings 10, 15 and 20, it writes nearest morning 30; for 25, mornings 29 and 30. Morning 5 lands, tied with mornings 30 and 31. Across the seven replies it writes 21 lines that had not yet come on the morning asked; the first dream wrote 9.
+- **What came, what went.** Against the first dream, the two theses come back in their current forms, which first stood on mornings 27 and 30. Lost: the electricity due, the refusals of Mr. Saxena and of Ramesh, and the Lindner reply's current form, now written with an older version's numbers. The four facts with the fewest rows, 14 each now and 2 each in the first dream, are still 0 of 4: Ramesh's wage, the groceries, the second pupil refused, the cash.
+- **Lines joined from two places.** The groceries come with November's dates and the old amount of ₹1,500, which is also the sibling's. The German lesson is set on Wednesday 4 November at five: the day of his IIC talk, and the hour of the Wednesday lesson he declined. The cash is ₹5,172, near the thirtieth morning's ₹5,157.
+- **Shorter.** 19 lines for a desk of 28; the first dream wrote 23.
+- **The checkpoint stopped early, again.** Held-out loss was lowest at step 40 (0.225; the first dream's was 0.201, also at step 40) and rose to 0.373 by step 208. At 13 steps an epoch, step 40 had passed over each early desk about three times in each order and over the last morning's about 21 times. The first dream's step 40 had passed over every desk about five times. So the last morning was seen about four times as often as in the first dream and came back no better, while the early mornings were seen less. The pull towards the end of the month is the weighting and the early checkpoint together. These replies cannot separate the two.
+
+The run is entered in the room's passport as its third cycle (`haeresiarch note --kind cycle`, run `dream-3-20261206`, `w41/CYCLE-BODY.json`). Welt had the dream checked by a second model, Neon (`pc/DREAM-3-CHECK.md`).
