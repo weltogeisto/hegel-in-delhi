@@ -81,8 +81,9 @@ One task, W41 in `pc/TASKS.md`, at once. `D1` is `pc/exports/haeresiarch-dream-1
 **The rehearsal, the run and the asking** exactly as W37 ran them on 5 December (`pc/DREAM-1.md`, "For the PC seat", W37 steps 2 to 7, and the seat's own `D1/w37/dream.sh`), with these differences:
 
 - The machine configuration has `"recipe_name": "dream"`, as the first dream's, and `train` and `heldout` point at `D3/build/TRAIN.jsonl` and `HELDOUT.jsonl`.
-- **The rehearsal now, by day:** `--restore-by 2026-12-06T19:00:00Z` (20:00 Berlin). The launcher takes a night window only for a job started from 20:00.
-- **The run from 20:00 Berlin, by night:** `--restore-by 2026-12-07T07:15:00Z` (08:15 Berlin on Monday), and the asking at once after it. The Guard's cutoff is Monday 09:35 Berlin.
+- **Now, not at 20:00** (Welt, 6 December, about 17:35: "because you can run it now, no?"; `DECISIONS.md` 84). The launcher's day window ends at 23:00 Berlin since then.
+- **The rehearsal at once, by day:** `--restore-by 2026-12-06T19:00:00Z` (20:00 Berlin).
+- **The run ten minutes after the rehearsal's restoration, by day:** `--restore-by 2026-12-06T21:30:00Z` (22:30 Berlin), and the asking at once after it. If the run's intent cannot be written before 20:00 Berlin, or the launcher says the window does not fit the whole schedule, the run waits for 20:00 and takes the night window, `--restore-by 2026-12-07T07:15:00Z`. That is not BLOCKED. The Guard's cutoff is Monday 09:35 Berlin.
 - The asking reads `D3/build/REQUESTS-recollect.jsonl` and `REQUESTS-exam.jsonl` and writes `D3/REPLIES-recollect.jsonl`, `D3/REPLIES-exam-on.jsonl` and `D3/REPLIES-exam-off.jsonl`.
 - **Then the probe, on the same trial server,** as W40 asked it: the seven requests of `P/REQUESTS-probe.jsonl` (sha256 `5f58e286104507830cfb721b85037b7717f6509ede5f02c3866f242191c5acc1`) at scale 1. Replies to `D3/REPLIES-probe.jsonl`, the ledger to `D3/w41/LEDGER-probe.json`.
 - Everything is pushed to `codex/dream-3-20261206`, the records under `D3/w41/`. Not the adapter.

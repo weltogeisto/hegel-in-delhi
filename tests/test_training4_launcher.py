@@ -58,9 +58,12 @@ class WindowTest(unittest.TestCase):
         self.refuses("2026-11-24T22:30", "2026-11-24T23:50")           # a late evening deadline is neither window
         self.refuses("2026-11-24T22:30", "2026-11-24T21:00")           # in the past
 
-    def test_the_daytime_window_of_training_3_still_holds_for_a_rehearsal(self):
+    def test_the_daytime_window_ends_by_2300_and_never_past_midnight(self):
         self.accepts("2026-11-24T10:00", "2026-11-24T19:30")
-        self.refuses("2026-11-24T10:00", "2026-11-24T20:30")
+        self.accepts("2026-11-24T10:00", "2026-11-24T20:30")           # by day restored by 23:00 since 6 December
+        self.accepts("2026-11-24T17:40", "2026-11-24T23:00")
+        self.refuses("2026-11-24T17:40", "2026-11-24T23:01")
+        self.refuses("2026-11-24T19:59", "2026-11-25T00:30")           # a day start never runs past midnight
         self.refuses("2026-11-24T08:00", "2026-11-24T12:00")
 
     def test_the_power_cutoff_must_leave_the_reserve(self):

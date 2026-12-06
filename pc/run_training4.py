@@ -10,7 +10,7 @@ The runbook is pc/TRAINING-4-RUN.md; the reasons are in pc/TRAINING-4.md and DEC
 
 A rehearsal runs three optimizer steps, one evaluation, a checkpoint save, conversion to GGUF, one served completion at adapter scale 1 and one
 at scale 0 (plain /completion, the scale set per request), and restores the original server. A real run needs a complete passed rehearsal
-with the same bytes in every input. It trains at night: the restore deadline may be the next morning, at 08:15 Berlin at the latest, and
+with the same bytes in every input. It trains by day until 23:00 Berlin, or at night: the restore deadline may then be the next morning, at 08:15 Berlin at the latest, and
 must leave the usual reserve before the power cutoff. There is one controller and no automatic restart; every failure restores.
 Every saved checkpoint stays. Converting more of them is a later step, not this launcher's.
 
@@ -53,7 +53,7 @@ SCHEDULES = {"letters": dict(eval_steps=REAL_EVAL_STEPS, save_steps=REAL_SAVE_ST
              "dream": dict(eval_steps=20, save_steps=20, whole=True),
              "dream2": dict(eval_steps=20, save_steps=20, whole=True)}
 BERLIN = ZoneInfo("Europe/Berlin")
-NIGHT_END, DAY_END = (8, 15, 0), (20, 0, 0)
+NIGHT_END, DAY_END = (8, 15, 0), (23, 0, 0)       # by day restored by 23:00 Berlin since 6 December (DECISIONS.md 84); it was 20:00
 POWER_MARGIN = 900                        # the existing cutoff must come this long after the restore deadline
 REHEARSED_FILES = ("train", "heldout", "converter", "base_gguf")
 REHEARSED_TREES = ("base_model", "converter_base")
@@ -64,7 +64,8 @@ PASSED, FAILED_REHEARSAL, TRAINED = "LETTERS_REHEARSAL_PASSED", "LETTERS_REHEARS
 def check_window(deadline, now):
     """Raise unless `deadline` (epoch seconds) is an allowed restore time for a job started at `now`, by Berlin's clock.
 
-    By day (the rehearsal): the same date, started between 09:00 and 20:00, restored by 20:00, as Training 3 requires.
+    By day (the rehearsal, or a run Welt wants before the night): the same date, started between 09:00 and 20:00, restored by 23:00
+    (DECISIONS.md 84, Welt on 6 December: "you can run it now, no?"; it was 20:00, as Training 3 required). A day start never runs past midnight.
     By night (the real run): started from 20:00 on, restored by 08:15 the next morning; or started after midnight, restored by 08:15 the same morning."""
     end, start = datetime.fromtimestamp(deadline, BERLIN), datetime.fromtimestamp(now, BERLIN)
     clock, days = (end.hour, end.minute, end.second), (end.date() - start.date()).days
@@ -73,7 +74,7 @@ def check_window(deadline, now):
     by_day = days == 0 and 9 <= start.hour < 20 and clock <= DAY_END
     by_night = clock <= NIGHT_END and ((start.hour >= 20 and days == 1) or (start.hour < 8 and days == 0))
     if not (by_day or by_night):
-        raise ValueError("a same-day window ending by 20:00 Berlin, or a night window ending by 08:15 Berlin, is required")
+        raise ValueError("a same-day window ending by 23:00 Berlin, or a night window ending by 08:15 Berlin, is required")
 
 
 def check_power(power, deadline):
