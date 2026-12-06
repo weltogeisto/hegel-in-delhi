@@ -573,8 +573,12 @@ def assign(binding, lines, facts, own=None):
     """{fact index: line index}, each line to one fact and each fact one line, the likest pairs first, ledger order on a tie.
     Of the facts after the first `own`, only those whose line the reply line nearly repeats can take it."""
     own = len(facts) if own is None else own
+    exact = {}
+    for j, f in enumerate(facts):
+        exact.setdefault(f["line"].strip(), set()).add(j)
     pairs = sorted((-_like(l, f), i, j) for i, l in enumerate(lines) for j, f in enumerate(facts)
-                   if binding.desk_match(l, f) and (j < own or _like(l, f) >= NEAR))
+                   if binding.desk_match(l, f) and (j < own or _like(l, f) >= NEAR)
+                   and (l not in exact or j in exact[l]))      # a line that is word for word a fact's own line is that fact's alone
     given, used = {}, set()
     for _, i, j in pairs:
         if j not in given and i not in used:
@@ -591,7 +595,15 @@ def mark_one(binding, truth, reply):
     """The marks of one reply that is there (a text, possibly empty)."""
     now, earlier = truth["facts"], truth["earlier"]
     head = binding.desk_text([]).strip().casefold()
-    lines = [x for x in (BULLET.sub("", r).strip() for r in str(reply).splitlines()) if x and x.casefold() != head]
+    lines, repeated, seen = [], 0, set()
+    for x in (BULLET.sub("", r).strip() for r in str(reply).splitlines()):
+        if not x or x.casefold() == head:
+            continue
+        if x in seen:
+            repeated += 1                                 # a line word for word as an earlier one is counted once
+            continue
+        seen.add(x)
+        lines.append(x)
     others = earlier + sibling_of(truth)
     both = assign(binding, lines, now + others, len(now))    # a line goes to the likest fact; an old or foreign one must be nearly its own
     given = {j: i for j, i in both.items() if j < len(now)}
@@ -615,7 +627,8 @@ def mark_one(binding, truth, reply):
     known = now + earlier
     have = {(f["id"], f["sig"]) for f in known}
     sibling = sibling_of(truth)
-    foreign = [s["id"] for s in sibling if (s["id"], s["sig"]) not in have and s["id"] not in recalled
+    written = recalled | {r["id"] for r in rows if r["result"] == "stale"}      # a fact written in an older version is written too
+    foreign = [s["id"] for s in sibling if (s["id"], s["sig"]) not in have and s["id"] not in written
                and any(binding.desk_match(l, s) for l in free)]
     vocab, invented, elsewhere = _vocab(known), [], 0
     by_line = {i: j for j, i in given.items()}
@@ -641,7 +654,7 @@ def mark_one(binding, truth, reply):
     return {"status": "marked", "facts": rows, "overall": _shares(rows), "without_met": _shares([r for r in rows if r["kind"] != "met"]),
             "by_kind": {k: _shares([r for r in rows if r["kind"] == k]) for k in kinds},
             "stale_gone": sorted(set(stale_gone)), "foreign": sorted(set(foreign)), "invented": invented, "lines": len(lines),
-            "lines_desk": len(taken), "lines_elsewhere": elsewhere}
+            "lines_desk": len(taken), "lines_elsewhere": elsewhere, "repeated_lines": repeated}
 
 
 def _reply_of(row):
@@ -735,6 +748,8 @@ def result_md(r):
                  f"{len(e['foreign'])} facts of the sibling life were written. {len(e['invented'])} of {e['lines']} lines look invented. "
                  f"{e['lines_desk']} of {e['lines']} lines were given to a fact of this morning's desk (precision {_pct(e['lines_desk'] / e['lines'] if e['lines'] else None)}); "
                  f"{e['lines_elsewhere']} more match a fact of an earlier morning or of the sibling life.\n\n")
+        if e.get("repeated_lines"):
+            text += f"{e['repeated_lines']} lines of the reply repeat an earlier line word for word and are counted once.\n\n"
         w = e["without_met"]
         text += f"Without the kind met (a name alone is a weak fact): {w['recalled']} of {w['n']} recalled ({_pct(w['recalled_share'])}).\n\n"
         text += "| kind | facts | recalled | missed | stale | share |\n|---|---|---|---|---|---|\n"

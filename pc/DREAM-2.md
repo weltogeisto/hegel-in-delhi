@@ -73,7 +73,9 @@ Welt had the cloud's reading checked by a second model, Neon (`pc/DREAM-2-CHECK.
 | 4. Invented lines | 1 of 23 | 0 of 22 |
 | 5. The exam | does not move (8 against 7) | does not move (9 against 7) |
 
-By the declared reads the outcome is unchanged for both dreams: 1 fails. Two sentences of "what was found" are withdrawn: that the second dream "writes the month, not the morning", and that read 3 fails. `RESULT.json` and `RESULT.md` stay as the declared marker wrote them; the marker is being corrected to count a repeated line once and to give an exact line to its own fact.
+By the declared reads the outcome is unchanged for both dreams: 1 fails. Two sentences of "what was found" are withdrawn: that the second dream "writes the month, not the morning", and that read 3 fails. `RESULT.json` and `RESULT.md` stay as the declared marker wrote them.
+
+**The marker is corrected** (`haeresiarch/dream.py`, `mark_one` and `assign`). It counts a line that repeats an earlier one once, and says how many it dropped (`repeated_lines`). A reply line that is word for word a known fact's line goes to that fact and to no other. The second dream marked again is `REMARK.json` and `REMARK.md` beside the result: 15 of 28, 8 of 21 without the people met, 22 distinct lines and 22 repeats, nothing invented, one sibling fact. It agrees with the reading by eye above. The first dream marked again is unchanged, mark for mark. Its wrong mark comes from the lesson's needed words, which belong to the build, and is corrected with the next build.
 
 ## A reading of why (6 December), checked
 
@@ -88,7 +90,7 @@ By the declared reads the outcome is unchanged for both dreams: 1 fails. Two sen
 **Before any next run:**
 
 1. Ask the adapters that exist for other mornings and at other checkpoints. It needs no training, and shows whether the date in the prompt does anything and whether the loss chose the right step. It needs Welt's yes, as every use of the PC does.
-2. Correct what measures: the marker (in work), the needed words of an engagement (the day belongs to them), and the exam's wording of a refusal.
+2. Correct what measures. The marker is done. Still open, both in the build: the needed words of an engagement (the day belongs to them), and the exam's wording of a refusal.
 3. A next dream changes one thing and is declared after 1 and 2. The check's own proposal for it: leave the figures that change daily to the page he is given each morning, and train the weights on what lasts.
 
 ## For the PC seat

@@ -972,6 +972,39 @@ class MarkerTest(unittest.TestCase):
         self.assertEqual(r["without_met"]["recalled"], 1)
         self.assertEqual(r["overall"]["recalled"], 2)
 
+    def test_a_reply_written_twice_is_marked_as_written_once(self):
+        shell = lambda r: {"morning": 5, "trunk": "t", "scales": {"1": r}, "exam": {"status": "missing"}, "exams": {"x": {"status": "missing", "asked": 0}}}
+        reply = "On your desk:\nYou have met Ramesh.\nCash: ₹1,200.\nNothing else.\nHe waits for Zorbulon at the gate."
+        once = self.mark(reply)
+        twice = self.mark(reply + "\n" + "\n".join(f"  {x}  " for x in reply.splitlines()[1:]))
+        self.assertEqual((once["repeated_lines"], twice["repeated_lines"]), (0, 4))
+        self.assertEqual({k: v for k, v in twice.items() if k != "repeated_lines"}, {k: v for k, v in once.items() if k != "repeated_lines"})
+        self.assertEqual((twice["lines"], twice["invented"]), (4, ["He waits for Zorbulon at the gate."]))
+        self.assertIn("4 lines of the reply repeat an earlier line word for word and are counted once.", dream.result_md(shell(twice)))
+        self.assertNotIn("repeat an earlier line", dream.result_md(shell(once)))
+        full = H.desk_text(self.truth["facts"])
+        self.assertEqual(self.mark(full + "\n" + full)["overall"], self.mark(full)["overall"])
+
+    def test_a_reply_without_repeats_has_none_dropped(self):
+        r = self.mark("You have met Ramesh.\nCash: ₹1,200.\nNothing else.")
+        self.assertEqual(r["repeated_lines"], 0)
+        self.assertEqual((r["lines"], r["lines_desk"], r["overall"]["recalled"]), (3, 2, 2))
+
+    def test_a_line_that_is_one_facts_own_is_never_given_to_another(self):
+        fact = lambda id, line, needles: {"id": id, "kind": "refused", "sig": id, "line": line, "needles": needles}
+        a = fact("a", "On Fri 16 Oct you declined: The Review asks for a column at 4000.", [["declined", "column"]])
+        b = fact("b", "A receipt: the fee for the column from The Review, 4000.", [["Review"], ["4000"]])
+        binding = types.SimpleNamespace(desk_text=lambda facts: "On your desk:",
+                                        desk_match=lambda l, f: any(all(n.casefold() in l.casefold() for n in alt) for alt in f["needles"]))
+        truth = {"facts": [a, b], "earlier": [], "sibling": {"facts": []}}
+        self.assertTrue(binding.desk_match(a["line"], b))                # the line does satisfy b's needles
+        for reply in (a["line"], a["line"] + "\n" + a["line"]):
+            r = dream.mark_one(binding, truth, reply)
+            self.assertEqual({f["id"]: f["result"] for f in r["facts"]}, {"a": "recalled", "b": "missed"})
+            self.assertEqual((r["lines"], r["lines_desk"]), (1, 1))
+        r = dream.mark_one(binding, truth, "The Review paid 4000.")      # not an exact line: needles still work
+        self.assertEqual({f["id"]: f["result"] for f in r["facts"]}, {"a": "missed", "b": "recalled"})
+
 
 if __name__ == "__main__":
     unittest.main()
