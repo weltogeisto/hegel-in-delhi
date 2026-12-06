@@ -1,0 +1,21 @@
+{
+  "material": [
+    {"name": "build/TRAIN.jsonl", "rows": 274, "sha256": "f30beda7900ffd74c8d869754dd31dbc5d6b76c1e8ea1ed4f90aec3da94eb330"},
+    {"name": "build/HELDOUT.jsonl", "rows": 31, "sha256": "7df393bfdd1bc9a2eec707c365ec5d0b9c80c36da8e021bdbb774750cb0fb630"}
+  ],
+  "rule": "python3 -m haeresiarch.dream build --binding hegel_delhi --from 1 --to 30 --orders 4 --changes --ask 4, code at 2785bc40: the first dream's lives again (t7101, d7102); each morning's desk of the training trunk in four orders, a row for the lines new or changed since the morning before, and four single lines asked by their subject for each morning before the last, all compiled by code from the engine's ledger; a fifth order held out, the first dream's held-out rows byte for byte. Rebuilt by the cloud byte for byte from the pushed lives (5fd48144, GO).",
+  "real": [],
+  "run": {
+    "id": "dream-2-20261205",
+    "word": "train:dream1 (Welt, 2026-12-05)",
+    "steps": 210,
+    "best_step": 140,
+    "best_heldout_loss": 0.1481,
+    "kept": "checkpoint-140, lowest held-out loss, chosen by the machine",
+    "trained_adapter_sha256": "1d9cd838a8bdfb9862cd90923b7b2d46fe0e473c2d548ecfb4602699bd631278",
+    "converted_sha256": "7db6513778d56f44627cea62c6ccbb5533f39c5db38b9595fe6a6efca1684c52",
+    "intent_sha256": "7adda18e43eb292d0c7e203aa27694516d40f37647b3a47eb29288ebdbcd8f2a",
+    "pushed": "codex/dream-2-20261205 ee099fab (run), e2a48de4 (asking, 6 December 10:38, after the PC's hard shutdown at 00:56)",
+    "loaded_for_him": false
+  }
+}
