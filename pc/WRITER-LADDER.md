@@ -80,6 +80,17 @@ Bold: above D's share plus 5 points. Every arm keeps his 1831 positions within t
 
 What follows, by the rule: Qwen stays his mind, and the levers are the adapters (ladder 3) and how he is asked (ladder 1). Q4M (W32) and HM4k (W33) run tonight. Each is read in sheets of its own against the same D, by the same rule and the same band of 8, for every family; HM4k's guard (D4k) stands. The band is declared, not measured again: `sheet --pairs D-Q4M,D-HM4k` (with only the arms that ran, a new salt, keys outside), `parts --amended`, `join`, `seal`, then `ladder --band 8`, which refuses sheets that also hold D2. Rehearsed end to end on stand-in replies, 4 December: 96 rows a sheet, four parts a sheet.
 
+## Q4L and HM4k, packed 6 December before any reading
+
+Welt, 6 December, in the PC session, relayed by the PC seat: "the shortest path to a genuinely stronger, loadable mind for him — starting with where the Writer's Ladder (stronger base) … stand[s]." Both arms that ran are read now, by the rule above, the band of 8 and HM4k's guard. Everything is in `pc/exports/writer-ladder-read-20261206/`.
+
+- **What ran.** HM4k on the night of 4 December, Q4L on 5 December (21:42 to 21:51 Berlin): 44 of 44 replies each, every part complete. Q4M stays reported, not read.
+- **D is the 4 December read's D,** byte for byte: its three `REPLIES-ceiling-*.jsonl`, with the same `BRIEFS.json`, `TEXTS.json` and `CONTROLS.jsonl`.
+- **The sheets:** `sheet --pairs D-Q4L,D-HM4k`, a new salt, the keys outside the repository. Two sheets of 93 rows (the 8 calibration pairs among them); `parts --amended`, four parts a sheet, eight readers.
+- **Eligible:** Q4L 42 briefs (b16 and b31 lack a piece), HM4k 43 (b36). Both have 40 or more, so both are read.
+- **`PACKET.json`**, committed before any reading: `SHEET-1.jsonl` `1b3421c2…`, `SHEET-2.jsonl` `399485d2…`, the key `53f2ac2b…`, Welt's 24 rows `fe7b276c…`.
+- **To read:** eight fresh Claude readers, one part each, each kept to its own folder. Ballots sealed on main before the key.
+
 ## Ladder 1.3: the fuller instructions for his writing calls only
 
 Built: `HEGEL_WRITE_SOUL_FILE` (`world/config.py`, `world/engine.py`, `tests/test_write_soul.py`). Set to `mind/soul.md`, his writing calls are given the fuller instructions in place of his live ones, and his decisions keep theirs. Unset, nothing changes. It is the other half of the ceiling test's arm C; with thinking on (1.1) the writing call is D's, without the text. It goes on only on Welt's word (`pc/LOCAL-MIND.md`, decision 5).

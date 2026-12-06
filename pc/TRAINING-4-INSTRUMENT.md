@@ -163,3 +163,12 @@ The four ballots were sealed on main (#196) before the key was applied. The keys
 - **The read:** exactly as above. Four evened sheets with a new salt, keys outside the repository, packed and hashed before any reading. Four fresh Claude sessions, then the second family. The same bars: voice 15 points lower with the interval clear of zero; particulars no more than 2.39 a letter; no copied run of prose.
 - **Two looks, one guard.** Reading a second checkpoint gives the adapter a second chance to pass by luck. The guard stands as `pc/TRAINING-4.md` set it: a candidate that passes on Vienna is confirmed once on the sealed Paris journey before anything else follows.
 - **If neither passes,** Training 4 is reported as it stands, and the next training is declared on what this read showed: the adapter learned his sentence but not enough of it.
+
+## Checkpoint 100's letters, packed 6 December before any reading
+
+Read now on Welt's words of 6 December in the PC session, relayed by the PC seat: "the shortest path to a genuinely stronger, loadable mind for him — starting with where … Training 4 (his real voice) stand[s]."
+
+- **What came back** (W31, the night of 4 December): 86 of 86 letters, all ended by the model (`eos`), on the converted step-100 weights (`c906ca16…`). The requests are byte for byte the declared `REQUESTS-adapter-c100.jsonl` (`16287319…`). Their English: 86 of 86 on plain Qwen. Records in `pc/exports/training4-c100-20261204/`.
+- **Four sheets** with the form evened by the rule of 26 November, unchanged: `T4c100@0.5` and `T4c100@1`, each both ways round, with a new salt kept with their keys outside the repository. `packet-c100/r1` to `r4`; `PACKET-C100.json` holds the hashes of the four texts, their keys, the packet key and the salt.
+- **Invented particulars a letter** (`particulars`, no key needed): `T4c100@0.5` 1.81, `T4c100@1` 1.98. The bar is 2.39. **Both scales meet the facts bar.** The recount leaves the final checkpoint's numbers as they were (1.67, 1.86).
+- **To read:** the Claude family, four fresh sessions, one folder each. Ballots `claude-c100-rN.jsonl`, sealed before the keys. The bars and the Paris guard as declared above.
