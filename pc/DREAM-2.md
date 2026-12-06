@@ -32,7 +32,7 @@ These are three changes at once. The dream asks whether together they pass, not 
 
 **The second dream did no better than the first. It recalled 16 of the last morning's 28 facts against the plain model's 0, one fewer than the first dream, and every read but the exam came out the same or worse. The three changes taught it more of the month and bound the date less. By the reads declared in `pc/DREAM-1.md`, the outcome is again the first: 1 fails.**
 
-The rows were 274 to train and the first dream's 31 held out, byte for byte (W39, rebuilt by the cloud, GO). The run went the full schedule of 210 steps, 23:02 to 00:11 Berlin. The asking was stopped at 00:13 at Welt's word (`DECISIONS.md` 82). The PC shut down hard at 00:56, so the asking ran at 10:38 on 6 December instead of 10:00. Marked by `haeresiarch.dream mark` into `RESULT.json` beside this folder's replies. The adapter asked was the run's step 140, where the held-out loss was lowest (0.148), chosen by the machine. It stays on the PC and was never loaded for him.
+The rows were 274 to train and the first dream's 31 held out, byte for byte (W39, rebuilt by the cloud, GO). The run went the full schedule of 210 steps, 23:02 to 00:11 Berlin. The asking was stopped at 00:13 at Welt's word (`DECISIONS.md` 82). The PC shut down hard at 00:56 (Welt switched it off, `DECISIONS.md` 84), so the asking ran at 10:38 on 6 December instead of 10:00. Marked by `haeresiarch.dream mark` into `RESULT.json` beside this folder's replies. The adapter asked was the run's step 140, where the held-out loss was lowest (0.148), chosen by the machine. It stays on the PC and was never loaded for him.
 
 | Read | The first dream | The second dream | |
 |---|---|---|---|
@@ -102,7 +102,7 @@ Both adapters were asked for seven mornings of the trained life, with no trainin
 - **Dream 1 is the better base.** It never repeats a line and keeps closer to the date. Dream 2 repeats in five of its seven replies, and its nearest mornings are spread.
 - **The length does not follow the date.** Dream 1 writes 22 to 24 lines for desks of 17 to 28.
 
-**What follows, as declared before the replies:** a next dream weights the present, as its one change. It needs Welt's word and its own declaration.
+**What follows, as declared before the replies:** a next dream weights the present, as its one change. Welt gave his word for it on 6 December (`DECISIONS.md` 84); it is declared in `pc/DREAM-3.md`.
 
 ## For the PC seat
 
