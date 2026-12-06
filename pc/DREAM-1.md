@@ -131,6 +131,8 @@ Two lives of 30 days (W35), 62 rows and 31 held out (W36, rebuilt by the cloud b
 - **The exam shows the form without the knowledge.** With the adapter on, he answers every question and never abstains, and 19 of 27 answers are wrong. He learned to state a desk, not to answer from one.
 - **What it cannot say.** One life, one adapter, one morning. It shows storage at this size, nearly at the bar, and that the date is not yet bound to its state.
 
+**Corrected on 6 December** (`pc/DREAM-2.md`, "Corrected after the check"): the German lesson was written on the wrong day and marked recalled by its needed words alone. Recalled is 16 of 28, and 9 of 21 without the people met, so read 1 fails by two facts. The outcome is unchanged.
+
 The run is entered in the room's passport as its one cycle (`haeresiarch note --kind cycle`, run `dream-1-20261205`).
 
 ## For the PC seat

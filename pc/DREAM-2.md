@@ -51,17 +51,45 @@ The rows were 274 to train and the first dream's 31 held out, byte for byte (W39
 
 The run is entered in the room's passport as its second cycle (`haeresiarch note --kind cycle`, run `dream-2-20261205`, `w39/CYCLE-BODY.json`).
 
-## A reading of why (6 December), not yet double-checked
+## Corrected after the check (6 December)
 
-**The rows teach the month, and the month outvotes the morning.** Counted on the training rows of both dreams: of the last morning's 28 facts, 9 have an earlier version, and in all 9 the older form stands in more rows than the current one. A desk taught as 31 daily snapshots repeats yesterday's version more often than today's; four orders multiplied that.
+**The second dream did not do worse than the first. Its reply is one desk of 22 lines written twice, and the marker counted the second copy as new lines. Read by eye, the two dreams come back alike: 16 and 15 of 28 facts, the same kinds of fact stale, and one line from outside his last morning.**
 
-| Facts of the last morning | Dream 1 | Dream 2 |
+Welt had the cloud's reading checked by a second model, Neon (`pc/DREAM-2-CHECK.md`). The cloud then verified each point below against the files.
+
+- **The reply repeats.** Dream 2's reply at scale 1 is the heading "On your desk:", 22 lines, and the same 22 lines again word for word, before it ends. The marker gives each fact one line, so the second copy fell to weaker matches.
+- **What that made wrong in "what was found" above.**
+  - The receipt from the Yamuna Review is not in the reply. The second copy of the declined column ("The Yamuna Review … ₹4,000") matched its words. Recalled is 15 of 28, not 16; without the people met, 8 of 21.
+  - Both "invented" lines are that morning's own lines, the dhobi and the electricity, in their second copy. Nothing is invented.
+  - Three of the four "sibling" facts are second copies. One remains, the groceries at ₹1,500, as in the first dream. Read 3 holds.
+  - "44 lines, 17 of other mornings, precision 41%" is the desk counted twice. Of the 22 lines, 15 are that morning's lines word for word. Four are an older version word for word (both theses, the reply to Dr Lindner, the purse). Three join an older value to other words and stand on no morning's desk (the Directorate's ₹6,270, the notes, the groceries).
+- **One mark of the first dream is wrong too.** It wrote the German lesson on "Wednesday 4 November"; the lesson stands on Tuesday 3 November. The fact's needed words are only "German lesson" and "Ananya". Recalled is 16 of 28, not 17; without the people met, 9 of 21.
+
+| Read | Dream 1, corrected | Dream 2, corrected |
 |---|---|---|
-| 19 with no earlier version | 13 recalled, 6 missed | 13 recalled, 6 missed |
-| 9 with an earlier version | 4 recalled, 3 stale, 2 missed | 3 recalled, 5 stale, 1 missed |
-| of all 28, the 4 that stand only on the last morning | 0 recalled | 0 recalled |
+| 1. It took | 9 of 21: fails, by two facts | 8 of 21: fails, by three facts |
+| 2. It is that morning | fails (3 stale and 1 gone against 9) | fails (5 stale and 1 gone against 8) |
+| 3. It is his life | holds (1 of 30) | holds (1 of 30) |
+| 4. Invented lines | 1 of 23 | 0 of 22 |
+| 5. The exam | does not move (8 against 7) | does not move (9 against 7) |
 
-This is a reading on 28 facts of one life, and part of it is true by construction (only a fact with an earlier version can be stale). It is not yet a finding. Welt, 6 December: "let neon double check after." The brief for that check, with the count for every fact, the weak points and the proposals that follow, is `pc/DREAM-2-CHECK.md`. No run is declared on it before the check.
+By the declared reads the outcome is unchanged for both dreams: 1 fails. Two sentences of "what was found" are withdrawn: that the second dream "writes the month, not the morning", and that read 3 fails. `RESULT.json` and `RESULT.md` stay as the declared marker wrote them; the marker is being corrected to count a repeated line once and to give an exact line to its own fact.
+
+## A reading of why (6 December), checked
+
+**Recall follows how often the rows teach a fact in its current form. The last morning's own facts are taught least, and none of them came back.**
+
+- **The count that predicts.** For each of the 28 facts, the number of training rows that hold its current line predicts recall well (AUC 0.96 in the first dream, 0.88 in the second, on the corrected marks). Whether the fact has an older version predicts it poorly (0.66 and 0.63). The cloud's first reading, that older versions outvote current ones, was too strong.
+- **What holds of it.** The four facts that stand only on the last morning have the fewest rows (2 of 62, then 5 of 274), and none is recalled in either dream, with or without an older version. An older version wins where one older form has far more rows than the current one: both theses, both works, the purse. The Directorate's charge is such a case too, though the count missed it: its five older amounts stand under other ids.
+- **What the second dream changed.** It did not worsen the share of current to older rows. It nearly halved the last morning's share of all rows, from 3.2% to 1.8%, because the single-line rows leave that morning out. Three of its four orders are shuffled, which may be why its reply does not end after one desk; that is not tested.
+- **The loss.** The held-out rows are the same 31 mornings in another order, so the last morning is one row in 31 of what the loss measures. The argument holds. No saved file tests it; asking the saved checkpoints would.
+- **The exam.** It asks in the day mind's chat form and gets its JSON reply, while the rows are raw text. Four questions name a refusal by the engine's internal id (`saxena_reply`), which stands in no desk line. The plain model's five abstentions are those four and the hour of the lesson. With the adapter on he answers all 27 and abstains on none.
+
+**Before any next run:**
+
+1. Ask the adapters that exist for other mornings and at other checkpoints. It needs no training, and shows whether the date in the prompt does anything and whether the loss chose the right step. It needs Welt's yes, as every use of the PC does.
+2. Correct what measures: the marker (in work), the needed words of an engagement (the day belongs to them), and the exam's wording of a refusal.
+3. A next dream changes one thing and is declared after 1 and 2. The check's own proposal for it: leave the figures that change daily to the page he is given each morning, and train the weights on what lasts.
 
 ## For the PC seat
 
