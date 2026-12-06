@@ -2,7 +2,7 @@
 
     python3 -m haeresiarch.dream build --binding NAME --trunk FOLDER --from G1 --to G2 --out DIR --attempt ATTEMPT.json
                                        [--sibling FOLDER] [--seed N] [--exam-n 40] [--soul FILE] [--orders K] [--changes] [--ask N]
-                                       [--end-marker] [--exam-qa]
+                                       [--recent N] [--end-marker] [--exam-qa]
     python3 -m haeresiarch.dream mark  --dir DIR --replies REPLIES.jsonl [--exam LABEL=FILE ...] [--out RESULT.json]
     python3 -m haeresiarch.dream probe --binding NAME --trunk FOLDER --at G1,G2,... --out DIR --attempt ATTEMPT.json
                                        [--from G] [--sibling FOLDER] [--seed N] [--end-marker]
@@ -29,6 +29,15 @@ What build writes into DIR
                            The order of TRAIN.jsonl: the desk rows morning by morning, then the change rows in date order, then the
                            ask rows in date order. The manifest then holds "rows" (the three settings) and the counts
                            train_desk_rows, train_change_rows and train_ask_rows; without the options it holds neither.
+                           --recent N (a whole number, default 0 = off; otherwise 2 or more): weights the present. The desk rows of the
+                           last N mornings are repeated word for word, so that the last morning (G2+1) is in the file N times, the
+                           morning before it N-1 times, and so on down to the morning N-1 before the last, which is in the file once,
+                           like every earlier morning. Every order of a morning (a, b, and the others of --orders) is repeated alike.
+                           The id of copy number j (from 2) is the original id and *j: ...|a*2, ...|b*2, ...|a*3. In TRAIN.jsonl a
+                           morning's rows come as before, then its copies grouped by copy number, then the next morning. Change rows
+                           and ask rows are never repeated. HELDOUT.jsonl does not change. It adds no text, only weight. The manifest
+                           then holds "rows" with "recent": N, the counts of the three options as above and train_repeat_rows (the rows
+                           whose id holds *; they are counted in train_desk_rows too). With --recent off the folder is the same byte for byte.
                            Two more options change the text and nothing else; with neither of them, and without the three above,
                            the folder is unchanged byte for byte.
                            --end-marker: every desk target, train and held-out, closes with the binding's DESK_TAIL line, and the
@@ -71,6 +80,7 @@ What build refuses (a plain message, exit code 2)
   a morning (G2+1, or any from G1) that the trunk's complete days do not reach.
   an out folder that already holds a MANIFEST.json whose file hashes differ from what would be written.
   --end-marker for a binding without a DESK_TAIL, and --exam-qa for a binding without exam_requests.
+  --recent 1 or a negative number (it must be 0 or from 2 up), and --recent N for N greater than the number of mornings of the build.
 
 What mark reads and says
   A reply is read line by line (bullets and numbers are taken off). Each line is given to ONE fact at most: of the facts a line
@@ -130,6 +140,7 @@ FORK_NAME = re.compile(r"-g\d+-k\d+$")
 CONTROL_NAME = re.compile(r"^control-g\d+-k\d+$")
 LIKE_FRAGMENT = 15            # a piece of an exam question this long, found in a row, is a leak
 TRAINER_SEQ = 1536            # the trainer's sequence limit, in tokens (pc/train_letters.py)
+REPEAT_ID = re.compile(r"\|[a-z]\*\d+$")   # a desk row's copy: ...|a*2
 CHARS_PER_TOKEN = 3           # a cautious estimate: there is no tokenizer here
 WARN_FRACTION = 0.8
 
@@ -312,14 +323,18 @@ def _desk_text(binding, facts, keep_order=False, tail=False):
     return binding.desk_text(facts, keep_order=keep_order, tail=True)
 
 
-def build_rows(binding, trunk_id, mornings, seed, orders=2, changes=False, ask=0, end_marker=False):
+def build_rows(binding, trunk_id, mornings, seed, orders=2, changes=False, ask=0, end_marker=False, recent=0):
     """(train rows, held-out rows, held-out mornings left out). `mornings` is [(m, facts)] in order.
 
     The train rows come in a fixed order: the desk rows morning by morning (the ledger's order, then orders-1 shuffled ones), then
     the change rows in date order, then the ask rows in date order. With `end_marker=True`, every desk target closes with the
-    binding's DESK_TAIL line so shuffled orderings retain an explicit EOS anchor."""
+    binding's DESK_TAIL line so shuffled orderings retain an explicit EOS anchor. With `recent` of 2 or more, the desk rows of the
+    last `recent` mornings are repeated (weight max(1, recent - (last - m))): after a morning's rows, its copies, grouped by copy
+    number, with ids ending in *2, *3, and so on."""
     train, targets = [], set()
+    last = mornings[-1][0] if mornings else 0
     for m, facts in mornings:
+        first = len(train)
         prompt = binding.recollect_prompt(m)
         a = _desk_text(binding, facts, tail=end_marker)
         train.append({"id": f"dream|{trunk_id}|g{m}|a", "prompt": prompt, "target": a})
@@ -334,6 +349,9 @@ def build_rows(binding, trunk_id, mornings, seed, orders=2, changes=False, ask=0
                     targets.add(b)
                     used.add(b)
                     break
+        own = train[first:]
+        for j in range(2, (max(1, recent - (last - m)) if recent >= 2 else 1) + 1):
+            train.extend({"id": f"{r['id']}*{j}", "prompt": r["prompt"], "target": r["target"]} for r in own)
     if changes:
         for (_, before), (m, facts) in zip(mornings, mornings[1:]):
             new = binding.desk_differs(facts, before)
@@ -468,6 +486,11 @@ def build(a):
             raise Refusal(f"the sibling holds no morning of G={last}")
 
     orders, changes, ask = a.orders, a.changes, a.ask
+    recent = getattr(a, "recent", 0)
+    if recent < 0 or recent == 1:
+        raise Refusal("--recent must be 0 or from 2 up")
+    if recent > len(mornings):
+        raise Refusal(f"--recent {recent} is more than the {len(mornings)} mornings of the build")
     end_marker, exam_qa = getattr(a, "end_marker", False), getattr(a, "exam_qa", False)
     if not 2 <= orders <= 8:
         raise Refusal("--orders must be from 2 to 8")
@@ -481,7 +504,7 @@ def build(a):
         raise Refusal("--end-marker needs the binding to have DESK_TAIL")
     if exam_qa and not callable(getattr(binding, "exam_requests", None)):
         raise Refusal("--exam-qa needs the binding to have exam_requests")
-    train, held, left = build_rows(binding, tid, mornings, a.seed, orders, changes, ask, end_marker=end_marker)
+    train, held, left = build_rows(binding, tid, mornings, a.seed, orders, changes, ask, end_marker=end_marker, recent=recent)
     guard_questions(binding, train + held)
     text = _desk_text(binding, now, tail=end_marker)
     soul_path = a.soul or (str(REPO / binding.SOUL_FILE) if getattr(binding, "SOUL_FILE", None) else None)
@@ -530,11 +553,14 @@ def build(a):
         "model_words": binding.DESK_MODEL_WORDS,
         "note": note(binding),
     }
-    if (orders, changes, ask) != (2, False, 0):         # only a build that asks for more says so: the default manifest is as before
+    if (orders, changes, ask, recent) != (2, False, 0, 0):         # only a build that asks for more says so: the default manifest is as before
         manifest["rows"] = {"orders": orders, "changes": changes, "ask": ask}
         manifest["counts"].update({"train_desk_rows": sum(1 for r in train if "|ask|" not in r["id"] and not r["id"].endswith("|new")),
                                    "train_change_rows": sum(1 for r in train if r["id"].endswith("|new")),
                                    "train_ask_rows": sum(1 for r in train if "|ask|" in r["id"])})
+        if recent:
+            manifest["rows"]["recent"] = recent
+            manifest["counts"]["train_repeat_rows"] = sum(1 for r in train if REPEAT_ID.search(r["id"]))
     if end_marker:
         manifest["end_marker"] = binding.DESK_TAIL
     if exam_qa:
@@ -1001,6 +1027,7 @@ def parser():
     b.add_argument("--orders", type=int, default=2)
     b.add_argument("--changes", action="store_true")
     b.add_argument("--ask", type=int, default=0)
+    b.add_argument("--recent", type=int, default=0)
     b.add_argument("--end-marker", action="store_true")
     b.add_argument("--exam-qa", action="store_true")
     b.set_defaults(fn=build)

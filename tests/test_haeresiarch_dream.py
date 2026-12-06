@@ -1128,5 +1128,117 @@ class EndMarkerAndProbeTest(unittest.TestCase):
                          json.loads((bld / "TRUTH.json").read_text(encoding="utf-8")))
 
 
+class RecentTest(unittest.TestCase):
+    """--recent N: the last mornings' desk rows repeated word for word, the present weighted."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="dream-recent-"))
+        cls.trunk = cls.tmp / "lives" / "tr"
+        toy.live(7001, 12, str(cls.trunk))
+        cls.attempt = cls.tmp / "ATTEMPT.json"
+        cls.attempt.write_text(json.dumps(make_attempt()), encoding="utf-8")
+        cls.n = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def build(self, to, *extra):
+        type(self).n += 1
+        out = self.tmp / f"out{self.n}"
+        code, _, se = call(["build", "--binding", "toy", "--trunk", str(self.trunk), "--from", "1", "--to", str(to),
+                            "--attempt", str(self.attempt), "--out", str(out), *extra])
+        return code, out, se
+
+    def rows(self, out, name="TRAIN.jsonl"):
+        return dream._read_jsonl(out / name)
+
+    def test_off_and_zero_are_byte_for_byte_the_plain_build(self):
+        _, plain, _ = self.build(9)
+        code, zero, e = self.build(9, "--recent", "0")
+        self.assertEqual(code, 0, e)
+        for name in ("TRAIN.jsonl", "HELDOUT.jsonl", "MANIFEST.json"):
+            self.assertEqual((plain / name).read_bytes(), (zero / name).read_bytes(), name)
+        self.assertNotIn("rows", json.loads((zero / "MANIFEST.json").read_text(encoding="utf-8")))
+
+    def test_weights_ids_order_and_manifest(self):
+        _, plain, _ = self.build(9)
+        code, out, e = self.build(9, "--recent", "4")
+        self.assertEqual(code, 0, e)
+        rows = self.rows(out)
+        ids = [r["id"] for r in rows]
+        self.assertEqual(len(ids), len(set(ids)))
+        by_id = {r["id"]: r for r in rows}
+        base = {}                                   # the toy's first morning holds one fact, so it has one order only
+        for r in self.rows(plain):
+            m = int(r["id"].split("|")[2][1:])
+            base[m] = base.get(m, 0) + 1
+        self.assertEqual(base, {1: 1, **{m: 2 for m in range(2, 11)}})
+        per = {}
+        for i in ids:
+            m = int(i.split("|")[2][1:])
+            per[m] = per.get(m, 0) + 1
+        self.assertEqual(per, {1: 1, **{m: 2 for m in range(2, 8)}, 8: 4, 9: 6, 10: 8})
+        for i, r in by_id.items():
+            if "*" in i:
+                orig = by_id[i.split("*")[0]]
+                self.assertEqual((r["prompt"], r["target"]), (orig["prompt"], orig["target"]))
+        t = "dream|tr|g"
+        expect = []
+        for m in range(1, 11):
+            expect += [f"{t}{m}|a", f"{t}{m}|b"] if m > 1 else [f"{t}{m}|a"]
+            for j in range(2, max(1, 4 - (10 - m)) + 1):
+                expect += [f"{t}{m}|a*{j}", f"{t}{m}|b*{j}"]
+        self.assertEqual(len(ids), 31)
+        self.assertEqual(ids, expect)
+        self.assertEqual((out / "HELDOUT.jsonl").read_bytes(), (plain / "HELDOUT.jsonl").read_bytes())
+        man = json.loads((out / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(man["rows"], {"orders": 2, "changes": False, "ask": 0, "recent": 4})
+        self.assertEqual(man["counts"]["train_repeat_rows"], 12)
+        self.assertEqual(man["counts"]["train_rows"], 31)
+        self.assertEqual(man["counts"]["train_desk_rows"], 31)
+
+    def test_every_order_is_repeated_alike(self):
+        code, out, e = self.build(9, "--recent", "4", "--orders", "3")
+        self.assertEqual(code, 0, e)
+        ids = [r["id"] for r in self.rows(out) if r["id"].startswith("dream|tr|g10|")]
+        self.assertEqual(len(ids), 12)
+        for tag in "abc":
+            self.assertEqual([i for i in ids if i.split("|")[3].startswith(tag)],
+                             [f"dream|tr|g10|{tag}"] + [f"dream|tr|g10|{tag}*{j}" for j in (2, 3, 4)])
+
+    def test_change_and_ask_rows_are_not_repeated_and_come_last(self):
+        # the toy binding has no change or ask hooks, so a copy of it with them stands in
+        binding = types.SimpleNamespace(**{k: getattr(toy, k) for k in dir(toy) if not k.startswith("__")})
+        binding.changes_prompt = lambda before, m: f"What is new since day {before}?\n\n"
+        binding.changes_text = lambda new: "\n".join(f["line"] for f in new)
+        binding.line_prompt = lambda m, f: f"On day {m}, about {f['id']}:\n\n"
+        mornings = [(m, toy.desk_facts(str(self.trunk), m)) for m in range(1, 11)]
+        train, _, _ = dream.build_rows(binding, "tr", mornings, 1, 2, True, 2, recent=3)
+        ids = [r["id"] for r in train]
+        tail = [i for i, x in enumerate(ids) if x.endswith("|new") or "|ask|" in x]
+        self.assertTrue(any(x.endswith("|new") for x in ids) and any("|ask|" in x for x in ids))
+        self.assertEqual(tail, list(range(len(ids) - len(tail), len(ids))))
+        self.assertFalse([x for x in ids if ("|new" in x or "|ask|" in x) and "*" in x])
+        self.assertEqual(sum(1 for x in ids if "*" in x), 6)
+        self.assertEqual(len(ids), len(set(ids)))
+        plain, _, _ = dream.build_rows(binding, "tr", mornings, 1, 2, True, 2)
+        self.assertEqual([r for r in train if "*" not in r["id"]], plain)
+
+    def test_refusals_write_nothing(self):
+        for bad, text in (("1", "0 or from 2 up"), ("-2", "0 or from 2 up"), ("99", "more than the 10 mornings")):
+            code, out, e = self.build(9, "--recent", bad)
+            self.assertEqual(code, 2, bad)
+            self.assertIn(text, e)
+            self.assertFalse(out.exists())
+
+    def test_the_trainers_own_check_passes(self):
+        _, out, _ = self.build(9, "--recent", "4")
+        train, held = TRAIN_LETTERS.validate(out / "TRAIN.jsonl", out / "HELDOUT.jsonl")
+        self.assertEqual(len(train), len(self.rows(out)))
+        self.assertTrue(held)
+
+
 if __name__ == "__main__":
     unittest.main()
