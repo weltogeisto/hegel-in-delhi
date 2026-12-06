@@ -28,6 +28,29 @@ These are three changes at once. The dream asks whether together they pass, not 
 - **Never loaded for him.** The adapter stays on the PC. Hegel stays held (`DECISIONS.md` 80).
 - **The passport.** Welt's second word `train:dream1` is entered before the run, and the run as the room's second cycle after it.
 
+## The second dream: what was found (6 December)
+
+**The second dream did no better than the first. It recalled 16 of the last morning's 28 facts against the plain model's 0, one fewer than the first dream, and every read but the exam came out the same or worse. The three changes taught it more of the month and bound the date less. By the reads declared in `pc/DREAM-1.md`, the outcome is again the first: 1 fails.**
+
+The rows were 274 to train and the first dream's 31 held out, byte for byte (W39, rebuilt by the cloud, GO). The run went the full schedule of 210 steps, 23:02 to 00:11 Berlin. The asking was stopped at 00:13 at Welt's word (`DECISIONS.md` 82). The PC shut down hard at 00:56, so the asking ran at 10:38 on 6 December instead of 10:00. Marked by `haeresiarch.dream mark` into `RESULT.json` beside this folder's replies. The adapter asked was the run's step 140, where the held-out loss was lowest (0.148), chosen by the machine. It stays on the PC and was never loaded for him.
+
+| Read | The first dream | The second dream | |
+|---|---|---|---|
+| 1. It took | 10 of 21 without the people met; `2 × 10 = 20` is less than 21 | 9 of 21; `2 × 9 = 18` is less than 21. `10 × (9 − 0) = 90` is at least 63 | **fails, by two facts** |
+| 2. It is that morning | 3 stale and 1 gone against 10 recalled: `16` is not less than 10 | 5 stale and 1 gone (charge 44, owed) against 9 recalled: `4 × 6 = 24` is not less than 9 | fails |
+| 3. It is his life | 1 fact of the sibling's life: `10` is less than 30 | 4 (the groceries due, the German lesson missed on 27 October, the IIC talk on 19 October, the letter to Dr Lindner), the plain model 0: `10 × 4 = 40` is not less than 30 | **fails** (held in the first) |
+| 4. Invented lines | 1 of 23 | 2 of 44 (the dhobi's ₹300, the electricity's ₹1,800), 27 of 34 at scale 0 | not many |
+| 5. The exam | on 8 right, 19 wrong; off 7 right, 15 wrong, 5 abstained | on 9 right, 18 wrong, none abstained; off as before. It moves at 12 | does not move |
+
+- **The loss fell and the recall did not.** On the same 31 held-out rows the second dream's lowest loss is 0.148, against the first's 0.201. It predicts a desk's text better and recalls no more of it when asked. Here the loss does not measure what the dream is for.
+- **It writes the month, not the morning.** It wrote 44 lines against the first dream's 23. 17 of them match a fact of an earlier morning or of the sibling's life (the first dream: 4), and only 18 were given to that morning's desk (precision 41%, against 78%). The rows for what is new and the single lines put more of the month into the adapter, and the date in the prompt does not choose among them. Stale lines rose from 4 to 6; both theses and both works are written as they stood earlier.
+- **What the counts hide.** All 7 people met are recalled again, as in the first dream. Gained: the appointment and the receipt. Lost: the one debt owed that the first recalled, one refusal, and the work in hand.
+- **The losses say the run was not too short.** Held-out loss by evaluation: 0.443, 0.208, 0.177, 0.161, 0.151, 0.153, **0.148** (step 140), 0.152, 0.157, 0.161, 0.162. It was flat from step 100.
+- **What two dreams say together.** At this size the adapter stores the month's facts, the people best of all, and the desk's form. It does not tie a fact to its date, and more rows of the same kind move it further towards the month as a whole. A third run of this kind is not indicated, and none is covered (`DECISIONS.md` 81).
+- **What it cannot say.** One life, one adapter, one morning, as in the first. Three changes at once: which of them moved it is not known.
+
+The run is entered in the room's passport as its second cycle (`haeresiarch note --kind cycle`, run `dream-2-20261205`, `w39/CYCLE-BODY.json`).
+
 ## For the PC seat
 
 One task, W39 in `pc/TASKS.md`, at once. `D1` below is `pc/exports/haeresiarch-dream-1`, `D2` is `pc/exports/haeresiarch-dream-2`.
