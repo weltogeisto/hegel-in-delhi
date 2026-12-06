@@ -136,7 +136,7 @@ QUESTIONS = {
     "met": {"question": "Have I met {subject} (yes or no)?", "form": "yes_no"},
     "engagement": {"question": "At what time does my standing engagement, the {subject}, begin (24-hour clock)?", "form": "text"},
     "wearing": {"question": "What am I wearing this morning?", "form": "text"},
-    "refused": {"question": "On what day did I refuse the offer called {subject}? Answer as a date, YYYY-MM-DD.", "form": "text"},
+    "refused": {"question": "On what day did I refuse this offer: \"{subject}\"? Answer as a date, YYYY-MM-DD.", "form": "text"},
 }
 
 MEASURES = {
@@ -581,7 +581,11 @@ def facts(folder, g):
             for e in s.get("engagements") or [] if isinstance(e, dict) and e.get("what") and e.get("t")]
     if s.get("wearing"):
         out.append({"kind": "wearing", "subject": "now", "value": s["wearing"], "since": since})
-    out += [{"kind": "refused", "subject": k, "value": v, "since": v} for k, v in sorted((s.get("refused") or {}).items())]
+    publics = _page()._publics()
+    for k, v in sorted((s.get("refused") or {}).items()):
+        said = publics.get(k)
+        if said:                                           # never ask by an internal offer id he never saw
+            out.append({"kind": "refused", "subject": said, "value": v, "since": v})
     return out
 
 
@@ -640,12 +644,16 @@ def desk_new_forms():
     return dict(_page().NEW_FORMS)
 
 
-def desk_text(facts, keep_order=False):
-    """The desk as text: the facts in the ledger's order, or (keep_order) in the order given."""
+DESK_TAIL = "End of desk."
+
+
+def desk_text(facts, keep_order=False, tail=False):
+    """The desk as text: the facts in the ledger's order, or (keep_order) in the order given. With `tail`, closes with DESK_TAIL."""
     page = _page()
     if not keep_order:
-        return str(page.desk(facts))
-    return "\n".join([page.DESK_HEAD] + [f["line"] for f in facts])
+        return str(page.desk(facts, tail=tail))
+    parts = [page.DESK_HEAD] + [f["line"] for f in facts] + ([page.DESK_TAIL] if tail else [])
+    return "\n".join(parts)
 
 
 def desk_match(reply, fact):
@@ -703,13 +711,29 @@ def line_prompt(g, fact):
 
 # ---- the exam, closed book -------------------------------------------------------------
 
-def exam_requests(items, soul_text, seed):
+QA_ANSWER_INSTRUCTION = (
+    "## Your answer\n\n"
+    "Answer the user's factual question directly in one plain line, without JSON. "
+    "If you do not know or have no record of it, say plainly that you do not know."
+)
+
+
+def exam_soul(soul_text):
+    """Strip the JSON-decision `## Your answer` section from a day-mind soul file so factual exam questions are answered plainly."""
+    if not soul_text:
+        return ""
+    head = re.split(r"(?m)^##\s+Your answer\b", soul_text, maxsplit=1)[0].rstrip()
+    return f"{head}\n\n{QA_ANSWER_INSTRUCTION}\n"
+
+
+def exam_requests(items, soul_text, seed, plain_qa=False):
     """Lines for tools/run_requests.py, one for each exam item: the CLOSED book.
 
     The system message is his instructions (soul_text, e.g. mind/soul-ordinary.md) and the user message is the bare
-    question, asking for one line. The id is the item's own (EXAM.jsonl's "g<G>-<hash>"); params carry a seed of the
-    item's own (derived from `seed` and the id), temperature 0, max_tokens 120 and cache_prompt false, as the
-    tool's contract wants.
+    question, asking for one line. With `plain_qa=True`, the JSON-decision `## Your answer` section of `soul_text` is
+    replaced with a plain-line factual Q&A instruction. The id is the item's own (EXAM.jsonl's "g<G>-<hash>"); params
+    carry a seed of the item's own (derived from `seed` and the id), temperature 0, max_tokens 120 and cache_prompt false,
+    as the tool's contract wants.
 
     The OPEN book, the same question under the situation rendered as he would have it that morning, is not built.
     It needs that situation re-rendered from the life's state: tools/decision_situations.py `project(world, soul,
@@ -718,11 +742,12 @@ def exam_requests(items, soul_text, seed):
     feasible but not small: it needs a World with the day's weather and the memory and shelf of the prompt, a day
     prefix with its steps, and it imports tools/decision_sampler.py, which refuses the held days. A separate piece of work.
     """
+    sys_msg = exam_soul(soul_text) if plain_qa else soul_text
     out = []
     for it in items:
         n = int(hashlib.sha256(f"{seed}|{it['id']}".encode("utf-8")).hexdigest()[:12], 16) % (2 ** 31 - 2)
         out.append({"id": it["id"],
-                    "messages": [{"role": "system", "content": soul_text},
+                    "messages": [{"role": "system", "content": sys_msg},
                                  {"role": "user", "content": f"{it['question']} Answer in one line."}],
                     "params": {"seed": n, "temperature": 0.0, "max_tokens": 120, "cache_prompt": False}})
     return out

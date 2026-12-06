@@ -389,6 +389,24 @@ class MatchTest(unittest.TestCase):
         self.assertFalse(page.match("My talk at the IIC is on 15 October.", f))
         self.assertFalse(page.match("14 October", f))
 
+    def test_engage_with_next_session_requires_its_date(self):
+        f = next(f for f in page.ledger(synthetic(), TODAY) if f["id"] == "engage:tutoring_german")
+        self.assertTrue(page.match(f["line"], f))
+        self.assertTrue(page.match("German lesson for Ananya on 13 October", f))
+        self.assertFalse(page.match("Wednesday 14 October 17:00: German lesson for Ananya, at home, ₹1,000 in cash.", f))
+        self.assertFalse(page.match("Tuesday 6 October 17:00: German lesson for Ananya, at home, ₹1,000 in cash.", f))
+        self.assertFalse(page.match("German lesson for Ananya", f))
+
+    def test_desk_tail_is_optional_and_honours_char_budget(self):
+        facts = page.ledger(synthetic(), TODAY)
+        plain = page.desk(facts)
+        tailed = page.desk(facts, tail=True)
+        self.assertFalse(plain.endswith(page.DESK_TAIL))
+        self.assertTrue(tailed.endswith("\n" + page.DESK_TAIL))
+        tight = page.desk(facts, chars=len(page.DESK_HEAD) + len(page.DESK_TAIL) + 120, tail=True)
+        self.assertLessEqual(len(tight), len(page.DESK_HEAD) + len(page.DESK_TAIL) + 120)
+        self.assertTrue(tight.endswith("\n" + page.DESK_TAIL))
+
 
 class NoIdsTest(unittest.TestCase):
     """He cannot recall what he was never shown: no line of the desk holds an id, and what has no plain words is left out."""

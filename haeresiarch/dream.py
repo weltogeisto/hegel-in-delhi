@@ -278,22 +278,29 @@ def question_pieces(questions):
     return pieces
 
 
-def build_rows(binding, trunk_id, mornings, seed, orders=2, changes=False, ask=0):
+def _desk_text(binding, facts, keep_order=False, tail=False):
+    if not tail:
+        return binding.desk_text(facts, keep_order=keep_order) if keep_order else binding.desk_text(facts)
+    return binding.desk_text(facts, keep_order=keep_order, tail=True)
+
+
+def build_rows(binding, trunk_id, mornings, seed, orders=2, changes=False, ask=0, end_marker=False):
     """(train rows, held-out rows, held-out mornings left out). `mornings` is [(m, facts)] in order.
 
     The train rows come in a fixed order: the desk rows morning by morning (the ledger's order, then orders-1 shuffled ones), then
-    the change rows in date order, then the ask rows in date order."""
+    the change rows in date order, then the ask rows in date order. With `end_marker=True`, every desk target closes with the
+    binding's DESK_TAIL line so shuffled orderings retain an explicit EOS anchor."""
     train, targets = [], set()
     for m, facts in mornings:
         prompt = binding.recollect_prompt(m)
-        a = binding.desk_text(facts)
+        a = _desk_text(binding, facts, tail=end_marker)
         train.append({"id": f"dream|{trunk_id}|g{m}|a", "prompt": prompt, "target": a})
         targets.add(a)
         used = {a}
         for k in range(1, orders):
             tag = chr(ord("a") + k)
             for rows in _shuffled(facts, seed, trunk_id, m, tag):
-                b = binding.desk_text(rows, keep_order=True)
+                b = _desk_text(binding, rows, keep_order=True, tail=end_marker)
                 if b not in used:
                     train.append({"id": f"dream|{trunk_id}|g{m}|{tag}", "prompt": prompt, "target": b})
                     targets.add(b)
@@ -317,7 +324,7 @@ def build_rows(binding, trunk_id, mornings, seed, orders=2, changes=False, ask=0
     held, left = [], []
     for m, facts in mornings:
         for rows in _shuffled(facts, seed, trunk_id, m, "h"):
-            h = binding.desk_text(rows, keep_order=True)
+            h = _desk_text(binding, rows, keep_order=True, tail=end_marker)
             if h not in targets:
                 held.append({"id": f"dream|{trunk_id}|g{m}|h", "prompt": binding.recollect_prompt(m), "target": h})
                 targets.add(h)
@@ -353,9 +360,9 @@ def exam_items(binding, folder, trunk_id, m, n, seed):
     return [{**it, "id": f"g{m}-{it['id']}", "g": m, "trunk": trunk_id} for it in exam.draw(facts, binding.QUESTIONS, n, seed)]
 
 
-def exam_requests(binding, items, soul_text, seed):
+def exam_requests(binding, items, soul_text, seed, plain_qa=False):
     if callable(getattr(binding, "exam_requests", None)):
-        return binding.exam_requests(items, soul_text, seed)
+        return binding.exam_requests(items, soul_text, seed, plain_qa=plain_qa) if plain_qa else binding.exam_requests(items, soul_text, seed)
     out = []
     for it in items:
         n = int(hashlib.sha256(f"{seed}|{it['id']}".encode("utf-8")).hexdigest()[:12], 16) % (2 ** 31 - 2)
@@ -407,6 +414,7 @@ def build(a):
             raise Refusal(f"the sibling holds no morning of G={last}")
 
     orders, changes, ask = a.orders, a.changes, a.ask
+    end_marker, exam_qa = getattr(a, "end_marker", False), getattr(a, "exam_qa", False)
     if not 2 <= orders <= 8:
         raise Refusal("--orders must be from 2 to 8")
     if ask < 0:
@@ -415,9 +423,9 @@ def build(a):
         lacking = [h for h in hooks if not callable(getattr(binding, h, None))] if on else []
         if lacking:
             raise Refusal(f"{flag} needs the binding to have " + ", ".join(lacking))
-    train, held, left = build_rows(binding, tid, mornings, a.seed, orders, changes, ask)
+    train, held, left = build_rows(binding, tid, mornings, a.seed, orders, changes, ask, end_marker=end_marker)
     guard_questions(binding, train + held)
-    text = binding.desk_text(now)
+    text = _desk_text(binding, now, tail=end_marker)
     soul_path = a.soul or (str(REPO / binding.SOUL_FILE) if getattr(binding, "SOUL_FILE", None) else None)
     soul = ""
     if soul_path:
@@ -442,7 +450,7 @@ def build(a):
                  {**f, "id_in_life": f["id"] in ids} for f in binding.desk_differs(sib, now)]}}
     files = {"TRAIN.jsonl": _jsonl(train), "HELDOUT.jsonl": _jsonl(held),
              "REQUESTS-recollect.jsonl": _jsonl(recollect_requests(binding, tid, last, text, a.seed)),
-             "REQUESTS-exam.jsonl": _jsonl(exam_requests(binding, items, soul, a.seed)),
+             "REQUESTS-exam.jsonl": _jsonl(exam_requests(binding, items, soul, a.seed, plain_qa=exam_qa)),
              "EXAM.jsonl": _jsonl(items), "TRUTH.json": _json(truth)}
     sizes = [len(binding.desk_facts(a.trunk, m)) for m, _ in mornings]
     tokens = max((len(r["prompt"]) + len(r["target"])) // CHARS_PER_TOKEN + 1 for r in train)
@@ -479,6 +487,10 @@ def build(a):
         manifest["counts"].update({"train_desk_rows": sum(1 for r in train if "|ask|" not in r["id"] and not r["id"].endswith("|new")),
                                    "train_change_rows": sum(1 for r in train if r["id"].endswith("|new")),
                                    "train_ask_rows": sum(1 for r in train if "|ask|" in r["id"])})
+    if end_marker:
+        manifest["end_marker"] = True
+    if exam_qa:
+        manifest["exam_qa"] = True
     mpath = Path(a.out) / "MANIFEST.json"
     if mpath.exists():
         old = _read_json(mpath)
@@ -595,9 +607,10 @@ def mark_one(binding, truth, reply):
     """The marks of one reply that is there (a text, possibly empty)."""
     now, earlier = truth["facts"], truth["earlier"]
     head = binding.desk_text([]).strip().casefold()
+    tail = (getattr(binding, "DESK_TAIL", None) or "End of desk.").strip().casefold()
     lines, repeated, seen = [], 0, set()
     for x in (BULLET.sub("", r).strip() for r in str(reply).splitlines()):
-        if not x or x.casefold() == head:
+        if not x or x.casefold() == head or x.casefold() == tail:
             continue
         if x in seen:
             repeated += 1                                 # a line word for word as an earlier one is counted once
@@ -783,6 +796,154 @@ def _exam_says(x):
             f"{x['abstained']} abstained, {x['hedged']} hedged, {x['no_reply']} without a reply.\n")
 
 
+# ---- multi-date probe (test date-sensitivity without retraining) -------------------------------
+
+def _parse_at(text):
+    try:
+        vals = [int(x.strip()) for x in str(text).split(",") if x.strip()]
+    except ValueError:
+        raise Refusal(f"--at must be comma-separated positive integers, not {text!r}") from None
+    if not vals or any(v < 1 for v in vals):
+        raise Refusal(f"--at must list positive mornings, not {text!r}")
+    return sorted(set(vals))
+
+
+def _truth_for(binding, trunk_id, mornings_all, m, frm, sibling_id=None, sib_facts=None):
+    """Build TRUTH dict for morning `m` from `mornings_all` (list of (g, facts) covering frm..m)."""
+    by_g = dict(mornings_all)
+    now = by_g[m]
+    ids = {f["id"] for f in now}
+    seen, earlier = {}, []
+    for g, facts in mornings_all:
+        if g >= m:
+            break
+        for f in binding.desk_differs(facts, now):
+            key = (f["id"], f["sig"])
+            if key not in seen:
+                seen[key] = {**f, "mornings": [], "gone": f["id"] not in ids}
+                earlier.append(seen[key])
+            seen[key]["mornings"].append(g)
+    return {"trunk": trunk_id, "morning": m, "from": frm, "facts": now, "earlier": earlier, "left_out": [],
+            "sibling": None if sib_facts is None else {"id": sibling_id, "facts": [
+                {**f, "id_in_life": f["id"] in ids} for f in binding.desk_differs(sib_facts, now)]}}
+
+
+def probe(a):
+    """Build multi-morning recollection requests (e.g. --at 5,15,25,31) and per-morning truths to test date sensitivity."""
+    gs = _parse_at(a.at)
+    if a.frm < 1 or a.frm > gs[0]:
+        raise Refusal(f"--from ({a.frm}) must be between 1 and the earliest --at morning ({gs[0]})")
+    binding = load_binding(a.binding)
+    _check_paths(trunk=a.trunk, sibling=a.sibling, out=a.out)
+    if not os.path.isdir(a.trunk):
+        raise Refusal(f"--trunk {a.trunk} is not a folder")
+    _check_tree("trunk", a.trunk)
+    tid, attempt = check_training_trunk(binding, a.trunk, a.attempt)
+    mornings = []
+    for m in range(a.frm, gs[-1] + 1):
+        facts = binding.desk_facts(a.trunk, m)
+        if facts is None:
+            raise Refusal(f"the morning of G={m} is beyond the last complete day of the trunk")
+        mornings.append((m, facts))
+    sid = None
+    if a.sibling:
+        if not os.path.isdir(a.sibling):
+            raise Refusal(f"--sibling {a.sibling} is not a folder")
+        _check_tree("sibling", a.sibling)
+        sid = _trunk_id(a.sibling)
+        mine = [t for t in attempt["trunks"] if t.get("id") == sid]
+        if not mine or mine[0].get("class") != "development":
+            raise Refusal(f"sibling {sid!r} must be a development trunk in the attempt")
+    reqs, files = [], {}
+    by_g = dict(mornings)
+    for m in gs:
+        sib_facts = binding.desk_facts(a.sibling, m) if a.sibling else None
+        if a.sibling and sib_facts is None:
+            raise Refusal(f"the sibling holds no morning of G={m}")
+        text = _desk_text(binding, by_g[m], tail=getattr(a, "end_marker", False))
+        reqs.extend(recollect_requests(binding, tid, m, text, a.seed))
+        files[f"TRUTH-g{m}.json"] = _json(_truth_for(binding, tid, mornings, m, a.frm, sid, sib_facts))
+    files["REQUESTS-probe.jsonl"] = _jsonl(reqs)
+    manifest = {"binding": binding.NAME, "trunk": tid, "from": a.frm, "mornings": gs, "seed": a.seed,
+                "sibling": sid, "scales": list(SCALES), "attempt_sha256": _sha(Path(a.attempt).read_bytes()),
+                "files": {k: _sha(v) for k, v in sorted(files.items())}, "code": _code_hashes(binding)}
+    os.makedirs(a.out, exist_ok=True)
+    for name, raw in files.items():
+        (Path(a.out) / name).write_bytes(raw)
+    (Path(a.out) / "MANIFEST.json").write_bytes(_json(manifest))
+    print(f"Wrote {len(reqs)} probe requests for mornings {gs} into {a.out}.")
+
+
+def _unique_norm_lines(binding, reply):
+    head = binding.desk_text([]).strip().casefold()
+    tail = (getattr(binding, "DESK_TAIL", None) or "End of desk.").strip().casefold()
+    return {" ".join(x.split()).casefold() for x in (BULLET.sub("", r).strip() for r in str(reply).splitlines())
+            if x and x.casefold() != head and x.casefold() != tail}
+
+
+def mark_probe(a):
+    """Mark multi-morning probe replies and measure date sensitivity against the latest probed morning."""
+    folder = Path(a.dir)
+    manifest = _read_json(folder / "MANIFEST.json")
+    binding = load_binding(manifest["binding"])
+    gs = manifest["mornings"]
+    truths = {m: _read_json(folder / f"TRUTH-g{m}.json") for m in gs}
+    replies = {}
+    for n, r in enumerate(_read_jsonl(a.replies), 1):
+        if not isinstance(r.get("id"), str):
+            raise Refusal(f"{a.replies} line {n} needs an id that is text")
+        replies[r["id"]] = _reply_of(r)
+    by_morning = {}
+    for m in gs:
+        scales = {}
+        for s in manifest.get("scales", SCALES):
+            rid = f"recollect|D@{s:g}|g{m}"
+            rep = replies.get(rid)
+            entry = {"request": rid, "scale": s}
+            entry.update({"status": "missing"} if not isinstance(rep, str) else mark_one(binding, truths[m], rep))
+            scales[f"{s:g}"] = entry
+        by_morning[str(m)] = scales
+    last = gs[-1]
+    last_rep = replies.get(f"recollect|D@1|g{last}")
+    last_set = _unique_norm_lines(binding, last_rep) if isinstance(last_rep, str) else None
+    date_sensitivity = []
+    for m in gs:
+        rep = replies.get(f"recollect|D@1|g{m}")
+        if not isinstance(rep, str):
+            date_sensitivity.append({"morning": m, "status": "missing"})
+            continue
+        own = by_morning[str(m)]["1"]
+        as_last = mark_one(binding, truths[last], rep)
+        cur_set = _unique_norm_lines(binding, rep)
+        jacc = (len(cur_set & last_set) / len(cur_set | last_set)) if (last_set is not None and (cur_set | last_set)) else None
+        date_sensitivity.append({
+            "morning": m, "status": "marked",
+            "own_recalled": own["overall"]["recalled"], "own_n": own["overall"]["n"],
+            "own_without_met": own["without_met"]["recalled"], "own_without_met_n": own["without_met"]["n"],
+            "as_last_recalled": as_last["overall"]["recalled"], "as_last_n": as_last["overall"]["n"],
+            "as_last_without_met": as_last["without_met"]["recalled"], "as_last_without_met_n": as_last["without_met"]["n"],
+            "jaccard_with_last": round(jacc, 4) if jacc is not None else None,
+            "repeated_lines": own["repeated_lines"],
+        })
+    result = {"binding": manifest["binding"], "trunk": manifest["trunk"], "mornings": gs, "last_morning": last,
+              "by_morning": by_morning, "date_sensitivity": date_sensitivity}
+    out = Path(a.out) if a.out else folder / "RESULT.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(_json(result))
+    md = [f"# Multi-morning probe ({manifest['trunk']}, G={gs})\n",
+          f"| G | own recalled | own (no met) | scored vs G={last} | vs G={last} (no met) | line Jaccard vs G={last} | repeated |",
+          "|---:|---:|---:|---:|---:|---:|---:|"]
+    for row in date_sensitivity:
+        if row["status"] == "missing":
+            md.append(f"| {row['morning']} | missing | - | - | - | - | - |")
+        else:
+            j = "-" if row["jaccard_with_last"] is None else f"{row['jaccard_with_last']:.2f}"
+            md.append(f"| {row['morning']} | {row['own_recalled']}/{row['own_n']} | {row['own_without_met']}/{row['own_without_met_n']} "
+                      f"| {row['as_last_recalled']}/{row['as_last_n']} | {row['as_last_without_met']}/{row['as_last_without_met_n']} | {j} | {row['repeated_lines']} |")
+    out.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"Marked probe across mornings {gs} -> {out}")
+
+
 def parser():
     ap = argparse.ArgumentParser(prog="python3 -m haeresiarch.dream", description="The first dream: his desk, from memory.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -800,6 +961,8 @@ def parser():
     b.add_argument("--orders", type=int, default=2)
     b.add_argument("--changes", action="store_true")
     b.add_argument("--ask", type=int, default=0)
+    b.add_argument("--end-marker", action="store_true")
+    b.add_argument("--exam-qa", action="store_true")
     b.set_defaults(fn=build)
     m = sub.add_parser("mark")
     m.add_argument("--dir", required=True)
@@ -807,6 +970,22 @@ def parser():
     m.add_argument("--exam", action="append", default=[], metavar="LABEL=FILE")
     m.add_argument("--out")
     m.set_defaults(fn=mark)
+    p = sub.add_parser("probe")
+    p.add_argument("--binding", required=True)
+    p.add_argument("--trunk", required=True)
+    p.add_argument("--at", required=True, help="Comma-separated mornings G, e.g. 5,15,25,31")
+    p.add_argument("--from", dest="frm", type=int, default=1)
+    p.add_argument("--out", required=True)
+    p.add_argument("--sibling")
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--attempt", required=True)
+    p.add_argument("--end-marker", action="store_true")
+    p.set_defaults(fn=probe)
+    mp = sub.add_parser("mark-probe")
+    mp.add_argument("--dir", required=True)
+    mp.add_argument("--replies", required=True)
+    mp.add_argument("--out")
+    mp.set_defaults(fn=mark_probe)
     return ap
 
 
