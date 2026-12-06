@@ -713,8 +713,8 @@ def line_prompt(g, fact):
 
 QA_ANSWER_INSTRUCTION = (
     "## Your answer\n\n"
-    "Answer the user's factual question directly in one plain line, without JSON. "
-    "If you do not know or have no record of it, say plainly that you do not know."
+    "Answer the question in one plain line, without JSON. "
+    "If you do not know, or have no record of it, say so plainly."
 )
 
 

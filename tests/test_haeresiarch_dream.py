@@ -1054,7 +1054,7 @@ class EndMarkerAndProbeTest(unittest.TestCase):
             self.assertFalse(r["target"].endswith(toy.DESK_TAIL))
         for r in dream._read_jsonl(tailed / "TRAIN.jsonl") + dream._read_jsonl(tailed / "HELDOUT.jsonl"):
             self.assertTrue(r["target"].endswith("\n" + toy.DESK_TAIL))
-        self.assertTrue(json.loads((tailed / "MANIFEST.json").read_text(encoding="utf-8")).get("end_marker"))
+        self.assertEqual(json.loads((tailed / "MANIFEST.json").read_text(encoding="utf-8")).get("end_marker"), toy.DESK_TAIL)
 
     def test_probe_and_mark_probe_measure_date_sensitivity(self):
         pdir = self.tmp / "probe-out"
@@ -1075,6 +1075,57 @@ class EndMarkerAndProbeTest(unittest.TestCase):
         self.assertTrue(all(row["jaccard_with_last"] == 1.0 for row in res["date_sensitivity"]))
         self.assertTrue(all(row["repeated_lines"] == 0 for row in res["date_sensitivity"]))
         self.assertTrue((pdir / "RES.md").exists())
+
+    def _probe_argv(self, out, at="2,6"):
+        return ["probe", "--binding", "toy", "--trunk", str(self.trunk), "--sibling", str(self.sibling),
+                "--attempt", str(self.attempt), "--at", at, "--out", str(out)]
+
+    def test_probe_refuses_a_folder_that_holds_a_builds_manifest(self):
+        out = self.tmp / "b-for-probe"
+        c, _, e = call(["build", "--binding", "toy", "--trunk", str(self.trunk), "--from", "1", "--to", "3",
+                        "--attempt", str(self.attempt), "--out", str(out)])
+        self.assertEqual(c, 0, e)
+        before = (out / "MANIFEST.json").read_bytes()
+        c2, _, e2 = call(self._probe_argv(out))
+        self.assertEqual(c2, 2)
+        self.assertIn("another folder", e2)
+        self.assertEqual((out / "MANIFEST.json").read_bytes(), before)
+
+    def test_probe_run_twice_into_one_folder_succeeds(self):
+        out = self.tmp / "probe-twice"
+        self.assertEqual(call(self._probe_argv(out))[0], 0)
+        c, _, e = call(self._probe_argv(out))
+        self.assertEqual(c, 0, e)
+        self.assertIs(json.loads((out / "MANIFEST.json").read_text(encoding="utf-8")).get("probe"), True)
+
+    def test_mark_probe_refuses_a_build_folder(self):
+        out = self.tmp / "b-for-mark-probe"
+        c, _, e = call(["build", "--binding", "toy", "--trunk", str(self.trunk), "--from", "1", "--to", "3",
+                        "--attempt", str(self.attempt), "--out", str(out)])
+        self.assertEqual(c, 0, e)
+        rpath = out / "REPLIES.jsonl"
+        write_jsonl(rpath, [])
+        c2, _, e2 = call(["mark-probe", "--dir", str(out), "--replies", str(rpath)])
+        self.assertEqual(c2, 2)
+        self.assertIn("not a probe's", e2)
+        self.assertNotIn("KeyError", e2)
+
+    def test_exam_qa_is_refused_for_a_binding_without_exam_requests(self):
+        c, _, e = call(["build", "--binding", "toy", "--trunk", str(self.trunk), "--from", "1", "--to", "3",
+                        "--attempt", str(self.attempt), "--out", str(self.tmp / "b-qa"), "--exam-qa"])
+        self.assertEqual(c, 2)
+        self.assertIn("--exam-qa", e)
+        self.assertFalse((self.tmp / "b-qa" / "MANIFEST.json").exists())
+
+    def test_probe_truth_of_the_last_morning_equals_builds_truth(self):
+        g = 6
+        out, bld = self.tmp / "probe-truth", self.tmp / "build-truth"
+        self.assertEqual(call(self._probe_argv(out, at=f"2,{g}"))[0], 0)
+        c, _, e = call(["build", "--binding", "toy", "--trunk", str(self.trunk), "--sibling", str(self.sibling), "--from", "1",
+                        "--to", str(g - 1), "--attempt", str(self.attempt), "--out", str(bld)])
+        self.assertEqual(c, 0, e)
+        self.assertEqual(json.loads((out / f"TRUTH-g{g}.json").read_text(encoding="utf-8")),
+                         json.loads((bld / "TRUTH.json").read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":

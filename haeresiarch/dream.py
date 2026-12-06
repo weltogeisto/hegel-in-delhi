@@ -2,7 +2,11 @@
 
     python3 -m haeresiarch.dream build --binding NAME --trunk FOLDER --from G1 --to G2 --out DIR --attempt ATTEMPT.json
                                        [--sibling FOLDER] [--seed N] [--exam-n 40] [--soul FILE] [--orders K] [--changes] [--ask N]
+                                       [--end-marker] [--exam-qa]
     python3 -m haeresiarch.dream mark  --dir DIR --replies REPLIES.jsonl [--exam LABEL=FILE ...] [--out RESULT.json]
+    python3 -m haeresiarch.dream probe --binding NAME --trunk FOLDER --at G1,G2,... --out DIR --attempt ATTEMPT.json
+                                       [--from G] [--sibling FOLDER] [--seed N] [--end-marker]
+    python3 -m haeresiarch.dream mark-probe --dir DIR --replies REPLIES.jsonl [--out RESULT.json]
 
 Plain code, standard library only. It calls no model, reads no clock and draws only from seeds it is given: the same
 input gives the same bytes. It trains nothing. Training from the folder it writes needs the owner's word.
@@ -25,6 +29,13 @@ What build writes into DIR
                            The order of TRAIN.jsonl: the desk rows morning by morning, then the change rows in date order, then the
                            ask rows in date order. The manifest then holds "rows" (the three settings) and the counts
                            train_desk_rows, train_change_rows and train_ask_rows; without the options it holds neither.
+                           Two more options change the text and nothing else; with neither of them, and without the three above,
+                           the folder is unchanged byte for byte.
+                           --end-marker: every desk target, train and held-out, closes with the binding's DESK_TAIL line, and the
+                           manifest then holds that line under "end_marker". The binding must have a DESK_TAIL.
+                           --exam-qa: in the exam's system message the answer section of his instructions is replaced by a plain
+                           one-line instruction (the binding's QA_ANSWER_INSTRUCTION), and the manifest then holds "exam_qa": true.
+                           The binding must have exam_requests.
   HELDOUT.jsonl            the same mornings, a third order of the same lines, for the trainer's held-out loss. No new fact.
   REQUESTS-recollect.jsonl the request that asks for the recollection on the morning of G2+1: a raw /completion request
                            with a per-request "lora" field, once at scale 1 and once at scale 0 (the plain model).
@@ -38,6 +49,16 @@ What build writes into DIR
                            The note says the targets are the engine's own ledger lines, made by code from its record, and which
                            words of them a model wrote (the binding's DESK_MODEL_WORDS, also kept apart as model_words).
 
+What probe writes
+  REQUESTS-probe.jsonl     the recollection request of each morning of --at, at each scale (1 and 0), as build writes it for one
+                           morning. --end-marker closes the desk text of each request with the DESK_TAIL line, as build does.
+  TRUTH-g<G>.json          the truth of each of those mornings, as build's TRUTH.json holds it for the morning of G, the facts of
+                           earlier mornings counted from --from (default 1).
+  MANIFEST.json            "probe": true, the mornings, the sibling, the scales, and the sha256 of every file written and of the code files.
+  It trains nothing. It refuses what build refuses for the trunk, the sibling and the paths, a morning the trunk's complete days
+  do not reach, --end-marker for a binding without DESK_TAIL, and an out folder that already holds a MANIFEST.json whose file
+  hashes differ from what the probe would write (run again with the same arguments, it writes the same bytes).
+
 What build refuses (a plain message, exit code 2)
   a trunk that the room does not record as a training trunk. The class of a life is declared in its attempt and is not in
   its folder, so --attempt is always needed: it must pass the room's check, name the binding, and name the trunk, by its
@@ -49,6 +70,7 @@ What build refuses (a plain message, exit code 2)
   a trunk or sibling that holds a link (a file or a folder) whose target is outside the folder.
   a morning (G2+1, or any from G1) that the trunk's complete days do not reach.
   an out folder that already holds a MANIFEST.json whose file hashes differ from what would be written.
+  --end-marker for a binding without a DESK_TAIL, and --exam-qa for a binding without exam_requests.
 
 What mark reads and says
   A reply is read line by line (bullets and numbers are taken off). Each line is given to ONE fact at most: of the facts a line
@@ -80,6 +102,12 @@ What mark reads and says
   once), those of that file, under result["exams"][LABEL] with the ids marked right. RESULT.md has a section for each label. The exam, and the recollection itself, ask about the morning of G2+1, whose desk the rows teach: they test
   memory of trained rows, not a held-out morning. RESULT.md says so.
   Writes RESULT.json and a short RESULT.md.
+
+What mark-probe says
+  It reads the folder probe wrote (a folder whose manifest is not a probe's is refused) and a replies file with the ids of the
+  probe's requests. For each morning it gives that morning's own marks, as mark gives them. It gives the same reply marked against
+  the last probed morning, and the share of lines the reply has in common with the reply for the last probed morning (the
+  overlap of the two sets of lines). It counts the repeated lines of each reply. It writes the JSON and a short table beside it.
 """
 
 import argparse
@@ -379,6 +407,32 @@ def _code_hashes(binding):
     return {p: _sha((REPO / p).read_bytes()) for p in sorted(set(paths))}
 
 
+def _truth_for(binding, trunk_id, mornings_all, m, frm, sibling_id=None, sib_facts=None, left_out=None):
+    """The truth of morning `m` from `mornings_all` (list of (g, facts) covering frm..m): the one definition build and probe share."""
+    by_g = dict(mornings_all)
+    now = by_g[m]
+    ids = {f["id"] for f in now}
+    seen, earlier = {}, []
+    for g, facts in mornings_all:
+        if g >= m:
+            break
+        for f in binding.desk_differs(facts, now):
+            key = (f["id"], f["sig"])
+            if key not in seen:
+                seen[key] = {**f, "mornings": [], "gone": f["id"] not in ids}
+                earlier.append(seen[key])
+            seen[key]["mornings"].append(g)
+    return {"trunk": trunk_id, "morning": m, "from": frm, "facts": now, "earlier": earlier, "left_out": left_out or [],
+            "sibling": None if sib_facts is None else {"id": sibling_id, "facts": [
+                {**f, "id_in_life": f["id"] in ids} for f in binding.desk_differs(sib_facts, now)]}}
+
+
+def _tail_of(binding):
+    """The binding's DESK_TAIL when it is a non-empty text, else None."""
+    t = getattr(binding, "DESK_TAIL", None)
+    return t if isinstance(t, str) and t.strip() else None
+
+
 def build(a):
     if a.frm < 1 or a.to < a.frm:
         raise Refusal("--from must be at least 1 and --to at least --from")
@@ -423,6 +477,10 @@ def build(a):
         lacking = [h for h in hooks if not callable(getattr(binding, h, None))] if on else []
         if lacking:
             raise Refusal(f"{flag} needs the binding to have " + ", ".join(lacking))
+    if end_marker and not _tail_of(binding):
+        raise Refusal("--end-marker needs the binding to have DESK_TAIL")
+    if exam_qa and not callable(getattr(binding, "exam_requests", None)):
+        raise Refusal("--exam-qa needs the binding to have exam_requests")
     train, held, left = build_rows(binding, tid, mornings, a.seed, orders, changes, ask, end_marker=end_marker)
     guard_questions(binding, train + held)
     text = _desk_text(binding, now, tail=end_marker)
@@ -434,20 +492,10 @@ def build(a):
         except OSError as e:
             raise Refusal(f"cannot read the soul file {soul_path}: {e.strerror}") from None
     items = exam_items(binding, a.trunk, tid, last, a.exam_n, a.seed)
-    ids = {f["id"] for f in now}
-    seen, earlier = {}, []
-    for m, facts in mornings[:-1]:
-        for f in binding.desk_differs(facts, now):
-            key = (f["id"], f["sig"])
-            if key not in seen:
-                seen[key] = {**f, "mornings": [], "gone": f["id"] not in ids}
-                earlier.append(seen[key])
-            seen[key]["mornings"].append(m)
     leaving = getattr(binding, "desk_left_out", None)
     left_out = {m: (leaving(a.trunk, m) or []) if leaving else [] for m, _ in mornings}
-    truth = {"trunk": tid, "morning": last, "from": a.frm, "facts": now, "earlier": earlier, "left_out": left_out[last],
-             "sibling": None if sib is None else {"id": _trunk_id(a.sibling), "facts": [
-                 {**f, "id_in_life": f["id"] in ids} for f in binding.desk_differs(sib, now)]}}
+    truth = _truth_for(binding, tid, mornings, last, a.frm, None if sib is None else _trunk_id(a.sibling), sib, left_out[last])
+    earlier = truth["earlier"]
     files = {"TRAIN.jsonl": _jsonl(train), "HELDOUT.jsonl": _jsonl(held),
              "REQUESTS-recollect.jsonl": _jsonl(recollect_requests(binding, tid, last, text, a.seed)),
              "REQUESTS-exam.jsonl": _jsonl(exam_requests(binding, items, soul, a.seed, plain_qa=exam_qa)),
@@ -488,7 +536,7 @@ def build(a):
                                    "train_change_rows": sum(1 for r in train if r["id"].endswith("|new")),
                                    "train_ask_rows": sum(1 for r in train if "|ask|" in r["id"])})
     if end_marker:
-        manifest["end_marker"] = True
+        manifest["end_marker"] = binding.DESK_TAIL
     if exam_qa:
         manifest["exam_qa"] = True
     mpath = Path(a.out) / "MANIFEST.json"
@@ -607,7 +655,7 @@ def mark_one(binding, truth, reply):
     """The marks of one reply that is there (a text, possibly empty)."""
     now, earlier = truth["facts"], truth["earlier"]
     head = binding.desk_text([]).strip().casefold()
-    tail = (getattr(binding, "DESK_TAIL", None) or "End of desk.").strip().casefold()
+    tail = (_tail_of(binding) or "").strip().casefold() or None
     lines, repeated, seen = [], 0, set()
     for x in (BULLET.sub("", r).strip() for r in str(reply).splitlines()):
         if not x or x.casefold() == head or x.casefold() == tail:
@@ -808,37 +856,20 @@ def _parse_at(text):
     return sorted(set(vals))
 
 
-def _truth_for(binding, trunk_id, mornings_all, m, frm, sibling_id=None, sib_facts=None):
-    """Build TRUTH dict for morning `m` from `mornings_all` (list of (g, facts) covering frm..m)."""
-    by_g = dict(mornings_all)
-    now = by_g[m]
-    ids = {f["id"] for f in now}
-    seen, earlier = {}, []
-    for g, facts in mornings_all:
-        if g >= m:
-            break
-        for f in binding.desk_differs(facts, now):
-            key = (f["id"], f["sig"])
-            if key not in seen:
-                seen[key] = {**f, "mornings": [], "gone": f["id"] not in ids}
-                earlier.append(seen[key])
-            seen[key]["mornings"].append(g)
-    return {"trunk": trunk_id, "morning": m, "from": frm, "facts": now, "earlier": earlier, "left_out": [],
-            "sibling": None if sib_facts is None else {"id": sibling_id, "facts": [
-                {**f, "id_in_life": f["id"] in ids} for f in binding.desk_differs(sib_facts, now)]}}
-
-
 def probe(a):
     """Build multi-morning recollection requests (e.g. --at 5,15,25,31) and per-morning truths to test date sensitivity."""
     gs = _parse_at(a.at)
     if a.frm < 1 or a.frm > gs[0]:
         raise Refusal(f"--from ({a.frm}) must be between 1 and the earliest --at morning ({gs[0]})")
     binding = load_binding(a.binding)
+    if getattr(a, "end_marker", False) and not _tail_of(binding):
+        raise Refusal("--end-marker needs the binding to have DESK_TAIL")
     _check_paths(trunk=a.trunk, sibling=a.sibling, out=a.out)
     if not os.path.isdir(a.trunk):
         raise Refusal(f"--trunk {a.trunk} is not a folder")
     _check_tree("trunk", a.trunk)
     tid, attempt = check_training_trunk(binding, a.trunk, a.attempt)
+    leaving = getattr(binding, "desk_left_out", None)
     mornings = []
     for m in range(a.frm, gs[-1] + 1):
         facts = binding.desk_facts(a.trunk, m)
@@ -862,21 +893,28 @@ def probe(a):
             raise Refusal(f"the sibling holds no morning of G={m}")
         text = _desk_text(binding, by_g[m], tail=getattr(a, "end_marker", False))
         reqs.extend(recollect_requests(binding, tid, m, text, a.seed))
-        files[f"TRUTH-g{m}.json"] = _json(_truth_for(binding, tid, mornings, m, a.frm, sid, sib_facts))
+        files[f"TRUTH-g{m}.json"] = _json(_truth_for(binding, tid, mornings, m, a.frm, sid, sib_facts,
+                                                       (leaving(a.trunk, m) or []) if leaving else []))
     files["REQUESTS-probe.jsonl"] = _jsonl(reqs)
-    manifest = {"binding": binding.NAME, "trunk": tid, "from": a.frm, "mornings": gs, "seed": a.seed,
+    manifest = {"probe": True, "binding": binding.NAME, "trunk": tid, "from": a.frm, "mornings": gs, "seed": a.seed,
                 "sibling": sid, "scales": list(SCALES), "attempt_sha256": _sha(Path(a.attempt).read_bytes()),
                 "files": {k: _sha(v) for k, v in sorted(files.items())}, "code": _code_hashes(binding)}
+    mpath = Path(a.out) / "MANIFEST.json"
+    if mpath.exists():
+        old = _read_json(mpath)
+        if not isinstance(old, dict) or old.get("files") != manifest["files"]:
+            raise Refusal(f"{a.out} already holds a MANIFEST.json whose hashes differ from what this probe would write; "
+                          "use another folder")
     os.makedirs(a.out, exist_ok=True)
     for name, raw in files.items():
         (Path(a.out) / name).write_bytes(raw)
-    (Path(a.out) / "MANIFEST.json").write_bytes(_json(manifest))
+    mpath.write_bytes(_json(manifest))
     print(f"Wrote {len(reqs)} probe requests for mornings {gs} into {a.out}.")
 
 
 def _unique_norm_lines(binding, reply):
     head = binding.desk_text([]).strip().casefold()
-    tail = (getattr(binding, "DESK_TAIL", None) or "End of desk.").strip().casefold()
+    tail = (_tail_of(binding) or "").strip().casefold() or None
     return {" ".join(x.split()).casefold() for x in (BULLET.sub("", r).strip() for r in str(reply).splitlines())
             if x and x.casefold() != head and x.casefold() != tail}
 
@@ -885,6 +923,8 @@ def mark_probe(a):
     """Mark multi-morning probe replies and measure date sensitivity against the latest probed morning."""
     folder = Path(a.dir)
     manifest = _read_json(folder / "MANIFEST.json")
+    if not isinstance(manifest, dict) or manifest.get("probe") is not True or not isinstance(manifest.get("mornings"), list):
+        raise Refusal(f"{a.dir} is not a probe's folder (made by probe): its MANIFEST.json is not a probe's")
     binding = load_binding(manifest["binding"])
     gs = manifest["mornings"]
     truths = {m: _read_json(folder / f"TRUTH-g{m}.json") for m in gs}

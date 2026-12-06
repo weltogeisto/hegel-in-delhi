@@ -277,13 +277,11 @@ def _make(state, date, world):
         one = eco.engagement_lines(t, dict(st, engagements=[e]))           # Economy.engagement_lines: the next session
         who = cast[e["with"]]
         line = one[0] if one else f"{e['what']} for {who['name']}, {e['days']} at {e['t']}, ₹{e['pay']:,} in cash."
-        sess_day = next((d + dt.timedelta(days=i) for i in range(8)
-                         if one and one[0].startswith(f"{WEEKDAYS[(d + dt.timedelta(days=i)).weekday()]} "
-                                                      f"{(d + dt.timedelta(days=i)).day} "
-                                                      f"{(d + dt.timedelta(days=i)).strftime('%B')} ")), None)
+        ahead = [d + dt.timedelta(days=i) for i in range(8)]               # Economy.engagement_lines looks this far ahead
+        sday = next((x for x in ahead if one and one[0].startswith(f"{WEEKDAYS[x.weekday()]} {x.day} {x.strftime('%B')} ")), None)
         names = sorted(names_of(who) | {who["name"]})
-        needles = ([[p, v, f] for p in _phrases(e["what"]) for v in names for f in _day_forms(sess_day, False)]
-                   if sess_day else [[p, v] for p in _phrases(e["what"]) for v in names])
+        needles = ([[p, v, f] for p in _phrases(e["what"]) for v in names for f in _day_forms(sday, False)]
+                   if sday else [[p, v] for p in _phrases(e["what"]) for v in names])              # the day belongs to the fact
         out.append(_fact("engage", e["id"], line, needles, e.get("from"), e["id"]))
 
     p = st.get("post") or {}                                               # letters

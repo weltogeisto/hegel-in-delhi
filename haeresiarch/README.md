@@ -236,13 +236,19 @@ python3 -m haeresiarch note     PASSPORT.json --kind cycle --attempt ATTEMPT.jso
 python3 -m haeresiarch passport PASSPORT.json [--head SHA256]
 
 python3 -m haeresiarch.dream build --binding NAME --attempt ATTEMPT.json --trunk FOLDER --from G1 --to G2 --out DIR
-                                   [--sibling FOLDER] [--seed N] [--exam-n 40] [--soul FILE]
+                                   [--sibling FOLDER] [--seed N] [--exam-n 40] [--soul FILE] [--orders K] [--changes] [--ask N]
+                                   [--end-marker] [--exam-qa]
 python3 -m haeresiarch.dream mark  --dir DIR --replies REPLIES.jsonl [--exam LABEL=FILE ...] [--out RESULT.json]
+python3 -m haeresiarch.dream probe --binding NAME --attempt ATTEMPT.json --trunk FOLDER --at G1,G2,... --out DIR
+                                   [--from G] [--sibling FOLDER] [--seed N] [--end-marker]
+python3 -m haeresiarch.dream mark-probe --dir DIR --replies REPLIES.jsonl [--out RESULT.json]
 ```
 
 `score` turns the forks a plan drew into score rows, one file for each arm; it checks the plan against itself first, so a fork cannot be read from another fork's folder or under another class. `mark` with `--arm`, `--trunk` and `--book` also writes the exam's marks as score rows, and refuses an exam drawn from another trunk's life. `scout` takes them all.
 
 `dream build` turns the mornings of one training trunk into a dream's rows: each morning's desk, as the binding compiles it from the ledger, in two orders, with a third order held out. It refuses a trunk the attempt does not name as a training trunk, and any folder of evaluation material. A sibling must be a development trunk of the same attempt: a sealed life is not opened for a dream, and a training life is no control. The manifest's note says the targets are the engine's own lines, made by code, and which words a model wrote. `dream mark` reads a recollection against the last morning's facts: recalled, missed, stale, foreign (true only in a sibling life), invented. It counts the lines of a reply given to a fact of this morning's desk (`lines_desk`) apart from the lines that match a fact of an earlier morning or of the sibling life (`lines_elsewhere`). It trains nothing; training from its folder needs the owner's word.
+
+`dream probe` writes the recollection requests of several mornings (`--at`) and the truth of each, so that one adapter can be asked on different dates without new training; `dream mark-probe` marks the replies, each against its own morning and against the last one, and says how many lines a reply shares with the last morning's. Neither writes into a folder that holds another manifest. Two flags of `dream build` are off unless given: `--end-marker` closes every desk target with the binding's `DESK_TAIL` line (the manifest holds that line), and `--exam-qa` gives the exam a plain one-line answer instruction in place of the answer section of his instructions. Without them the folder is the same, byte for byte.
 
 Standard library only. No model is called and no network is touched by the room. Every command ends a bad input with a plain sentence.
 
