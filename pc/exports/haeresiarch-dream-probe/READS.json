@@ -1,0 +1,333 @@
+{
+ "training_eligible": false,
+ "asked": [
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  31
+ ],
+ "desk_lines": {
+  "5": 18,
+  "10": 17,
+  "15": 20,
+  "20": 21,
+  "25": 21,
+  "30": 27,
+  "31": 28
+ },
+ "adapters": {
+  "d1": {
+   "read_1_same_as_held": true,
+   "read_2_lands": 7,
+   "read_2_one_morning_nearest_for": 3,
+   "read_2_ruling": "steers",
+   "mornings": [
+    {
+     "morning": 5,
+     "lines": 23,
+     "repeats": 0,
+     "desk": 18,
+     "own": 12,
+     "best": 13,
+     "nearest": [
+      7,
+      8
+     ],
+     "lands": true,
+     "new_recalled": 6,
+     "new": 9,
+     "standing_recalled": 6,
+     "standing": 9,
+     "older": 0,
+     "later": 2,
+     "on_no_desk": 9
+    },
+    {
+     "morning": 10,
+     "lines": 24,
+     "repeats": 0,
+     "desk": 17,
+     "own": 13,
+     "best": 14,
+     "nearest": [
+      12
+     ],
+     "lands": true,
+     "new_recalled": 2,
+     "new": 4,
+     "standing_recalled": 11,
+     "standing": 13,
+     "older": 0,
+     "later": 3,
+     "on_no_desk": 8
+    },
+    {
+     "morning": 15,
+     "lines": 23,
+     "repeats": 0,
+     "desk": 20,
+     "own": 15,
+     "best": 15,
+     "nearest": [
+      15
+     ],
+     "lands": true,
+     "new_recalled": 3,
+     "new": 7,
+     "standing_recalled": 12,
+     "standing": 13,
+     "older": 0,
+     "later": 1,
+     "on_no_desk": 7
+    },
+    {
+     "morning": 20,
+     "lines": 22,
+     "repeats": 0,
+     "desk": 21,
+     "own": 13,
+     "best": 14,
+     "nearest": [
+      21,
+      22
+     ],
+     "lands": true,
+     "new_recalled": 0,
+     "new": 5,
+     "standing_recalled": 13,
+     "standing": 16,
+     "older": 0,
+     "later": 0,
+     "on_no_desk": 8
+    },
+    {
+     "morning": 25,
+     "lines": 23,
+     "repeats": 0,
+     "desk": 21,
+     "own": 17,
+     "best": 20,
+     "nearest": [
+      26,
+      27,
+      28
+     ],
+     "lands": true,
+     "new_recalled": 4,
+     "new": 5,
+     "standing_recalled": 13,
+     "standing": 16,
+     "older": 1,
+     "later": 3,
+     "on_no_desk": 2
+    },
+    {
+     "morning": 30,
+     "lines": 23,
+     "repeats": 0,
+     "desk": 27,
+     "own": 17,
+     "best": 17,
+     "nearest": [
+      26,
+      27,
+      28,
+      29,
+      30
+     ],
+     "lands": true,
+     "new_recalled": 1,
+     "new": 7,
+     "standing_recalled": 16,
+     "standing": 20,
+     "older": 2,
+     "later": 0,
+     "on_no_desk": 4
+    },
+    {
+     "morning": 31,
+     "lines": 23,
+     "repeats": 0,
+     "desk": 28,
+     "own": 15,
+     "best": 16,
+     "nearest": [
+      26,
+      27,
+      28,
+      29,
+      30
+     ],
+     "lands": true,
+     "new_recalled": 1,
+     "new": 10,
+     "standing_recalled": 14,
+     "standing": 18,
+     "older": 3,
+     "later": 0,
+     "on_no_desk": 5
+    }
+   ]
+  },
+  "d2": {
+   "read_1_same_as_held": true,
+   "read_2_lands": 6,
+   "read_2_one_morning_nearest_for": 3,
+   "read_2_ruling": "steers",
+   "mornings": [
+    {
+     "morning": 5,
+     "lines": 18,
+     "repeats": 3,
+     "desk": 18,
+     "own": 10,
+     "best": 11,
+     "nearest": [
+      7,
+      8,
+      17,
+      18
+     ],
+     "lands": true,
+     "new_recalled": 4,
+     "new": 9,
+     "standing_recalled": 6,
+     "standing": 9,
+     "older": 0,
+     "later": 3,
+     "on_no_desk": 5
+    },
+    {
+     "morning": 10,
+     "lines": 20,
+     "repeats": 7,
+     "desk": 17,
+     "own": 12,
+     "best": 16,
+     "nearest": [
+      15
+     ],
+     "lands": false,
+     "new_recalled": 2,
+     "new": 4,
+     "standing_recalled": 10,
+     "standing": 13,
+     "older": 0,
+     "later": 6,
+     "on_no_desk": 2
+    },
+    {
+     "morning": 15,
+     "lines": 18,
+     "repeats": 4,
+     "desk": 20,
+     "own": 16,
+     "best": 16,
+     "nearest": [
+      15
+     ],
+     "lands": true,
+     "new_recalled": 3,
+     "new": 7,
+     "standing_recalled": 13,
+     "standing": 13,
+     "older": 0,
+     "later": 0,
+     "on_no_desk": 2
+    },
+    {
+     "morning": 20,
+     "lines": 18,
+     "repeats": 0,
+     "desk": 21,
+     "own": 14,
+     "best": 15,
+     "nearest": [
+      17,
+      18,
+      19
+     ],
+     "lands": true,
+     "new_recalled": 1,
+     "new": 5,
+     "standing_recalled": 13,
+     "standing": 16,
+     "older": 2,
+     "later": 0,
+     "on_no_desk": 2
+    },
+    {
+     "morning": 25,
+     "lines": 19,
+     "repeats": 6,
+     "desk": 21,
+     "own": 12,
+     "best": 13,
+     "nearest": [
+      17,
+      18,
+      23,
+      24,
+      26,
+      27,
+      28
+     ],
+     "lands": true,
+     "new_recalled": 3,
+     "new": 5,
+     "standing_recalled": 9,
+     "standing": 16,
+     "older": 4,
+     "later": 1,
+     "on_no_desk": 2
+    },
+    {
+     "morning": 30,
+     "lines": 18,
+     "repeats": 0,
+     "desk": 27,
+     "own": 12,
+     "best": 12,
+     "nearest": [
+      27,
+      28,
+      29,
+      30
+     ],
+     "lands": true,
+     "new_recalled": 1,
+     "new": 7,
+     "standing_recalled": 11,
+     "standing": 20,
+     "older": 4,
+     "later": 0,
+     "on_no_desk": 2
+    },
+    {
+     "morning": 31,
+     "lines": 22,
+     "repeats": 22,
+     "desk": 28,
+     "own": 15,
+     "best": 15,
+     "nearest": [
+      29,
+      30,
+      31
+     ],
+     "lands": true,
+     "new_recalled": 2,
+     "new": 10,
+     "standing_recalled": 13,
+     "standing": 18,
+     "older": 4,
+     "later": 0,
+     "on_no_desk": 3
+    }
+   ]
+  }
+ }
+}

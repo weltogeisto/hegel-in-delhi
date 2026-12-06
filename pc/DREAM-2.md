@@ -89,9 +89,20 @@ By the declared reads the outcome is unchanged for both dreams: 1 fails. Two sen
 
 **Before any next run:**
 
-1. Ask the adapters that exist for other mornings and at other checkpoints. It needs no training, and shows whether the date in the prompt does anything and whether the loss chose the right step. It needs Welt's yes, as every use of the PC does.
+1. Ask the adapters that exist for other mornings and at other checkpoints. It needs no training, and shows whether the date in the prompt does anything and whether the loss chose the right step. It needs Welt's yes, as every use of the PC does. **Done for the mornings on 6 December** (`DECISIONS.md` 83): see "The probe" below. Other checkpoints have not been asked.
 2. Correct what measures. The marker is done. Still open, both in the build: the needed words of an engagement (the day belongs to them), and the exam's wording of a refusal.
-3. A next dream changes one thing and is declared after 1 and 2. The check's own proposal for it: leave the figures that change daily to the page he is given each morning, and train the weights on what lasts.
+3. A next dream changes one thing and is declared after 1 and 2. The check's own proposal for it was to leave the figures that change daily to the page he is given each morning, and to train the weights on what lasts. The probe points the other way: the date steers, so the one change is to weight the present.
+
+## The probe: the date steers (6 December)
+
+Both adapters were asked for seven mornings of the trained life, with no training and no change to either (`pc/exports/haeresiarch-dream-probe/PROBE.md`, declared before any reply; numbers in `READS.json` beside it).
+
+- **The date steers what both write.** Dream 1's reply is nearest to the morning asked, or to one within three of it, on 7 of 7 mornings; dream 2's on 6 of 7. No single morning is the nearest for more than 3 of the 7. Neither adapter writes one desk for the whole month.
+- **What is new comes back least, on every morning.** Lines that had stood three mornings or fewer: 17 of 47 for dream 1, 16 of 47 for dream 2. Lines that had stood longer: 85 of 105 and 75 of 105. The last morning's shortfall is the sharpest case of this, not a special one.
+- **Dream 1 is the better base.** It never repeats a line and keeps closer to the date. Dream 2 repeats in five of its seven replies, and its nearest mornings are spread.
+- **The length does not follow the date.** Dream 1 writes 22 to 24 lines for desks of 17 to 28.
+
+**What follows, as declared before the replies:** a next dream weights the present, as its one change. It needs Welt's word and its own declaration.
 
 ## For the PC seat
 
