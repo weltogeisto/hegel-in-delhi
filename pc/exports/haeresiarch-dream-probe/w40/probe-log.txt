@@ -1,0 +1,12 @@
+[2026-12-06T16:05:44] probe begins; Windows booted 2026-12-06 09:35; his server pinned
+[2026-12-06T16:05:45] hash check: all three match
+[2026-12-06T16:06:18] his server stopped; gpu 955 MiB
+[2026-12-06T16:07:37] d1: trial server ready; /lora-adapters [{"id":0,"path":"/home/ai/w38/jobs/dream-run/converted/adapter-f16.gguf","scale":1.0,"task_name":"","prompt_prefix":""}]
+{"requests": 7, "replied": 7, "complete": true, "stop_types": {"eos": 7}} 0 failed
+[2026-12-06T16:09:32] d1: 7 of 7 {'eos': 7} 0 failed
+[2026-12-06T16:11:02] d2: trial server ready; /lora-adapters [{"id":0,"path":"/home/ai/w39/jobs/dream-run/converted/adapter-f16.gguf","scale":1.0,"task_name":"","prompt_prefix":""}]
+{"requests": 7, "replied": 7, "complete": true, "stop_types": {"eos": 7}} 0 failed
+[2026-12-06T16:12:52] d2: 7 of 7 {'eos': 7} 0 failed
+[2026-12-06T16:13:02] starting his server through the Windows starter
+ERFOLGREICH: Es wurde versucht, die geplante Aufgabe "Hegel Qwen 8082 GPU" auszufÅhren.
+[2026-12-06T16:14:26] his server answers, pin matches, gpu 19616 MiB
