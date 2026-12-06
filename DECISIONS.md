@@ -302,6 +302,7 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **The word.** The cloud had written to him that a next dream needs his word, with its recommendation: the first dream's rows and recipe, with more rows for the last week's desks, and the same seven mornings asked again. It takes "lets move on then!" as that word, for that dream and for nothing wider.
     - **Covered:** the rows built with `--recent 7`, the rehearsal, one run under the recipe `dream`, and the asking: the recollection, the exam with the adapter on and off, and the probe's seven mornings. The declaration is `pc/DREAM-3.md`, the task W41.
     - **Not covered:** a second run, any other change to the rows or the recipe, loading an adapter for him, releasing him. He stays held (decision 80).
+    - **Now, not at 20:00** (Welt, about 17:35: "because you can run it now, no?"). The launcher's day window, a same-day job started from 09:00 to 20:00, now ends at 23:00 Berlin instead of 20:00 (`pc/run_training4.py`). It was 20:00 because the PC ran from about nine to nine; Welt keeps it on tonight. A day start still never runs past midnight, the night window is unchanged, and no power setting changes: the Guard's cutoff stays Monday 09:35 Berlin.
     - **One change.** The second dream changed four things at once and could not say which one did what. This one repeats the last seven mornings' desk rows word for word, the last morning seven times, and changes nothing else. Its reads are declared before any row is built.
 
 ## Ideas, not yet decided

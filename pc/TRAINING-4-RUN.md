@@ -37,7 +37,7 @@ Three optimizer steps, one evaluation, one checkpoint, conversion to GGUF, one s
     python3 -m pc.run_training4 --write-intent JOBS/t4-rehearsal --restore-by ISO_TIME --rehearsal < machine-config.json
     python3 -m pc.run_training4 --intent JOBS/t4-rehearsal/INTENT.json --intent-sha256 HASH --detach
 
-The first command prints the hash. A rehearsal can run by day (started 09:00 to 20:00, restored by 20:00 the same day) or at night (see the window below).
+The first command prints the hash. A rehearsal or a run can go by day (started 09:00 to 20:00, restored by 23:00 the same day; it was 20:00 until 6 December, `DECISIONS.md` 84) or at night (see the window below).
 
 It takes about 30 minutes. When it ends, `RUN-END.json` says `LETTERS_REHEARSAL_PASSED` or `LETTERS_REHEARSAL_FAILED`. `REHEARSAL.json` has each gate and the measured timings. It passes only if:
 
