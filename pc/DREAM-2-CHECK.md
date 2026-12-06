@@ -2,6 +2,8 @@
 
 Welt, 6 December 2026, in the cloud session, after the reading below was put to him: "let neon double check after." This page is the brief for that check. It is written for a reader who has not seen this project.
 
+**Checked on 6 December** by Neon, read only. The outcome, verified by the cloud against the files, is in `pc/DREAM-2.md`: "Corrected after the check" and "A reading of why, checked". In short: C1 confirmed, and three facts have older versions under other ids that the count below misses. C2 partly refuted: the plain count of current rows predicts recall far better than old against current, and two marks were wrong. C3 holds as an argument and is untested. C4 partly refuted: the second dream did not worsen the share of old to current rows; it thinned the last morning's share of all rows. The brief below stands as it was written.
+
 **What is asked of you.** An independent check of one analysis before it steers the next experiment. Count for yourself first, then compare with the numbers here. Try to refute the claims; do not start from them. Report to Welt in a few lines per claim: confirmed, refuted or not shown, with your own counts and what you would change.
 
 ## Ground rules
