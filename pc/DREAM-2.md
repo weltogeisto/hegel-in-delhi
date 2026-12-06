@@ -51,6 +51,18 @@ The rows were 274 to train and the first dream's 31 held out, byte for byte (W39
 
 The run is entered in the room's passport as its second cycle (`haeresiarch note --kind cycle`, run `dream-2-20261205`, `w39/CYCLE-BODY.json`).
 
+## A reading of why (6 December), not yet double-checked
+
+**The rows teach the month, and the month outvotes the morning.** Counted on the training rows of both dreams: of the last morning's 28 facts, 9 have an earlier version, and in all 9 the older form stands in more rows than the current one. A desk taught as 31 daily snapshots repeats yesterday's version more often than today's; four orders multiplied that.
+
+| Facts of the last morning | Dream 1 | Dream 2 |
+|---|---|---|
+| 19 with no earlier version | 13 recalled, 6 missed | 13 recalled, 6 missed |
+| 9 with an earlier version | 4 recalled, 3 stale, 2 missed | 3 recalled, 5 stale, 1 missed |
+| of all 28, the 4 that stand only on the last morning | 0 recalled | 0 recalled |
+
+This is a reading on 28 facts of one life, and part of it is true by construction (only a fact with an earlier version can be stale). It is not yet a finding. Welt, 6 December: "let neon double check after." The brief for that check, with the count for every fact, the weak points and the proposals that follow, is `pc/DREAM-2-CHECK.md`. No run is declared on it before the check.
+
 ## For the PC seat
 
 One task, W39 in `pc/TASKS.md`, at once. `D1` below is `pc/exports/haeresiarch-dream-1`, `D2` is `pc/exports/haeresiarch-dream-2`.
