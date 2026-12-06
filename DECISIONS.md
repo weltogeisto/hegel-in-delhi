@@ -292,6 +292,11 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **The passport.** The finished run of 5 December is the room's second cycle, under the second word, dated 5 December.
     - **Until 10:00** nothing else runs on the PC. Hegel stays held (80).
 
+83. **The probe of the two adapters** (6 December). Welt had the cloud's reading of the dreams checked by a second model: "let neon double check after." He sent the check's report to the cloud twice, with no words of his own. Its proposed order puts first: ask the adapters that exist for several mornings, with no training. The cloud takes the report so sent as his word for that probe and for nothing more.
+    - **Covered.** Asking dream 1's and dream 2's adapters for seven mornings on a trial server, as declared in `pc/exports/haeresiarch-dream-probe/PROBE.md` before any reply. His server stops for the asking and comes back with its pin.
+    - **Not covered.** Any training, any conversion of another checkpoint, any change to an adapter, loading one for him, releasing him. Each waits for Welt's own words.
+    - **Why now.** It decides what a next dream is: whether the date in the prompt steers what the adapter writes, or whether it holds one desk for the whole month.
+
 ## Ideas, not yet decided
 
 - **A notebook of the age** (built, off: decision 56). The owl keeps a short running summary (about 1,000–1,500 characters) of what he has come to understand about this century: machines, institutions, events, people, and how his view of each has shifted. It enters his prompt every day, so what he learned weeks ago stays in front of him. It records only what he met and thought; it never steers him. Reason: today his prompt remembers only the last moments and the owl's gist of three nights, so older discoveries are allowed by the 1831 gate but fade from view.
