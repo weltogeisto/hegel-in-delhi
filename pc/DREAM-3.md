@@ -81,7 +81,8 @@ One task, W41 in `pc/TASKS.md`, at once. `D1` is `pc/exports/haeresiarch-dream-1
 **The rehearsal, the run and the asking** exactly as W37 ran them on 5 December (`pc/DREAM-1.md`, "For the PC seat", W37 steps 2 to 7, and the seat's own `D1/w37/dream.sh`), with these differences:
 
 - The machine configuration has `"recipe_name": "dream"`, as the first dream's, and `train` and `heldout` point at `D3/build/TRAIN.jsonl` and `HELDOUT.jsonl`.
-- The window is the night's: `--restore-by 2026-12-07T07:15:00Z` (08:15 Berlin on Monday) for both. The Guard's cutoff is Monday 09:35 Berlin.
+- **The rehearsal now, by day:** `--restore-by 2026-12-06T19:00:00Z` (20:00 Berlin). The launcher takes a night window only for a job started from 20:00.
+- **The run from 20:00 Berlin, by night:** `--restore-by 2026-12-07T07:15:00Z` (08:15 Berlin on Monday), and the asking at once after it. The Guard's cutoff is Monday 09:35 Berlin.
 - The asking reads `D3/build/REQUESTS-recollect.jsonl` and `REQUESTS-exam.jsonl` and writes `D3/REPLIES-recollect.jsonl`, `D3/REPLIES-exam-on.jsonl` and `D3/REPLIES-exam-off.jsonl`.
 - **Then the probe, on the same trial server,** as W40 asked it: the seven requests of `P/REQUESTS-probe.jsonl` (sha256 `5f58e286104507830cfb721b85037b7717f6509ede5f02c3866f242191c5acc1`) at scale 1. Replies to `D3/REPLIES-probe.jsonl`, the ledger to `D3/w41/LEDGER-probe.json`.
 - Everything is pushed to `codex/dream-3-20261206`, the records under `D3/w41/`. Not the adapter.
