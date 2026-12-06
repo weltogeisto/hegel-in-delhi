@@ -1,0 +1,34 @@
+{
+ "scored": "2026-12-06, after the ballots were sealed on main (#232)",
+ "claude-c100": {
+  "arms": {
+   "T4c100@0.5": {
+    "judgments": 86,
+    "right": 83,
+    "accuracy": 0.965,
+    "interval": [
+     0.902,
+     0.988
+    ],
+    "passages_read_both_ways": 43,
+    "right_both_ways": 41,
+    "wrong_both_ways": 1,
+    "right_one_way": 1
+   },
+   "T4c100@1": {
+    "judgments": 86,
+    "right": 73,
+    "accuracy": 0.849,
+    "interval": [
+     0.758,
+     0.909
+    ],
+    "passages_read_both_ways": 43,
+    "right_both_ways": 32,
+    "wrong_both_ways": 2,
+    "right_one_way": 9
+   }
+  },
+  "said_X": 0.535
+ }
+}

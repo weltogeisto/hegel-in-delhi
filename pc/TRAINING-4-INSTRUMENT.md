@@ -172,3 +172,37 @@ Read now on Welt's words of 6 December in the PC session, relayed by the PC seat
 - **Four sheets** with the form evened by the rule of 26 November, unchanged: `T4c100@0.5` and `T4c100@1`, each both ways round, with a new salt kept with their keys outside the repository. `packet-c100/r1` to `r4`; `PACKET-C100.json` holds the hashes of the four texts, their keys, the packet key and the salt.
 - **Invented particulars a letter** (`particulars`, no key needed): `T4c100@0.5` 1.81, `T4c100@1` 1.98. The bar is 2.39. **Both scales meet the facts bar.** The recount leaves the final checkpoint's numbers as they were (1.67, 1.86).
 - **To read:** the Claude family, four fresh sessions, one folder each. Ballots `claude-c100-rN.jsonl`, sealed before the keys. The bars and the Paris guard as declared above.
+
+## Checkpoint 100, read (6 December, the Claude family)
+
+**At full scale, checkpoint 100 meets every bar on Vienna, by the narrowest margin. By the guard, Paris confirms it or it stays off.** The four ballots were sealed on main (#232) before the keys were applied. The keys and texts matched `PACKET-C100.json`. Each reader stayed in its own folder (checked from its tool calls). The scores are in `PAIRS-SCORE-C100.json`.
+
+| Arm (form evened) | Readers right | 95% interval | Passages right both ways / wrong both ways |
+|---|---|---|---|
+| P0, P1, P2 | 86 of 86 each | 95.7 to 100 | 43 / 0 each |
+| T4@0.5 (final, 4 December) | 86 of 86 | 95.7 to 100 | 43 / 0 |
+| T4@1 (final, 4 December) | 79 of 86 (91.9%) | 84.1 to 96.0 | 38 / 2 |
+| **T4c100@0.5** | 83 of 86 (96.5%) | 90.2 to 98.8 | 41 / 1 |
+| **T4c100@1** | **73 of 86 (84.9%)** | 75.8 to 90.9 | 32 / 2 |
+
+- **Voice: `T4c100@1` passes, by one letter.** It stands 15.1 points below P0 to P2's 100%. The interval of the difference runs from 7.7 to 24.2, clear of zero (computed as on 4 December). With 74 of 86 right it would have stood 14.0 points lower and failed. **`T4c100@0.5` fails:** 3.5 points lower.
+- **Facts pass:** 1.98 invented particulars a letter, under the 2.39 bar.
+- **No copied run.** No letter at either scale shares a run of 12 words with any row of the trained file (`271cef9f…`), the bar of `pc/TRAINING-4.md`. Against his real passage there are two runs, and the card gave both:
+  - the list of names on the opera card, 20 words at scale 1 and 14 at 0.5;
+  - on one English card, "the elite of all Italy is here … Klein and Parthey", put back into German as he wrote it: "dass die Elite von ganz Italien hier ist, und Klein und Parthey", 12 words.
+- **The classifier does not gate.** It did not qualify on 25 November.
+- **The earlier weights are closer to him than the final.** Step 100 had the lowest held-out loss, and readers tell it from him less often than step 250. Training past it taught his other letters and cost the journey's voice. Counted after the key, on the evened English:
+
+| | his | P0 to P2 | T4@1 | T4c100@0.5 | T4c100@1 |
+|---|---:|---:|---:|---:|---:|
+| dashes a passage | 9.3 | 0.1 to 0.3 | 6.4 | 3.1 | 5.8 |
+| semicolons a passage | 2.8 | 0.8 to 1.4 | 2.7 | 3.1 | 2.7 |
+| words a sentence | 33 | 14 to 15 | 28 | 26 | 32 |
+
+**What follows, as declared:**
+
+1. **The second family** reads `packet-c100`, as it reads `packet-t4` (W30). Until it has, the keys stay outside the repository.
+2. **The Paris confirmation.** Two checkpoints have now been looked at, so a pass on Vienna may be luck. Paris is the last sealed journey. Every passage is opened once, with the same bars, `T4c100@1` only, and the judgments sealed before the keys. It is declared in full before it runs, and it waits for Welt's word.
+3. **Then Welt's page, the fork night with the adapter on writing calls only, and a shadow week on his word** (`pc/TRAINING-4.md`).
+
+Until then the adapter is never loaded for him.
