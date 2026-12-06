@@ -12,7 +12,7 @@ One thing: the desk rows of the last seven mornings are repeated, word for word.
 |---|---|---|---|---|---|---|---|
 | Times in the file | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 
-- **104 train rows:** the first dream's 62, and 42 copies of rows among them. No new text and no new order of any desk.
+- **104 train rows:** the first dream's 62, byte for byte, and 42 copies of rows among them. No new text and no new order of any desk. The trainer's own check passes them.
 - **What it does to the last morning's facts.** The first dream taught the four newest facts with 2 rows of 62 each and recalled none of them. The same facts now stand in 14 rows of 104.
 
 | Rows that hold the fact's current line, first dream | The same, third dream | Facts (people met left out) | First dream recalled |
@@ -76,7 +76,7 @@ One task, W41 in `pc/TASKS.md`, at once. `D1` is `pc/exports/haeresiarch-dream-1
 2. Build once more into a scratch folder outside the checkout:
    `python3 -m haeresiarch.dream build --binding hegel_delhi --attempt D1/ATTEMPT.json --trunk D1/room/lives/t7101 --sibling D1/room/lives/d7102 --from 1 --to 30 --recent 7 --out SCRATCH`
    Exit 2 is a refusal and says why: post BLOCKED with the sentence.
-3. Every file of `SCRATCH` must have the sha256 of the same file in `D3/build`, `MANIFEST.json` included. `D3/build/HELDOUT.jsonl` and `D3/build/REQUESTS-recollect.jsonl` must have the sha256 of the same files in `D1/build`. A difference is BLOCKED.
+3. Every file of `SCRATCH` must have the sha256 of the same file in `D3/build`, `MANIFEST.json` included. `D3/build/TRAIN.jsonl` is 104 rows, sha256 `3177e1374f17adf93e884bf20156be18f32acbdae4cea4e10a962584f17c4a1f`. `D3/build/HELDOUT.jsonl` and `D3/build/REQUESTS-recollect.jsonl` must have the sha256 of the same files in `D1/build`. A difference is BLOCKED.
 
 **The rehearsal, the run and the asking** exactly as W37 ran them on 5 December (`pc/DREAM-1.md`, "For the PC seat", W37 steps 2 to 7, and the seat's own `D1/w37/dream.sh`), with these differences:
 
