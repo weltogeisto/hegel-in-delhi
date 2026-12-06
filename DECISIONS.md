@@ -297,6 +297,13 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **Not covered.** Any training, any conversion of another checkpoint, any change to an adapter, loading one for him, releasing him. Each waits for Welt's own words.
     - **Why now.** It decides what a next dream is: whether the date in the prompt steers what the adapter writes, or whether it holds one desk for the whole month.
 
+84. **The third dream: the first dream with the present weighted** (Welt, 6 December, about 17:00 Berlin, in the cloud session: "i switched it off. lets move on then!").
+    - **The PC's shutdown at 00:56 on 6 December was Welt's own.** He switched it off. No fault of the machine is looked for, and the night's records stand as written.
+    - **The word.** The cloud had written to him that a next dream needs his word, with its recommendation: the first dream's rows and recipe, with more rows for the last week's desks, and the same seven mornings asked again. It takes "lets move on then!" as that word, for that dream and for nothing wider.
+    - **Covered:** the rows built with `--recent 7`, the rehearsal, one run under the recipe `dream`, and the asking: the recollection, the exam with the adapter on and off, and the probe's seven mornings. The declaration is `pc/DREAM-3.md`, the task W41.
+    - **Not covered:** a second run, any other change to the rows or the recipe, loading an adapter for him, releasing him. He stays held (decision 80).
+    - **One change.** The second dream changed four things at once and could not say which one did what. This one repeats the last seven mornings' desk rows word for word, the last morning seven times, and changes nothing else. Its reads are declared before any row is built.
+
 ## Ideas, not yet decided
 
 - **A notebook of the age** (built, off: decision 56). The owl keeps a short running summary (about 1,000–1,500 characters) of what he has come to understand about this century: machines, institutions, events, people, and how his view of each has shifted. It enters his prompt every day, so what he learned weeks ago stays in front of him. It records only what he met and thought; it never steers him. Reason: today his prompt remembers only the last moments and the owl's gist of three nights, so older discoveries are allowed by the 1831 gate but fade from view.

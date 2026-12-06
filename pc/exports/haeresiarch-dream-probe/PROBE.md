@@ -82,7 +82,7 @@ Dream 2's miss is G = 10: its reply is nearest to morning 15.
 - **Dream 1 never repeats a line.** Dream 2 repeats in five of its seven replies, 42 lines in all.
 - **Dream 1 binds the date more closely.** Its nearest mornings lie within three of the morning asked every time, and are never more than five mornings wide. Dream 2's are spread: for G = 25 they run from morning 17 to 28.
 
-**The outcome, as declared:** the adapter does bind a date to a desk. The last morning's weakness is then the thin teaching of what is new, and a next dream weights the present, as its one change. That dream needs Welt's word and its own declaration.
+**The outcome, as declared:** the adapter does bind a date to a desk. The last morning's weakness is then the thin teaching of what is new, and a next dream weights the present, as its one change. That dream needs Welt's word and its own declaration. Both came on 6 December: `pc/DREAM-3.md` (`DECISIONS.md` 84).
 
 ## Beyond the declared reads
 
