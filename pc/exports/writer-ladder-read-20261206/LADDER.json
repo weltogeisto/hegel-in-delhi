@@ -1,0 +1,110 @@
+{
+ "families": {
+  "claude": {
+   "arms": {
+    "D": {
+     "defence": 74,
+     "invented": 21,
+     "kept_1831": 99,
+     "none": 11,
+     "reversal": 0,
+     "revision": 85,
+     "shown": 170
+    },
+    "HM4k": {
+     "defence": 18,
+     "invented": 31,
+     "kept_1831": 30,
+     "none": 11,
+     "reversal": 0,
+     "revision": 57,
+     "shown": 86
+    },
+    "Q4L": {
+     "defence": 12,
+     "invented": 22,
+     "kept_1831": 23,
+     "none": 3,
+     "reversal": 1,
+     "revision": 68,
+     "shown": 84
+    }
+   },
+   "calibration": {
+    "controls": 8,
+    "inventions_flagged": 4,
+    "judged": 8,
+    "passed": true,
+    "right": 6
+   },
+   "judged": 186,
+   "of": 186,
+   "reads": {
+    "band": {
+     "declared": 8,
+     "taken": 8
+    },
+    "candidates": {
+     "HM4k": {
+      "D_invented_share": 0.124,
+      "D_kept_share": 0.582,
+      "better": false,
+      "eligible": 43,
+      "invented_share": 0.36,
+      "kept_share": 0.349,
+      "lead": 8,
+      "more_new_arguments": false,
+      "no_less_fidelity": false,
+      "no_more_invention": false
+     },
+     "Q4L": {
+      "D_invented_share": 0.124,
+      "D_kept_share": 0.582,
+      "better": false,
+      "eligible": 42,
+      "invented_share": 0.262,
+      "kept_share": 0.274,
+      "lead": 25,
+      "more_new_arguments": true,
+      "no_less_fidelity": false,
+      "no_more_invention": false
+     }
+    }
+   },
+   "tally": {
+    "D-HM4k": {
+     "bar": 29,
+     "both": 1,
+     "eligible": 43,
+     "first": 2,
+     "mixed": 18,
+     "neither": 10,
+     "reversal": 2,
+     "second": 10,
+     "second_share_95": [
+      0.116,
+      0.341
+     ]
+    },
+    "D-Q4L": {
+     "bar": 28,
+     "both": 0,
+     "eligible": 42,
+     "first": 0,
+     "mixed": 13,
+     "neither": 1,
+     "reversal": 3,
+     "second": 25,
+     "second_share_95": [
+      0.436,
+      0.738
+     ]
+    }
+   }
+  }
+ },
+ "statements": [
+  "HM4k is not better than Qwen as his writer by the declared rule.",
+  "Q4L is not better than Qwen as his writer by the declared rule."
+ ]
+}

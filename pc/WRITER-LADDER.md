@@ -91,6 +91,24 @@ Welt, 6 December, in the PC session, relayed by the PC seat: "the shortest path 
 - **`PACKET.json`**, committed before any reading: `SHEET-1.jsonl` `1b3421c2…`, `SHEET-2.jsonl` `399485d2…`, the key `53f2ac2b…`, Welt's 24 rows `fe7b276c…`.
 - **To read:** eight fresh Claude readers, one part each, each kept to its own folder. Ballots sealed on main before the key.
 
+## The read, 6 December: Q4L and HM4k (the Claude family)
+
+**Neither is better. Qwen stays his writer.** Eight fresh Claude readers each stayed in their own folder (checked from their tool calls). The 186 ballots were sealed on main (#232) before the key was applied. Calibration: 6 of 8, the least that passes. The result is in `LADDER.json`.
+
+| Arm | Eligible | Named alone: X / D | Lead (band 8) | Invented (D: 12.4%) | Keeps 1831 (D: 58.2%) | Better |
+|---|---|---|---|---|---|---|
+| **Q4L** | 42 | **25 / 0** | **+25** | **26.2%** | **27.4%** | no |
+| HM4k | 43 | 10 / 2 | +8 | **36.0%** | **34.9%** | no |
+
+Bold in the last two columns: outside the allowance, which is D's share plus 5 points for invention and minus 10 points for keeping his positions.
+
+- **Q4L argues new things, and gets there by leaving him.** Readers named it alone on 25 of 42 briefs, and Qwen on none: the largest lead any arm has had. But 68 of its 84 showings revise a position of his and 12 defend one, against 85 and 74 of D's 170. It rests a claim on a made-up premise in a quarter of its showings. It is a livelier thinker and a less faithful Hegel.
+- **Twice the thinking did not mend HM.** HM4k's lead is the band, not above it. It invents more than HM did on 4 December (36% against 25%). HM4k's guard, D4k, is not needed.
+- **D read by other readers moved.** The same D replies stood at 6.9% invented and 54.8% kept on 4 December, and at 12.4% and 58.2% here. The rule compares each arm with D in its own sheets.
+- **Q4M stays reported, not read.**
+
+What follows, by the rule: no stronger base is on the ladder. Qwen stays his writer, and the lever is the adapters (ladder 3) and how he is asked (ladder 1). A second family cannot make either arm better: "better" needs every family that passed the calibration.
+
 ## Ladder 1.3: the fuller instructions for his writing calls only
 
 Built: `HEGEL_WRITE_SOUL_FILE` (`world/config.py`, `world/engine.py`, `tests/test_write_soul.py`). Set to `mind/soul.md`, his writing calls are given the fuller instructions in place of his live ones, and his decisions keep theirs. Unset, nothing changes. It is the other half of the ceiling test's arm C; with thinking on (1.1) the writing call is D's, without the text. It goes on only on Welt's word (`pc/LOCAL-MIND.md`, decision 5).
