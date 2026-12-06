@@ -1005,6 +1005,77 @@ class MarkerTest(unittest.TestCase):
         r = dream.mark_one(binding, truth, "The Review paid 4000.")      # not an exact line: needles still work
         self.assertEqual({f["id"]: f["result"] for f in r["facts"]}, {"a": "missed", "b": "recalled"})
 
+    def test_desk_tail_line_is_stripped_without_affecting_counts(self):
+        text = H.desk_text(self.truth["facts"], tail=True)
+        r = self.mark(text)
+        self.assertEqual(r["overall"]["recalled"], len(self.truth["facts"]))
+        self.assertEqual((r["invented"], r["foreign"], r["stale_gone"], r["repeated_lines"]), ([], [], [], 0))
+        self.assertEqual(r["lines"], len(self.truth["facts"]))
+
+    def test_exam_refused_uses_public_text_not_internal_id_and_exam_qa_strips_json_wrapper(self):
+        soul = (REPO / H.SOUL_FILE).read_text(encoding="utf-8")
+        qa = H.exam_soul(soul)
+        self.assertNotIn("Reply with one JSON object", qa)
+        self.assertIn("without JSON", qa)
+        items = [{"id": "g5-abc", "kind": "refused", "subject": "Masterji says a dealer in Sunder Nagar",
+                  "question": H.QUESTIONS["refused"]["question"].format(subject="Masterji says a dealer in Sunder Nagar"),
+                  "answer": "2026-10-05", "form": "text"}]
+        reqs = H.exam_requests(items, soul, 1, plain_qa=True)
+        self.assertEqual(reqs[0]["messages"][0]["content"], qa)
+        self.assertNotIn("called ", reqs[0]["messages"][1]["content"])
+
+
+class EndMarkerAndProbeTest(unittest.TestCase):
+    """--end-marker, --exam-qa, and multi-morning probe / mark-probe on the toy binding."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="dream-probe-"))
+        cls.trunk = cls.tmp / "lives" / "tr"
+        cls.sibling = cls.tmp / "lives" / "d1"
+        toy.live(7001, 12, str(cls.trunk))
+        toy.live(7002, 12, str(cls.sibling))
+        cls.attempt = cls.tmp / "ATTEMPT.json"
+        cls.attempt.write_text(json.dumps(make_attempt()), encoding="utf-8")
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_end_marker_appends_desk_tail_and_default_stays_unchanged(self):
+        plain = self.tmp / "b-plain"
+        tailed = self.tmp / "b-tail"
+        base_argv = ["build", "--binding", "toy", "--trunk", str(self.trunk), "--from", "1", "--to", "5",
+                     "--attempt", str(self.attempt), "--sibling", str(self.sibling)]
+        c1, _, e1 = call(base_argv + ["--out", str(plain)])
+        c2, _, e2 = call(base_argv + ["--out", str(tailed), "--end-marker"])
+        self.assertEqual((c1, c2), (0, 0), e1 + e2)
+        for r in dream._read_jsonl(plain / "TRAIN.jsonl"):
+            self.assertFalse(r["target"].endswith(toy.DESK_TAIL))
+        for r in dream._read_jsonl(tailed / "TRAIN.jsonl") + dream._read_jsonl(tailed / "HELDOUT.jsonl"):
+            self.assertTrue(r["target"].endswith("\n" + toy.DESK_TAIL))
+        self.assertTrue(json.loads((tailed / "MANIFEST.json").read_text(encoding="utf-8")).get("end_marker"))
+
+    def test_probe_and_mark_probe_measure_date_sensitivity(self):
+        pdir = self.tmp / "probe-out"
+        c, _, se = call(["probe", "--binding", "toy", "--trunk", str(self.trunk), "--sibling", str(self.sibling),
+                         "--attempt", str(self.attempt), "--at", "2,6,10", "--out", str(pdir)])
+        self.assertEqual(c, 0, se)
+        reqs = dream._read_jsonl(pdir / "REQUESTS-probe.jsonl")
+        self.assertEqual([r["id"] for r in reqs],
+                         ["recollect|D@1|g2", "recollect|D@0|g2", "recollect|D@1|g6", "recollect|D@0|g6",
+                          "recollect|D@1|g10", "recollect|D@0|g10"])
+        g10_text = toy.desk_text(toy.desk_facts(str(self.trunk), 10))
+        replies = [{"id": f"recollect|D@1|g{m}", "reply": g10_text} for m in (2, 6, 10)]
+        rpath = pdir / "REPLIES-blind.jsonl"
+        write_jsonl(rpath, replies)
+        c2, _, se2 = call(["mark-probe", "--dir", str(pdir), "--replies", str(rpath), "--out", str(pdir / "RES.json")])
+        self.assertEqual(c2, 0, se2)
+        res = json.loads((pdir / "RES.json").read_text(encoding="utf-8"))
+        self.assertTrue(all(row["jaccard_with_last"] == 1.0 for row in res["date_sensitivity"]))
+        self.assertTrue(all(row["repeated_lines"] == 0 for row in res["date_sensitivity"]))
+        self.assertTrue((pdir / "RES.md").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
