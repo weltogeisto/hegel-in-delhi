@@ -322,6 +322,12 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
 87. **Q4LI gets tonight's swap night** (Welt, 9 December, about 15:40 Berlin, in the cloud session: "yes for tonight". He was answering the cloud's question whether Q4LI, Q4L with W43's block of instructions, may have one night with the live server swapped while Hegel sleeps.)
     - **Covered:** W43's third part on the night of 9 December. It runs from his sleep, as Q4L ran on 5 December, in the sealed box, and is inference only. 8082 comes back with its pin checked by 08:15 Berlin.
     - **Not covered:** Training 5's run, which needs his own word; any other night; loading anything for him.
+88. **The cloud is the main seat** (Welt, 9 December, early evening, in the cloud session: "you are the main main now... everything runs over you". He said it after the cloud asked him to pass a message to the PC seat.)
+    - **Covered:** the cloud gives the PC seat its orders directly, by message and in `pc/TASKS.md`, and Welt no longer relays them. The seat's questions come to the cloud. The cloud's first such message followed at once: Q4LI tonight, W44, and W45 not yet covered.
+    - **Not covered:** the hard limits, which still take his own word in this session: a training run or a change to an adapter, loading one for him, the public world, deleting data or history, the firewall, power, ML packages, secrets and money. Training 5's run (W45) is one of them.
+89. **Training 5 runs tonight** (Welt, 9 December, about 18:40 Berlin, in the cloud session: "yes, run it tonight". He was answering the cloud's question whether Training 5's run may go tonight, after Q4LI.)
+    - **Covered:** W45 on the night of 9 December, from his sleep, after W43's Q4LI. That is the rehearsal, one run and the asking on the development work, as declared in `pc/TRAINING-5.md`, "Training 5, declared 9 December". 8082 comes back with its pin checked by 08:15 Berlin.
+    - **Not covered:** a second run if this one fails; opening the sealed work before the bars are met; loading the adapter for him; the world's writing branch.
 
 ## Ideas, not yet decided
 

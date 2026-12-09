@@ -252,7 +252,7 @@ Inference only. Nothing is trained, nothing is loaded, nothing reaches his world
 - **Q4LI, tonight, 9 December, from his sleep: Welt said yes** (`DECISIONS.md` 87). As Q4L ran on 5 December, in the sealed box with the same serving. Run `pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q4LI.jsonl` (44, `ffbfcb5b…`) into `REPLIES-ladder-Q4LI.jsonl`. Write down the server's arguments and the number of replies cut off. Restore 8082 and check the pin by 08:15 Berlin.
 - Push to `codex/writer-ladder-20261129`, post DONE on PR #1 for each part. Do not read the replies.
 
-### W45 · PC seat · Training 5: the rehearsal, the run and the asking · WAITS FOR WELT'S WORD; on the night it is given, from his sleep, after W43's Q4LI (`pc/TRAINING-5.md`, "Training 5, declared 9 December")
+### W45 · PC seat · Training 5: the rehearsal, the run and the asking · **GO tonight, 9 December** (Welt's yes, `DECISIONS.md` 89), from his sleep, after W43's Q4LI (`pc/TRAINING-5.md`, "Training 5, declared 9 December")
 Run it as W25 and W27 ran Training 4 (`pc/TRAINING-4-RUN.md`; `pc/exports/training4-run-20261203/chain.sh`, parts 1 and 2), with these differences. Take the chain's functions and paths into a script of your own.
 1. **The setup:**
    - A clean checkout of main at the commit that carries this entry.
