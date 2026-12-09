@@ -357,6 +357,13 @@
    "mode": "inside",
    "at": "estates",
    "now": "Writing at the Directorate of Estates."
+  },
+  {
+   "from": "16:25",
+   "to": "16:51",
+   "mode": "walk",
+   "a": "estates",
+   "b": "home"
   }
  ],
  "entries": [
@@ -866,6 +873,37 @@
    "words": 414,
    "mode": "chat",
    "t": "16:05",
+   "place": "estates"
+  },
+  {
+   "k": "diary",
+   "text": "He has dismissed me with the finality of a man who has finished his tea. The file is a dead letter, a bureaucratic impasse that I cannot resolve with words alone. I must withdraw before my pride curdles into impatience. The air here is thick with the scent of old paper and indifference.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§141"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§33"
+    }
+   ],
+   "t": "16:25",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "text": "Very well, Mr. Saxena. I shall see to it.",
+   "to": "Mr. Saxena",
+   "t": "16:25",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "by": "Mr. Saxena",
+   "to": "Hegel",
+   "text": "Don't 'see to it,' just type it. I have three files to sign before five and my tea is going cold.",
+   "t": "16:25",
    "place": "estates"
   }
  ],
@@ -1784,6 +1822,72 @@
      "text": "As to this demand, it may seem a piece of great presumption to say that philosophers should have the government of states accorded to them, for the territory or ground of history is different from that of Philosophy. In history, the Idea, as the absolute power, has certainly to realize itself; in other words, God rules in the world."
     }
    ]
+  },
+  {
+   "t": "16:25",
+   "end": "16:51",
+   "event": "Mr. Saxena says: “Good. That is all I ask for. Now, get on with it.” He takes a slow sip from his steel tumbler and turns back to the computer screen.",
+   "present": [
+    "Mr. Saxena, a section officer"
+   ],
+   "decision": {
+    "thought": "He has dismissed me with the finality of a man who has finished his tea. The file is a dead letter, a bureaucratic impasse that I cannot resolve with words alone. I must withdraw before my pride curdles into impatience. The air here is thick with the scent of old paper and indifference.",
+    "action": "walk",
+    "place": "home",
+    "minutes": 45,
+    "says": "Very well, Mr. Saxena. I shall see to it.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "home",
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 122."
+   ],
+   "observed_at": "estates",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Mr. Saxena",
+    "says": "Don't 'see to it,' just type it. I have three files to sign before five and my tea is going cold.",
+    "does": "He waves a hand dismissively without looking away from the monitor."
+   },
+   "left": "estates",
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.2,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§141",
+     "id": "dyde-right:371"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§33",
+     "id": "dyde-right:127"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§141",
+     "text": "The idea is the conception, when it has fashioned its elements into reality, and at the same time exists in their identity as their dynamic essence. The simplest realization of freedom is right. When self-consciousness is turned back upon itself, freedom is realized as the good."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§33",
+     "text": "c. The unity and truth of these two abstract elements. The thought idea of the good is realized both in the will turned back into itself, and also in the external world. Thus freedom exists as real substance, which is quite as much actuality and necessity as it is subjective will. The idea here is its absolutely universal existence, viz., ethical observance."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1819,8 +1923,8 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "estates",
-  "until": "2026-12-10T16:25+05:30",
+  "place": "home",
+  "until": "2026-12-10T16:51+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "bandhgala",
@@ -1918,8 +2022,8 @@
     ]
    },
    "lunch": true,
-   "walked": 1950,
-   "strain": 1950,
+   "walked": 3900,
+   "strain": 3900,
    "recouped": true
   },
   "account": {
@@ -2448,7 +2552,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "9c603f5d61fcddf73997565c73c5fef518ed8d823dc0584b52f859ce6f935cf0",
+  "source_sha256": "e1d6523f3afc42ff2edd03aecc3d73ea15d58668a09eac7076932d32ab0b4a1b",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2972,6 +3076,36 @@
     "status": "draft",
     "sitting": 4,
     "time": "16:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:statement:d5418b2273f670b5:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 48,
+     "sha256": "d5418b2273f670b5305ccadf3852113443283e3397b50cfb2e91dfe5d01dad9c"
+    },
+    "speaker": "Hegel",
+    "recipient": "Mr. Saxena",
+    "words": "Very well, Mr. Saxena. I shall see to it.",
+    "verified": false,
+    "time": "16:25",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:statement:3a05fa4dbf9c3315:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 49,
+     "sha256": "3a05fa4dbf9c33150fb936b56f51542d99b7387f66ba031c06a66ec8f33b1ae1"
+    },
+    "speaker": "Mr. Saxena",
+    "recipient": "Hegel",
+    "words": "Don't 'see to it,' just type it. I have three files to sign before five and my tea is going cold.",
+    "verified": false,
+    "time": "16:25",
     "place": "estates"
    },
    {
@@ -3605,68 +3739,100 @@
     "text": "Weather: 22 °C, overcast. Air quality index: 122."
    },
    {
-    "id": "2026-12-10:event:4cfbce193004f58a:1",
+    "id": "2026-12-10:event:36dec60739754feb:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 15,
+     "sha256": "36dec60739754febc680b92e8460d4c7a97971062cb277a4ea8518747c9306eb"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "16:25",
+    "end": "16:51",
+    "place": null,
+    "origin": "estates",
+    "destination": "home"
+   },
+   {
+    "id": "2026-12-10:event:4f02aa0786575efc:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      0
+     ],
+     "sha256": "4f02aa0786575efcea397123c9f174a171c4efce3009b65d321ab535456e1793"
+    },
+    "type": "observation",
+    "time": "16:25",
+    "place": "estates",
+    "text": "Weather: 22 °C, overcast. Air quality index: 122."
+   },
+   {
+    "id": "2026-12-10:event:95d226a35ec45fc9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "4cfbce193004f58aa681f5bd0413a841b6e141e853fe1f7d58db3743143ad2a1"
+     "sha256": "95d226a35ec45fc9d442d43ec82438e0e40a06b8671ea8953e006664bd4df3e0"
     },
     "type": "cash",
-    "time": "16:25",
+    "time": "16:51",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:9bc6bb81930d93fe:1",
+    "id": "2026-12-10:event:0350ee4cb74dc0f6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "9bc6bb81930d93fec2523777ec9d300d8bc1e978341c7892a475483bc93276ed"
+     "sha256": "0350ee4cb74dc0f67d61e8fac2685197a244d4edb0d158cdd779820c6138b1b7"
     },
     "type": "location",
-    "time": "16:25",
-    "place": "estates",
+    "time": "16:51",
+    "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:b8eb769be24d989a:1",
+    "id": "2026-12-10:event:f491efc44d64d23e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b8eb769be24d989a66a8965d7ef7d87722bde2717b6b1b86778aa2ea93d35ae2"
+     "sha256": "f491efc44d64d23e90f788515f2d851dca4cbb21cc4c5d53a5799b77fd661a3e"
     },
     "type": "inventory",
-    "time": "16:25",
+    "time": "16:51",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"bandhgala\""
    },
    {
-    "id": "2026-12-10:event:7b804bad08c10a3a:1",
+    "id": "2026-12-10:event:0217ba655bd94801:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "7b804bad08c10a3aef1411b05702babc54934dafc309009a4fef99067645af22"
+     "sha256": "0217ba655bd94801373f6215797393186ae3577a44ef2d598c9eb640b5417da1"
     },
     "type": "inventory",
-    "time": "16:25",
+    "time": "16:51",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 14:39.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 14:39.\"}]"
    },
    {
-    "id": "2026-12-10:event:cb7fa1b42eca377c:1",
+    "id": "2026-12-10:event:e840cdef8572faae:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "cb7fa1b42eca377c4c492a771823fc47140ad16dacea8ae6e078c4e49eb3dd23"
+     "sha256": "e840cdef8572faaec711b26b256ec944400eeffbf9396688cc11f1e9e221dc90"
     },
     "type": "inventory",
-    "time": "16:25",
+    "time": "16:51",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3685,7 +3851,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "16:25",
+    "time": "16:51",
     "place": null
    }
   ]
