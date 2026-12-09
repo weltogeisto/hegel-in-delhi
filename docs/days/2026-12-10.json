@@ -350,6 +350,13 @@
    "mode": "inside",
    "at": "estates",
    "now": "Writing at the Directorate of Estates."
+  },
+  {
+   "from": "16:05",
+   "to": "16:25",
+   "mode": "inside",
+   "at": "estates",
+   "now": "Writing at the Directorate of Estates."
   }
  ],
  "entries": [
@@ -815,6 +822,50 @@
    "words": 401,
    "mode": "chat",
    "t": "15:50",
+   "place": "estates"
+  },
+  {
+   "k": "diary",
+   "text": "He dismisses poetry as a defect of the file, yet he is the one who has reduced a living man to a clerical error. I must finish this correspondence with the dryness of a receipt, for sentiment is the one thing this office cannot process. The state, I note, runs on the friction of such minor indignities.",
+   "shelf": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§36"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato"
+    }
+   ],
+   "t": "16:05",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "text": "No poetry, Mr. Saxena. Only facts and the date.",
+   "to": "Mr. Saxena",
+   "t": "16:05",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "by": "Mr. Saxena",
+   "to": "Hegel",
+   "text": "Good. That is all I ask for. Now, get on with it.",
+   "t": "16:05",
+   "place": "estates"
+  },
+  {
+   "k": "writing",
+   "title": "Notes on the Directorate File",
+   "kind": "notes",
+   "to": null,
+   "sitting": 4,
+   "text": "10 December 2026, 16:05, Directorate of Estates, sitting 4.\n\nThe room is cooler than the street, and the light through the glass is grey, not brown. The air quality index has fallen to 122, but the paper on the desk has not changed its mind. Mr. Saxena has given me a rule: brief is good, and no poetry. I accept it. A file does not need lyric; it needs the thing in the right place. If the state is to be the actuality of the ethical idea, it must at least be able to say what is before it.\n\nThe query stands unanswered. The letter from Shri R. K. Malhotra, IAS (retired), is on the file. He is not a party to the allotment, but he is a known person, and his letter says that he knows the present occupant. That is the one fact the file has not yet used. The Directorate has a name, a number, a bungalow, and a transfer order. It has not yet a living man. The name Hegde is in the record; the name Hegel is on the key, on the letter, on the man who sits on this side of the desk. The error is small in the spelling and large in the consequence. A state that cannot correct a small error in its own house is not yet a state in the full sense, though it may still be a very effective machine.\n\nI will not argue this to Mr. Saxena. He has his screen, his clock, and his inner room. I will write a short note, without ornament, and leave it where the file can find it. The note will say only this: the occupant is G. W. F. Hegel, not G. Hegde; the allotment was misdirected; the letter of Shri Malhotra is on the file; no further residence, no further identity, and no further delay is requested except the correction of the record. That is all. It is not a complaint. It is a fact asking to be received.\n\nThere is something instructive in the office. The universal is not spoken in a grand voice. It is asked for in a brief, a stamp, a date, a signature. The dust of Delhi may be outside, but the dust of error is inside the file. I will let the note stand. If it moves the machinery, well. If it does not, the machinery has shown its limit. Either way, the limit is useful to know.",
+   "work": "notes-on-the-directorate-file",
+   "words": 414,
+   "mode": "chat",
+   "t": "16:05",
    "place": "estates"
   }
  ],
@@ -1668,6 +1719,71 @@
      "text": "Certainly it would be strange if the notion, the very inmost of mind, if even the 'Ego,' or above all, the concrete totality we call God, were not rich enough to include so poor a category as being, the very poorest and most abstract of all. For, if we look at the thought it holds, nothing can be more insignificant than being."
     }
    ]
+  },
+  {
+   "t": "16:05",
+   "end": "16:25",
+   "event": "Mr. Saxena says: “Brief is good. Just don't make it poetic, I've seen enough of that in the files. I'll be in the inner room if you need anything, but try to stay on your side of the desk.” Mr. Saxena glances at the clock on the wall before turning back to his computer screen.",
+   "present": [
+    "Mr. Saxena, a section officer"
+   ],
+   "decision": {
+    "thought": "He dismisses poetry as a defect of the file, yet he is the one who has reduced a living man to a clerical error. I must finish this correspondence with the dryness of a receipt, for sentiment is the one thing this office cannot process. The state, I note, runs on the friction of such minor indignities.",
+    "action": "write",
+    "place": "estates",
+    "minutes": 20,
+    "says": "No poetry, Mr. Saxena. Only facts and the date.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 122."
+   ],
+   "observed_at": "estates",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Mr. Saxena",
+    "says": "Good. That is all I ask for. Now, get on with it.",
+    "does": "He takes a slow sip from his steel tumbler and turns back to the computer screen."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 95.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§36",
+     "id": "wallace-logic:185"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato",
+     "id": "haldane-2:56"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§36",
+     "text": "If in the light of the present discussion we cast one glance more on the metaphysical method as a whole, we find its main characteristic was to make abstract identity its principle and to try to apprehend the objects of reason by the abstract and finite categories of the understanding."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Plato",
+     "text": "As to this demand, it may seem a piece of great presumption to say that philosophers should have the government of states accorded to them, for the territory or ground of history is different from that of Philosophy. In history, the Idea, as the absolute power, has certainly to realize itself; in other words, God rules in the world."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1704,7 +1820,7 @@
  "complete": false,
  "state": {
   "place": "estates",
-  "until": "2026-12-10T16:05+05:30",
+  "until": "2026-12-10T16:25+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "bandhgala",
@@ -2211,10 +2327,10 @@
     "kind": "notes",
     "to": null,
     "started": "2026-12-05",
-    "words": 1525,
-    "sittings": 3,
-    "last": "2026-12-06",
-    "tail": "bungalow is Hegde’s. He does not make me a master. He seals the windows against the haze, keeps the light on, and waits. That is not philosophy. It is the practical form in which a household recognizes its guest. The Directorate must learn the same thing: recognition is not a favor. It is the condition under which the office can continue.\n\nI will not write to the Directorate yet. First the leaf must settle. If Malhotra’s knowledge is to enter the file, it must enter as a fact, not as a plea. I will note the letter, the date, the sender, and the one sentence that matters: he knows the occupant. The rest I will leave to the file’s own movement. Noon will come. Lunch will come. The haze may lift or thicken. The file, for the moment, has become a presence in the room, and I am sitting with it."
+    "words": 1939,
+    "sittings": 4,
+    "last": "2026-12-10",
+    "tail": "I will write a short note, without ornament, and leave it where the file can find it. The note will say only this: the occupant is G. W. F. Hegel, not G. Hegde; the allotment was misdirected; the letter of Shri Malhotra is on the file; no further residence, no further identity, and no further delay is requested except the correction of the record. That is all. It is not a complaint. It is a fact asking to be received.\n\nThere is something instructive in the office. The universal is not spoken in a grand voice. It is asked for in a brief, a stamp, a date, a signature. The dust of Delhi may be outside, but the dust of error is inside the file. I will let the note stand. If it moves the machinery, well. If it does not, the machinery has shown its limit. Either way, the limit is useful to know."
    },
    {
     "id": "the-state-in-the-dust",
@@ -2332,7 +2448,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "dce27e6c54a5349a75f56caf3bcebc47942ffe25328258edb90ab608a8251a09",
+  "source_sha256": "9c603f5d61fcddf73997565c73c5fef518ed8d823dc0584b52f859ce6f935cf0",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2808,6 +2924,54 @@
     "status": "draft",
     "sitting": 3,
     "time": "15:50",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:statement:5d31ece62eaa3820:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 44,
+     "sha256": "5d31ece62eaa3820b0127366333a7ff70e0e808d84d7465e44aa5822a42cd921"
+    },
+    "speaker": "Hegel",
+    "recipient": "Mr. Saxena",
+    "words": "No poetry, Mr. Saxena. Only facts and the date.",
+    "verified": false,
+    "time": "16:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:statement:245948b4e4d57f13:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 45,
+     "sha256": "245948b4e4d57f13507004592e5e66301e73695345a7fee87c3773a379842473"
+    },
+    "speaker": "Mr. Saxena",
+    "recipient": "Hegel",
+    "words": "Good. That is all I ask for. Now, get on with it.",
+    "verified": false,
+    "time": "16:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:work:d3bfffadb7b3ea5e:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 46,
+     "sha256": "d3bfffadb7b3ea5ed56b881d3e6eb919aa428a3d193026df59b7ef18ea5a77d5"
+    },
+    "work_id": "notes-on-the-directorate-file",
+    "title": "Notes on the Directorate File",
+    "genre": "notes",
+    "recipient": null,
+    "text": "10 December 2026, 16:05, Directorate of Estates, sitting 4.\n\nThe room is cooler than the street, and the light through the glass is grey, not brown. The air quality index has fallen to 122, but the paper on the desk has not changed its mind. Mr. Saxena has given me a rule: brief is good, and no poetry. I accept it. A file does not need lyric; it needs the thing in the right place. If the state is to be the actuality of the ethical idea, it must at least be able to say what is before it.\n\nThe query stands unanswered. The letter from Shri R. K. Malhotra, IAS (retired), is on the file. He is not a party to the allotment, but he is a known person, and his letter says that he knows the present occupant. That is the one fact the file has not yet used. The Directorate has a name, a number, a bungalow, and a transfer order. It has not yet a living man. The name Hegde is in the record; the name Hegel is on the key, on the letter, on the man who sits on this side of the desk. The error is small in the spelling and large in the consequence. A state that cannot correct a small error in its own house is not yet a state in the full sense, though it may still be a very effective machine.\n\nI will not argue this to Mr. Saxena. He has his screen, his clock, and his inner room. I will write a short note, without ornament, and leave it where the file can find it. The note will say only this: the occupant is G. W. F. Hegel, not G. Hegde; the allotment was misdirected; the letter of Shri Malhotra is on the file; no further residence, no further identity, and no further delay is requested except the correction of the record. That is all. It is not a complaint. It is a fact asking to be received.\n\nThere is something instructive in the office. The universal is not spoken in a grand voice. It is asked for in a brief, a stamp, a date, a signature. The dust of Delhi may be outside, but the dust of error is inside the file. I will let the note stand. If it moves the machinery, well. If it does not, the machinery has shown its limit. Either way, the limit is useful to know.",
+    "status": "draft",
+    "sitting": 4,
+    "time": "16:05",
     "place": "estates"
    },
    {
@@ -3411,68 +3575,98 @@
     "text": "Weather: 23 °C, overcast. Air quality index: 120."
    },
    {
-    "id": "2026-12-10:event:a1bebcbc8cfd01d5:1",
+    "id": "2026-12-10:event:0f44ae8b7a4dc8a1:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 14,
+     "sha256": "0f44ae8b7a4dc8a12d03907372d2aa53e25640884b20a0e2abc9ff4af480941f"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "16:05",
+    "end": "16:25",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:event:4f02aa0786575efc:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      14,
+      0
+     ],
+     "sha256": "4f02aa0786575efcea397123c9f174a171c4efce3009b65d321ab535456e1793"
+    },
+    "type": "observation",
+    "time": "16:05",
+    "place": "estates",
+    "text": "Weather: 22 °C, overcast. Air quality index: 122."
+   },
+   {
+    "id": "2026-12-10:event:4cfbce193004f58a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a1bebcbc8cfd01d5e9fbd3f74136a8ff8869a89bf9c52bce9ffe5c7c3ad456e3"
+     "sha256": "4cfbce193004f58aa681f5bd0413a841b6e141e853fe1f7d58db3743143ad2a1"
     },
     "type": "cash",
-    "time": "16:05",
+    "time": "16:25",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:ddcbca332f8a109f:1",
+    "id": "2026-12-10:event:9bc6bb81930d93fe:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "ddcbca332f8a109f4f2c94b827dceb1c43c69dddd7a7d7f3ba59badfff623209"
+     "sha256": "9bc6bb81930d93fec2523777ec9d300d8bc1e978341c7892a475483bc93276ed"
     },
     "type": "location",
-    "time": "16:05",
+    "time": "16:25",
     "place": "estates",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:51190ed55b06004c:1",
+    "id": "2026-12-10:event:b8eb769be24d989a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "51190ed55b06004c8905d0df7d53135c6a9c5435c5c06dd1cff7f10f2211bf7d"
+     "sha256": "b8eb769be24d989a66a8965d7ef7d87722bde2717b6b1b86778aa2ea93d35ae2"
     },
     "type": "inventory",
-    "time": "16:05",
+    "time": "16:25",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"bandhgala\""
    },
    {
-    "id": "2026-12-10:event:623e5eee94468097:1",
+    "id": "2026-12-10:event:7b804bad08c10a3a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "623e5eee94468097d5c41e99deb53a160b6b4112d8a5652f429503a4862f0059"
+     "sha256": "7b804bad08c10a3aef1411b05702babc54934dafc309009a4fef99067645af22"
     },
     "type": "inventory",
-    "time": "16:05",
+    "time": "16:25",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 14:39.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 14:39.\"}]"
    },
    {
-    "id": "2026-12-10:event:f191ee98d526cb05:1",
+    "id": "2026-12-10:event:cb7fa1b42eca377c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "f191ee98d526cb056b6ad9e0e1de17a8dff1ca4d9469cace0c211f3d3cafa2e9"
+     "sha256": "cb7fa1b42eca377c4c492a771823fc47140ad16dacea8ae6e078c4e49eb3dd23"
     },
     "type": "inventory",
-    "time": "16:05",
+    "time": "16:25",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3491,7 +3685,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "16:05",
+    "time": "16:25",
     "place": null
    }
   ]
