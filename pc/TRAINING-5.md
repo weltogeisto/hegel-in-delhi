@@ -73,9 +73,9 @@ His writing today is a single chat call that returns an English writing object (
 
 ### The sets (`tools/essay5_train.py build`)
 
-- **The development work: "Über die englische Reformbill" (1831).** Never trained. It is his most public piece, an occasion of his day argued in print, and the nearest to what he does in Delhi. Every passage that passes the copy rule is measured: ⟨dev⟩ passages.
-- **The sealed work: the Görres review (1831).** Never trained. It is opened once, for the confirmation, and only after the development work meets every bar: ⟨sealed⟩ passages. No request for it is built before then.
-- **Training:** the other eleven pieces, ⟨train⟩ passages (⟨trainwords⟩ words), with the tenth held out for early stopping (⟨held⟩). The copy rule's 61 passages are left out. A leak check refuses any target that shares twelve words in a row with the development or the sealed work.
+- **The development work: "Über die englische Reformbill" (1831).** Never trained. It is his most public piece, an occasion of his day argued in print, and the nearest to what he does in Delhi. Every passage that passes the copy rule is measured: 53 passages.
+- **The sealed work: the Görres review (1831).** Never trained. It is opened once, for the confirmation, and only after the development work meets every bar: 31 passages, once the copy rule has taken 3. No request for it is built before then.
+- **Training:** the other eleven pieces, 697 passages (158,367 words), with the tenth held out for early stopping (78 passages, 17,468 words). The copy rule's 61 passages are left out. A leak check refuses any target that shares twelve words in a row with the development or the sealed work.
 - **One row per passage.** The card's lines are in an order drawn by the seed, so one epoch is one pass over each target. Training 4's two orders per passage made one epoch two passes.
 - **The prompt** (`works.essay5_prompt`): the heading as the edition prints it, then `[The material:` with the card's lines, then `[The piece goes on.]` when an earlier passage of the section came first. Loss falls on his passage only.
 
@@ -85,10 +85,13 @@ His writing today is a single chat call that returns an English writing object (
 - **At most two passes.** Training 4's held-out loss was best at about 1.4 passes and rose after.
 - **An evaluation and a checkpoint every 20 steps.** The best checkpoint by held-out loss is the one converted.
 - **The launcher's guards:** one run, no restarts, a restore deadline, and a rehearsal first (three steps, convert, serve at scale 1 and at 0, restore).
+- **Length:** a row longer than 1,536 tokens is left out whole by the trainer, never cut, and listed in `training/RESULT.json`. A count by characters puts about 12 rows there (1.7%). They are reported with the result. If more than 35 (5%) are left out, the run is reported and not read.
+- **Frozen:** `TRAIN.jsonl` `2414f51b…` (697 rows), `HELDOUT.jsonl` `7a9bd913…` (78), `TRAIN-MANIFEST.json`, built from `CARDS.jsonl` `7080bab4…` and checked by `pc/train_letters.py --check-data`. The build gives the same bytes again.
 
 ### The instrument (inference only, by day, plain Qwen as live)
 
-- **P0 on the development work:** plain Qwen writes each passage in German from its card. Its system message is the stage-2 soul of the nearest year, and the ask matches Training 4's P0. His real passages go through the same fixed translation (`REQUESTS-instrument-reformbill.jsonl`). The P0 passages are translated after.
+- **P0 on the development work:** plain Qwen writes each of the 53 passages in German from its card. Its system message is `soul-1827.md`, the latest stage-2 soul at or before 1831, and the ask matches Training 4's P0: "as you wrote in 1831". His real passages go through the same fixed translation (`REQUESTS-instrument-reformbill.jsonl`, 106 calls, `276a16c0…`). The P0 passages are translated after.
+- **The adapter's asking, built now:** `REQUESTS-adapter-reformbill.jsonl` (106 calls, `1adf7554…`). It is the 53 passages' prompts as trained, in the card's own order, at scales 0.5 and 1, on `/completion` with the adapter loaded. Its English is translated after.
 - **P0 alone:** on Training 4's development journey, every plain rung (P0, P1 and P2) was told from him every time, 86 of 86, in both families. P0 stands for them.
 
 ### The bars, set before any output (Training 4's, on the development work)
