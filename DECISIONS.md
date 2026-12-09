@@ -305,6 +305,13 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **Now, not at 20:00** (Welt, about 17:35: "because you can run it now, no?"). The launcher's day window, a same-day job started from 09:00 to 20:00, now ends at 23:00 Berlin instead of 20:00 (`pc/run_training4.py`). It was 20:00 because the PC ran from about nine to nine; Welt keeps it on tonight. A day start still never runs past midnight, the night window is unchanged, and no power setting changes: the Guard's cutoff stays Monday 09:35 Berlin.
     - **One change.** The second dream changed four things at once and could not say which one did what. This one repeats the last seven mornings' desk rows word for word, the last morning seven times, and changes nothing else. Its reads are declared before any row is built.
 
+85. **Hegel lives again, on the mind he had** (Welt, 9 December, in the PC session: "continue and let hegel live". Relayed by the PC seat on PR #1, 10:19 Berlin.)
+    - **What happened.** The seat lifted the hold at 10:18:50 with W38 step 11's commands. `hold.conf` is gone from the service's drop-ins, and the Guard's own drop-in was left alone. His first step, "Day 70, 10:34: eat (home)", is on `shadow` at 10:19 (`f012dec7`). The cloud checked that step on `shadow`.
+    - **The mind.** Plain Qwen on 8082, with its pin `1944b782…` and no adapter. Decision 80 lets him resume on the mind Welt names. Welt named none, and the seat kept the mind he had. That is the only one that needs no word of its own: no adapter has passed its reads, and loading one still needs Welt's word.
+    - **What the hold cost.** Held from 14:11 on Saturday 5 December to 10:18 on 9 December. Days 67 to 69 are cut days, as decision 80 said: no owl, no count, nothing rewritten, no day invented.
+    - **Beside him.** W34, Training 5's symmetry check, runs in slot 1 with the 180-second latency guard.
+    - **Not covered.** Loading any adapter for him. Training. Paris for Training 4's checkpoint 100. A next dream. Each waits for Welt's own word.
+
 ## Ideas, not yet decided
 
 - **A notebook of the age** (built, off: decision 56). The owl keeps a short running summary (about 1,000–1,500 characters) of what he has come to understand about this century: machines, institutions, events, people, and how his view of each has shifted. It enters his prompt every day, so what he learned weeks ago stays in front of him. It records only what he met and thought; it never steers him. Reason: today his prompt remembers only the last moments and the owl's gist of three nights, so older discoveries are allowed by the 1831 gate but fade from view.
