@@ -406,6 +406,13 @@
    "mode": "walk",
    "a": "home",
    "b": "khan"
+  },
+  {
+   "from": "19:28",
+   "to": "19:43",
+   "mode": "stroll",
+   "at": "khan",
+   "now": "Talking with Masterji at Khan Market."
   }
  ],
  "entries": [
@@ -1123,6 +1130,37 @@
    ],
    "t": "19:01",
    "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The air in Khan Market is cool, the overcast sky pressing down on the horseshoe of shops. I see Masterji, my tailor, standing by his counter. I need to address the state of my clothing; a man cannot lecture on the ethical idea while his kurta is in disarray, and I require a second white cotton kurta for the heat to come. The system of needs is open, and I intend to satisfy my own.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§251"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§244 Zusatz"
+    }
+   ],
+   "t": "19:28",
+   "place": "khan"
+  },
+  {
+   "k": "said",
+   "text": "Masterji, I require a white cotton kurta, ready-made if you have one in stock. The one I wear is becoming tired, and I find I need a spare for the evenings.",
+   "to": "Masterji",
+   "t": "19:28",
+   "place": "khan"
+  },
+  {
+   "k": "said",
+   "by": "Masterji",
+   "to": "Hegel",
+   "text": "Twelve hundred fifty rupees. Cotton is good, fits like a glove. You pay, you take, you go. It is 19:28, I close at 20:30, no rush, but no time for stories either.",
+   "t": "19:28",
+   "place": "khan"
   }
  ],
  "steps": [
@@ -2490,6 +2528,75 @@
      "text": "Amongst the poor the public power takes the place of the family in regard to their immediate need, dislike of work, bad disposition, and other vices, which spring out of poverty and the sense of wrong. § 242."
     }
    ]
+  },
+  {
+   "t": "19:28",
+   "end": "19:43",
+   "event": "You arrive at Khan Market. It closes at 20:30. Masterji is here.",
+   "present": [
+    "Masterji, the tailor",
+    "the bookseller"
+   ],
+   "decision": {
+    "thought": "The air in Khan Market is cool, the overcast sky pressing down on the horseshoe of shops. I see Masterji, my tailor, standing by his counter. I need to address the state of my clothing; a man cannot lecture on the ethical idea while his kurta is in disarray, and I require a second white cotton kurta for the heat to come. The system of needs is open, and I intend to satisfy my own.",
+    "action": "talk",
+    "place": "khan",
+    "minutes": 15,
+    "says": "Masterji, I require a white cotton kurta, ready-made if you have one in stock. The one I wear is becoming tired, and I find I need a spare for the evenings.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 132.",
+    "You arrive at Khan Market. It closes at 20:30.",
+    "Masterji is here."
+   ],
+   "observed_at": "khan",
+   "opened": [
+    "arrive",
+    "here"
+   ],
+   "voice": {
+    "by": "Masterji",
+    "says": "Twelve hundred fifty rupees. Cotton is good, fits like a glove. You pay, you take, you go. It is 19:28, I close at 20:30, no rush, but no time for stories either.",
+    "does": "He gestures towards the stack of folded kurtas near the counter."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.3,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§251",
+     "id": "dyde-right:571"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§244 Zusatz",
+     "id": "rechts:979"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§251",
+     "text": "In general it must stand to its members as a second family, a position which remains more indefinite than the family relation, because the general civic community is at a farther remove from indi viduals and their special needs."
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§244 Zusatz",
+     "text": "Somit entsteht im Pöbel das Böse, daß er die Ehre nicht hat, seine Subsistenz durch seine Arbeit zu finden, und doch, seine Subsistenz zu finden, als sein Recht anspricht. Gegen die Natur kann kein Mensch ein Recht behaupten; aber im Zustande der Gesellschaft gewinnt der Mangel sogleich die Form eines Unrechts, was dieser oder jener Klasse angetan wird."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2526,7 +2633,7 @@
  "complete": false,
  "state": {
   "place": "khan",
-  "until": "2026-12-10T19:28+05:30",
+  "until": "2026-12-10T19:43+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -2621,6 +2728,10 @@
     ],
     "estates": [
      "saxena"
+    ],
+    "khan": [
+     "bookseller",
+     "masterji"
     ]
    },
    "lunch": true,
@@ -2721,7 +2832,8 @@
     "2026-11-17",
     "2026-11-18",
     "2026-11-20",
-    "2026-11-25"
+    "2026-11-25",
+    "2026-12-10"
    ],
    "gym": [
     "2026-10-02"
@@ -2860,7 +2972,8 @@
     "2026-11-17",
     "2026-11-18",
     "2026-11-20",
-    "2026-11-25"
+    "2026-11-25",
+    "2026-12-10"
    ],
    "nidhi": [
     "2026-10-02",
@@ -3154,7 +3267,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "8833ce22040ecc058c8c2d408d3d21cb8c002b71352607d8f3cf14ebc1c1b899",
+  "source_sha256": "31f370ff7eb531c52817a0039c659e57bf3931ff328b17395bc41dee76f48bd7",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3870,6 +3983,36 @@
     "verified": false,
     "time": "18:01",
     "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:73c4ef14b757e5e6:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 68,
+     "sha256": "73c4ef14b757e5e67faf7718fdf62f213c32f65cc1c91fa5d8c9abd14aafe8c9"
+    },
+    "speaker": "Hegel",
+    "recipient": "Masterji",
+    "words": "Masterji, I require a white cotton kurta, ready-made if you have one in stock. The one I wear is becoming tired, and I find I need a spare for the evenings.",
+    "verified": false,
+    "time": "19:28",
+    "place": "khan"
+   },
+   {
+    "id": "2026-12-10:statement:7fe4e14ccf14e351:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 69,
+     "sha256": "7fe4e14ccf14e3515b8ce56a5bb7cbce811c7ba3cfd33d7aa11d111ef886390a"
+    },
+    "speaker": "Masterji",
+    "recipient": "Hegel",
+    "words": "Twelve hundred fifty rupees. Cotton is good, fits like a glove. You pay, you take, you go. It is 19:28, I close at 20:30, no rush, but no time for stories either.",
+    "verified": false,
+    "time": "19:28",
+    "place": "khan"
    },
    {
     "id": "2026-12-10:event:d8a3469e14c59265:1",
@@ -4748,68 +4891,130 @@
     "text": "Weather: 19 °C, overcast. Air quality index: 132."
    },
    {
-    "id": "2026-12-10:event:1d1293dfe58ff61a:1",
+    "id": "2026-12-10:event:1196e7d5162c4ee1:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 22,
+     "sha256": "1196e7d5162c4ee1fc5a10627af736a5320e743cfcd0f822e6127cf68a92797e"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "19:28",
+    "end": "19:43",
+    "place": "khan"
+   },
+   {
+    "id": "2026-12-10:event:7bd7f3f3c390e934:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      22,
+      0
+     ],
+     "sha256": "7bd7f3f3c390e934179d0d002fae66b22e31279ea669b7c0b9e5c8d3933edaeb"
+    },
+    "type": "observation",
+    "time": "19:28",
+    "place": "khan",
+    "text": "Weather: 19 °C, overcast. Air quality index: 132."
+   },
+   {
+    "id": "2026-12-10:event:58b399e7f6970857:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      22,
+      1
+     ],
+     "sha256": "58b399e7f6970857cb6b635781a338097740c05f53d38d40aafc16d84f082c5a"
+    },
+    "type": "observation",
+    "time": "19:28",
+    "place": "khan",
+    "text": "You arrive at Khan Market. It closes at 20:30."
+   },
+   {
+    "id": "2026-12-10:event:e80b795aaa3cce6a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      22,
+      2
+     ],
+     "sha256": "e80b795aaa3cce6a7c7f8348062ac4dffaa6b7f8c4700a048c7821709faeef93"
+    },
+    "type": "observation",
+    "time": "19:28",
+    "place": "khan",
+    "text": "Masterji is here."
+   },
+   {
+    "id": "2026-12-10:event:036dabf38ac2f546:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "1d1293dfe58ff61a55d285b2c50cd9b428ea26a482954f7c5f5e3c4dd695525f"
+     "sha256": "036dabf38ac2f5465d963ac989e0867ff6a7661fa781681a0c389acfcb674535"
     },
     "type": "cash",
-    "time": "19:28",
+    "time": "19:43",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:26a99c2f9f9fdf6e:1",
+    "id": "2026-12-10:event:ae1988f8f5ad5b4a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "26a99c2f9f9fdf6ed3534ff0740958134a327994eb50a77f0f84f56aa3e8baba"
+     "sha256": "ae1988f8f5ad5b4a881893760e78215349319e05365db5ca9b89343f78b06c62"
     },
     "type": "location",
-    "time": "19:28",
+    "time": "19:43",
     "place": "khan",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:5a3c7966b878e4ce:1",
+    "id": "2026-12-10:event:50df017ce50f8899:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "5a3c7966b878e4ce22b0f1b79d045f214f8fd2b1128734b1bed99e3f0bce629c"
+     "sha256": "50df017ce50f88996bab9234d31900fc2ecc9611ecaad184b85589d6a0eaab2b"
     },
     "type": "inventory",
-    "time": "19:28",
+    "time": "19:43",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:06469b1baefa9823:1",
+    "id": "2026-12-10:event:eabafd8703015390:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "06469b1baefa9823ea61b414fd54d608681561090f375c7e0c9941c8971b4b41"
+     "sha256": "eabafd870301539017da4e05cca9c9959ea7bfddc9372f52f5bd7ae997d6dfca"
     },
     "type": "inventory",
-    "time": "19:28",
+    "time": "19:43",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:2477457271c88b3d:1",
+    "id": "2026-12-10:event:d2e50bc4d4f89bb6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "2477457271c88b3dd09ba1c5c817e44aa5aa459447d82721bc4eae4b67268a84"
+     "sha256": "d2e50bc4d4f89bb63c436d643ed8331b6c48d85c3165227e8b4172903583524c"
     },
     "type": "inventory",
-    "time": "19:28",
+    "time": "19:43",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -4828,7 +5033,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "19:28",
+    "time": "19:43",
     "place": null
    }
   ]
