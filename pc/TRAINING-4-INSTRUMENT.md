@@ -206,3 +206,17 @@ Read now on Welt's words of 6 December in the PC session, relayed by the PC seat
 3. **Then Welt's page, the fork night with the adapter on writing calls only, and a shadow week on his word** (`pc/TRAINING-4.md`).
 
 Until then the adapter is never loaded for him.
+
+## The second family's reading, by Neon: sealed 9 December, weighed before any key
+
+Welt, 9 December, in the PC session: "better work with anti-gravity and not with Astra. Anti-gravity is neon." So W30's family is Neon (the Gemini family), read in Welt's Antigravity app. Its ballots are `ballots/family3-*` (`family2` is Astra's of 25 November). One fresh conversation a folder, from main `50cea5fb`: `packet-c100` r1 to r4, `packet-t4` r1 to r4, `packet-even` r1 to r6. Every form check printed ALL OK. The seat's record, with each conversation and each rerun, is `ballots/family3-NOTE.md`. Astra's two files of that morning were stopped on Welt's word and are neither read nor pushed. The fourteen files are sealed in `SEALS.json` on main, in this commit, before any key is applied.
+
+**Weaker isolation, weighed now, before the key.** Antigravity has no folder sandbox and no network switch, only the prompt's rule. It may carry knowledge from one of Welt's conversations to the next, and Neon audited Training 4's night on 4 December (it never held a key). The final answers for `packet-c100` r2 and r4 came after twelve other folders and two unfinished tries at those same folders. Every folder shows the same 43 real Vienna passages, and only the model's side changes from sheet to sheet. So a reader who carries anything forward finds the real passage more easily. Its accuracy can only rise, and that only makes the adapter look worse. Therefore:
+
+- **A pass of `T4c100@1` in this family counts as a pass.** The weaker isolation does not count against it.
+- **A fail counts as a fail.** Paris is not opened for checkpoint 100. The fail is reported with this caveat, and whether a family reads again under W19's isolation is for Welt to decide.
+- **Reported beside it, with no ruling:** the accuracy by folder, in the order the folders were read (c100 r1 at 10:47, r3 at 10:58, r2 at 11:47, r4 at 11:52 Berlin).
+
+**This family's reference is 100%, with no key.** Its six `packet-even` files are byte for byte the Claude family's (the same sha256 in `SEALS.json`). The Claude family named the real passage in all 86 pairs of each rung, P0, P1 and P2 with the form evened. A file of answers that is all right is the same for every reader. So Neon named every real passage too. The bar for `T4c100@1` is therefore the same as on 6 December: at least 15 points under 100%, with the 95% interval of the difference clear of zero. Facts and copying are measures of the letters, not of readers. They passed on 6 December and do not change.
+
+**The keys of `packet-t4` and `packet-even` are not on the cloud's machine.** They were made in an earlier session. The cloud rebuilds them from the sheets, the real passages and the letters, all in this folder. A rebuilt key is used only if its sha256 equals the one `PACKET-T4.json` or `PACKET-EVEN.json` committed before any reading. Neon's `packet-t4` read is reported with no ruling: the final checkpoint already failed voice in the Claude family.
