@@ -18,7 +18,7 @@
     "aqi": 92
    },
    {
-    "temp": 15,
+    "temp": 16,
     "sky": "clear",
     "rain": 0,
     "aqi": 94
@@ -30,7 +30,7 @@
     "aqi": 97
    },
    {
-    "temp": 14,
+    "temp": 15,
     "sky": "clear",
     "rain": 0,
     "aqi": 99
@@ -42,20 +42,20 @@
     "aqi": 101
    },
    {
-    "temp": 13,
+    "temp": 14,
     "sky": "clear",
     "rain": 0,
     "aqi": 105
    },
    {
-    "temp": 13,
+    "temp": 14,
     "sky": "clear",
     "rain": 0,
     "aqi": 107
    },
    {
-    "temp": 13,
-    "sky": "mostly clear",
+    "temp": 14,
+    "sky": "clear",
     "rain": 0,
     "aqi": 109
    },
@@ -72,31 +72,31 @@
     "aqi": 111
    },
    {
-    "temp": 18,
-    "sky": "clear",
+    "temp": 19,
+    "sky": "mostly clear",
     "rain": 0,
     "aqi": 111
    },
    {
-    "temp": 20,
-    "sky": "clear",
+    "temp": 21,
+    "sky": "mostly clear",
     "rain": 0,
     "aqi": 112
    },
    {
     "temp": 22,
-    "sky": "clear",
+    "sky": "partly cloudy",
     "rain": 0,
     "aqi": 114
    },
    {
     "temp": 23,
-    "sky": "mostly clear",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 116
    },
    {
-    "temp": 23,
+    "temp": 24,
     "sky": "overcast",
     "rain": 0,
     "aqi": 118
@@ -108,7 +108,7 @@
     "aqi": 120
    },
    {
-    "temp": 22,
+    "temp": 23,
     "sky": "overcast",
     "rain": 0,
     "aqi": 122
@@ -151,7 +151,7 @@
    },
    {
     "temp": 17,
-    "sky": "partly cloudy",
+    "sky": "overcast",
     "rain": 0,
     "aqi": 134
    }
@@ -427,6 +427,13 @@
    "mode": "walk",
    "a": "khan",
    "b": "home"
+  },
+  {
+   "from": "20:15",
+   "to": "20:45",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -1237,6 +1244,28 @@
    "text": "The light in here is the same every day. Door locks at twenty-oh-five, so do not be late. Good evening.",
    "t": "19:48",
    "place": "khan"
+  },
+  {
+   "k": "world",
+   "text": "A power cut. The fan stops.",
+   "t": "20:15",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The sudden darkness is a small, sharp interruption to the meal. Ramesh’s quick lighting of the candles restores a semblance of order, though the fan’s silence makes the air feel heavier. Hegde is still here, likely observing this minor domestic crisis with bureaucratic interest, but I must eat.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157"
+    },
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Range of Aesthetic"
+    }
+   ],
+   "t": "20:15",
+   "place": "home"
   }
  ],
  "steps": [
@@ -2806,6 +2835,70 @@
      "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
     }
    ]
+  },
+  {
+   "t": "20:15",
+   "end": "20:45",
+   "event": "Ramesh serves dinner before he goes home: rotis, dal makhani and a bowl of curd. The power goes. The fan stops. Ramesh lights two candles.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The sudden darkness is a small, sharp interruption to the meal. Ramesh’s quick lighting of the candles restores a semblance of order, though the fan’s silence makes the air feel heavier. Hegde is still here, likely observing this minor domestic crisis with bureaucratic interest, but I must eat.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 134.",
+    "Ramesh serves dinner before he goes home: rotis, dal makhani and a bowl of curd.",
+    "The power goes. The fan stops. Ramesh lights two candles."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "meal",
+    "power"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.3,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "id": "dyde-right:396"
+    },
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Range of Aesthetic",
+     "id": "bosanquet-art:35"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
+    },
+    {
+     "work": "Philosophy of Fine Art",
+     "ref": "Range of Aesthetic",
+     "text": "What is now aroused in us by works of art is over and above our immediate enjoyment, and together with it, our judgment; inasmuch as we subject the content and the means of representation of the work of art and the suitability or unsuitability of the two to our intellectual consideration."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2842,7 +2935,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T20:15+05:30",
+  "until": "2026-12-10T20:45+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -2946,7 +3039,9 @@
    "lunch": true,
    "walked": 7950,
    "strain": 7950,
-   "tea": true
+   "tea": true,
+   "dinner": true,
+   "power": true
   },
   "account": {
    "advance": 15000,
@@ -3280,7 +3375,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-10T16:51+05:30",
+  "last_meal": "2026-12-10T20:15+05:30",
   "snacks": 0,
   "works": [
    {
@@ -3476,7 +3571,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "672f41276def51dbfa1587b0f9d5099b288bccd83683be2c473dbb2990f85751",
+  "source_sha256": "0b3cc8dbc2203efd36864807fb5a526115154122f9df0b055f059fc3987cbe4e",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4282,6 +4377,19 @@
     "verified": false,
     "time": "19:48",
     "place": "khan"
+   },
+   {
+    "id": "2026-12-10:event:890bef8bcd580d8a:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 76,
+     "sha256": "890bef8bcd580d8ab1fb481079f9a47fec76523e7bf3e9ee18adffa602993a2e"
+    },
+    "type": "world",
+    "text": "A power cut. The fan stops.",
+    "time": "20:15",
+    "place": "home"
    },
    {
     "id": "2026-12-10:event:d8a3469e14c59265:1",
@@ -5284,68 +5392,130 @@
     "text": "Weather: 19 °C, overcast. Air quality index: 132."
    },
    {
-    "id": "2026-12-10:event:68c4303a3bdb51fa:1",
+    "id": "2026-12-10:event:f7f0f8fe8b05cfe0:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 25,
+     "sha256": "f7f0f8fe8b05cfe0df7f04025cfb90fe6ef37fee35773d31c22ddadb409c1ae9"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "20:15",
+    "end": "20:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:a8249f8310e9adda:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      25,
+      0
+     ],
+     "sha256": "a8249f8310e9addadd203d249f99fd029c9c30c9ac3d9876f7cf49eab0c93312"
+    },
+    "type": "observation",
+    "time": "20:15",
+    "place": "home",
+    "text": "Weather: 19 °C, overcast. Air quality index: 134."
+   },
+   {
+    "id": "2026-12-10:event:dd23de52325affb2:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      25,
+      1
+     ],
+     "sha256": "dd23de52325affb25046fd963c27ac7a1e25e58498608d4b2d7baa3ba3eb985c"
+    },
+    "type": "observation",
+    "time": "20:15",
+    "place": "home",
+    "text": "Ramesh serves dinner before he goes home: rotis, dal makhani and a bowl of curd."
+   },
+   {
+    "id": "2026-12-10:event:51404e69dfe2a816:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      25,
+      2
+     ],
+     "sha256": "51404e69dfe2a8163da63d033a26a963eaa6753b37700cae3c76b815a40f642c"
+    },
+    "type": "observation",
+    "time": "20:15",
+    "place": "home",
+    "text": "The power goes. The fan stops. Ramesh lights two candles."
+   },
+   {
+    "id": "2026-12-10:event:2eee4d651a8bd410:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "68c4303a3bdb51fa69dbb5fe40f24dd167b9750b2fc22492fdbaa6e6f54874ab"
+     "sha256": "2eee4d651a8bd4109237d811711f618fb71ae33bbe49070a0a9743b8871cab07"
     },
     "type": "cash",
-    "time": "20:15",
+    "time": "20:45",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:69e35eb49c9baf61:1",
+    "id": "2026-12-10:event:1625c701706a8d91:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "69e35eb49c9baf618fe8dcfa429cafc3f8a4de98a64d42183a372070d63ba2f0"
+     "sha256": "1625c701706a8d91c4d69a1c1a7866fa581a3a9dcd2d18c94fcb6244a0ea95d7"
     },
     "type": "location",
-    "time": "20:15",
+    "time": "20:45",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:3f86171e6003164d:1",
+    "id": "2026-12-10:event:00122fb55ebc427f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "3f86171e6003164dd83e144e24d899c8b4e42b630b690751aeb2f9de75b05069"
+     "sha256": "00122fb55ebc427fadc3e6b808fe2a6fecdd40f8e2381df08b054eeb39391366"
     },
     "type": "inventory",
-    "time": "20:15",
+    "time": "20:45",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:f025f4fc86614221:1",
+    "id": "2026-12-10:event:71c7ce9d960cbe16:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "f025f4fc8661422170c1944587d3a8400e5c918cb762e7723b4362dd7798aab0"
+     "sha256": "71c7ce9d960cbe168a689555e3d07ec76138d29ffe4d31836f90b5a6f918bcb6"
     },
     "type": "inventory",
-    "time": "20:15",
+    "time": "20:45",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:145619d8f98b554c:1",
+    "id": "2026-12-10:event:a6915c709870e39b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "145619d8f98b554c248a8b28486eaef6fe97cda87ef911572bf4b96595eda1e4"
+     "sha256": "a6915c709870e39b2641ddc6ad27ef0a21a76e06705d413810f7361e3d8ef5bd"
     },
     "type": "inventory",
-    "time": "20:15",
+    "time": "20:45",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -5364,7 +5534,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "20:15",
+    "time": "20:45",
     "place": null
    }
   ]
