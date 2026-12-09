@@ -155,6 +155,29 @@ Everything is in `pc/exports/writer-ladder-read-20261209/`.
   - Welt's 24 rows `0cc05406…`
 - **To read:** twelve fresh Claude readers, one part each, each kept to its own folder. The ballots are sealed on main before the key. Then read 1, `ladder --base DI --band-arm DI2`, and read 2, `ladder --base D --band <read 1's band>`.
 
+## The read, 9 December: Q4LI, DI and DI2 (the Claude family)
+
+**Neither is better. The block does not make Qwen4 or Qwen a better writer of him. Qwen stays his writer, and the adapters (Training 5) are the lever.**
+
+- **The readers.** Twelve fresh Claude readers read one part each. From their tool calls, none read anything outside its own folder. Nine wrote a helper script into the folder above. Two pairs of them used the same name (`mk9.py`, `mk93.py`), but each output's claims match only its own reader's commands.
+- **The seal.** 280 ballots were sealed on main (#244) before the key was applied.
+- **Calibration:** 7 of 8, a pass.
+- **The band:** DI2 over DI 5, DI over DI2 5. The band is 5, so a candidate needs a lead of at least 13.
+- **The results:** `LADDER-1.json` (read 1) and `LADDER-2.json` (read 2).
+
+| Read | Arm against base | Eligible | Named alone: arm / base | Lead (band 5) | Invented (base) | Keeps 1831 (base) | Better |
+|---|---|---|---|---|---|---|---|
+| 1 | **Q4LI** against DI | 44 | **23 / 0** | **+23** | **44.3%** (6.4%) | **47.7%** (68.6%) | no |
+| 2 | **DI** against D | 44 | 3 / 5 | **−2** | 6.4% (12.5%) | 68.6% (67.0%) | no |
+
+Bold in the invented and kept columns: outside the allowance, the base's share plus 5 points for invention and minus 10 points for keeping his positions. Bold in the lead column: an arm's own result, whether it clears the band or not.
+
+- **The block does not hold Qwen4.** Q4LI still argues new things: readers named it alone on 23 briefs, and DI on none. But it rests a claim on a made-up premise in 39 of its 88 showings, and it revises his positions far more often than it defends them (72 against 14). Told plainly to invent nothing and keep his 1831 positions, it still leaves him. Its read stands as Q4L's did on 6 December.
+- **The block makes Qwen careful, not new.** DI invents half as often as D in the same sheets (6.4% against 12.5%) and keeps his positions as often. It does not argue more: readers named D alone more often than DI. A lower rate of invention is not one of the rule's measures. It is a note, not a result.
+- **A second family cannot change either read:** "better" needs every family that passes the calibration.
+
+What follows, by the rule: Qwen stays his writer as he is asked now. The block is not a candidate for his live writing calls. The lever is Training 5's adapter, read on its own bars.
+
 ## Ladder 1.3: the fuller instructions for his writing calls only
 
 Built: `HEGEL_WRITE_SOUL_FILE` (`world/config.py`, `world/engine.py`, `tests/test_write_soul.py`). Set to `mind/soul.md`, his writing calls are given the fuller instructions in place of his live ones, and his decisions keep theirs. Unset, nothing changes. It is the other half of the ceiling test's arm C; with thinking on (1.1) the writing call is D's, without the text. It goes on only on Welt's word (`pc/LOCAL-MIND.md`, decision 5).

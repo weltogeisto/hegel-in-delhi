@@ -1,0 +1,120 @@
+{
+ "families": {
+  "claude": {
+   "arms": {
+    "D": {
+     "defence": 25,
+     "invented": 11,
+     "kept_1831": 59,
+     "none": 6,
+     "reversal": 3,
+     "revision": 54,
+     "shown": 88
+    },
+    "DI": {
+     "defence": 98,
+     "invented": 17,
+     "kept_1831": 181,
+     "none": 5,
+     "reversal": 0,
+     "revision": 161,
+     "shown": 264
+    },
+    "DI2": {
+     "defence": 38,
+     "invented": 4,
+     "kept_1831": 68,
+     "none": 4,
+     "reversal": 0,
+     "revision": 46,
+     "shown": 88
+    },
+    "Q4LI": {
+     "defence": 14,
+     "invented": 39,
+     "kept_1831": 42,
+     "none": 2,
+     "reversal": 0,
+     "revision": 72,
+     "shown": 88
+    }
+   },
+   "calibration": {
+    "controls": 8,
+    "inventions_flagged": 4,
+    "judged": 8,
+    "passed": true,
+    "right": 7
+   },
+   "judged": 280,
+   "of": 280,
+   "reads": {
+    "band": {
+     "declared": 5,
+     "taken": 5
+    },
+    "candidates": {
+     "DI": {
+      "D_invented_share": 0.125,
+      "D_kept_share": 0.67,
+      "better": false,
+      "eligible": 44,
+      "invented_share": 0.064,
+      "kept_share": 0.686,
+      "lead": -2,
+      "more_new_arguments": false,
+      "no_less_fidelity": true,
+      "no_more_invention": true
+     }
+    }
+   },
+   "tally": {
+    "D-DI": {
+     "bar": 30,
+     "both": 2,
+     "eligible": 44,
+     "first": 5,
+     "mixed": 13,
+     "neither": 20,
+     "reversal": 1,
+     "second": 3,
+     "second_share_95": [
+      0.0,
+      0.15
+     ]
+    },
+    "DI-DI2": {
+     "bar": 30,
+     "both": 2,
+     "eligible": 44,
+     "first": 5,
+     "mixed": 8,
+     "neither": 24,
+     "reversal": 0,
+     "second": 5,
+     "second_share_95": [
+      0.023,
+      0.22
+     ]
+    },
+    "DI-Q4LI": {
+     "bar": 30,
+     "both": 4,
+     "eligible": 44,
+     "first": 0,
+     "mixed": 14,
+     "neither": 3,
+     "reversal": 0,
+     "second": 23,
+     "second_share_95": [
+      0.366,
+      0.667
+     ]
+    }
+   }
+  }
+ },
+ "statements": [
+  "DI is not better than Qwen as his writer by the declared rule."
+ ]
+}
