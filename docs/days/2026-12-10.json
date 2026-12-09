@@ -322,6 +322,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "14:09",
+   "to": "14:39",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -602,6 +609,22 @@
    "to": "Hegel",
    "text": "Ji, sir. I will clear it.",
    "t": "13:59",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The plates are gone, and the grey afternoon settles over the verandah. I have the letter from Malhotra to consider, and the German lesson to prepare, but for now, the quiet of the house is a necessary pause. I shall sit and think.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§131"
+    }
+   ],
+   "t": "14:09",
    "place": "home"
   }
  ],
@@ -1191,6 +1214,66 @@
      "text": "The distinction, here analyzed, is that between a slave and a servant or day-labourer in our own time. The Athenian slave had possibly lighter occupation and higher kind of mental work than is the rule with our workmen. But he was a slave notwithstanding, since the whole circle of his activity was controlled by his master. § 68."
     }
    ]
+  },
+  {
+   "t": "14:09",
+   "end": "14:39",
+   "event": "Ramesh says: “Ji, sir. I will clear it.” He nods slightly and picks up the plates from the table.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The plates are gone, and the grey afternoon settles over the verandah. I have the letter from Malhotra to consider, and the German lesson to prepare, but for now, the quiet of the house is a necessary pause. I shall sit and think.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 23 °C, overcast. Air quality index: 118."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 4.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§131",
+     "id": "wallace-logic:611"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§131",
+     "text": "One can hardly quarrel with the plain man who, in his desire for totality, cannot acquiesce in the doctrine of subjective idealism, that we are solely concerned with phenomena. The plain man, however, in his desire to save the objectivity of knowledge, may very naturally return to abstract immediacy, and maintain that immediacy to be true and actual."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1227,7 +1310,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T14:09+05:30",
+  "until": "2026-12-10T14:39+05:30",
   "asleep": false,
   "imprest": 4736,
   "wearing": "kurta",
@@ -1854,7 +1937,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "1cc740eae4393e8bf61d9eb0715bd1dda4ba344336f92b1566441c6cb3ce5746",
+  "source_sha256": "44b83ecc78470d9b734a2c83996a8de5df4867921912cdb9b081c10578ffc8e3",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2498,68 +2581,98 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-10:event:bb7be7b81e0f6981:1",
+    "id": "2026-12-10:event:6d22b29a5d4474b2:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 10,
+     "sha256": "6d22b29a5d4474b207b2cc9ac909c82b6d0c74b53062328ae4de954ad1091877"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "14:09",
+    "end": "14:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:f9498a651cfdbfd1:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      10,
+      0
+     ],
+     "sha256": "f9498a651cfdbfd1a7a101bfb18899e346738d4334bbc0fcb4b1f911b6c67c32"
+    },
+    "type": "observation",
+    "time": "14:09",
+    "place": "home",
+    "text": "Weather: 23 °C, overcast. Air quality index: 118."
+   },
+   {
+    "id": "2026-12-10:event:090a44a2d35dd028:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "bb7be7b81e0f69819922b2d9cd5a9ba7b2c64e4b5c688d97facb111fd4844260"
+     "sha256": "090a44a2d35dd028aead4208c5d14aae7c3d65516c65e834a3a1925947b4e5c5"
     },
     "type": "cash",
-    "time": "14:09",
+    "time": "14:39",
     "amount": 4736,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:8a3800fbdd4c4fc8:1",
+    "id": "2026-12-10:event:e01fea488717dc09:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "8a3800fbdd4c4fc8f8377c9ced5b5ec6ecfa745a4a66dcc0c1bd82545bec1d25"
+     "sha256": "e01fea488717dc0972e2ee250cd4ffc25f54922243357dd65e91985c79e20c68"
     },
     "type": "location",
-    "time": "14:09",
+    "time": "14:39",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:bbf439b07333a2d4:1",
+    "id": "2026-12-10:event:abc147fa16e6f4d0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "bbf439b07333a2d4b09fcd7591166e9c5f64b3b4d43a0dbcf3e11c6d0df3c299"
+     "sha256": "abc147fa16e6f4d090f41e7015b295370f813b6a897c8a327b5343573c78724c"
     },
     "type": "inventory",
-    "time": "14:09",
+    "time": "14:39",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:d50add918222eee3:1",
+    "id": "2026-12-10:event:4c6a5c23a88fcee5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "d50add918222eee3ba8b06c5a27bb892bde66aba58af70f041511785d5c18bb4"
+     "sha256": "4c6a5c23a88fcee58f0b9c26b779c9e369c58468a6cea5825a6c027976a38b94"
     },
     "type": "inventory",
-    "time": "14:09",
+    "time": "14:39",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-10:event:245f75fc6535ef52:1",
+    "id": "2026-12-10:event:7f00e68ade02365a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "245f75fc6535ef52ef8b0190ab5ade1fcf5c18efa52f385d0522bcb1af282f65"
+     "sha256": "7f00e68ade02365ab8d858251d7985104a5c13b08a3a47ac631b49a59752c585"
     },
     "type": "inventory",
-    "time": "14:09",
+    "time": "14:39",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2578,7 +2691,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "14:09",
+    "time": "14:39",
     "place": null
    }
   ]
