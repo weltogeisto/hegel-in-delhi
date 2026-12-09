@@ -272,10 +272,16 @@ Run it as W25 and W27 ran Training 4 (`pc/TRAINING-4-RUN.md`; `pc/exports/traini
 
 Push to `codex/training5-run-20261209`: the two intents, both `RUN-END.json`, `training/RESULT.json`, `training/TRAINING-LOG.jsonl`, `CONVERTED.json`, the timing files, and the replies with their ledger. Do not push the adapter. Post DONE on PR #1. Do not read the replies. The adapter is never loaded for him.
 
-### W44 · PC seat · Training 5's instrument, P0 on the Reform Bill essay · by day, in the spare slot, as W26 (`pc/TRAINING-5.md`, "The instrument")
+### W46 · PC seat · Training 5's English: the P0 passages, and the adapter's after W45 · by day, 10 December, in the spare slot, as W44 (`pc/TRAINING-5.md`, "The instrument")
+Inference only: plain Qwen on 8082 as live, slot 1, the latency guard (limit 180 s). Nothing reaches his world. Not tonight: the night belongs to Q4LI and W45.
+- Run `pc/exports/training5-20261202/REQUESTS-translate-P0-reformbill.jsonl` (53 calls, `bf05b300…`, the fixed translation at temperature 0) into `REPLIES-translate-P0-reformbill.jsonl`, with the ledger as `LEDGER-translate-P0-reformbill.json`.
+- If W45's asking is DONE, the cloud builds the adapter passages' English (`REQUESTS-translate-adapter-reformbill.jsonl`, 106 calls) and adds it here. Run it the same way, in the same day.
+- Push to `codex/day-jobs-20261202`, post DONE on PR #1. Do not read the replies.
+
+### W44 · PC seat · Training 5's instrument, P0 on the Reform Bill essay · **DONE 9 December, 18:43 to 19:02 Berlin**, 106 of 106, none failed (`codex/day-jobs-20261202` `0a1a948a`; replies `e89d0fb7…`, merged unread) · by day, in the spare slot, as W26 (`pc/TRAINING-5.md`, "The instrument")
 Inference only: plain Qwen on 8082 as live, slot 1, the latency guard (limit 180 s). Nothing reaches his world.
 - Run `pc/exports/training5-20261202/REQUESTS-instrument-reformbill.jsonl` (106 calls, `276a16c0…`: 53 P0 passages and the 53 real passages' English) into `REPLIES-instrument-reformbill.jsonl`, with the ledger as `LEDGER-instrument-reformbill.json`.
-- Push to `codex/day-jobs-20261202`, post DONE on PR #1. Do not read the replies. The cloud then builds the P0 passages' English.
+- Push to `codex/day-jobs-20261202`, post DONE on PR #1. Do not read the replies. The cloud then builds the P0 passages' English: `REQUESTS-translate-P0-reformbill.jsonl` (53, `bf05b300…`), run as W46.
 
 ### W33 · PC seat · the ladder's arm HM4k · after W32, the same night if it fits, else the next
 The PC seat's proposal of 4 December, declared in `pc/WRITER-LADDER.md` ("HM4k"). As HM ran in W27, with `pc/exports/writer-ladder-20261129/REQUESTS-ladder-HM4k.jsonl` (44, sha256 `3e33a801…`) into `REPLIES-ladder-HM4k.jsonl`. Write down the cut-off count. Restore 8082 and check the pin by 08:15 Berlin. Push to `codex/writer-ladder-20261129`, post DONE on PR #1. Do not read the replies.
