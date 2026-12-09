@@ -315,6 +315,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "13:59",
+   "to": "14:09",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -564,6 +571,37 @@
     }
    ],
    "t": "13:39",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The meal is finished, and the grey light filters through the verandah. Ramesh stands by, waiting for a word on the dishes or the room. I will dismiss him with a quiet word of thanks; the file with Malhotra’s letter can wait until I have had a moment to collect my thoughts on the nature of this administrative error.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§57 Addition"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§67 Addition"
+    }
+   ],
+   "t": "13:59",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, the meal was satisfactory. Please clear the table. I shall retire to my study for a while.",
+   "to": "Ramesh",
+   "t": "13:59",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. I will clear it.",
+   "t": "13:59",
    "place": "home"
   }
  ],
@@ -1089,6 +1127,70 @@
      "text": "Desire alone did not get the length of this, because of the independence of the thing. The master, however, who has interposed the bondsman between it and himself, thereby relates himself merely to the dependence of the thing, and enjoys it without quahfication and without reserve. The aspect of its independence he leaves to the bondsman, who labours upon it."
     }
    ]
+  },
+  {
+   "t": "13:59",
+   "end": "14:09",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The meal is finished, and the grey light filters through the verandah. Ramesh stands by, waiting for a word on the dishes or the room. I will dismiss him with a quiet word of thanks; the file with Malhotra’s letter can wait until I have had a moment to collect my thoughts on the nature of this administrative error.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Ramesh, the meal was satisfactory. Please clear the table. I shall retire to my study for a while.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 23 °C, overcast. Air quality index: 116.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. I will clear it.",
+    "does": "He nods slightly and picks up the plates from the table."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.2,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§57 Addition",
+     "id": "dyde-right:178"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§67 Addition",
+     "id": "dyde-right:195"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§57 Addition",
+     "text": "If we hold fast to the side that man is absolutely free, we condemn slavery. Still it depends on the person's own will, whether he shall be a slave or not, just as it depends upon the will of a people whether or not it is to be in subjection. Hence slavery is a wrong not simply on the part of those who enslave or subjugate, but of the slaves and subjects themselves."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§67 Addition",
+     "text": "The distinction, here analyzed, is that between a slave and a servant or day-labourer in our own time. The Athenian slave had possibly lighter occupation and higher kind of mental work than is the rule with our workmen. But he was a slave notwithstanding, since the whole circle of his activity was controlled by his master. § 68."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1125,7 +1227,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T13:59+05:30",
+  "until": "2026-12-10T14:09+05:30",
   "asleep": false,
   "imprest": 4736,
   "wearing": "kurta",
@@ -1752,7 +1854,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "c1d25d11cd89c6001ef0d443688ab201abcd03e86ba251117dd42358d5ad0826",
+  "source_sha256": "1cc740eae4393e8bf61d9eb0715bd1dda4ba344336f92b1566441c6cb3ce5746",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1981,6 +2083,36 @@
     "words": "You’re making it a whole philosophy, sir. Ramesh, just keep an eye on the kettle, it’ll be done in two minutes.",
     "verified": false,
     "time": "11:24",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:4e0eb0b0425d6290:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 24,
+     "sha256": "4e0eb0b0425d6290640932a306f09ceab7db2e647d94aec976c7fe69d193d74b"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, the meal was satisfactory. Please clear the table. I shall retire to my study for a while.",
+    "verified": false,
+    "time": "13:59",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:db48bbaf294aca67:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 25,
+     "sha256": "db48bbaf294aca675f2852505ed270c9c81d178342c38a0e630e9213a9f14fce"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. I will clear it.",
+    "verified": false,
+    "time": "13:59",
     "place": "home"
    },
    {
@@ -2320,68 +2452,114 @@
     "text": "Ramesh has laid out lunch: dal, rice, bhindi and curd."
    },
    {
-    "id": "2026-12-10:event:da196ae1290a52d0:1",
+    "id": "2026-12-10:event:f1b46e100e03eb0f:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 9,
+     "sha256": "f1b46e100e03eb0faf0ca929b52bc882d47392cd0ab5c8eabeb3c744cdfae77c"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "13:59",
+    "end": "14:09",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:4986ea935e2b9fd3:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      9,
+      0
+     ],
+     "sha256": "4986ea935e2b9fd30e7b53ad3a80925c7869ff482334a7dc9960524fd3db7210"
+    },
+    "type": "observation",
+    "time": "13:59",
+    "place": "home",
+    "text": "Weather: 23 °C, overcast. Air quality index: 116."
+   },
+   {
+    "id": "2026-12-10:event:a77f13cd004dc58e:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      9,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "13:59",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-12-10:event:bb7be7b81e0f6981:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "da196ae1290a52d0c462ab005d6f06f4a17d818895e4840d26e95a688ebf0bc6"
+     "sha256": "bb7be7b81e0f69819922b2d9cd5a9ba7b2c64e4b5c688d97facb111fd4844260"
     },
     "type": "cash",
-    "time": "13:59",
+    "time": "14:09",
     "amount": 4736,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:155a5cd423df0c20:1",
+    "id": "2026-12-10:event:8a3800fbdd4c4fc8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "155a5cd423df0c205318ff55cf9b674269ab41bc32da48a0b104487409efd6cd"
+     "sha256": "8a3800fbdd4c4fc8f8377c9ced5b5ec6ecfa745a4a66dcc0c1bd82545bec1d25"
     },
     "type": "location",
-    "time": "13:59",
+    "time": "14:09",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:aac68aa7278f2d40:1",
+    "id": "2026-12-10:event:bbf439b07333a2d4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "aac68aa7278f2d40234f329d4719bc210bd1300764e4d2bc9dab9ad944809706"
+     "sha256": "bbf439b07333a2d4b09fcd7591166e9c5f64b3b4d43a0dbcf3e11c6d0df3c299"
     },
     "type": "inventory",
-    "time": "13:59",
+    "time": "14:09",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:00fa5c483204ce7a:1",
+    "id": "2026-12-10:event:d50add918222eee3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "00fa5c483204ce7ab27277dd445d31cc94812305314a59d807bd1d987b15e16c"
+     "sha256": "d50add918222eee3ba8b06c5a27bb892bde66aba58af70f041511785d5c18bb4"
     },
     "type": "inventory",
-    "time": "13:59",
+    "time": "14:09",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-10:event:bcdd3e5dcd256a86:1",
+    "id": "2026-12-10:event:245f75fc6535ef52:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "bcdd3e5dcd256a86d50214fc7577b7710e7da70d8cb094b4f98bc874ebb43dc2"
+     "sha256": "245f75fc6535ef52ef8b0190ab5ade1fcf5c18efa52f385d0522bcb1af282f65"
     },
     "type": "inventory",
-    "time": "13:59",
+    "time": "14:09",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2400,7 +2578,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:59",
+    "time": "14:09",
     "place": null
    }
   ]
