@@ -301,6 +301,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "12:39",
+   "to": "13:39",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -515,6 +522,25 @@
     }
    ],
    "t": "11:39",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The afternoon hangs heavy under the grey sky, and my thoughts have already turned to the structural absurdity of my name. I have no pressing errand and the heat, though mild, is a good reason to remain indoors. I will spend this hour in quiet contemplation, perhaps returning to the *Phenomenology*, where the tension between master and slave still holds the key to understanding how one man's error becomes another's identity.",
+   "sensitive": true,
+   "why": "slave",
+   "topic": "empire and colonies",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Philosophy of the Stoics, Physics"
+    },
+    {
+     "work": "Phänomenologie des Geistes",
+     "ref": "Stoizismus, Skeptizismus und das unglückliche…"
+    }
+   ],
+   "t": "12:39",
    "place": "home"
   }
  ],
@@ -920,6 +946,65 @@
      "text": "Zum Besuche unserer Schulen gehört ruhiges Verhalten, Gewöhnung an fortdauernde Aufmerksamkeit, ein Gefühl des Respekts und Gehorsams gegen die Lehrer, ein gegen diese wie gegen die Mitschüler anständiges, sittsames Betragen."
     }
    ]
+  },
+  {
+   "t": "12:39",
+   "end": "13:39",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The afternoon hangs heavy under the grey sky, and my thoughts have already turned to the structural absurdity of my name. I have no pressing errand and the heat, though mild, is a good reason to remain indoors. I will spend this hour in quiet contemplation, perhaps returning to the *Phenomenology*, where the tension between master and slave still holds the key to understanding how one man's error becomes another's identity.",
+    "action": "read",
+    "place": "home",
+    "minutes": 60,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 116.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 11.2,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Philosophy of the Stoics, Physics",
+     "id": "haldane-2:610"
+    },
+    {
+     "work": "Phänomenologie des Geistes",
+     "ref": "Stoizismus, Skeptizismus und das unglückliche…",
+     "id": "phaen:385"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Philosophy of the Stoics, Physics",
+     "text": "For in his work De natura Deorum (II. 46) he makes a Stoic speak thus: “In the end (ad extremum) everything will be consumed by fire; for if all moisture becomes exhausted the earth can neither be nourished, nor can air return into existence."
+    },
+    {
+     "work": "Phänomenologie des Geistes",
+     "ref": "Stoizismus, Skeptizismus und das unglückliche…",
+     "text": "Dies Bewußtsein ist somit negativ gegen das Verhältnis der Herrschaft und Knechtschaft; sein Tun ist, in der Herrschaft nicht seine Wahrheit an dem Knechte zu haben, noch als Knecht seine Wahrheit an dem Willen des Herrn und an seinem Dienen, sondern wie auf dem Throne so in den Fesseln, in aller Abhängigkeit seines einzelnen Daseins frei zu sein…"
+    }
+   ]
   }
  ],
  "funnel": {
@@ -956,7 +1041,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T12:39+05:30",
+  "until": "2026-12-10T13:39+05:30",
   "asleep": false,
   "imprest": 4736,
   "wearing": "kurta",
@@ -1582,7 +1667,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "e2995f676cdb2ffa6d601b347d7dff9bb47c558921aa9fffe063705ace4d47b1",
+  "source_sha256": "a40a5f88291d2e6c1fc11c793ec7a37a1d15ab80ea09492480b6f49032000a88",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2058,68 +2143,114 @@
     "text": "Weather: 20 °C, clear. Air quality index: 113."
    },
    {
-    "id": "2026-12-10:event:521582160b980e85:1",
+    "id": "2026-12-10:event:df93ab5f96e12ac7:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 7,
+     "sha256": "df93ab5f96e12ac775ae98b7e73d9cf632c73f60cfcac2317f0f2b5933653634"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "12:39",
+    "end": "13:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:8bb179a559205856:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      0
+     ],
+     "sha256": "8bb179a5592058566b28a62dd792fcece8138d793e93e8b4bd0cfec9a82b8c81"
+    },
+    "type": "observation",
+    "time": "12:39",
+    "place": "home",
+    "text": "Weather: 22 °C, overcast. Air quality index: 116."
+   },
+   {
+    "id": "2026-12-10:event:a77f13cd004dc58e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      7,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "12:39",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-12-10:event:165ee55d636babe3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "521582160b980e85c987d24e264a77aa615c0006e8d706aac1fab5d98e36840b"
+     "sha256": "165ee55d636babe38bbaa1b705988d1d19d1769d5195bba23d8be8defc892a2e"
     },
     "type": "cash",
-    "time": "12:39",
+    "time": "13:39",
     "amount": 4736,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:a6f1ed70ea38d0cc:1",
+    "id": "2026-12-10:event:9241c76b92ce7494:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "a6f1ed70ea38d0cc37d5937364807c870c0bb2ae6077d3c489afafdafcdb8fc9"
+     "sha256": "9241c76b92ce7494bfa78c58eb5b587b8beef1cec72d34b2a9351d8a4ba8d320"
     },
     "type": "location",
-    "time": "12:39",
+    "time": "13:39",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:0cf5cda404c02709:1",
+    "id": "2026-12-10:event:1be2edbb0640a338:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "0cf5cda404c02709f1dd28c5cd6fef61c77483ab24cf2523ee4df77e6897ca8e"
+     "sha256": "1be2edbb0640a3382aadd14eb827efdf7173299c17a9957bbf1a32553312c56e"
     },
     "type": "inventory",
-    "time": "12:39",
+    "time": "13:39",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:1adb34c4b4990d7c:1",
+    "id": "2026-12-10:event:a47ee6f560613d09:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "1adb34c4b4990d7ca61a21ef45e16bb4eb19bc70a0cd038f6b63c571860253a8"
+     "sha256": "a47ee6f560613d09863a40f08ac8a64b483fd4abb8dd7ccb3b4c8c3101004afb"
     },
     "type": "inventory",
-    "time": "12:39",
+    "time": "13:39",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-10:event:3baa1803e37a2be4:1",
+    "id": "2026-12-10:event:863745c5a284a1cc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "3baa1803e37a2be49564754270994cc6031cd7a6962fe8b44f4f7e34cd949b64"
+     "sha256": "863745c5a284a1ccdb66d33b0724ddd9d5c62b267ed994c11a4f1cff6128d5e7"
     },
     "type": "inventory",
-    "time": "12:39",
+    "time": "13:39",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2138,7 +2269,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "12:39",
+    "time": "13:39",
     "place": null
    }
   ]
