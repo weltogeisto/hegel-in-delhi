@@ -420,6 +420,13 @@
    "mode": "stroll",
    "at": "khan",
    "now": "Talking with Masterji at Khan Market."
+  },
+  {
+   "from": "19:48",
+   "to": "20:15",
+   "mode": "walk",
+   "a": "khan",
+   "b": "home"
   }
  ],
  "entries": [
@@ -1198,6 +1205,37 @@
    "to": "Hegel",
    "text": "Suit yourself. The cotton waits, but I do not.",
    "t": "19:43",
+   "place": "khan"
+  },
+  {
+   "k": "diary",
+   "text": "Masterji is right to be impatient; the day is ending and the shops are closing. I shall not buy the kurta, as it is too dear for my current needs, but I will take my leave. The air is cool and the sky overcast, a good time to walk back to my bungalow on Tughlak Road before the dark fully settles.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§79"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt"
+    }
+   ],
+   "t": "19:48",
+   "place": "khan"
+  },
+  {
+   "k": "said",
+   "text": "You are correct, Masterji. I will return when the light is better for the fitting. Good evening.",
+   "to": "Masterji",
+   "t": "19:48",
+   "place": "khan"
+  },
+  {
+   "k": "said",
+   "by": "Masterji",
+   "to": "Hegel",
+   "text": "The light in here is the same every day. Door locks at twenty-oh-five, so do not be late. Good evening.",
+   "t": "19:48",
    "place": "khan"
   }
  ],
@@ -2701,6 +2739,73 @@
      "text": "But neither physical life nor intellectual remains content with mere abstention; as desire it presses on through hunger and through thirst towards Truth, towards knowledge itself. It presses on to satisfy this desire and does not allow itself to feast and find sufficiency in a reflection such as this."
     }
    ]
+  },
+  {
+   "t": "19:48",
+   "end": "20:15",
+   "event": "Masterji says: “Suit yourself. The cotton waits, but I do not.”",
+   "present": [
+    "Masterji, the tailor",
+    "the bookseller"
+   ],
+   "decision": {
+    "thought": "Masterji is right to be impatient; the day is ending and the shops are closing. I shall not buy the kurta, as it is too dear for my current needs, but I will take my leave. The air is cool and the sky overcast, a good time to walk back to my bungalow on Tughlak Road before the dark fully settles.",
+    "action": "walk",
+    "place": "home",
+    "minutes": 20,
+    "says": "You are correct, Masterji. I will return when the light is better for the fitting. Good evening.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "home",
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 132."
+   ],
+   "observed_at": "khan",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Masterji",
+    "says": "The light in here is the same every day. Door locks at twenty-oh-five, so do not be late. Good evening.",
+    "does": "He turns back to the steam iron and smooths a lapel."
+   },
+   "left": "khan",
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§79",
+     "id": "dyde-right:216"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "id": "welt-1:528"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§79",
+     "text": "As stipulation involves the will, it contains, from the standpoint of right, the substance of contract. In contrast with this substantive contract the possession, which remains till the contract is fully carried out, has no reality outside of the agreement. I have given up a possession and my private control over it, and it has already become the property of another."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2736,8 +2841,8 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "khan",
-  "until": "2026-12-10T19:48+05:30",
+  "place": "home",
+  "until": "2026-12-10T20:15+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -2839,8 +2944,8 @@
     ]
    },
    "lunch": true,
-   "walked": 5925,
-   "strain": 5925,
+   "walked": 7950,
+   "strain": 7950,
    "tea": true
   },
   "account": {
@@ -3371,7 +3476,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "034e86601858b7336826f0b185c16f857480b833967e68ccc5fbe9ca9d8dcbae",
+  "source_sha256": "672f41276def51dbfa1587b0f9d5099b288bccd83683be2c473dbb2990f85751",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4146,6 +4251,36 @@
     "words": "Suit yourself. The cotton waits, but I do not.",
     "verified": false,
     "time": "19:43",
+    "place": "khan"
+   },
+   {
+    "id": "2026-12-10:statement:9d4b2a44ecb1c3ea:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 74,
+     "sha256": "9d4b2a44ecb1c3eada81e6e2a560376134fc8a746faa418d9b6474bfa0f592de"
+    },
+    "speaker": "Hegel",
+    "recipient": "Masterji",
+    "words": "You are correct, Masterji. I will return when the light is better for the fitting. Good evening.",
+    "verified": false,
+    "time": "19:48",
+    "place": "khan"
+   },
+   {
+    "id": "2026-12-10:statement:799c93c609ee00c5:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 75,
+     "sha256": "799c93c609ee00c5ee45c273500fe044601e7b1757a55178adb46026f328284f"
+    },
+    "speaker": "Masterji",
+    "recipient": "Hegel",
+    "words": "The light in here is the same every day. Door locks at twenty-oh-five, so do not be late. Good evening.",
+    "verified": false,
+    "time": "19:48",
     "place": "khan"
    },
    {
@@ -5117,68 +5252,100 @@
     "text": "Weather: 19 °C, overcast. Air quality index: 132."
    },
    {
-    "id": "2026-12-10:event:fd5d07be48c82d14:1",
+    "id": "2026-12-10:event:6627c17f204eb3a8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 24,
+     "sha256": "6627c17f204eb3a8855069847ba71b08c83745ceacc0448dc299f741100ff5ca"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "19:48",
+    "end": "20:15",
+    "place": null,
+    "origin": "khan",
+    "destination": "home"
+   },
+   {
+    "id": "2026-12-10:event:7bd7f3f3c390e934:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      24,
+      0
+     ],
+     "sha256": "7bd7f3f3c390e934179d0d002fae66b22e31279ea669b7c0b9e5c8d3933edaeb"
+    },
+    "type": "observation",
+    "time": "19:48",
+    "place": "khan",
+    "text": "Weather: 19 °C, overcast. Air quality index: 132."
+   },
+   {
+    "id": "2026-12-10:event:68c4303a3bdb51fa:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "fd5d07be48c82d144da08446d89b32b97aec4869e9976417f24d14b7c1d7f479"
+     "sha256": "68c4303a3bdb51fa69dbb5fe40f24dd167b9750b2fc22492fdbaa6e6f54874ab"
     },
     "type": "cash",
-    "time": "19:48",
+    "time": "20:15",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:7d9ac503594080e9:1",
+    "id": "2026-12-10:event:69e35eb49c9baf61:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "7d9ac503594080e93ba5363ed9155ba83d7af47238b40609a979cc5ec5623969"
+     "sha256": "69e35eb49c9baf618fe8dcfa429cafc3f8a4de98a64d42183a372070d63ba2f0"
     },
     "type": "location",
-    "time": "19:48",
-    "place": "khan",
+    "time": "20:15",
+    "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:34c8c53409e1b91e:1",
+    "id": "2026-12-10:event:3f86171e6003164d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "34c8c53409e1b91e2ef11ae37b34f7f365718c4af1ff413486890cf5eeb23ad9"
+     "sha256": "3f86171e6003164dd83e144e24d899c8b4e42b630b690751aeb2f9de75b05069"
     },
     "type": "inventory",
-    "time": "19:48",
+    "time": "20:15",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:751bebbb72950377:1",
+    "id": "2026-12-10:event:f025f4fc86614221:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "751bebbb729503776790bd37201b08a4050a057d884ffec265fd342c68a45524"
+     "sha256": "f025f4fc8661422170c1944587d3a8400e5c918cb762e7723b4362dd7798aab0"
     },
     "type": "inventory",
-    "time": "19:48",
+    "time": "20:15",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:02af6b083957348f:1",
+    "id": "2026-12-10:event:145619d8f98b554c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "02af6b083957348f3b40b6db80e59c259f3e672c139cf203d6c57f74db696a07"
+     "sha256": "145619d8f98b554c248a8b28486eaef6fe97cda87ef911572bf4b96595eda1e4"
     },
     "type": "inventory",
-    "time": "19:48",
+    "time": "20:15",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -5197,7 +5364,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "19:48",
+    "time": "20:15",
     "place": null
    }
   ]
