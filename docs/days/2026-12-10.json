@@ -294,6 +294,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "11:39",
+   "to": "12:39",
+   "mode": "inside",
+   "at": "home",
+   "now": "Reading at home."
   }
  ],
  "entries": [
@@ -492,6 +499,22 @@
    "to": "Hegel",
    "text": "You’re making it a whole philosophy, sir. Ramesh, just keep an eye on the kettle, it’ll be done in two minutes.",
    "t": "11:24",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The absurdity of the name confusion is becoming a structural feature of my existence. Hegde is gone, leaving the house to the quiet competence of Ramesh and the heat. I have an hour before lunch, and the air is still enough to work in, though the dust is a persistent critic. I shall return to the file; Malhotra's letter suggests I am being watched, or perhaps merely catalogued, but either way, I must be precise.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction"
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810"
+    }
+   ],
+   "t": "11:39",
    "place": "home"
   }
  ],
@@ -837,6 +860,66 @@
      "text": "In the Quæstionibus theosophicis Boehme makes particular use of the form of Yes and No for the separator, for this opposition. He says: “The reader must know that in Yes and No all things consist, whether divine, devilish, earthly, or what they may be called. The One as the Yes is pure power and life, and it is the truth of God or God Himself."
     }
    ]
+  },
+  {
+   "t": "11:39",
+   "end": "12:39",
+   "event": "Shri G. Hegde says: “You’re making it a whole philosophy, sir. Ramesh, just keep an eye on the kettle, it’ll be done in two minutes.” I lean back in the chair and cross my legs, looking at the ceiling for a second. Shri G. Hegde has gone.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The absurdity of the name confusion is becoming a structural feature of my existence. Hegde is gone, leaving the house to the quiet competence of Ramesh and the heat. I have an hour before lunch, and the air is still enough to work in, though the dust is a persistent critic. I shall return to the file; Malhotra's letter suggests I am being watched, or perhaps merely catalogued, but either way, I must be precise.",
+    "action": "read",
+    "place": "home",
+    "minutes": 60,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, clear. Air quality index: 113."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "id": "haldane-1:27"
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810",
+     "id": "reden:58"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "text": "As regards these two points of view, it is desirable to show in what sense the history of Philosophy is here taken, in order to see clearly what we are about. Moreover, in the third place, we must first take a general survey before we descend to particulars, else the whole is not seen for the mere details—the wood is not seen for the trees, nor Philosophy for mere philosophies."
+    },
+    {
+     "work": "Gymnasialreden",
+     "ref": "Am 14. September 1810",
+     "text": "Zum Besuche unserer Schulen gehört ruhiges Verhalten, Gewöhnung an fortdauernde Aufmerksamkeit, ein Gefühl des Respekts und Gehorsams gegen die Lehrer, ein gegen diese wie gegen die Mitschüler anständiges, sittsames Betragen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -873,7 +956,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T11:39+05:30",
+  "until": "2026-12-10T12:39+05:30",
   "asleep": false,
   "imprest": 4736,
   "wearing": "kurta",
@@ -1499,7 +1582,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "9a6b7c15832796c0c64111d8fba9bdb00a1fdd141a249bc6cd2b2b833460ed4e",
+  "source_sha256": "e2995f676cdb2ffa6d601b347d7dff9bb47c558921aa9fffe063705ace4d47b1",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1945,68 +2028,98 @@
     "text": "Weather: 20 °C, clear. Air quality index: 113."
    },
    {
-    "id": "2026-12-10:event:681031a7d1382d0c:1",
+    "id": "2026-12-10:event:37e1e667c0042fb0:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 6,
+     "sha256": "37e1e667c0042fb04b350b8e42c336e8e1392b16347fc7d954aa0f386e388c19"
+    },
+    "type": "action",
+    "action": "read",
+    "time": "11:39",
+    "end": "12:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:1f1833e5fe0b57bf:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      0
+     ],
+     "sha256": "1f1833e5fe0b57bf473fb4548a241b06b02c407b02a6ca1110ca719d72e6f582"
+    },
+    "type": "observation",
+    "time": "11:39",
+    "place": "home",
+    "text": "Weather: 20 °C, clear. Air quality index: 113."
+   },
+   {
+    "id": "2026-12-10:event:521582160b980e85:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "681031a7d1382d0c2730baeb207b2123a740368b518cdc365b9f0b8d009e2f82"
+     "sha256": "521582160b980e85c987d24e264a77aa615c0006e8d706aac1fab5d98e36840b"
     },
     "type": "cash",
-    "time": "11:39",
+    "time": "12:39",
     "amount": 4736,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:5ab94c16b10a86e2:1",
+    "id": "2026-12-10:event:a6f1ed70ea38d0cc:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "5ab94c16b10a86e2fbf25822380ab23bdfcdf052f10cf6a2f145d84f4e71f8a0"
+     "sha256": "a6f1ed70ea38d0cc37d5937364807c870c0bb2ae6077d3c489afafdafcdb8fc9"
     },
     "type": "location",
-    "time": "11:39",
+    "time": "12:39",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:d8a86d096dd537be:1",
+    "id": "2026-12-10:event:0cf5cda404c02709:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d8a86d096dd537be6f5bed56a163c564efa89e44539f52a3093e414994f412a5"
+     "sha256": "0cf5cda404c02709f1dd28c5cd6fef61c77483ab24cf2523ee4df77e6897ca8e"
     },
     "type": "inventory",
-    "time": "11:39",
+    "time": "12:39",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:5f0762de6d0ab2c9:1",
+    "id": "2026-12-10:event:1adb34c4b4990d7c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "5f0762de6d0ab2c9bc62a0a844bd6994009395abf8cb8c3fe6447fb226797112"
+     "sha256": "1adb34c4b4990d7ca61a21ef45e16bb4eb19bc70a0cd038f6b63c571860253a8"
     },
     "type": "inventory",
-    "time": "11:39",
+    "time": "12:39",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-10:event:1871f04217af14d3:1",
+    "id": "2026-12-10:event:3baa1803e37a2be4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "1871f04217af14d3220e45cd96f9b30184ccb43bd1b12b09ff312e1b8ee16c84"
+     "sha256": "3baa1803e37a2be49564754270994cc6031cd7a6962fe8b44f4f7e34cd949b64"
     },
     "type": "inventory",
-    "time": "11:39",
+    "time": "12:39",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2025,7 +2138,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:39",
+    "time": "12:39",
     "place": null
    }
   ]
