@@ -14,7 +14,9 @@ with the same bytes in every input. It trains by day until 23:00 Berlin, or at n
 must leave the usual reserve before the power cutoff. There is one controller and no automatic restart; every failure restores.
 Every saved checkpoint stays. Converting more of them is a later step, not this launcher's.
 
-There are three named recipes: "letters" (the default), "dream" and "dream2" (the dream with 6 epochs), chosen by the optional key `recipe_name` of the machine configuration.
+There are four named recipes: "letters" (the default), "essays" (Training 5: the letters' recipe with 2 epochs, evaluated and saved every 20 steps,
+the window may cut it short and the best checkpoint by held-out loss is converted), "dream" and "dream2" (the dream with 6 epochs), chosen by the
+optional key `recipe_name` of the machine configuration.
 The dream trains a short list of ledger facts to be learned by heart: no goldfish mask, fixed epochs, evaluations and checkpoints every 20
 steps, and the whole schedule or nothing. The dream's runbook is pc/DREAM-1.md.
 """
@@ -44,12 +46,14 @@ RECIPE = dict(rank=16, alpha=32, lr=1e-4, epochs=3, batch=1, accum=8, seq=1536, 
 DREAM_RECIPE = dict(rank=16, alpha=32, lr=1e-4, epochs=16, batch=1, accum=8, seq=1536, patience=99, goldfish=False, goldfish_k=4,
                     goldfish_context=13, seed=3407, text_only=True, loss_target_gib=0.125)
 DREAM2_RECIPE = dict(DREAM_RECIPE, epochs=6)
-RECIPES = {"letters": RECIPE, "dream": DREAM_RECIPE, "dream2": DREAM2_RECIPE}
+ESSAYS_RECIPE = dict(RECIPE, epochs=2)    # Training 4's held-out loss was best at about 1.4 passes and rose after
+RECIPES = {"letters": RECIPE, "essays": ESSAYS_RECIPE, "dream": DREAM_RECIPE, "dream2": DREAM2_RECIPE}
 REAL_EVAL_STEPS, REAL_SAVE_STEPS = 50, 50
 REHEARSAL_STEPS, REHEARSAL_EVAL_STEPS = 3, 2
 MINIMUM_REAL_STEPS = 100                  # two evaluations: a shorter window is not worth the night (unless the whole schedule is shorter)
 # per recipe: evaluation and save interval of a real run, and whether the window may cut the schedule short (letters) or not (dream)
 SCHEDULES = {"letters": dict(eval_steps=REAL_EVAL_STEPS, save_steps=REAL_SAVE_STEPS, whole=False),
+             "essays": dict(eval_steps=20, save_steps=20, whole=False),
              "dream": dict(eval_steps=20, save_steps=20, whole=True),
              "dream2": dict(eval_steps=20, save_steps=20, whole=True)}
 BERLIN = ZoneInfo("Europe/Berlin")

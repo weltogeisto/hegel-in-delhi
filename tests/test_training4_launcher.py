@@ -290,6 +290,37 @@ class FullIntentTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "rehearsal input differs: recipe_name"):
             self.make("dream-real", rehearsal=False, config=self.dream(passed_rehearsal=str(rehearsal)))
 
+    def essays(self, **more):
+        return dict(self.config, recipe_name="essays", **more)
+
+    def test_the_essays_argv_is_the_letters_with_two_epochs_and_the_mask(self):
+        self.assertEqual(run.ESSAYS_RECIPE, dict(run.RECIPE, epochs=2))
+        argv = run.load(self.make("essays-argv", config=self.essays()))["training_argv"]
+        d = str(self.dir)
+        self.assertEqual(argv, [
+            "--base", d + "/base", "--train", d + "/train.jsonl", "--heldout", d + "/held.jsonl", "--out", d + "/essays-argv/training",
+            "--rank", "16", "--alpha", "32", "--lr", "0.0001", "--epochs", "2", "--batch", "1", "--accum", "8", "--seq", "1536",
+            "--save-steps", "2", "--eval-steps", "2", "--patience", "3", "--goldfish", "--goldfish-k", "4", "--goldfish-context", "13",
+            "--seed", "3407", "--max-steps", "3", "--text-only", "--loss-target-gib", "0.125"])
+
+    def test_the_essays_schedule_may_be_cut_short_and_the_others_are_unchanged(self):
+        self.assertEqual(run.SCHEDULES["essays"], dict(eval_steps=20, save_steps=20, whole=False))
+        self.assertEqual((run.minimum_steps("essays", 193), run.minimum_steps("essays", 40)), (100, 40))
+        self.assertEqual(sorted(run.RECIPES), ["dream", "dream2", "essays", "letters"])
+        self.assertEqual(run.RECIPES["letters"], run.RECIPE)
+        self.assertEqual(run.RECIPE["epochs"], 3)
+        self.assertEqual((run.DREAM_RECIPE["epochs"], run.DREAM2_RECIPE["epochs"]), (16, 6))
+        self.assertEqual(run.SCHEDULES["letters"], dict(eval_steps=50, save_steps=50, whole=False))
+        self.assertEqual(run.SCHEDULES["dream"], dict(eval_steps=20, save_steps=20, whole=True))
+        self.assertEqual(run.SCHEDULES["dream2"], run.SCHEDULES["dream"])
+        self.assertEqual((run.minimum_steps("letters", 500), run.minimum_steps("dream", 48)), (100, 48))
+
+    def test_the_essays_real_run_takes_the_steps_the_window_fits(self):
+        rehearsal = self.finish_rehearsal(self.make("essays-r", config=self.essays()))
+        data = run.load(self.make("essays-real", rehearsal=False, config=self.essays(passed_rehearsal=str(rehearsal))))
+        self.assertEqual((data["eval_steps"], data["save_steps"], data["steps"], data["upper_steps"]), (20, 20, 6, 6))
+        self.assertEqual(data["recipe"], run.ESSAYS_RECIPE)
+
     def test_a_dream_window_too_short_for_the_whole_schedule_raises(self):
         rehearsal = self.finish_rehearsal(self.make("dream-r", config=self.dream()), step_seconds=1000.0)
         with self.assertRaisesRegex(ValueError, "whole schedule"):

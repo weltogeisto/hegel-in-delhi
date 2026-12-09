@@ -258,6 +258,13 @@ def letter4_prompt(head, lines, goes_on=False):
     return f"{head}\n\n[The record:\n" + "\n".join(lines) + f"]\n{tail}\n"
 
 
+def essay5_prompt(head, lines, goes_on=False):
+    """Training 5's format (pc/TRAINING-5.md): the heading of the piece, the material the passage works on as lines in square
+    brackets, then his text follows."""
+    tail = "[The piece goes on.]\n" if goes_on else ""
+    return f"{head}\n\n[The material:\n" + "\n".join(lines) + f"]\n{tail}\n"
+
+
 def prompt(plan, state, d, shown=()):
     """(the prompt for a plain-text completion of the sitting, its opening line): the exemplars `shown` (works.exemplars), each as a document of
     its own; then the header in the style of his books for the day d, the argument and the note on his situation in square brackets and a blank
