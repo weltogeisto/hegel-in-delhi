@@ -36,6 +36,16 @@ A card goes in and his real passage comes out. The targets are his own German wo
   - By work: Kritiker 16, Hamann 12, Gita 8, Göschel 7, Solger 5, Ohlert 5, Württemberg 4, Görres 3, Jacobi 1.
   - The rule is applied as declared: those passages leave the training set. About 773 of 833 training passages remain. The count is final only after both rounds, since a round can add a line that copies.
 
+## The symmetry check, round 1 (9 December)
+
+- **920 of 920 back, none failed** (W34, by day in the spare slot, 10:19 to 12:37 Berlin; requests `a82605d6…`, rebuilt here byte for byte; replies `703900f6…`, as the seat's ledger says).
+- **The merge (`voice4.py merge --round 1`), Training 4's rule unchanged:**
+  - 637 of 920 cards gain lines (69%; Training 4: 438 of 644, 68%). They take 2,614 new lines, about 4 a card (Training 4: 1,131, about 2.6). The essays carry more material a passage than the letters do.
+  - 997 lines the check gave restate what the card already holds and are not added.
+  - 210 replies say NONE. The 283 cards without a new line are settled.
+- **The copy rule after round 1:** still 61, the same cards; no line round 1 added hands him his own words.
+- **Round 2 is out to the PC** (W34): only the 637 open cards, 637 calls (`795e8f56…`). Its new lines are added and every card is then kept; `CARDS.jsonl` and `SETTLED.json` are written then.
+
 ## What Training 4's night teaches the schedule (4 December)
 
 - **One card order a passage.** Training 4 built two rows from each passage, the card's lines in order and shuffled. So one epoch passed over each target twice. Held-out loss was best at step 100, about 1.4 passes, and rose after (Gemini 4 Neon's audit, on Welt's request). Training 5 builds one row a passage, the order drawn by the seed, and counts its epochs as passes.
