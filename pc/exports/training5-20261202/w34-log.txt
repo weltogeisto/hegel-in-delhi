@@ -1,3 +1,10 @@
 [2026-12-09T10:19:28] checkout 50cea5fb
 [2026-12-09T10:19:32] start; latency {"observed_unix": 1796807969, "latency_s": 8.5, "limit_s": 180, "line": "last step      10:34–10:54 eat → home (mind, 8.5s, 1 tries)"}
 [2026-12-09T10:38:08] check1: 367 of 920 failed 0
+https://github.com/weltogeisto/hegel-in-delhi/pull/1#issuecomment-7546767823
+[2026-12-09T10:38:13] posted
+[2026-12-09T12:05:25] resume in the same checkout 50cea5fb and job; the first pass stopped at 367 of 920 (stale latency observation)
+[2026-12-09T12:05:28] start; latency {"observed_unix": 1796814326, "latency_s": 5.9, "limit_s": 180, "line": "last step      11:39–12:39 read → home (mind, 5.9s, 1 tries)"}
+[2026-12-09T12:11:56] pass 1: 491 of 920 stopped before check1|85f4483509: natural-step latency observation is stale
+[2026-12-09T12:37:03] pass 2: 920 of 920 
+[2026-12-09T12:37:03] check1: 920 of 920 failed 0
