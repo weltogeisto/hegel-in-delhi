@@ -3081,7 +3081,7 @@
   }
  },
  "owl": null,
- "complete": false,
+ "complete": true,
  "state": {
   "place": "home",
   "until": "2026-12-11T00:00+05:30",
@@ -3720,8 +3720,8 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "cfa29937a305f29613dfae06fd58d0caae6a9599df621d64fca623467e59c208",
-  "complete": false,
+  "source_sha256": "431be71c3e1ecd5fe029a2721fa0d703cdc5d84f5fbff5f4e4b730885429c360",
+  "complete": true,
   "steps_present": true,
   "records": [
    {
@@ -5722,68 +5722,68 @@
     "text": "Weather: 18 °C, partly cloudy. Air quality index: 134."
    },
    {
-    "id": "2026-12-10:event:1836c6efd542e1b6:1",
+    "id": "2026-12-10:event:744d65876d17fee8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "1836c6efd542e1b689d286655233dcf10e7ee4c80952a3308bf82a170d459db6"
+     "sha256": "744d65876d17fee8b0aabb723a8083c0df47be527a22acb330879dd417fc9407"
     },
     "type": "cash",
-    "time": "00:00",
+    "time": "24:00",
     "amount": 3726,
-    "at_close": false,
+    "at_close": true,
     "place": null
    },
    {
-    "id": "2026-12-10:event:6a1c4e81c3025ac7:1",
+    "id": "2026-12-10:event:9813e479fd9a883b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "6a1c4e81c3025ac73edf3f9dbaad8dae2d3d8ed9a6db23b46338c5d0912a942c"
+     "sha256": "9813e479fd9a883b98b917dc0efd73be53875364976a0d9d6b70754285dbe884"
     },
     "type": "location",
-    "time": "00:00",
+    "time": "24:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:ae3361db3581163a:1",
+    "id": "2026-12-10:event:7b94602635399781:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "ae3361db3581163a71b09d49e5f91235707e272f6aa00cc63bd5449fb2108f32"
+     "sha256": "7b946026353997810ce6768dc86b572ab9e8a040a8496c180188271028b65a15"
     },
     "type": "inventory",
-    "time": "00:00",
+    "time": "24:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:ffc7b3cbb553a8da:1",
+    "id": "2026-12-10:event:6f6465ddc38e7821:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "ffc7b3cbb553a8dac6a67f4eb88642d56f613f671ed41b2e239e3d7a61421914"
+     "sha256": "6f6465ddc38e782179bf2a9d7b329a62c4ccf57084deb49201315a944d8c0a31"
     },
     "type": "inventory",
-    "time": "00:00",
+    "time": "24:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:e87ae4369f0c4b16:1",
+    "id": "2026-12-10:event:753c2a4d9af29b33:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "e87ae4369f0c4b163129485dda360b8ba5c40785370c45f42cbf0663325eb5b3"
+     "sha256": "753c2a4d9af29b33866f828fcfaddb5dcbd39a41a9b7c8df1e1b0bb2dd64a58c"
     },
     "type": "inventory",
-    "time": "00:00",
+    "time": "24:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -5802,7 +5802,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "00:00",
+    "time": "24:00",
     "place": null
    }
   ]
