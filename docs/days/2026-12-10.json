@@ -329,6 +329,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "14:39",
+   "to": "15:05",
+   "mode": "walk",
+   "a": "home",
+   "b": "estates"
   }
  ],
  "entries": [
@@ -625,6 +632,45 @@
     }
    ],
    "t": "14:09",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The grey light on the verandah is the colour of the concept when it meets the thing. I have sat long enough in the stillness; the mind requires movement to test its own boundaries. I will walk to the Directorate of Estates before they close, to settle the matter of the queried vouchers and perhaps ask about Shri Malhotra.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Der Fortschritt des Selbstbewußtseins"
+    }
+   ],
+   "t": "14:39",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, I am going out. Do not expect me before six. The tea is excellent, thank you.",
+   "to": "Ramesh",
+   "t": "14:39",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. I will lock the gate. Dinner will be ready by seven, if you wish.",
+   "t": "14:39",
+   "place": "home"
+  },
+  {
+   "k": "wear",
+   "item": "Bandhgala, charcoal",
+   "status": "Worn from 14:39.",
+   "sprite": "bandhgala",
+   "t": "14:39",
    "place": "home"
   }
  ],
@@ -1274,6 +1320,71 @@
      "text": "One can hardly quarrel with the plain man who, in his desire for totality, cannot acquiesce in the doctrine of subjective idealism, that we are solely concerned with phenomena. The plain man, however, in his desire to save the objectivity of knowledge, may very naturally return to abstract immediacy, and maintain that immediacy to be true and actual."
     }
    ]
+  },
+  {
+   "t": "14:39",
+   "end": "15:05",
+   "event": "Nothing in particular happens. The afternoon goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The grey light on the verandah is the colour of the concept when it meets the thing. I have sat long enough in the stillness; the mind requires movement to test its own boundaries. I will walk to the Directorate of Estates before they close, to settle the matter of the queried vouchers and perhaps ask about Shri Malhotra.",
+    "action": "walk",
+    "place": "estates",
+    "minutes": 45,
+    "says": "Ramesh, I am going out. Do not expect me before six. The tea is excellent, thank you.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "estates",
+   "observations": [
+    "Weather: 23 °C, overcast. Air quality index: 118.",
+    "Nothing in particular happens. The afternoon goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. I will lock the gate. Dinner will be ready by seven, if you wish.",
+    "does": "Nods once and turns back to the table to wipe down the surface."
+   },
+   "left": "home",
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.6,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:38"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Der Fortschritt des Selbstbewußtseins",
+     "id": "welt-4:313"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "History thus corroborates the teaching of the conception that only in the maturity of reality does the ideal appear as counterpart to the real, apprehends the real world in its substance, and shapes it into an intellectual kingdom. When philosophy paints its grey in grey, one form of life has become old, and by means of grey it cannot be rejuvenated, but only known."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Der Fortschritt des Selbstbewußtseins",
+     "text": "Denn die Roheit, die Begierde, das Unrecht sind das Böse; der Mensch, als in ihm gefangen, ist der Sittlichkeit und Religiosität unfähig, und dieses gewalttätige Wollen eben ist es, wovon die Zucht ihn befreit hat."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1309,11 +1420,11 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "home",
-  "until": "2026-12-10T14:39+05:30",
+  "place": "estates",
+  "until": "2026-12-10T15:05+05:30",
   "asleep": false,
   "imprest": 4736,
-  "wearing": "kurta",
+  "wearing": "bandhgala",
   "wardrobe": [
    {
     "id": "frock",
@@ -1333,12 +1444,12 @@
    {
     "id": "kurta",
     "item": "White cotton kurta",
-    "status": "Worn from 11:54."
+    "status": "Taken off at 14:39."
    },
    {
     "id": "bandhgala",
     "item": "Bandhgala, charcoal",
-    "status": "Taken off at 11:54."
+    "status": "Worn from 14:39."
    }
   ],
   "people": [
@@ -1404,7 +1515,9 @@
      "ramesh"
     ]
    },
-   "lunch": true
+   "lunch": true,
+   "walked": 1950,
+   "strain": 1950
   },
   "account": {
    "advance": 15000,
@@ -1937,7 +2050,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "44b83ecc78470d9b734a2c83996a8de5df4867921912cdb9b081c10578ffc8e3",
+  "source_sha256": "2adfa0186a0a9f5150562a75dc81209ac038597e6e488012c507fbaf1996343e",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2196,6 +2309,51 @@
     "words": "Ji, sir. I will clear it.",
     "verified": false,
     "time": "13:59",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:e5a2c1d1c2b2c5a5:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 28,
+     "sha256": "e5a2c1d1c2b2c5a50f88be1de4c57644f43d0a8e4a0011ab5ce81471357d90ef"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, I am going out. Do not expect me before six. The tea is excellent, thank you.",
+    "verified": false,
+    "time": "14:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:e4cd9a1825503643:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 29,
+     "sha256": "e4cd9a1825503643dfb3a7c53c97e65f72fcc21d7237b66f73626c534128a842"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. I will lock the gate. Dinner will be ready by seven, if you wish.",
+    "verified": false,
+    "time": "14:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:502141a626661f75:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 30,
+     "sha256": "502141a626661f75b754303fdee3001883ead31560a29dfbe4d1f65f7e6e0a25"
+    },
+    "type": "wear",
+    "item": "Bandhgala, charcoal",
+    "status": "Worn from 14:39.",
+    "gone": false,
+    "time": "14:39",
     "place": "home"
    },
    {
@@ -2611,68 +2769,116 @@
     "text": "Weather: 23 °C, overcast. Air quality index: 118."
    },
    {
-    "id": "2026-12-10:event:090a44a2d35dd028:1",
+    "id": "2026-12-10:event:af1084fde0262ccc:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 11,
+     "sha256": "af1084fde0262ccc82389cc3b8bdd7f50076579d7074f47e576486e5a003229a"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "14:39",
+    "end": "15:05",
+    "place": null,
+    "origin": "home",
+    "destination": "estates"
+   },
+   {
+    "id": "2026-12-10:event:f9498a651cfdbfd1:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      11,
+      0
+     ],
+     "sha256": "f9498a651cfdbfd1a7a101bfb18899e346738d4334bbc0fcb4b1f911b6c67c32"
+    },
+    "type": "observation",
+    "time": "14:39",
+    "place": "home",
+    "text": "Weather: 23 °C, overcast. Air quality index: 118."
+   },
+   {
+    "id": "2026-12-10:event:a77f13cd004dc58e:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      11,
+      1
+     ],
+     "sha256": "a77f13cd004dc58e92ee3fd09257ac61887e5229b3f41685577fbace3df64cce"
+    },
+    "type": "observation",
+    "time": "14:39",
+    "place": "home",
+    "text": "Nothing in particular happens. The afternoon goes on."
+   },
+   {
+    "id": "2026-12-10:event:0574821c3092084f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "090a44a2d35dd028aead4208c5d14aae7c3d65516c65e834a3a1925947b4e5c5"
+     "sha256": "0574821c3092084fd1371efc122d7c401369cedd4bfba5e75998fcd7e045f87c"
     },
     "type": "cash",
-    "time": "14:39",
+    "time": "15:05",
     "amount": 4736,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:e01fea488717dc09:1",
+    "id": "2026-12-10:event:132dd4df6582f273:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "e01fea488717dc0972e2ee250cd4ffc25f54922243357dd65e91985c79e20c68"
+     "sha256": "132dd4df6582f273896718c651360f8c4e78e60d4a830bd8fa452e30c5f43b29"
     },
     "type": "location",
-    "time": "14:39",
-    "place": "home",
+    "time": "15:05",
+    "place": "estates",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:abc147fa16e6f4d0:1",
+    "id": "2026-12-10:event:8b14d6ac112e2fa1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "abc147fa16e6f4d090f41e7015b295370f813b6a897c8a327b5343573c78724c"
+     "sha256": "8b14d6ac112e2fa15ea76a40635fece3432daaf96c16fd4609124ca562a626fb"
     },
     "type": "inventory",
-    "time": "14:39",
+    "time": "15:05",
     "place": null,
-    "text": "Recorded wearing at this horizon only: \"kurta\""
+    "text": "Recorded wearing at this horizon only: \"bandhgala\""
    },
    {
-    "id": "2026-12-10:event:4c6a5c23a88fcee5:1",
+    "id": "2026-12-10:event:16231962e8bfee52:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "4c6a5c23a88fcee58f0b9c26b779c9e369c58468a6cea5825a6c027976a38b94"
+     "sha256": "16231962e8bfee525d28ec0df50d624738360f75895e0479df2a267a773b486f"
     },
     "type": "inventory",
-    "time": "14:39",
+    "time": "15:05",
     "place": null,
-    "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
+    "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 14:39.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 14:39.\"}]"
    },
    {
-    "id": "2026-12-10:event:7f00e68ade02365a:1",
+    "id": "2026-12-10:event:9ace0fcdcda1766a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "7f00e68ade02365ab8d858251d7985104a5c13b08a3a47ac631b49a59752c585"
+     "sha256": "9ace0fcdcda1766adf7a0a39a353f041fa7033c0032e55508ef1e6dc8d2c3aa1"
     },
     "type": "inventory",
-    "time": "14:39",
+    "time": "15:05",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2691,7 +2897,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "14:39",
+    "time": "15:05",
     "place": null
    }
   ]
