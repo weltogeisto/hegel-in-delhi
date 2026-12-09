@@ -343,6 +343,13 @@
    "mode": "inside",
    "at": "estates",
    "now": "Writing at the Directorate of Estates."
+  },
+  {
+   "from": "15:50",
+   "to": "16:05",
+   "mode": "inside",
+   "at": "estates",
+   "now": "Writing at the Directorate of Estates."
   }
  ],
  "entries": [
@@ -764,6 +771,50 @@
    "words": 434,
    "mode": "chat",
    "t": "15:05",
+   "place": "estates"
+  },
+  {
+   "k": "diary",
+   "text": "The query remains, a knot of identity and jurisdiction that no amount of philosophy can untie, only bureaucracy can. I will write a concise, formal statement of my position, asserting my right to the premises and the error of the allotment, knowing that one page is all the space my dignity is afforded here. The state is the ethical idea, yet it stumbles over a single name.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§51"
+    }
+   ],
+   "t": "15:50",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Mr. Saxena. I shall be brief.",
+   "to": "Mr. Saxena",
+   "t": "15:50",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "by": "Mr. Saxena",
+   "to": "Hegel",
+   "text": "Brief is good. Just don't make it poetic, I've seen enough of that in the files. I'll be in the inner room if you need anything, but try to stay on your side of the desk.",
+   "t": "15:50",
+   "place": "estates"
+  },
+  {
+   "k": "writing",
+   "title": "Representation on Record",
+   "kind": "letter",
+   "to": "Mr. Saxena, Section Officer, Directorate of Estates",
+   "sitting": 3,
+   "text": "10 December 2026, 15:50, Directorate of Estates.\n\nSir,\n\nI write at your request, on the paper you have placed before me, and I keep to the one page you have allowed. The query on the file concerns the allotment of the bungalow on Tughlak Road, which was intended for Shri G. Hegde, a Joint Secretary transferring from Bengaluru, and which has come, through a clerical error, to the name G. W. F. Hegel. I am not Shri Hegde. I have occupied the premises under that mistaken identity, and I ask that the record be corrected, not that I be condemned for the correction.\n\nThe file already contains a letter from Shri R. K. Malhotra, IAS (retired). I do not ask that his letter be treated as a private favour. I ask that it be read as what it is: evidence that the occupant is known, and that the confusion is not a matter for the imagination of the office. If the Directorate cannot yet say who I am in its own records, it must say what it can say, and say it plainly.\n\nI am aware that a state is not a heap of slips, transfers, and vouchers. It is the actuality of the ethical idea, and that actuality must be able to contain its own errors. A wrong name is not a crime; it is a defect in the form. The form must repair itself. I do not ask for a favour outside the office; I ask that the office perform its own function. The query should not remain a standing silence. It should receive an answer, or at least a date by which an answer will be given.\n\nThe light in the room is overcast, the air outside is thick enough to make the index 120, and my bandhgala has taken the grey of the afternoon. These are small things, but they mark the day in which I am asked to sign a page about my own existence. I have walked a short distance on the verandah and sat down to this writing. I have no further demand to make than this: let the file proceed. Let the name be examined. Let the record become true, or let it be withdrawn.\n\nI sign my name as it is, and I leave the rest to the machinery, which I hope will grind forward rather than stop.\n\nG. W. F. Hegel",
+   "work": "representation-on-record",
+   "words": 401,
+   "mode": "chat",
+   "t": "15:50",
    "place": "estates"
   }
  ],
@@ -1552,6 +1603,71 @@
     }
    ],
    "beat": "saxena_reply"
+  },
+  {
+   "t": "15:50",
+   "end": "16:05",
+   "event": "Mr. Saxena says: “Paper is on the left, pen in the second drawer. Write whatever you like, but keep it to one page and sign it. I have a call from the Ministry in ten minutes.” He slides the pen and a sheet of A4 paper across the desk without looking up.",
+   "present": [
+    "Mr. Saxena, a section officer"
+   ],
+   "decision": {
+    "thought": "The query remains, a knot of identity and jurisdiction that no amount of philosophy can untie, only bureaucracy can. I will write a concise, formal statement of my position, asserting my right to the premises and the error of the allotment, knowing that one page is all the space my dignity is afforded here. The state is the ethical idea, yet it stumbles over a single name.",
+    "action": "write",
+    "place": "estates",
+    "minutes": 15,
+    "says": "Thank you, Mr. Saxena. I shall be brief.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 23 °C, overcast. Air quality index: 120."
+   ],
+   "observed_at": "estates",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Mr. Saxena",
+    "says": "Brief is good. Just don't make it poetic, I've seen enough of that in the files. I'll be in the inner room if you need anything, but try to stay on your side of the desk.",
+    "does": "Mr. Saxena glances at the clock on the wall before turning back to his computer screen."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 95.0,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle",
+     "id": "haldane-2:316"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§51",
+     "id": "wallace-logic:271"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle",
+     "text": "What we now have might perhaps amount to about ten alphabets, so that we have only about the fourth part left to us. The history of the Aristotelian manuscripts has been stated to be such that it would really seem impossible, or almost hopeless, that any one of his writings should have been preserved to us in its original condition, and not corrupted."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§51",
+     "text": "Certainly it would be strange if the notion, the very inmost of mind, if even the 'Ego,' or above all, the concrete totality we call God, were not rich enough to include so poor a category as being, the very poorest and most abstract of all. For, if we look at the thought it holds, nothing can be more insignificant than being."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1588,7 +1704,7 @@
  "complete": false,
  "state": {
   "place": "estates",
-  "until": "2026-12-10T15:50+05:30",
+  "until": "2026-12-10T16:05+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "bandhgala",
@@ -2073,10 +2189,10 @@
     "kind": "letter",
     "to": "Mr. Saxena, Section Officer, Directorate of Estates",
     "started": "2026-11-25",
-    "words": 728,
-    "sittings": 2,
+    "words": 1129,
+    "sittings": 3,
     "last": "2026-12-10",
-    "tail": "course: that this representation be placed on the file, that the query be answered by a note of fact, and that the house, the name, and the papers be allowed to correspond. I have no bank account, no new title, and no convenient identity to offer. I have only the name under which the Directorate wrote, the date from which I have occupied the bungalow, and the willingness to answer in the form the office requires.\n\nIf the office requires any further particulars, I will supply them. If it requires a signature, I will sign. If it requires a form, I will take the form and fill it. But I ask that the first step be taken without delay, and that the file be put into a state in which a man may know whether he is in the house by error or by record.\n\nYours faithfully,\nGeorg Wilhelm Friedrich Hegel"
+    "tail": "outside the office; I ask that the office perform its own function. The query should not remain a standing silence. It should receive an answer, or at least a date by which an answer will be given.\n\nThe light in the room is overcast, the air outside is thick enough to make the index 120, and my bandhgala has taken the grey of the afternoon. These are small things, but they mark the day in which I am asked to sign a page about my own existence. I have walked a short distance on the verandah and sat down to this writing. I have no further demand to make than this: let the file proceed. Let the name be examined. Let the record become true, or let it be withdrawn.\n\nI sign my name as it is, and I leave the rest to the machinery, which I hope will grind forward rather than stop.\n\nG. W. F. Hegel"
    },
    {
     "id": "notes-for-the-german-lesson-with-ananya",
@@ -2216,7 +2332,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "84d690bdd93b90cc52b9b6837d4c1146c2bcc3e1fdf67761d987908cfcbc62b6",
+  "source_sha256": "dce27e6c54a5349a75f56caf3bcebc47942ffe25328258edb90ab608a8251a09",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2644,6 +2760,54 @@
     "status": "draft",
     "sitting": 2,
     "time": "15:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:statement:df3db5c3dda4839b:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 40,
+     "sha256": "df3db5c3dda4839bb8016273f86579781e9fa6fb1aa207f0b430007e9a96eed9"
+    },
+    "speaker": "Hegel",
+    "recipient": "Mr. Saxena",
+    "words": "Thank you, Mr. Saxena. I shall be brief.",
+    "verified": false,
+    "time": "15:50",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:statement:5c022b6fe743aff4:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 41,
+     "sha256": "5c022b6fe743aff46b8ef5d969a0074120c3fb4e457aa70b3c9089eca7a0ac6f"
+    },
+    "speaker": "Mr. Saxena",
+    "recipient": "Hegel",
+    "words": "Brief is good. Just don't make it poetic, I've seen enough of that in the files. I'll be in the inner room if you need anything, but try to stay on your side of the desk.",
+    "verified": false,
+    "time": "15:50",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:work:d70924b1f75779cd:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 42,
+     "sha256": "d70924b1f75779cd483b0d76cd59bc9ed0c166e115f54640f8d55cc6f8df4784"
+    },
+    "work_id": "representation-on-record",
+    "title": "Representation on Record",
+    "genre": "letter",
+    "recipient": "Mr. Saxena, Section Officer, Directorate of Estates",
+    "text": "10 December 2026, 15:50, Directorate of Estates.\n\nSir,\n\nI write at your request, on the paper you have placed before me, and I keep to the one page you have allowed. The query on the file concerns the allotment of the bungalow on Tughlak Road, which was intended for Shri G. Hegde, a Joint Secretary transferring from Bengaluru, and which has come, through a clerical error, to the name G. W. F. Hegel. I am not Shri Hegde. I have occupied the premises under that mistaken identity, and I ask that the record be corrected, not that I be condemned for the correction.\n\nThe file already contains a letter from Shri R. K. Malhotra, IAS (retired). I do not ask that his letter be treated as a private favour. I ask that it be read as what it is: evidence that the occupant is known, and that the confusion is not a matter for the imagination of the office. If the Directorate cannot yet say who I am in its own records, it must say what it can say, and say it plainly.\n\nI am aware that a state is not a heap of slips, transfers, and vouchers. It is the actuality of the ethical idea, and that actuality must be able to contain its own errors. A wrong name is not a crime; it is a defect in the form. The form must repair itself. I do not ask for a favour outside the office; I ask that the office perform its own function. The query should not remain a standing silence. It should receive an answer, or at least a date by which an answer will be given.\n\nThe light in the room is overcast, the air outside is thick enough to make the index 120, and my bandhgala has taken the grey of the afternoon. These are small things, but they mark the day in which I am asked to sign a page about my own existence. I have walked a short distance on the verandah and sat down to this writing. I have no further demand to make than this: let the file proceed. Let the name be examined. Let the record become true, or let it be withdrawn.\n\nI sign my name as it is, and I leave the rest to the machinery, which I hope will grind forward rather than stop.\n\nG. W. F. Hegel",
+    "status": "draft",
+    "sitting": 3,
+    "time": "15:50",
     "place": "estates"
    },
    {
@@ -3217,68 +3381,98 @@
     "text": "Mr. Saxena is here."
    },
    {
-    "id": "2026-12-10:event:d33d4b0ce30cdd6b:1",
+    "id": "2026-12-10:event:78d419fde369aa82:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 13,
+     "sha256": "78d419fde369aa828dce4b416f0e34e1c92d0188b0667f28d1ca55ee73529fba"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "15:50",
+    "end": "16:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:event:45ee2b7d9062b74f:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      13,
+      0
+     ],
+     "sha256": "45ee2b7d9062b74f87d20d334d3738ee214e875c46a90a37142de35a05e4bb90"
+    },
+    "type": "observation",
+    "time": "15:50",
+    "place": "estates",
+    "text": "Weather: 23 °C, overcast. Air quality index: 120."
+   },
+   {
+    "id": "2026-12-10:event:a1bebcbc8cfd01d5:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "d33d4b0ce30cdd6ba062b85d7d0b3e5dfb507c51007edac18f2715cf9deb6114"
+     "sha256": "a1bebcbc8cfd01d5e9fbd3f74136a8ff8869a89bf9c52bce9ffe5c7c3ad456e3"
     },
     "type": "cash",
-    "time": "15:50",
+    "time": "16:05",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:b05f96cfd2d8a44d:1",
+    "id": "2026-12-10:event:ddcbca332f8a109f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "b05f96cfd2d8a44d1bb0a256958f08f7f01892dd3a6c552506257260b30eeb1a"
+     "sha256": "ddcbca332f8a109f4f2c94b827dceb1c43c69dddd7a7d7f3ba59badfff623209"
     },
     "type": "location",
-    "time": "15:50",
+    "time": "16:05",
     "place": "estates",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:3f4234a0415ba788:1",
+    "id": "2026-12-10:event:51190ed55b06004c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "3f4234a0415ba788228e3a1da2932744a8182e4dc0d38858b7c0a934bfb7b814"
+     "sha256": "51190ed55b06004c8905d0df7d53135c6a9c5435c5c06dd1cff7f10f2211bf7d"
     },
     "type": "inventory",
-    "time": "15:50",
+    "time": "16:05",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"bandhgala\""
    },
    {
-    "id": "2026-12-10:event:b40551541d5d896e:1",
+    "id": "2026-12-10:event:623e5eee94468097:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "b40551541d5d896e4759e2082bde2b20930ab4dbc8b64d2814013bbd81af6734"
+     "sha256": "623e5eee94468097d5c41e99deb53a160b6b4112d8a5652f429503a4862f0059"
     },
     "type": "inventory",
-    "time": "15:50",
+    "time": "16:05",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 14:39.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 14:39.\"}]"
    },
    {
-    "id": "2026-12-10:event:995e7f1c3f961703:1",
+    "id": "2026-12-10:event:f191ee98d526cb05:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "995e7f1c3f9617034b1cf55a92eea1a66a16d899520178b593f9577295593f80"
+     "sha256": "f191ee98d526cb056b6ad9e0e1de17a8dff1ca4d9469cace0c211f3d3cafa2e9"
     },
     "type": "inventory",
-    "time": "15:50",
+    "time": "16:05",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3297,7 +3491,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "15:50",
+    "time": "16:05",
     "place": null
    }
   ]
