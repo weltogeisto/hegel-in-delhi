@@ -249,7 +249,7 @@ Training 4's check, unchanged, on the 920 essay cards W26 brought back. Inferenc
 ### W43 · PC seat · the ladder's instructed arms: DI and DI2 by day, Q4LI tonight (Welt's yes, `DECISIONS.md` 87) (`pc/WRITER-LADDER.md`, "Q4LI, DI and DI2"; `DECISIONS.md` 86)
 Inference only. Nothing is trained, nothing is loaded, nothing reaches his world.
 - **DI and DI2, by day after W34's round 2, in the spare slot, as W26 ran D2:** plain Qwen on 8082 as live, slot 1, the latency guard (limit 180 s). Run `pc/exports/writer-ladder-20261129/REQUESTS-ladder-DI.jsonl` (44 calls, sha256 `e4ea6fa7…`) and `REQUESTS-ladder-DI2.jsonl` (44, `6975db26…`) into `REPLIES-ladder-DI.jsonl` and `REPLIES-ladder-DI2.jsonl`, with their ledgers. If round 2 fills today, run them tomorrow by day.
-- **Q4LI, tonight, 9 December, from his sleep: Welt said yes** (`DECISIONS.md` 87). As Q4L ran on 5 December, in the sealed box with the same serving. Run `pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q4LI.jsonl` (44, `ffbfcb5b…`) into `REPLIES-ladder-Q4LI.jsonl`. Write down the server's arguments and the number of replies cut off. Restore 8082 and check the pin by 08:15 Berlin.
+- **Q4LI, tonight, 9 December, from his sleep: Welt said yes** (`DECISIONS.md` 87). As Q4L ran on 5 December, in the sealed box with the same serving. Run `pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q4LI.jsonl` (44, `ffbfcb5b…`) into `REPLIES-ladder-Q4LI.jsonl`. Write down the server's arguments and the number of replies cut off. Restore 8082 and check the pin by 07:45 Berlin, as W45 does (the cloud's answer of 9 December, below).
 - Push to `codex/writer-ladder-20261129`, post DONE on PR #1 for each part. Do not read the replies.
 
 ### W45 · PC seat · Training 5: the rehearsal, the run and the asking · **GO tonight, 9 December** (Welt's yes, `DECISIONS.md` 89), from his sleep, after W43's Q4LI (`pc/TRAINING-5.md`, "Training 5, declared 9 December")
@@ -262,13 +262,13 @@ Run it as W25 and W27 ran Training 4 (`pc/TRAINING-4-RUN.md`; `pc/exports/traini
 2. **The rehearsal** (`--rehearsal`), in a new job folder outside the checkout, must end `LETTERS_REHEARSAL_PASSED`. If not, there is no run: post BLOCKED.
 3. **The run**, in a second new job folder:
    - Write its intent only once the rehearsal has restored, ten minutes have passed and 8082 answers.
-   - `--restore-by` 08:15 Berlin the next morning.
+   - `--restore-by 2026-12-10T06:45:00Z` (07:45 Berlin). Corrected 9 December on the seat's question (PR #1, comment 7560408114): the Guard's cutoff is 08:08:57 Berlin, and a VERIFIED receipt needs the cutoff at least 15 minutes after the deadline. If Welt renews the Guard before the run's intent is written, 08:15 Berlin stands, with a VERIFIED receipt for it.
    - It must end `LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING`. There is one run, and a failed run is not tried again.
    - Rows left out for length are listed in `training/RESULT.json`: post their count.
 4. **The asking**, as the chain's part 2 asked Training 4 (and W31 its checkpoint 100):
    - `stop_live`, then the trial server (b12816, `-c 12288 -np 3 --port 18803 --alias qwen --lora <run job>/converted/adapter-f16.gguf --lora-init-without-apply`).
    - Run `pc/exports/training5-20261202/REQUESTS-adapter-reformbill.jsonl` (106 calls, `1adf7554…`) into `REPLIES-adapter-reformbill.jsonl`.
-5. **Afterwards:** stop the trial server. Whatever failed, restore 8082 through the Windows starter only (`start_live`) and check the pin by 08:15 Berlin.
+5. **Afterwards:** stop the trial server. Whatever failed, restore 8082 through the Windows starter only (`start_live`) and check the pin by the run's `--restore-by` (step 3).
 
 Push to `codex/training5-run-20261209`: the two intents, both `RUN-END.json`, `training/RESULT.json`, `training/TRAINING-LOG.jsonl`, `CONVERTED.json`, the timing files, and the replies with their ledger. Do not push the adapter. Post DONE on PR #1. Do not read the replies. The adapter is never loaded for him.
 
