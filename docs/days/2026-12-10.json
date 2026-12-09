@@ -336,6 +336,13 @@
    "mode": "walk",
    "a": "home",
    "b": "estates"
+  },
+  {
+   "from": "15:05",
+   "to": "15:50",
+   "mode": "inside",
+   "at": "estates",
+   "now": "Writing at the Directorate of Estates."
   }
  ],
  "entries": [
@@ -672,6 +679,92 @@
    "sprite": "bandhgala",
    "t": "14:39",
    "place": "home"
+  },
+  {
+   "k": "expense",
+   "item": "Queried vouchers",
+   "amount": 1010,
+   "to": "the Directorate of Estates",
+   "why": "queried vouchers",
+   "settles": true,
+   "text": "Paid to the Directorate of Estates.",
+   "charge_id": "charge:15",
+   "since": "2026-12-04",
+   "t": "15:05",
+   "place": "estates"
+  },
+  {
+   "k": "file",
+   "text": "Mr. Saxena queries ₹20 of personal expenditure on the imprest: recovery from the allottee.",
+   "owe": {
+    "to": "the Directorate of Estates",
+    "amount": 20,
+    "why": "queried vouchers",
+    "since": "2026-12-10",
+    "charge_id": "charge:19"
+   },
+   "recoup": {
+    "admitted": 0,
+    "queried": 20
+   },
+   "t": "15:05",
+   "place": "estates"
+  },
+  {
+   "k": "file",
+   "text": "Mr. Saxena: the query wants a reply within thirty days. He may give a representation in his own name, on plain paper.",
+   "t": "15:05",
+   "place": "estates"
+  },
+  {
+   "k": "file",
+   "text": "He gives nothing in writing. The query stands.",
+   "t": "15:05",
+   "place": "estates"
+  },
+  {
+   "k": "diary",
+   "text": "The machinery of the state grinds on, indifferent to the philosophical confusion of its personnel. I must submit to the procedure, for the state is the actuality of the ethical idea, even when it demands I prove my own existence on plain paper. I will write the representation now, before the light fails, and return the rest of the vouchers to the void from which they came.",
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Ethical World"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates"
+    }
+   ],
+   "t": "15:05",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "text": "Mr. Saxena, I shall draft the representation immediately. Please provide a sheet of plain paper and a pen. I must state clearly who I am and the basis of my occupation, however strange the error may be.",
+   "to": "Mr. Saxena",
+   "t": "15:05",
+   "place": "estates"
+  },
+  {
+   "k": "said",
+   "by": "Mr. Saxena",
+   "to": "Hegel",
+   "text": "Paper is on the left, pen in the second drawer. Write whatever you like, but keep it to one page and sign it. I have a call from the Ministry in ten minutes.",
+   "t": "15:05",
+   "place": "estates"
+  },
+  {
+   "k": "writing",
+   "title": "Representation on Record",
+   "kind": "letter",
+   "to": "Mr. Saxena, Section Officer, Directorate of Estates",
+   "sitting": 2,
+   "text": "10 December 2026, Directorate of Estates, Nirman Bhawan.\n\nSir,\n\nI submit this representation in my own name, on plain paper, as requested this afternoon by Mr. Saxena, Section Officer, whose attention I ask for its entry in the file.\n\nI am Georg Wilhelm Friedrich Hegel. I have occupied the bungalow on Tughlak Road allotted by the Directorate of Estates since early October 2026. The allotment was made by clerical confusion: it was intended for Shri G. Hegde, a Joint Secretary transferring from Bengaluru, and between two desks the name Hegde became Hegel. I do not ask for a new allotment, nor for a fresh order. I ask only that the present record be corrected to show who is actually in the house, and since when.\n\nThe file already contains a letter from Shri R. K. Malhotra, IAS (retired), which notes that he knows the occupant. I do not ask that this letter be treated as a substitute for my own statement. I ask only that it be read together with this representation, and that the file not be advanced on the assumption that the occupant is a stranger, a trespasser, or a person whose occupation cannot be accounted for.\n\nThis afternoon I paid the Directorate the sum of Rs. 1,010 against the queried vouchers. Mr. Saxena has examined the vouchers and admitted nothing. A further sum of Rs. 20 has been queried as personal and is to be recovered from me. I accept that recovery. It is a small matter, but I record it plainly, because a representation should not leave a ledger open.\n\nI am asked to reply within thirty days. I do not ask for an extension, but for the ordinary course: that this representation be placed on the file, that the query be answered by a note of fact, and that the house, the name, and the papers be allowed to correspond. I have no bank account, no new title, and no convenient identity to offer. I have only the name under which the Directorate wrote, the date from which I have occupied the bungalow, and the willingness to answer in the form the office requires.\n\nIf the office requires any further particulars, I will supply them. If it requires a signature, I will sign. If it requires a form, I will take the form and fill it. But I ask that the first step be taken without delay, and that the file be put into a state in which a man may know whether he is in the house by error or by record.\n\nYours faithfully,\nGeorg Wilhelm Friedrich Hegel",
+   "work": "representation-on-record",
+   "words": 434,
+   "mode": "chat",
+   "t": "15:05",
+   "place": "estates"
   }
  ],
  "steps": [
@@ -1385,15 +1478,89 @@
      "text": "Denn die Roheit, die Begierde, das Unrecht sind das Böse; der Mensch, als in ihm gefangen, ist der Sittlichkeit und Religiosität unfähig, und dieses gewalttätige Wollen eben ist es, wovon die Zucht ihn befreit hat."
     }
    ]
+  },
+  {
+   "t": "15:05",
+   "end": "15:50",
+   "event": "You arrive at Directorate of Estates, Nirman Bhawan. It closes at 17:30. Mr. Saxena turns the file towards you. A query wants its reply within thirty days, he says. 'You may give a representation in your own name. Plain paper. Who you are, and since when you occupy. I will put it up.' You pay the Directorate of Estates ₹1,010 for queried vouchers. Mr. Saxena goes through your vouchers: nothing is admitted; ₹20 is queried as personal and will be recovered from you. Mr. Saxena is here.",
+   "present": [
+    "Mr. Saxena, a section officer"
+   ],
+   "decision": {
+    "thought": "The machinery of the state grinds on, indifferent to the philosophical confusion of its personnel. I must submit to the procedure, for the state is the actuality of the ethical idea, even when it demands I prove my own existence on plain paper. I will write the representation now, before the light fails, and return the rest of the vouchers to the void from which they came.",
+    "action": "write",
+    "place": "estates",
+    "minutes": 45,
+    "says": "Mr. Saxena, I shall draft the representation immediately. Please provide a sheet of plain paper and a pen. I must state clearly who I am and the basis of my occupation, however strange the error may be.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 23 °C, overcast. Air quality index: 120.",
+    "You arrive at Directorate of Estates, Nirman Bhawan. It closes at 17:30.",
+    "Mr. Saxena turns the file towards you. A query wants its reply within thirty days, he says. 'You may give a representation in your own name. Plain paper. Who you are, and since when you occupy. I will put it up.'",
+    "You pay the Directorate of Estates ₹1,010 for queried vouchers.",
+    "Mr. Saxena goes through your vouchers: nothing is admitted; ₹20 is queried as personal and will be recovered from you.",
+    "Mr. Saxena is here."
+   ],
+   "observed_at": "estates",
+   "opened": [
+    "arrive",
+    "beat:saxena_reply",
+    "purse",
+    "here"
+   ],
+   "voice": {
+    "by": "Mr. Saxena",
+    "says": "Paper is on the left, pen in the second drawer. Write whatever you like, but keep it to one page and sign it. I have a call from the Ministry in ten minutes.",
+    "does": "He slides the pen and a sheet of A4 paper across the desk without looking up."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 83.6,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Ethical World",
+     "id": "baillie-2:18"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "id": "haldane-1:957"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Ethical World",
+     "text": "The procuring and maintaining of power and wealth turn, in part, merely on needs and wants, and are a matter that has to do with desire; in part, they become in their higher aspect something which is merely of mediate significance."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Socrates",
+     "text": "Besides this, he occupied various civil offices."
+    }
+   ],
+   "beat": "saxena_reply"
   }
  ],
  "funnel": {
   "saxena_reply": {
    "live": 1,
-   "eligible": 0,
-   "shown": 0,
+   "eligible": 1,
+   "shown": 1,
    "yes": 0,
-   "no": 0
+   "no": 1
   },
   "bank_account": {
    "live": 1,
@@ -1421,9 +1588,9 @@
  "complete": false,
  "state": {
   "place": "estates",
-  "until": "2026-12-10T15:05+05:30",
+  "until": "2026-12-10T15:50+05:30",
   "asleep": false,
-  "imprest": 4736,
+  "imprest": 3726,
   "wearing": "bandhgala",
   "wardrobe": [
    {
@@ -1462,7 +1629,7 @@
    "kapoor",
    "saxena"
   ],
-  "file": "A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.",
+  "file": "The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.",
   "beats": [
    "allotment",
    "hegde_guesthouse",
@@ -1513,25 +1680,21 @@
     "home": [
      "hegde",
      "ramesh"
+    ],
+    "estates": [
+     "saxena"
     ]
    },
    "lunch": true,
    "walked": 1950,
-   "strain": 1950
+   "strain": 1950,
+   "recouped": true
   },
   "account": {
    "advance": 15000,
-   "vouchers": [
-    {
-     "date": "2026-12-05",
-     "t": "10:40",
-     "item": "Chai from the stall at the Lodhi Road gate",
-     "price": 20,
-     "office": false
-    }
-   ],
+   "vouchers": [],
    "admitted": 820,
-   "queried": 11824
+   "queried": 11844
   },
   "visits": {
    "home": [
@@ -1648,7 +1811,8 @@
     "2026-11-20",
     "2026-11-23",
     "2026-11-25",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-10"
    ],
    "national_museum": [
     "2026-11-28"
@@ -1657,13 +1821,13 @@
   "owed": [
    {
     "to": "the Directorate of Estates",
-    "amount": 1010,
+    "amount": 20,
     "why": "queried vouchers",
-    "since": "2026-12-04",
+    "since": "2026-12-10",
     "at": "estates",
     "with": "saxena",
-    "after": "2026-12-05",
-    "charge_id": "charge:15"
+    "after": "2026-12-11",
+    "charge_id": "charge:19"
    }
   ],
   "cheques": [
@@ -1840,13 +2004,14 @@
     "2026-11-20",
     "2026-11-23",
     "2026-11-25",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-10"
    ]
   },
   "refused": {
    "sell_frock_again": "2026-11-14",
    "ramesh_parttime": "2026-11-05",
-   "saxena_reply": "2026-11-25",
+   "saxena_reply": "2026-12-10",
    "bank_account": "2026-11-25",
    "exits_course": "2026-12-05",
    "exits_essay_again": "2026-12-06"
@@ -1908,10 +2073,10 @@
     "kind": "letter",
     "to": "Mr. Saxena, Section Officer, Directorate of Estates",
     "started": "2026-11-25",
-    "words": 294,
-    "sittings": 1,
-    "last": "2026-11-25",
-    "tail": "morning. I ask that the record be updated to reflect the following facts: 1. The intended allottee is Shri G. Hegde. 2. I am currently residing at the property as a guest. 3. I am prepared to vacate or adjust my status as per the Directorate’s final order.\n\nI hold that the state’s authority rests upon the clarity of its records. A record that contradicts the physical reality of its occupants is a contradiction in the ethical substance of the administration itself. I offer this document not as a challenge to the system, but as a contribution to its rational functioning. The particular (my presence) must be sublated into the universal (the correct file) so that the system may proceed without friction.\n\nI remain,\n\nYour obedient servant,\n\nGeorg Wilhelm Friedrich Hegel\nResident, Tughlak Road"
+    "words": 728,
+    "sittings": 2,
+    "last": "2026-12-10",
+    "tail": "course: that this representation be placed on the file, that the query be answered by a note of fact, and that the house, the name, and the papers be allowed to correspond. I have no bank account, no new title, and no convenient identity to offer. I have only the name under which the Directorate wrote, the date from which I have occupied the bungalow, and the willingness to answer in the form the office requires.\n\nIf the office requires any further particulars, I will supply them. If it requires a signature, I will sign. If it requires a form, I will take the form and fill it. But I ask that the first step be taken without delay, and that the file be put into a state in which a man may know whether he is in the house by error or by record.\n\nYours faithfully,\nGeorg Wilhelm Friedrich Hegel"
    },
    {
     "id": "notes-for-the-german-lesson-with-ananya",
@@ -2013,9 +2178,10 @@
    "cost:dhobi:2026-12-05",
    "charge:17",
    "cost:groceries:2026-12-06",
-   "cost:electricity:2026-12-10"
+   "cost:electricity:2026-12-10",
+   "charge:15"
   ],
-  "charge_seq": 18,
+  "charge_seq": 19,
   "street": {
    "home_vegetable_cart": "2026-11-20",
    "estates_bench": "2026-11-20",
@@ -2050,7 +2216,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "2adfa0186a0a9f5150562a75dc81209ac038597e6e488012c507fbaf1996343e",
+  "source_sha256": "84d690bdd93b90cc52b9b6837d4c1146c2bcc3e1fdf67761d987908cfcbc62b6",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2355,6 +2521,130 @@
     "gone": false,
     "time": "14:39",
     "place": "home"
+   },
+   {
+    "id": "2026-12-10:payment:7423b13cfc58d004:1",
+    "kind": "payment",
+    "source": {
+     "collection": "entries",
+     "index": 31,
+     "sha256": "7423b13cfc58d0042bcb2c92a5bcb1cb967728ea85eee5735b93ffc9a7f0112b"
+    },
+    "canonical_id": "charge:15",
+    "item": "Queried vouchers",
+    "amount": 1010,
+    "direction": "out",
+    "settled": true,
+    "medium": "cash",
+    "creditor": "the Directorate of Estates",
+    "payer": null,
+    "time": "15:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:event:53738dc5622de618:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 32,
+     "sha256": "53738dc5622de618546a44e3497bcff5268161435085045999a5dab81fe2f274"
+    },
+    "type": "file",
+    "text": "Mr. Saxena queries ₹20 of personal expenditure on the imprest: recovery from the allottee.",
+    "time": "15:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:payment:53738dc5622de618:1",
+    "kind": "payment",
+    "source": {
+     "collection": "entries",
+     "index": 32,
+     "sha256": "53738dc5622de618546a44e3497bcff5268161435085045999a5dab81fe2f274"
+    },
+    "canonical_id": "charge:19",
+    "item": "queried vouchers",
+    "amount": 20,
+    "direction": "out",
+    "settled": false,
+    "creditor": "the Directorate of Estates",
+    "obligation": true,
+    "time": "15:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:event:20f5fb2d251442e3:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 33,
+     "sha256": "20f5fb2d251442e37461ee65d7f79bbc36b01ebe46862334fc435b7c5a04898c"
+    },
+    "type": "file",
+    "text": "Mr. Saxena: the query wants a reply within thirty days. He may give a representation in his own name, on plain paper.",
+    "time": "15:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:event:42ed863e1112b62e:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 34,
+     "sha256": "42ed863e1112b62eed50683a714fd9017059d603a9c6ed4f35f8569370d46863"
+    },
+    "type": "file",
+    "text": "He gives nothing in writing. The query stands.",
+    "time": "15:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:statement:fecafd44bc2e4f24:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 36,
+     "sha256": "fecafd44bc2e4f24a4c23546481ba5741c02deb98907bd130232c92592fee21c"
+    },
+    "speaker": "Hegel",
+    "recipient": "Mr. Saxena",
+    "words": "Mr. Saxena, I shall draft the representation immediately. Please provide a sheet of plain paper and a pen. I must state clearly who I am and the basis of my occupation, however strange the error may be.",
+    "verified": false,
+    "time": "15:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:statement:cf4f37452c910f02:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 37,
+     "sha256": "cf4f37452c910f02dd862752c2bf600c2a0c25e2e6d97497868ff4a20471bb78"
+    },
+    "speaker": "Mr. Saxena",
+    "recipient": "Hegel",
+    "words": "Paper is on the left, pen in the second drawer. Write whatever you like, but keep it to one page and sign it. I have a call from the Ministry in ten minutes.",
+    "verified": false,
+    "time": "15:05",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:work:8a6f04449ab0c135:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 38,
+     "sha256": "8a6f04449ab0c13559ecd65226d267e7b7b8556cd99b0ea13493ebcdd6f4b2e1"
+    },
+    "work_id": "representation-on-record",
+    "title": "Representation on Record",
+    "genre": "letter",
+    "recipient": "Mr. Saxena, Section Officer, Directorate of Estates",
+    "text": "10 December 2026, Directorate of Estates, Nirman Bhawan.\n\nSir,\n\nI submit this representation in my own name, on plain paper, as requested this afternoon by Mr. Saxena, Section Officer, whose attention I ask for its entry in the file.\n\nI am Georg Wilhelm Friedrich Hegel. I have occupied the bungalow on Tughlak Road allotted by the Directorate of Estates since early October 2026. The allotment was made by clerical confusion: it was intended for Shri G. Hegde, a Joint Secretary transferring from Bengaluru, and between two desks the name Hegde became Hegel. I do not ask for a new allotment, nor for a fresh order. I ask only that the present record be corrected to show who is actually in the house, and since when.\n\nThe file already contains a letter from Shri R. K. Malhotra, IAS (retired), which notes that he knows the occupant. I do not ask that this letter be treated as a substitute for my own statement. I ask only that it be read together with this representation, and that the file not be advanced on the assumption that the occupant is a stranger, a trespasser, or a person whose occupation cannot be accounted for.\n\nThis afternoon I paid the Directorate the sum of Rs. 1,010 against the queried vouchers. Mr. Saxena has examined the vouchers and admitted nothing. A further sum of Rs. 20 has been queried as personal and is to be recovered from me. I accept that recovery. It is a small matter, but I record it plainly, because a representation should not leave a ledger open.\n\nI am asked to reply within thirty days. I do not ask for an extension, but for the ordinary course: that this representation be placed on the file, that the query be answered by a note of fact, and that the house, the name, and the papers be allowed to correspond. I have no bank account, no new title, and no convenient identity to offer. I have only the name under which the Directorate wrote, the date from which I have occupied the bungalow, and the willingness to answer in the form the office requires.\n\nIf the office requires any further particulars, I will supply them. If it requires a signature, I will sign. If it requires a form, I will take the form and fill it. But I ask that the first step be taken without delay, and that the file be put into a state in which a man may know whether he is in the house by error or by record.\n\nYours faithfully,\nGeorg Wilhelm Friedrich Hegel",
+    "status": "draft",
+    "sitting": 2,
+    "time": "15:05",
+    "place": "estates"
    },
    {
     "id": "2026-12-10:event:d8a3469e14c59265:1",
@@ -2817,87 +3107,197 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-10:event:0574821c3092084f:1",
+    "id": "2026-12-10:event:64608b878325bded:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 12,
+     "sha256": "64608b878325bded0f7c5a8c0401a80a299a8e90036e535be2d8f7bdb703c745"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "15:05",
+    "end": "15:50",
+    "place": "estates"
+   },
+   {
+    "id": "2026-12-10:event:45ee2b7d9062b74f:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      0
+     ],
+     "sha256": "45ee2b7d9062b74f87d20d334d3738ee214e875c46a90a37142de35a05e4bb90"
+    },
+    "type": "observation",
+    "time": "15:05",
+    "place": "estates",
+    "text": "Weather: 23 °C, overcast. Air quality index: 120."
+   },
+   {
+    "id": "2026-12-10:event:1c82d6777161a098:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      1
+     ],
+     "sha256": "1c82d6777161a09889a6fe55607ccfeb4086f0f4dd03802887833c0e6c4d2ea2"
+    },
+    "type": "observation",
+    "time": "15:05",
+    "place": "estates",
+    "text": "You arrive at Directorate of Estates, Nirman Bhawan. It closes at 17:30."
+   },
+   {
+    "id": "2026-12-10:event:778ffd0697ed4fb5:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      2
+     ],
+     "sha256": "778ffd0697ed4fb5f2d29bf7539b4c7338514cfdedc140d76ad575f1b8a1e25c"
+    },
+    "type": "observation",
+    "time": "15:05",
+    "place": "estates",
+    "text": "Mr. Saxena turns the file towards you. A query wants its reply within thirty days, he says. 'You may give a representation in your own name. Plain paper. Who you are, and since when you occupy. I will put it up.'"
+   },
+   {
+    "id": "2026-12-10:event:83f9751dea08c188:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      3
+     ],
+     "sha256": "83f9751dea08c188fca801a323e0306448357474c033ce01bd8c96c9d7b93745"
+    },
+    "type": "observation",
+    "time": "15:05",
+    "place": "estates",
+    "text": "You pay the Directorate of Estates ₹1,010 for queried vouchers."
+   },
+   {
+    "id": "2026-12-10:event:9aa05bf25d4ffb7d:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      4
+     ],
+     "sha256": "9aa05bf25d4ffb7d329f347af762020670992f6967b9c3dd7b66ea4bde1f926e"
+    },
+    "type": "observation",
+    "time": "15:05",
+    "place": "estates",
+    "text": "Mr. Saxena goes through your vouchers: nothing is admitted; ₹20 is queried as personal and will be recovered from you."
+   },
+   {
+    "id": "2026-12-10:event:b6f4865dfa31f5ff:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      5
+     ],
+     "sha256": "b6f4865dfa31f5ffa6451eae12b37ffb0f68c9b515f4863f9dbac08db152365d"
+    },
+    "type": "observation",
+    "time": "15:05",
+    "place": "estates",
+    "text": "Mr. Saxena is here."
+   },
+   {
+    "id": "2026-12-10:event:d33d4b0ce30cdd6b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "0574821c3092084fd1371efc122d7c401369cedd4bfba5e75998fcd7e045f87c"
+     "sha256": "d33d4b0ce30cdd6ba062b85d7d0b3e5dfb507c51007edac18f2715cf9deb6114"
     },
     "type": "cash",
-    "time": "15:05",
-    "amount": 4736,
+    "time": "15:50",
+    "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:132dd4df6582f273:1",
+    "id": "2026-12-10:event:b05f96cfd2d8a44d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "132dd4df6582f273896718c651360f8c4e78e60d4a830bd8fa452e30c5f43b29"
+     "sha256": "b05f96cfd2d8a44d1bb0a256958f08f7f01892dd3a6c552506257260b30eeb1a"
     },
     "type": "location",
-    "time": "15:05",
+    "time": "15:50",
     "place": "estates",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:8b14d6ac112e2fa1:1",
+    "id": "2026-12-10:event:3f4234a0415ba788:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "8b14d6ac112e2fa15ea76a40635fece3432daaf96c16fd4609124ca562a626fb"
+     "sha256": "3f4234a0415ba788228e3a1da2932744a8182e4dc0d38858b7c0a934bfb7b814"
     },
     "type": "inventory",
-    "time": "15:05",
+    "time": "15:50",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"bandhgala\""
    },
    {
-    "id": "2026-12-10:event:16231962e8bfee52:1",
+    "id": "2026-12-10:event:b40551541d5d896e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "16231962e8bfee525d28ec0df50d624738360f75895e0479df2a267a773b486f"
+     "sha256": "b40551541d5d896e4759e2082bde2b20930ab4dbc8b64d2814013bbd81af6734"
     },
     "type": "inventory",
-    "time": "15:05",
+    "time": "15:50",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 14:39.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 14:39.\"}]"
    },
    {
-    "id": "2026-12-10:event:9ace0fcdcda1766a:1",
+    "id": "2026-12-10:event:995e7f1c3f961703:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "9ace0fcdcda1766adf7a0a39a353f041fa7033c0032e55508ef1e6dc8d2c3aa1"
+     "sha256": "995e7f1c3f9617034b1cf55a92eea1a66a16d899520178b593f9577295593f80"
     },
     "type": "inventory",
-    "time": "15:05",
+    "time": "15:50",
     "place": null,
-    "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
+    "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
    {
-    "id": "2026-12-10:payment:d16def922788ed94:1",
+    "id": "2026-12-10:payment:d6879f46f09ed91d:1",
     "kind": "payment",
     "source": {
      "collection": "state.owed",
      "index": 0,
-     "sha256": "d16def922788ed94185f05f9fde1ee5fcee39bd335a5197da2547be1e8afd997"
+     "sha256": "d6879f46f09ed91d6601f7ee114e53b5f039379e68ff6931e32f436fabdaab21"
     },
-    "canonical_id": "charge:15",
+    "canonical_id": "charge:19",
     "item": "queried vouchers",
-    "amount": 1010,
+    "amount": 20,
     "direction": "out",
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "15:05",
+    "time": "15:50",
     "place": null
    }
   ]
