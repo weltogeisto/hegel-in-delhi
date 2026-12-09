@@ -220,3 +220,24 @@ Welt, 9 December, in the PC session: "better work with anti-gravity and not with
 **This family's reference is 100%, with no key.** Its six `packet-even` files are byte for byte the Claude family's (the same sha256 in `SEALS.json`). The Claude family named the real passage in all 86 pairs of each rung, P0, P1 and P2 with the form evened. A file of answers that is all right is the same for every reader. So Neon named every real passage too. The bar for `T4c100@1` is therefore the same as on 6 December: at least 15 points under 100%, with the 95% interval of the difference clear of zero. Facts and copying are measures of the letters, not of readers. They passed on 6 December and do not change.
 
 **The keys of `packet-t4` and `packet-even` are not on the cloud's machine.** They were made in an earlier session. The cloud rebuilds them from the sheets, the real passages and the letters, all in this folder. A rebuilt key is used only if its sha256 equals the one `PACKET-T4.json` or `PACKET-EVEN.json` committed before any reading. Neon's `packet-t4` read is reported with no ruling: the final checkpoint already failed voice in the Claude family.
+
+## Checkpoint 100, read by the second family (9 December): it fails, and Paris stays sealed
+
+**At full scale, Neon tells checkpoint 100's letters from his own 77 times in 86 (89.5%), 10.5 points under the plain rungs' 100%. The bar is 15. By the rule set down before the key, the fail counts: Paris is not opened for checkpoint 100, and the adapter stays off.** The four ballots were sealed on main (#236) before the key was applied. Every key matched its hash in `PACKET-C100.json`. The scores are in `PAIRS-SCORE-C100.json`, and the keys are now in `keys-c100/`.
+
+| Arm (form evened) | Claude family (6 December) | Neon (9 December) | Bar: at most |
+|---|---|---|---|
+| P0, P1, P2 | 86 of 86 each | 86 of 86 each | |
+| T4c100@0.5 | 83 of 86 (96.5%) | 86 of 86 (100%) | 73 of 86 |
+| **T4c100@1** | **73 of 86 (84.9%)**: passes by one letter | **77 of 86 (89.5%)**: fails by four | 73 of 86 |
+
+- **Voice fails in the second family.** `T4c100@1` stands 10.5 points under 100%. The interval of the difference runs from 4.0 to 18.7: clear of zero, but short of the 15 points. `T4c100@0.5` is told apart every time.
+- **The weaker isolation does not explain it.** Beside it, with no ruling: in the order Neon read the folders, c100 r1 (`T4c100@1`, at 10:47 and before any other folder) got 39 of 43 right, r3 (`@0.5`) 43 of 43, r2 (`@1`, mirror, at 11:47, the most exposed) 38 of 43, and r4 (`@0.5`, mirror) 43 of 43. The folder read first, with nothing to carry, is the most accurate.
+- **Passages:** right both ways 37, wrong both ways 3, right one way 3. Neon said X in 48.3% of its answers; the key's share is 50%.
+- **What the two families show together,** with no ruling: at full scale, checkpoint 100 brings readers 10 to 15 points closer to taking its letters for his. It does not bring them reliably 15 points closer. The bar sits at the edge of what this adapter does.
+
+**What follows:**
+
+1. **Training 4 is read.** Its final checkpoint failed voice on 4 December, and checkpoint 100 fails it now in one of the two families. No checkpoint goes to Paris, Welt's page, the fork night or the shadow week. Paris stays sealed for the next candidate.
+2. **The next adapter is Training 5,** his public pen (`pc/TRAINING-5.md`). Its declaration waited for this reading. The symmetry check of its cards is under way (W34). The cloud declares the run once the check is back. The run needs Welt's word.
+3. Neon's `packet-t4` reading is reported once its keys are rebuilt and matched to `PACKET-T4.json`.

@@ -142,7 +142,7 @@ Declared in `pc/TRAINING-4-INSTRUMENT.md` ("The blind pairs, as they are read").
 4. Push the six answer files as `pc/exports/voice4-instrument-20261124/ballots/<family>-r1.jsonl` to `<family>-r6.jsonl` (each is its folder's `rN.out.jsonl`) on `codex/voice4-pairs-20261125`, with a note of the model and settings. Post DONE on PR #1.
 - **Whoever starts the sessions reads neither the texts nor the answers.** The cloud seals and scores.
 
-### W20 · the second family, on Welt's word; the PC seat prepares · the instrument's pairs with the form evened out · OPEN from 26 November
+### W20 · the second family, on Welt's word; the PC seat prepares · the instrument's pairs with the form evened out · DONE 9 December, read by Neon with W30 (`family3-even-r1` to `r6`, sealed #236): byte for byte the Claude family's answers, every real passage named, so P0 to P2 stand at 100% in this family too
 As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-even/r1` to `r6`, ballots named `<family>-even-rN.jsonl`, on `codex/voice4-even-20261126`. Declared in `pc/TRAINING-4-INSTRUMENT.md` ("The pairs again, with the form evened out").
 
 ### W23 · PC seat · two switches on, at the next day boundary · OPEN, 29 November (`DECISIONS.md` 74)
@@ -226,7 +226,7 @@ Welt, 3 December: "we must test. tomorrow night." Inference only, plain Qwen on 
 
 One run at a time, about an hour, stop by 07:45 Berlin, 8082 checked after. Push the folder to `codex/recall-20261204` and post DONE on PR #1 with the mode and the ledger's counts. Do not read the replies.
 
-### W30 · the second family, on Welt's "full freedom" of 3 December · Training 4's adapter letters · OPEN from 4 December
+### W30 · the second family, on Welt's "full freedom" of 3 December · Training 4's adapter letters · DONE 9 December, read by Neon on Welt's word (`dd047a40`, `ballots/family3-NOTE.md`), with W20 in the same sitting; sealed (#236) and read: checkpoint 100 fails voice in this family, 77 of 86, so Paris stays sealed (`pc/TRAINING-4-INSTRUMENT.md`, "Checkpoint 100, read by the second family")
 As W19 in every step, with `pc/exports/voice4-instrument-20261124/packet-t4/r1` to `r4`, ballots named `<family>-t4-rN.jsonl`, on `codex/voice4-t4-20261204`. If W20 is still open, run its six folders in the same sitting. Declared in `pc/TRAINING-4-INSTRUMENT.md` ("The adapter's letters, packed 4 December").
 - **And checkpoint 100 (6 December):** in the same sitting, `packet-c100/r1` to `r4`, ballots `<family>-c100-rN.jsonl`. Declared in `pc/TRAINING-4-INSTRUMENT.md` ("Checkpoint 100's letters, packed 6 December"). The Claude family passed `T4c100@1` on Vienna by one letter, so this family's read counts before Paris is opened.
 

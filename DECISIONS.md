@@ -312,6 +312,14 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **Beside him.** W34, Training 5's symmetry check, runs in slot 1 with the 180-second latency guard.
     - **Not covered.** Loading any adapter for him. Training. Paris for Training 4's checkpoint 100. A next dream. Each waits for Welt's own word.
 
+86. **Neon reads for the second family, and the adapters come first** (Welt, 9 December, in the PC session, relayed by the PC seat on PR #1: "better work with anti-gravity and not with Astra. Anti-gravity is neon." Then, asked whether checkpoint 100's remaining steps need his word: "lets focus on the adapters, but also use instructions for another training run for qwen 4, until the 27b dense qwen 4 appears. inkling is out of the game, no?")
+    - **The second family is Neon** (the Gemini family, in his Antigravity app), for W30 and W20. Its isolation is weaker than W19's. The cloud weighed that before any key (`pc/TRAINING-4-INSTRUMENT.md`): a pass would count, and a fail counts.
+    - **Paris.** The cloud takes "focus on the adapters" as his word for the Paris confirmation of `T4c100@1` alone, after the second family. That family's reading came first: checkpoint 100 fails voice there, 77 of 86 against a bar of 73. So Paris is not opened, and it stays sealed for the next candidate.
+    - **Qwen4 with instructions.** The cloud reads "use instructions" as how Qwen4 is asked: Q4L's requests with one block of instructions added (only the facts given; argue from his 1831 positions), D with the same block, and D's band measured again. That is inference, read by the ladder's rule, declared before it runs (W43). An actual training run on a Qwen4 base is not covered: it needs his plain word, and the dense 27B he is waiting for.
+    - **Inkling is out.** The bake-off settled it on 28 November (`pc/INKLING-BAKEOFF.md`): it does not beat Qwen, and with time to think it invents more.
+    - **The adapters.** The next one is Training 5, his public pen. The cloud declares it once its cards' check is back; the run needs his word.
+    - **Not covered.** Any training run. Loading any adapter for him.
+
 ## Ideas, not yet decided
 
 - **A notebook of the age** (built, off: decision 56). The owl keeps a short running summary (about 1,000–1,500 characters) of what he has come to understand about this century: machines, institutions, events, people, and how his view of each has shifted. It enters his prompt every day, so what he learned weeks ago stays in front of him. It records only what he met and thought; it never steers him. Reason: today his prompt remembers only the last moments and the owl's gist of three nights, so older discoveries are allowed by the 1831 gate but fade from view.
