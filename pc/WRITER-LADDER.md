@@ -140,6 +140,21 @@ Welt, 9 December, in the PC session, relayed by the PC seat: "use instructions f
   - Neither: the block does not change what Qwen or Qwen4 makes of him. Qwen stays his writer, and the adapters (Training 5) are the lever.
 - **Nothing is trained.** The block is an instruction for inference. The replies are evaluation material and never training data.
 
+## Q4LI, DI and DI2, packed 9 December before any reading
+
+Everything is in `pc/exports/writer-ladder-read-20261209/`.
+
+- **What ran.** DI and DI2 by day on 9 December, on the live server, 44 of 44 each. Q4LI that evening, 21:05 to 21:17 Berlin, in the sealed box as Q4L: 44 of 44, none cut off. His server came back with its pin.
+- **D is the 4 December read's D,** byte for byte: its three `REPLIES-ceiling-*.jsonl`, with the same `BRIEFS.json`, `TEXTS.json` and `CONTROLS.jsonl`.
+- **The sheets:** `sheet --pairs DI-DI2,DI-Q4LI,D-DI`, a new salt, the keys outside the repository. Two sheets of 140 rows, with the 8 calibration pairs among them. `parts --amended` makes six parts a sheet, for twelve readers.
+- **Eligible:** every arm has a piece on all 44 briefs, and no pair lacks one.
+- **`PACKET.json`**, committed before any reading:
+  - `SHEET-1.jsonl` `d12159de…`
+  - `SHEET-2.jsonl` `5a0c582c…`
+  - the key `9f3634e7…`
+  - Welt's 24 rows `0cc05406…`
+- **To read:** twelve fresh Claude readers, one part each, each kept to its own folder. The ballots are sealed on main before the key. Then read 1, `ladder --base DI --band-arm DI2`, and read 2, `ladder --base D --band <read 1's band>`.
+
 ## Ladder 1.3: the fuller instructions for his writing calls only
 
 Built: `HEGEL_WRITE_SOUL_FILE` (`world/config.py`, `world/engine.py`, `tests/test_write_soul.py`). Set to `mind/soul.md`, his writing calls are given the fuller instructions in place of his live ones, and his decisions keep theirs. Unset, nothing changes. It is the other half of the ceiling test's arm C; with thinking on (1.1) the writing call is D's, without the text. It goes on only on Welt's word (`pc/LOCAL-MIND.md`, decision 5).
