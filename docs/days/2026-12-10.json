@@ -280,6 +280,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "11:09",
+   "to": "11:24",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -416,6 +423,37 @@
    "to": "Hegel",
    "text": "Ji, the omelette is in the pan. It will be ready in a minute.",
    "t": "10:54",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The omelette is a minor domestic event, but Hegde’s presence is the real matter. He is the man whose name was stolen by a clerical error, and he stands here as the living contradiction to my own theories of identity and state. I will not let him leave without a proper conversation; I need to understand if he knows the file, and I need to see if his bureaucratic soul can withstand the shock of being replaced by a philosopher.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157"
+    }
+   ],
+   "t": "11:09",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Hegde, before you go, I must ask: do you know Shri Malhotra? The letter on the file suggests he is aware of the occupant. And Ramesh, bring the tea when the egg is ready. I find that the morning requires a certain ritual to settle the mind.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "11:09",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Shri Malhotra, sir? Yes, I know him. He handles the local liaison for the Directorate, so he is aware of who is staying here. As for the tea, Ramesh, do not rush it. Let the water boil properly; a lukewarm cup will not do.",
+   "t": "11:09",
    "place": "home"
   }
  ],
@@ -629,6 +667,72 @@
      "text": "' In this -work Mr. Hugo says (5th edition § 53) that \" Cicero praises the twelve tables with a side glance at philosophy,\" \" but the philosopher Phavorinus treats them exactly as many a great philosopher since has treated positive right.\""
     }
    ]
+  },
+  {
+   "t": "11:09",
+   "end": "11:24",
+   "event": "Ramesh says: “Ji, the omelette is in the pan. It will be ready in a minute.”",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The omelette is a minor domestic event, but Hegde’s presence is the real matter. He is the man whose name was stolen by a clerical error, and he stands here as the living contradiction to my own theories of identity and state. I will not let him leave without a proper conversation; I need to understand if he knows the file, and I need to see if his bureaucratic soul can withstand the shock of being replaced by a philosopher.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Hegde, before you go, I must ask: do you know Shri Malhotra? The letter on the file suggests he is aware of the occupant. And Ramesh, bring the tea when the egg is ready. I find that the morning requires a certain ritual to settle the mind.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, clear. Air quality index: 113."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Shri Malhotra, sir? Yes, I know him. He handles the local liaison for the Directorate, so he is aware of who is staying here. As for the tea, Ramesh, do not rush it. Let the water boil properly; a lukewarm cup will not do.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "id": "dyde-right:763"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "id": "dyde-right:396"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -665,7 +769,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T11:09+05:30",
+  "until": "2026-12-10T11:24+05:30",
   "asleep": false,
   "imprest": 4736,
   "wearing": "kurta",
@@ -1291,7 +1395,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "04370b978ff77be0d86790556d28f49484517f9f8626c0b8aa3826f4d797b345",
+  "source_sha256": "c13fd065d52eb48920b633ca6bff056364b4c4067dcce8409915e1f227dc9004",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1463,6 +1567,36 @@
     "place": "home"
    },
    {
+    "id": "2026-12-10:statement:648516b39cffc7a9:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 15,
+     "sha256": "648516b39cffc7a961e820e14eea0df62e69200a521f133ee34fc3f011299d2a"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Hegde, before you go, I must ask: do you know Shri Malhotra? The letter on the file suggests he is aware of the occupant. And Ramesh, bring the tea when the egg is ready. I find that the morning requires a certain ritual to settle the mind.",
+    "verified": false,
+    "time": "11:09",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:12138337f652583f:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 16,
+     "sha256": "12138337f652583f4b9c2f1aa6bc33799b6711ba7007486fb4899f0e8c6093ba"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Shri Malhotra, sir? Yes, I know him. He handles the local liaison for the Directorate, so he is aware of who is staying here. As for the tea, Ramesh, do not rush it. Let the water boil properly; a lukewarm cup will not do.",
+    "verified": false,
+    "time": "11:09",
+    "place": "home"
+   },
+   {
     "id": "2026-12-10:event:d8a3469e14c59265:1",
     "kind": "event",
     "source": {
@@ -1617,68 +1751,98 @@
     "text": "Weather: 18 °C, clear. Air quality index: 110."
    },
    {
-    "id": "2026-12-10:event:60779e07e31d9f23:1",
+    "id": "2026-12-10:event:fedc8d7221c6d615:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 4,
+     "sha256": "fedc8d7221c6d61503cf3e55e133e14ebba8af14088faba4aff1b974428a8001"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "11:09",
+    "end": "11:24",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:1f1833e5fe0b57bf:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      4,
+      0
+     ],
+     "sha256": "1f1833e5fe0b57bf473fb4548a241b06b02c407b02a6ca1110ca719d72e6f582"
+    },
+    "type": "observation",
+    "time": "11:09",
+    "place": "home",
+    "text": "Weather: 20 °C, clear. Air quality index: 113."
+   },
+   {
+    "id": "2026-12-10:event:cc3bd0adcf13631c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "60779e07e31d9f23df1d7d4bc28a3b12dfb178dcdec84bc89c4f07de966f2d18"
+     "sha256": "cc3bd0adcf13631c546ff3b18cf8674e9fe8f409473fb8da579bf368c6a151b6"
     },
     "type": "cash",
-    "time": "11:09",
+    "time": "11:24",
     "amount": 4736,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:09ab068a39dcd287:1",
+    "id": "2026-12-10:event:3c27a3b538f6a118:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "09ab068a39dcd28716f1d7eb3cfef379f6ae4f901f74940b5ce28e68ae191c3b"
+     "sha256": "3c27a3b538f6a11828f26827e7fa484d4f2b1347dd81e2d18580a63c45db53de"
     },
     "type": "location",
-    "time": "11:09",
+    "time": "11:24",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:5ac993fea9e007ef:1",
+    "id": "2026-12-10:event:1a81e654f2c1611b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "5ac993fea9e007ef304d1d549f7de7d2d9073ba95b50f1ae8a89099eeb796189"
+     "sha256": "1a81e654f2c1611bbb5b43e775faa1743704220c506ac10f31446247adc7f515"
     },
     "type": "inventory",
-    "time": "11:09",
+    "time": "11:24",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:6be8e2a9fdd98cee:1",
+    "id": "2026-12-10:event:343bf6f4eb8c289c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "6be8e2a9fdd98ceef63f39eb32b944f944f0963d51f4fed1b97aae54fdf00ac4"
+     "sha256": "343bf6f4eb8c289c5c65020287703fd5a2c4c684679b1ced30ce71b2d5ea31ae"
     },
     "type": "inventory",
-    "time": "11:09",
+    "time": "11:24",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-10:event:1a0a27d352dd512b:1",
+    "id": "2026-12-10:event:5773be66ecf166b2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "1a0a27d352dd512b76fff8870ca95f65f07db5e37080ab2a19d5b5d35ef8931e"
+     "sha256": "5773be66ecf166b20d15befb6f1fdb93abc99a96f73d7ef3dcc3f9e280d96190"
     },
     "type": "inventory",
-    "time": "11:09",
+    "time": "11:24",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -1697,7 +1861,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:09",
+    "time": "11:24",
     "place": null
    }
   ]
