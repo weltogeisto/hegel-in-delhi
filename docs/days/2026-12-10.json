@@ -399,6 +399,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "19:01",
+   "to": "19:28",
+   "mode": "walk",
+   "a": "home",
+   "b": "khan"
   }
  ],
  "entries": [
@@ -1099,6 +1106,22 @@
    "to": "Hegel",
    "text": "Ji, sir. I will be back by six for the gas check.",
    "t": "18:01",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh is gone, and Shri Hegde remains, a living contradiction to the file that claims my existence is a clerical error. The heat has broken, leaving a cool, overcast evening that suits a walk. I am hungry, for dinner is not ready, and my body has walked nearly four kilometres today. I shall go to Khan Market to find a meal and perhaps a bottle of wine, if the dry day has allowed the grocer to keep one.",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Roman World, Rome to the Second Punic War"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241"
+    }
+   ],
+   "t": "19:01",
    "place": "home"
   }
  ],
@@ -2406,6 +2429,67 @@
      "text": "Thus it was after European manhood came to be at home with itself and to look upon the present, that the historical and that which is of foreign derivation was given. When man began to be at home with himself, he turned to the Greeks to find enjoyment in it. Let us leave the Latin and the Roman to the church and to jurisprudence."
     }
    ]
+  },
+  {
+   "t": "19:01",
+   "end": "19:28",
+   "event": "Ramesh says: “Ji, sir. I will be back by six for the gas check.” He nods once and turns toward the kitchen door.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh is gone, and Shri Hegde remains, a living contradiction to the file that claims my existence is a clerical error. The heat has broken, leaving a cool, overcast evening that suits a walk. I am hungry, for dinner is not ready, and my body has walked nearly four kilometres today. I shall go to Khan Market to find a meal and perhaps a bottle of wine, if the dry day has allowed the grocer to keep one.",
+    "action": "walk",
+    "place": "khan",
+    "minutes": 20,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "khan",
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 132."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 12.5,
+    "draws": {
+     "n": 2,
+     "refused": 1,
+     "echo": 0,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Roman World, Rome to the Second Punic War",
+     "id": "sibree-history:925"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241",
+     "id": "dyde-right:558"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Roman World, Rome to the Second Punic War",
+     "text": "Livy says that as Numa established all divine matters, so Servius Tullius introduced the different Classes, and the Census, according to which the share of each citizen in the administration of public affairs was determined."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§241",
+     "text": "Amongst the poor the public power takes the place of the family in regard to their immediate need, dislike of work, bad disposition, and other vices, which spring out of poverty and the sense of wrong. § 242."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2441,8 +2525,8 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "home",
-  "until": "2026-12-10T19:01+05:30",
+  "place": "khan",
+  "until": "2026-12-10T19:28+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -2540,8 +2624,8 @@
     ]
    },
    "lunch": true,
-   "walked": 3900,
-   "strain": 3900,
+   "walked": 5925,
+   "strain": 5925,
    "tea": true
   },
   "account": {
@@ -3070,7 +3154,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "6e3cf5a85a6e8fbd0d41e07561164aa05fe1da0312c24f70e099477b5af1a660",
+  "source_sha256": "8833ce22040ecc058c8c2d408d3d21cb8c002b71352607d8f3cf14ebc1c1b899",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4632,68 +4716,100 @@
     "text": "Weather: 20 °C, overcast. Air quality index: 129."
    },
    {
-    "id": "2026-12-10:event:fede5c49d04bd642:1",
+    "id": "2026-12-10:event:f56de1be74300698:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 21,
+     "sha256": "f56de1be74300698cea7acdd7f7363ad5104d18f8cef696decf8157aca46dd0c"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "19:01",
+    "end": "19:28",
+    "place": null,
+    "origin": "home",
+    "destination": "khan"
+   },
+   {
+    "id": "2026-12-10:event:7bd7f3f3c390e934:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      21,
+      0
+     ],
+     "sha256": "7bd7f3f3c390e934179d0d002fae66b22e31279ea669b7c0b9e5c8d3933edaeb"
+    },
+    "type": "observation",
+    "time": "19:01",
+    "place": "home",
+    "text": "Weather: 19 °C, overcast. Air quality index: 132."
+   },
+   {
+    "id": "2026-12-10:event:1d1293dfe58ff61a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "fede5c49d04bd642b69c7d585b216109ae624d9618bde87fc40028e6fea6fd66"
+     "sha256": "1d1293dfe58ff61a55d285b2c50cd9b428ea26a482954f7c5f5e3c4dd695525f"
     },
     "type": "cash",
-    "time": "19:01",
+    "time": "19:28",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:74b4a876bfce1333:1",
+    "id": "2026-12-10:event:26a99c2f9f9fdf6e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "74b4a876bfce133309be229180573e62c1b36a30fb51c7604d2b8782c3497d33"
+     "sha256": "26a99c2f9f9fdf6ed3534ff0740958134a327994eb50a77f0f84f56aa3e8baba"
     },
     "type": "location",
-    "time": "19:01",
-    "place": "home",
+    "time": "19:28",
+    "place": "khan",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:e31611a7443435e4:1",
+    "id": "2026-12-10:event:5a3c7966b878e4ce:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "e31611a7443435e40254788a6f5c092569f2d29e760d06b23f70a7f466351a5e"
+     "sha256": "5a3c7966b878e4ce22b0f1b79d045f214f8fd2b1128734b1bed99e3f0bce629c"
     },
     "type": "inventory",
-    "time": "19:01",
+    "time": "19:28",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:863ed2bc57e21dbf:1",
+    "id": "2026-12-10:event:06469b1baefa9823:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "863ed2bc57e21dbfbb8263cfc50388e94539215287f2f517f9a8cd75f2045528"
+     "sha256": "06469b1baefa9823ea61b414fd54d608681561090f375c7e0c9941c8971b4b41"
     },
     "type": "inventory",
-    "time": "19:01",
+    "time": "19:28",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:cc260671056bb9e9:1",
+    "id": "2026-12-10:event:2477457271c88b3d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "cc260671056bb9e97e399ec1c774daaee44e247fe7f778824b2d9bc0748ffec9"
+     "sha256": "2477457271c88b3dd09ba1c5c817e44aa5aa459447d82721bc4eae4b67268a84"
     },
     "type": "inventory",
-    "time": "19:01",
+    "time": "19:28",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -4712,7 +4828,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "19:01",
+    "time": "19:28",
     "place": null
    }
   ]
