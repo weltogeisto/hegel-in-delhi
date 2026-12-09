@@ -340,3 +340,28 @@ class LadderReadTest(unittest.TestCase):
             cj.ladder_reads(t, self.arms)                                    # no band at all is no read
         with self.assertRaises(ValueError):
             cj.ladder_reads({"D-D2": self.pair(44, 0, 0), **t}, self.arms, band=8)
+
+    def test_another_base_and_band_arm_read_as_D_and_D2_do(self):
+        def relabel(x):
+            return {k.replace("D2", "DI2").replace("D-", "DI-"): v for k, v in x.items()}
+        t = {"D-D2": self.pair(44, 3, 5), "D-X": self.pair(44, 2, 10), "D-Y": self.pair(44, 2, 12), "D-Z": self.pair(44, 1, 11)}
+        arms = {("DI" if k == "D" else k): v for k, v in self.arms.items()}
+        want, got = cj.ladder_reads(t, self.arms), cj.ladder_reads(relabel(t), arms, base="DI", band_arm="DI2")
+        self.assertEqual(got["band"], {"DI2_over_DI": 5, "DI_over_DI2": 3, "taken": 5})
+        for x, c in want["candidates"].items():
+            g = got["candidates"][x]
+            self.assertEqual(g.pop("DI_invented_share"), c.pop("D_invented_share"))
+            self.assertEqual(g.pop("DI_kept_share"), c.pop("D_kept_share"))
+            self.assertEqual(g, c)
+        self.assertEqual([c["better"] for c in got["candidates"].values()], [True, False, False])
+        fam = lambda r: {"calibration": {"passed": True}, "reads": r}
+        self.assertIn("X is better than Qwen as", cj.ladder_statements({"a": fam(want)})[0])
+        self.assertIn("X is better than DI as", cj.ladder_statements({"a": fam(got)}, base="DI")[0])
+
+    def test_a_declared_band_is_refused_beside_the_named_band_arm_only(self):
+        t = {"DI-X": self.pair(44, 2, 10), "DI-DI2": self.pair(44, 0, 0)}
+        arms = {"DI": self.arms["D"], "X": self.arms["X"]}
+        with self.assertRaisesRegex(ValueError, "DI-DI2"):
+            cj.ladder_reads(t, arms, base="DI", band_arm="DI2", band=8)
+        t = {"DI-X": self.pair(44, 2, 10), "D-D2": self.pair(44, 0, 0)}                   # a sheet holding another band arm is no bar to it
+        self.assertEqual(cj.ladder_reads(t, arms, base="DI", band_arm="DI2", band=8)["band"], {"declared": 8, "taken": 8})

@@ -5,6 +5,7 @@ model, or in the measure? Evaluation only.
     python3 tools/ceiling.py candidates --days <docs/days> --out F     # no GPU, no network: the mornings a brief can be made from
     python3 tools/ceiling.py texts --folder F                          # on the PC: Wikipedia's introduction for each brief
     python3 tools/ceiling.py requests --folder F --days <docs/days>    # no GPU: REQUESTS-ceiling-1.jsonl .. -3.jsonl
+    python3 tools/ceiling.py rearm --folder F --from D --arm X --out O [--template JSON] [--keep-budget] [--seed-offset N] [--append-system FILE]
 
 A brief is one of his real mornings, one headline he saw that morning, and one real text on what the headline is about
 (F/BRIEFS.json, chosen by agents that never judge; F/TEXTS.json, fetched by `texts`). The morning is rebuilt by the engine's
@@ -270,11 +271,12 @@ def cmd_requests(folder, days, scratch=None):
     return manifest
 
 
-def cmd_rearm(folder, source, arm, template, out, keep_budget=False, seed_offset=0):
+def cmd_rearm(folder, source, arm, template, out, keep_budget=False, seed_offset=0, append_system=None):
     """Another mind on the same messages: every request of arm `source`, as arm `arm`, with these chat-template arguments and
     no reasoning budget of Qwen's (the room it left in max_tokens stays), unless keep_budget (a mind that takes Qwen's thinking
     switch: another file of Qwen, or a fine-tune of it). The messages are byte for byte the source arm's. `seed_offset` moves each
-    seed (the writer's ladder's band arm D2 is D with each seed plus one)."""
+    seed (the writer's ladder's band arm D2 is D with each seed plus one). `append_system`, a string, is added to the system message's content after a blank line (an arm
+    that takes an added instruction); nothing else changes, and a request without a string system message is refused."""
     folder, rows = Path(folder), []
     for p in sorted(folder.glob("REQUESTS-ceiling-*.jsonl")):
         for line in p.read_text(encoding="utf-8").splitlines():
@@ -285,11 +287,18 @@ def cmd_rearm(folder, source, arm, template, out, keep_budget=False, seed_offset
                     params["template_kwargs"] = dict(template)
                 if seed_offset:
                     params["seed"] = params["seed"] + seed_offset
-                rows.append(dict(r, id=f"{arm}|{r['id'].split('|', 1)[1]}", params=params))
+                msgs = r["messages"]
+                if append_system is not None:
+                    i = next((i for i, m in enumerate(msgs) if m.get("role") == "system"), None)
+                    if i is None or not isinstance(msgs[i].get("content"), str):
+                        raise ValueError(f"{r['id']}: no system message with text content to add to")
+                    msgs = msgs[:i] + [dict(msgs[i], content=msgs[i]["content"].rstrip() + "\n\n" + append_system.strip())] + msgs[i + 1:]
+                rows.append(dict(r, messages=msgs, id=f"{arm}|{r['id'].split('|', 1)[1]}", params=params))
     data = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in sorted(rows, key=lambda r: r["id"])).encode("utf-8")
     Path(out).write_bytes(data)
     return {"arm": arm, "from": source, "requests": len(rows), "sha256": hashlib.sha256(data).hexdigest(), "template_kwargs": template,
-            "seed_offset": seed_offset}
+            "seed_offset": seed_offset,
+            "append_system_sha256": None if append_system is None else hashlib.sha256(append_system.strip().encode("utf-8")).hexdigest()}
 
 
 def main(argv=None):
@@ -311,8 +320,10 @@ def main(argv=None):
     m.add_argument("--out", required=True)
     m.add_argument("--keep-budget", action="store_true", help="keep Qwen's reasoning budget (another file of Qwen, or a fine-tune of it)")
     m.add_argument("--seed-offset", type=int, default=0, help="move each seed by this much (the band arm D2: 1)")
+    m.add_argument("--append-system", metavar="FILE", help="add this text file's content to the system message, after a blank line")
     a = ap.parse_args(argv)
-    res = (cmd_rearm(a.folder, a.source, a.arm, json.loads(a.template), a.out, a.keep_budget, a.seed_offset) if a.cmd == "rearm" else
+    res = (cmd_rearm(a.folder, a.source, a.arm, json.loads(a.template), a.out, a.keep_budget, a.seed_offset,
+                     None if a.append_system is None else Path(a.append_system).read_text(encoding="utf-8")) if a.cmd == "rearm" else
            cmd_candidates(a.days, a.out) if a.cmd == "candidates" else cmd_texts(a.folder) if a.cmd == "texts" else cmd_requests(a.folder, a.days))
     print(json.dumps({k: v for k, v in res.items() if k != "switches"}, ensure_ascii=False, indent=1))
     return 0

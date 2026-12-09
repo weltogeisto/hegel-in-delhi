@@ -1,4 +1,5 @@
 """tools/ceiling.py: a morning rebuilt by the engine, five arms of one writing call, three files for the night's slots."""
+import hashlib
 import json
 import shutil
 import sys
@@ -108,6 +109,53 @@ class CeilingTest(unittest.TestCase):
             self.assertEqual(r["params"]["seed"], src[b]["params"]["seed"] + 1)                # the band arm: each seed plus one
             self.assertEqual({k: v for k, v in r["params"].items() if k != "seed"}, {k: v for k, v in src[b]["params"].items() if k != "seed"})
             self.assertEqual(r["messages"], src[b]["messages"])
+
+    def test_an_added_instruction_goes_to_the_system_message_only(self):
+        self.requests()
+        out = self.f / "ADD.jsonl"
+        src = {r["id"].split("|", 1)[1]: r for p in sorted(self.f.glob("REQUESTS-ceiling-*.jsonl")) for r in map(json.loads, p.read_text().splitlines()) if r["id"].startswith("D|")}
+        text = "  Write as he would, slowly.\n\n"
+        got = ceiling.cmd_rearm(self.f, "D", "DS", {}, out, keep_budget=True, append_system=text)
+        self.assertEqual(got["append_system_sha256"], hashlib.sha256(text.strip().encode("utf-8")).hexdigest())
+        rows = [json.loads(l) for l in out.read_text().splitlines()]
+        self.assertEqual(len(rows), len(src))
+        for r in rows:
+            s = src[r["id"].split("|", 1)[1]]
+            i = next(i for i, m in enumerate(s["messages"]) if m["role"] == "system")
+            self.assertEqual(r["messages"][i]["content"], s["messages"][i]["content"].rstrip() + "\n\nWrite as he would, slowly.")
+            self.assertEqual({k: v for k, v in r["messages"][i].items() if k != "content"}, {k: v for k, v in s["messages"][i].items() if k != "content"})
+            self.assertEqual(r["messages"][:i] + r["messages"][i + 1:], s["messages"][:i] + s["messages"][i + 1:])   # the other messages, as they were
+            self.assertEqual(r["params"], s["params"])
+            self.assertEqual({k: v for k, v in r.items() if k not in ("id", "messages")}, {k: v for k, v in s.items() if k not in ("id", "messages")})
+
+    def test_a_request_without_a_system_message_is_refused(self):
+        f = self.f / "nosys"
+        f.mkdir()
+        rows = [{"id": "D|b01", "messages": [{"role": "user", "content": "hi"}], "params": {"seed": 1}}]
+        (f / "REQUESTS-ceiling-1.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        with self.assertRaisesRegex(ValueError, r"D\|b01"):
+            ceiling.cmd_rearm(f, "D", "DS", {}, f / "o.jsonl", append_system="more")
+        rows[0]["messages"].insert(0, {"role": "system", "content": [{"type": "text", "text": "x"}]})
+        (f / "REQUESTS-ceiling-1.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        with self.assertRaisesRegex(ValueError, r"D\|b01"):
+            ceiling.cmd_rearm(f, "D", "DS", {}, f / "o.jsonl", append_system="more")
+        self.assertEqual(ceiling.cmd_rearm(f, "D", "DS", {}, f / "o.jsonl")["requests"], 1)        # without the option nothing is asked of the message
+
+    def test_without_the_option_the_output_is_what_it_always_was(self):
+        self.requests()
+        old, new = self.f / "old.jsonl", self.f / "new.jsonl"
+        rows = []
+        for p in sorted(self.f.glob("REQUESTS-ceiling-*.jsonl")):                         # the arm as it was built before the option
+            for line in p.read_text(encoding="utf-8").splitlines():
+                r = json.loads(line)
+                if r["id"].split("|", 1)[0] == "D":
+                    rows.append(dict(r, id=f"D2|{r['id'].split('|', 1)[1]}", params=dict(r["params"], seed=r["params"]["seed"] + 1)))
+        old.write_bytes("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in sorted(rows, key=lambda r: r["id"])).encode("utf-8"))
+        a = ceiling.cmd_rearm(self.f, "D", "D2", {}, new, keep_budget=True, seed_offset=1)
+        self.assertEqual(new.read_bytes(), old.read_bytes())
+        b = ceiling.cmd_rearm(self.f, "D", "D2", {}, new, keep_budget=True, seed_offset=1, append_system=None)
+        self.assertEqual((new.read_bytes(), b), (old.read_bytes(), a))
+        self.assertIsNone(a["append_system_sha256"])
 
     def requests(self):
         self.texts()

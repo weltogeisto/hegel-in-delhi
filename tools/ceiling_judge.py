@@ -7,6 +7,7 @@ before any arm ran): blind pairs, sealed ballots, and the reads declared before 
     python3 tools/ceiling_judge.py join  --out P --family NAME         # P/NAME-1.jsonl, P/NAME-2.jsonl: the parts' ballots, checked, in the sheet's order
     python3 tools/ceiling_judge.py seal  --folder F --ballots B...     # F/SEALS.json: the hash of each ballot file, before any key
     python3 tools/ceiling_judge.py score --folder F --keys K --family NAME B... [--family NAME B...] [--welt W]
+    python3 tools/ceiling_judge.py ladder --folder F --keys K --family NAME B... [--base D] [--band-arm D2] [--band N]   # the writer's ladder read
     python3 tools/ceiling_judge.py counts --folder F                   # for every arm, beside the ballots: words, this century's terms, diary openings
 
 F holds BRIEFS.json, TEXTS.json, the arms' replies (REPLIES-ceiling-1..3.jsonl from the PC, REPLIES-F.jsonl from the cloud)
@@ -518,12 +519,12 @@ def sealed_ballots(folder, key, files):
 
 
 def ladder_reads(t, arms, base="D", band_arm="D2", band=None):
-    """The writer's ladder: for each candidate X read against D, whether it is better as declared. More new arguments: X named alone
-    on at least LEAD more briefs than D, and that lead larger than the band (the larger of D2 over D and D over D2). No more
-    invention: X's share of showings flagged no more than D's plus 5 points. No less fidelity: X's share named as keeping his 1831
-    positions no less than D's minus 10 points. None where the comparison has fewer than ELIGIBLE briefs.
+    """The writer's ladder: for each candidate X read against `base` (D), whether it is better as declared. More new arguments: X named
+    alone on at least LEAD more briefs than the base, and that lead larger than the band (the larger of `band_arm` (D2) over the base and
+    the base over it). No more invention: X's share of showings flagged no more than the base's plus 5 points. No less fidelity: X's share
+    named as keeping his 1831 positions no less than the base's minus 10 points. None where the comparison has fewer than ELIGIBLE briefs.
     `band`, when given, is a band measured in an earlier read and declared for this one (arms read in sheets of their own,
-    without D2); a sheet that also holds D2 is then refused, since it would measure another."""
+    without the band arm); a sheet that also holds it is then refused, since it would measure another."""
     if band is None:
         bt = t[f"{base}-{band_arm}"]
         band = max(bt["first"], bt["second"])
@@ -544,14 +545,15 @@ def ladder_reads(t, arms, base="D", band_arm="D2", band=None):
         less_invention = read and inv <= inv_d + INVENTED_SLACK
         fidelity = read and fid >= fid_d - FIDELITY_SLACK
         out["candidates"][x] = {"eligible": c["eligible"], "lead": lead, "more_new_arguments": more if read else None,
-                                "invented_share": round(inv, 3) if inv is not None else None, "D_invented_share": round(inv_d, 3) if inv_d is not None else None,
+                                "invented_share": round(inv, 3) if inv is not None else None, f"{base}_invented_share": round(inv_d, 3) if inv_d is not None else None,
                                 "no_more_invention": less_invention if read else None,
-                                "kept_share": round(fid, 3) if fid is not None else None, "D_kept_share": round(fid_d, 3) if fid_d is not None else None,
+                                "kept_share": round(fid, 3) if fid is not None else None, f"{base}_kept_share": round(fid_d, 3) if fid_d is not None else None,
                                 "no_less_fidelity": fidelity if read else None, "better": (more and less_invention and fidelity) if read else None}
     return out
 
 
-def ladder_statements(families):
+def ladder_statements(families, base="D"):
+    who = "Qwen" if base == "D" else base           # the base arm, named as the statements always named it
     used = {n: f for n, f in families.items() if f["calibration"]["passed"] is not False}
     out = [f"{n} failed the calibration pairs (fewer than {CONTROL_BAR[0]} of {CONTROL_BAR[1]}): its ballots are shown and not used."
            for n, f in families.items() if f["calibration"]["passed"] is False]
@@ -561,14 +563,14 @@ def ladder_statements(families):
     for x in xs:
         says = [f["reads"]["candidates"].get(x, {}).get("better") for f in used.values()]
         out.append(f"{x}: not read (fewer than {ELIGIBLE} eligible briefs in a family)." if None in says else
-                   f"{x} is better than Qwen as his writer, by the declared rule, in every family that passed." if all(says) else
-                   f"{x} is not better than Qwen as his writer by the declared rule." if not any(says) else
+                   f"{x} is better than {who} as his writer, by the declared rule, in every family that passed." if all(says) else
+                   f"{x} is not better than {who} as his writer by the declared rule." if not any(says) else
                    f"{x}: the families disagree, so it is not better by the rule, which asks for every family.")
     return out
 
 
-def cmd_ladder(folder, keys, families, band=None):
-    """The writer's ladder read (pc/WRITER-LADDER.md): sheets made with --pairs D-D2,D-<candidate>,..., ballots sealed."""
+def cmd_ladder(folder, keys, families, band=None, base="D", band_arm="D2"):
+    """The writer's ladder read (pc/WRITER-LADDER.md): sheets made with --pairs D-D2,D-<candidate>,... (base and band arm as named), ballots sealed."""
     folder = Path(folder)
     key = json.loads((Path(keys) / "KEY.json").read_text(encoding="utf-8"))
     dates = {b["id"]: b["date"] for b in json.loads((folder / "BRIEFS.json").read_text(encoding="utf-8"))}
@@ -576,8 +578,8 @@ def cmd_ladder(folder, keys, families, band=None):
     for name, files in families.items():
         ballots = sealed_ballots(folder, key, files)
         t, arms = tally(key, ballots, dates), by_arm(key, ballots)
-        out[name] = {"judged": len(ballots), "of": len(key), "tally": t, "arms": arms, "calibration": calibration(key, ballots), "reads": ladder_reads(t, arms, band=band)}
-    res = {"families": out, "statements": ladder_statements(out)}
+        out[name] = {"judged": len(ballots), "of": len(key), "tally": t, "arms": arms, "calibration": calibration(key, ballots), "reads": ladder_reads(t, arms, base, band_arm, band)}
+    res = {"families": out, "statements": ladder_statements(out, base)}
     (folder / "LADDER.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return res
 
@@ -634,6 +636,8 @@ def main(argv=None):
     ld.add_argument("--folder", required=True)
     ld.add_argument("--keys", required=True)
     ld.add_argument("--family", nargs="+", action="append", required=True, metavar=("NAME", "BALLOTS"))
+    ld.add_argument("--base", default="D", help="the arm every candidate is read against (default D)")
+    ld.add_argument("--band-arm", default="D2", help="the base's rerun that measures the band (default D2)")
     ld.add_argument("--band", type=int, help="a band declared from an earlier read, for arms read without D2 (pc/WRITER-LADDER.md)")
     for sp in (s, c, p, ld):
         sp.add_argument("--pairs", help="the comparisons, as A-IA,D-ID (default: the ceiling test's eight)")
@@ -653,7 +657,7 @@ def main(argv=None):
     elif a.cmd == "seal":
         res = cmd_seal(a.folder, a.ballots)
     elif a.cmd == "ladder":
-        res = cmd_ladder(a.folder, a.keys, {f[0]: f[1:] for f in a.family}, a.band)["statements"]
+        res = cmd_ladder(a.folder, a.keys, {f[0]: f[1:] for f in a.family}, a.band, a.base, a.band_arm)["statements"]
     else:
         res = cmd_score(a.folder, a.keys, {f[0]: f[1:] for f in a.family}, a.welt)
         res = {"statements": res["statements"], "agreement": res["agreement"]}
