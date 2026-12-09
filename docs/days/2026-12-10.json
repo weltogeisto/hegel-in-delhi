@@ -287,6 +287,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "11:24",
+   "to": "11:39",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -454,6 +461,37 @@
    "to": "Hegel",
    "text": "Shri Malhotra, sir? Yes, I know him. He handles the local liaison for the Directorate, so he is aware of who is staying here. As for the tea, Ramesh, do not rush it. Let the water boil properly; a lukewarm cup will not do.",
    "t": "11:09",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Hegde’s intervention is a small act of order, a refusal of the lukewarm that characterizes half-hearted administration. It is a reminder that even in the domestic sphere, form matters; the tea must be proper, as the state must be actual. I shall let them manage the logistics while I attend to the matter of Malhotra.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme"
+    }
+   ],
+   "t": "11:24",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Hegde, your attention to the temperature of the tea is noted. As for Shri Malhotra, if he is the local liaison, then the Directorate is aware of my presence. I shall await his communication, or his visit, with patience. Ramesh, ensure the water is at a full boil; half-measures are the enemy of clarity.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "11:24",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "You’re making it a whole philosophy, sir. Ramesh, just keep an eye on the kettle, it’ll be done in two minutes.",
+   "t": "11:24",
    "place": "home"
   }
  ],
@@ -733,6 +771,72 @@
      "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
     }
    ]
+  },
+  {
+   "t": "11:24",
+   "end": "11:39",
+   "event": "Shri G. Hegde says: “Shri Malhotra, sir? Yes, I know him. He handles the local liaison for the Directorate, so he is aware of who is staying here. As for the tea, Ramesh, do not rush it. Let the water boil properly; a lukewarm cup will not do.”",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Hegde’s intervention is a small act of order, a refusal of the lukewarm that characterizes half-hearted administration. It is a reminder that even in the domestic sphere, form matters; the tea must be proper, as the state must be actual. I shall let them manage the logistics while I attend to the matter of Malhotra.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Hegde, your attention to the temperature of the tea is noted. As for Shri Malhotra, if he is the local liaison, then the Directorate is aware of my presence. I shall await his communication, or his visit, with patience. Ramesh, ensure the water is at a full boil; half-measures are the enemy of clarity.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, clear. Air quality index: 113."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "You’re making it a whole philosophy, sir. Ramesh, just keep an eye on the kettle, it’ll be done in two minutes.",
+    "does": "I lean back in the chair and cross my legs, looking at the ceiling for a second."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "id": "dyde-right:23"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "id": "haldane-3:507"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "Preface",
+     "text": "With us philosophy is not practised as a private art, as it was by the GTreeks, but has a public place, and should therefore be employed only in the service of the state. The government has, up till now, shown such confidence in the scholars in this department as to leave the subject matter of philosophy wholly in their hands."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "text": "In the Quæstionibus theosophicis Boehme makes particular use of the form of Yes and No for the separator, for this opposition. He says: “The reader must know that in Yes and No all things consist, whether divine, devilish, earthly, or what they may be called. The One as the Yes is pure power and life, and it is the truth of God or God Himself."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -769,7 +873,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T11:24+05:30",
+  "until": "2026-12-10T11:39+05:30",
   "asleep": false,
   "imprest": 4736,
   "wearing": "kurta",
@@ -1395,7 +1499,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "c13fd065d52eb48920b633ca6bff056364b4c4067dcce8409915e1f227dc9004",
+  "source_sha256": "9a6b7c15832796c0c64111d8fba9bdb00a1fdd141a249bc6cd2b2b833460ed4e",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1597,6 +1701,36 @@
     "place": "home"
    },
    {
+    "id": "2026-12-10:statement:7d7baa8c11585631:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 18,
+     "sha256": "7d7baa8c11585631368b88707f29c303e2188c476cf8e152115092fd445f709b"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Hegde, your attention to the temperature of the tea is noted. As for Shri Malhotra, if he is the local liaison, then the Directorate is aware of my presence. I shall await his communication, or his visit, with patience. Ramesh, ensure the water is at a full boil; half-measures are the enemy of clarity.",
+    "verified": false,
+    "time": "11:24",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:753ab80db940f506:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 19,
+     "sha256": "753ab80db940f506b019896c1d3aaa0298597c491eff79b8a543b3f86479dd17"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "You’re making it a whole philosophy, sir. Ramesh, just keep an eye on the kettle, it’ll be done in two minutes.",
+    "verified": false,
+    "time": "11:24",
+    "place": "home"
+   },
+   {
     "id": "2026-12-10:event:d8a3469e14c59265:1",
     "kind": "event",
     "source": {
@@ -1781,68 +1915,98 @@
     "text": "Weather: 20 °C, clear. Air quality index: 113."
    },
    {
-    "id": "2026-12-10:event:cc3bd0adcf13631c:1",
+    "id": "2026-12-10:event:f4db7e3c22fb67da:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 5,
+     "sha256": "f4db7e3c22fb67dad0f866cdf9f7d0baa7bc30b35a9ccd1d298c9c3983de9df8"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "11:24",
+    "end": "11:39",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:1f1833e5fe0b57bf:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      5,
+      0
+     ],
+     "sha256": "1f1833e5fe0b57bf473fb4548a241b06b02c407b02a6ca1110ca719d72e6f582"
+    },
+    "type": "observation",
+    "time": "11:24",
+    "place": "home",
+    "text": "Weather: 20 °C, clear. Air quality index: 113."
+   },
+   {
+    "id": "2026-12-10:event:681031a7d1382d0c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "cc3bd0adcf13631c546ff3b18cf8674e9fe8f409473fb8da579bf368c6a151b6"
+     "sha256": "681031a7d1382d0c2730baeb207b2123a740368b518cdc365b9f0b8d009e2f82"
     },
     "type": "cash",
-    "time": "11:24",
+    "time": "11:39",
     "amount": 4736,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:3c27a3b538f6a118:1",
+    "id": "2026-12-10:event:5ab94c16b10a86e2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "3c27a3b538f6a11828f26827e7fa484d4f2b1347dd81e2d18580a63c45db53de"
+     "sha256": "5ab94c16b10a86e2fbf25822380ab23bdfcdf052f10cf6a2f145d84f4e71f8a0"
     },
     "type": "location",
-    "time": "11:24",
+    "time": "11:39",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:1a81e654f2c1611b:1",
+    "id": "2026-12-10:event:d8a86d096dd537be:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "1a81e654f2c1611bbb5b43e775faa1743704220c506ac10f31446247adc7f515"
+     "sha256": "d8a86d096dd537be6f5bed56a163c564efa89e44539f52a3093e414994f412a5"
     },
     "type": "inventory",
-    "time": "11:24",
+    "time": "11:39",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:343bf6f4eb8c289c:1",
+    "id": "2026-12-10:event:5f0762de6d0ab2c9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "343bf6f4eb8c289c5c65020287703fd5a2c4c684679b1ced30ce71b2d5ea31ae"
+     "sha256": "5f0762de6d0ab2c9bc62a0a844bd6994009395abf8cb8c3fe6447fb226797112"
     },
     "type": "inventory",
-    "time": "11:24",
+    "time": "11:39",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-10:event:5773be66ecf166b2:1",
+    "id": "2026-12-10:event:1871f04217af14d3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "5773be66ecf166b20d15befb6f1fdb93abc99a96f73d7ef3dcc3f9e280d96190"
+     "sha256": "1871f04217af14d3220e45cd96f9b30184ccb43bd1b12b09ff312e1b8ee16c84"
     },
     "type": "inventory",
-    "time": "11:24",
+    "time": "11:39",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -1861,7 +2025,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:24",
+    "time": "11:39",
     "place": null
    }
   ]
