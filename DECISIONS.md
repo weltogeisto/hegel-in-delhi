@@ -325,6 +325,9 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
 88. **The cloud is the main seat** (Welt, 9 December, about 17:30 Berlin, in the cloud session: "you are the main main now... everything runs over you". He said it after the cloud asked him to pass a message to the PC seat.)
     - **Covered:** the cloud gives the PC seat its orders directly, by message and in `pc/TASKS.md`, and Welt no longer relays them. The seat's questions come to the cloud. The cloud sent the seat its first such message at 17:35 (Q4LI tonight, W44, W45 not covered).
     - **Not covered:** the hard limits, which still take his own word in this session: a training run or a change to an adapter, loading one for him, the public world, deleting data or history, the firewall, power, ML packages, secrets and money. Training 5's run (W45) is one of them.
+89. **Training 5 runs tonight** (Welt, 9 December, about 17:40 Berlin, in the cloud session: "yes, run it tonight". He was answering the cloud's question whether Training 5's run may go tonight, after Q4LI.)
+    - **Covered:** W45 on the night of 9 December, from his sleep, after W43's Q4LI. That is the rehearsal, one run and the asking on the development work, as declared in `pc/TRAINING-5.md`, "Training 5, declared 9 December". 8082 comes back with its pin checked by 08:15 Berlin.
+    - **Not covered:** a second run if this one fails; opening the sealed work before the bars are met; loading the adapter for him; the world's writing branch.
 
 ## Ideas, not yet decided
 
