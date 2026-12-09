@@ -371,6 +371,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "17:11",
+   "to": "17:21",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -962,6 +969,37 @@
    "k": "world",
    "text": "Ramesh puts a plate together: parathas kept from the morning, with curd and pickle.",
    "t": "16:51",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The tray is set, the saucer aligned. It is a small act of order in a house where the state’s own order has misplaced me. The grey light outside matches the grey mood of the unanswered file; I will not chase it now, but I must not let it fester in the silence of the study. A short walk to the verandah will clear the head before dinner.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§206"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§198"
+    }
+   ],
+   "t": "17:11",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. You may leave.",
+   "to": "Ramesh",
+   "t": "17:11",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. I will be in the kitchen.",
+   "t": "17:11",
    "place": "home"
   }
  ],
@@ -2012,6 +2050,74 @@
      "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
     }
    ]
+  },
+  {
+   "t": "17:11",
+   "end": "17:21",
+   "event": "Ramesh says: “Ji, sir. You are welcome. I will keep the tray right here on the side table.” He places the tray steadily on the side table and adjusts the saucer slightly.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The tray is set, the saucer aligned. It is a small act of order in a house where the state’s own order has misplaced me. The grey light outside matches the grey mood of the unanswered file; I will not chase it now, but I must not let it fester in the silence of the study. A short walk to the verandah will clear the head before dinner.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 10,
+    "says": "Thank you, Ramesh. You may leave.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, overcast. Air quality index: 125."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. I will be in the kitchen.",
+    "does": "He gives a small nod and turns to walk out of the room."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    },
+    "warnings": [
+     "walks to where he already is; treated as stay"
+    ]
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§206",
+     "id": "dyde-right:491"
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§198",
+     "id": "wallace-logic:882"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§206",
+     "text": "But when subjective particularity is welcomed by objective order, and given its rights and place, it becomes the animating principle of the civic community, stimulates thought and promotes merit and honour."
+    },
+    {
+     "work": "Encyclopaedia Logic",
+     "ref": "§198",
+     "text": "Like the solar system, so for example in the practical sphere the state is a system of three syllogisms. (1) The Individual or person, through his particularity or physical or mental needs (which when carried out to their full development give civil society), is coupled with the universal, i.e. with society, law, right, government."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2048,7 +2154,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T17:11+05:30",
+  "until": "2026-12-10T17:21+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -2676,7 +2782,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "381c5dc7002d2863181887728a073346f2b058520fd1d96730825ec4cfdc4335",
+  "source_sha256": "debb569349bef3b4b7065dad9d4cd7cee28952b11c3198bf49e261a99fa191b9",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3301,6 +3407,36 @@
     "type": "world",
     "text": "Ramesh puts a plate together: parathas kept from the morning, with curd and pickle.",
     "time": "16:51",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:b520277169945617:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 57,
+     "sha256": "b520277169945617563bc496da1f5a6ec8e28d2472cc529518b11cbf56dcebd2"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. You may leave.",
+    "verified": false,
+    "time": "17:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:81e9d2367ecb9f5a:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 58,
+     "sha256": "81e9d2367ecb9f5a8a5a8035d1c328837bc0d0dad60854b3fedc4103340d83be"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. I will be in the kitchen.",
+    "verified": false,
+    "time": "17:11",
     "place": "home"
    },
    {
@@ -4012,68 +4148,98 @@
     "text": "Ramesh brings tea: tea and a few samosas from the market."
    },
    {
-    "id": "2026-12-10:event:eb9c302ada838ce6:1",
+    "id": "2026-12-10:event:58d8d0cc51a9a732:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 17,
+     "sha256": "58d8d0cc51a9a7324265e2f4e38154aef8884081a78404cfea68ca1571ebc51d"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "17:11",
+    "end": "17:21",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:8833d62f2be37ab3:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      17,
+      0
+     ],
+     "sha256": "8833d62f2be37ab30c7ea1aa543b03f46cb7cc9c499676ddf328775d07f996d0"
+    },
+    "type": "observation",
+    "time": "17:11",
+    "place": "home",
+    "text": "Weather: 21 °C, overcast. Air quality index: 125."
+   },
+   {
+    "id": "2026-12-10:event:94fe9159a4167783:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "eb9c302ada838ce6900272666dcc8d140c083584c2b020782287f9d6dea5ef3e"
+     "sha256": "94fe9159a41677834bc46c5c5c9b49e91a7e10ac5bd7ffb4740b86633159cd50"
     },
     "type": "cash",
-    "time": "17:11",
+    "time": "17:21",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:f56336b61932b313:1",
+    "id": "2026-12-10:event:e04e2541e1a411c2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "f56336b61932b3133065e6fc07d6a6fcda41f2449ac572a4b3a43bb56124a8f7"
+     "sha256": "e04e2541e1a411c2784a1bc8e3e70ce0db79b3a14fca25fd484decef4ccbc341"
     },
     "type": "location",
-    "time": "17:11",
+    "time": "17:21",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:0000cab861b526c0:1",
+    "id": "2026-12-10:event:8c884e13aa764cbf:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "0000cab861b526c078c8ae3b74e21745dcff342e816f4176a894095b0683ce81"
+     "sha256": "8c884e13aa764cbf791e96cfeea746269e8665b2966cc9fbee5a34f0f572960f"
     },
     "type": "inventory",
-    "time": "17:11",
+    "time": "17:21",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:f362b23e79ede907:1",
+    "id": "2026-12-10:event:3541e09f5fdad892:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "f362b23e79ede907ac0ffbfb98fdc57cfbc54bc7d7e2307230b18ae6108d0750"
+     "sha256": "3541e09f5fdad89296be47a6a17c8240061868d0d3c91bfbcfcc4b5ec064cc95"
     },
     "type": "inventory",
-    "time": "17:11",
+    "time": "17:21",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:84161bf8fa753c3c:1",
+    "id": "2026-12-10:event:5497557e525c6df8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "84161bf8fa753c3cb4af4922b4eeffb9b23e6374a7c92a2cbd53c381900db0b1"
+     "sha256": "5497557e525c6df8eee535847e8581bc6f7046138b55620698b8b492fa388b57"
     },
     "type": "inventory",
-    "time": "17:11",
+    "time": "17:21",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -4092,7 +4258,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "17:11",
+    "time": "17:21",
     "place": null
    }
   ]
