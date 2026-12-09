@@ -334,6 +334,14 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
       - "Full permissions": the cloud acts without asking on all work inside what is declared and decided.
     - **Still his word, one line in this chat:** the hard limits, because they cannot be undone: a training run or a change to an adapter, loading one for him, the public world, deleting data or history, the firewall, power, ML packages, secrets and money. The cloud names each one when it comes up and acts on his yes.
     - **Found on 9 December:** both folders in his Remote Control list (`hegel`, `local-ai` on `weltogeisto`) are listed but not offered to cloud sessions. The usual causes are a Claude app on Windows that needs updating, or cloud sessions not allowed to run commands on that computer.
+91. **Training 5's second run, tonight** (Welt, 9 December, about 22:30 Berlin, in the cloud session: "Yes, rerun tonight". He was answering the cloud's question after the first run stopped.)
+    - **Why:** the first run (W45, `t5-run`) stopped at step 52 of about 175 with "authorized one-night power state changed". Welt renewed the Guard at about 22:20 Berlin on the cloud's advice, which did not warn that a renewal mid-run stops the run. The launcher stops by design when the power terms change.
+    - **Nothing of the first run is used:** no checkpoint was evaluated or converted. His server came back before the deadline with its pin checked, and nothing reached his world.
+    - **Covered:** W45b. It is the same declared run (`pc/TRAINING-5.md`, "Training 5, declared 9 December"): the same checkout, sets, recipe and bars, then the asking.
+      - The rehearsal passed tonight on that checkout and is not repeated.
+      - The run gets a new power receipt against the renewed Guard, and its restore-by is 08:15 Berlin if the receipt allows it.
+      - The Guard is not touched until the run has restored.
+    - **Not covered:** a third run if this one fails; opening the sealed work; loading the adapter for him; the world's writing branch.
 
 ## Ideas, not yet decided
 

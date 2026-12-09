@@ -253,6 +253,16 @@ Inference only. Nothing is trained, nothing is loaded, nothing reaches his world
 - Push to `codex/writer-ladder-20261129`, post DONE on PR #1 for each part. Do not read the replies.
 
 ### W45 · PC seat · Training 5: the rehearsal, the run and the asking · **GO tonight, 9 December** (Welt's yes, `DECISIONS.md` 89), from his sleep, after W43's Q4LI (`pc/TRAINING-5.md`, "Training 5, declared 9 December")
+**9 December, 22:22 Berlin: the rehearsal passed and the run FAILED** (`codex/training5-run-20261209` `4230d853`). It stopped at step 52 of about 175 with "authorized one-night power state changed": Welt renewed the Guard mid-run, on the cloud's advice. Nothing of it is evaluated or used. His server came back with its pin checked, and the asking did not run.
+
+### W45b · PC seat · Training 5's second run and the asking · **GO tonight, 9 December** (Welt's yes, `DECISIONS.md` 91), ordered by message at about 22:30 Berlin
+As W45 from step 3, with these differences:
+- the same checkout `c2da5793` and configuration; the rehearsal is not repeated;
+- a new job folder `t5-run2`, new `pi_receipts`, and a new power receipt against the renewed Guard;
+- `--restore-by 2026-12-10T07:15:00Z` if VERIFIED, otherwise the latest quarter hour the receipt allows. The Guard is not touched.
+
+There is no third run. Push to `codex/training5-run-20261209`, beside `t5-run`. Post START when the intent is written, and DONE on PR #1 with the rows left out for length and the best checkpoint.
+
 Run it as W25 and W27 ran Training 4 (`pc/TRAINING-4-RUN.md`; `pc/exports/training4-run-20261203/chain.sh`, parts 1 and 2), with these differences. Take the chain's functions and paths into a script of your own.
 1. **The setup:**
    - A clean checkout of main at the commit that carries this entry.
