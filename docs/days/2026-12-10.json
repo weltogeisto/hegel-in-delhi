@@ -12,7 +12,7 @@
   "source": "open-meteo",
   "hours": [
    {
-    "temp": 15,
+    "temp": 16,
     "sky": "clear",
     "rain": 0,
     "aqi": 92
@@ -42,20 +42,20 @@
     "aqi": 101
    },
    {
-    "temp": 14,
+    "temp": 13,
     "sky": "clear",
     "rain": 0,
     "aqi": 105
    },
    {
-    "temp": 14,
+    "temp": 13,
     "sky": "clear",
     "rain": 0,
     "aqi": 107
    },
    {
-    "temp": 14,
-    "sky": "clear",
+    "temp": 13,
+    "sky": "mostly clear",
     "rain": 0,
     "aqi": 109
    },
@@ -66,7 +66,7 @@
     "aqi": 110
    },
    {
-    "temp": 16,
+    "temp": 17,
     "sky": "clear",
     "rain": 0,
     "aqi": 111
@@ -85,13 +85,13 @@
    },
    {
     "temp": 22,
-    "sky": "overcast",
+    "sky": "clear",
     "rain": 0,
     "aqi": 114
    },
    {
     "temp": 23,
-    "sky": "overcast",
+    "sky": "mostly clear",
     "rain": 0,
     "aqi": 116
    },
@@ -126,7 +126,7 @@
     "aqi": 129
    },
    {
-    "temp": 20,
+    "temp": 19,
     "sky": "overcast",
     "rain": 0,
     "aqi": 132
@@ -139,19 +139,19 @@
    },
    {
     "temp": 18,
-    "sky": "overcast",
+    "sky": "partly cloudy",
     "rain": 0,
     "aqi": 134
    },
    {
     "temp": 18,
-    "sky": "overcast",
+    "sky": "partly cloudy",
     "rain": 0,
     "aqi": 134
    },
    {
-    "temp": 18,
-    "sky": "overcast",
+    "temp": 17,
+    "sky": "partly cloudy",
     "rain": 0,
     "aqi": 134
    }
@@ -364,6 +364,13 @@
    "mode": "walk",
    "a": "estates",
    "b": "home"
+  },
+  {
+   "from": "16:51",
+   "to": "17:11",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -905,6 +912,57 @@
    "text": "Don't 'see to it,' just type it. I have three files to sign before five and my tea is going cold.",
    "t": "16:25",
    "place": "estates"
+  },
+  {
+   "k": "world",
+   "text": "Ramesh brings tea.",
+   "t": "16:51",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The grey sky presses down, making the overcast feel like a lid on the pot. Ramesh presents the tea and samosas with his usual quiet efficiency; the samosas are fried, a concession to the afternoon's hunger. I accept the plate. It is a small act of civil society, a satisfaction of a need, but done within the domestic sphere where the master's will is law. I will eat, and then perhaps walk to the IIC before the light fails completely.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt"
+    }
+   ],
+   "t": "16:51",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. The samosas are a welcome addition. Please leave the tray here.",
+   "to": "Ramesh",
+   "t": "16:51",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. You are welcome. I will keep the tray right here on the side table.",
+   "t": "16:51",
+   "place": "home"
+  },
+  {
+   "k": "wear",
+   "item": "White cotton kurta",
+   "status": "Worn from 16:51.",
+   "sprite": "kurta",
+   "t": "16:51",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Ramesh puts a plate together: parathas kept from the morning, with curd and pickle.",
+   "t": "16:51",
+   "place": "home"
   }
  ],
  "steps": [
@@ -1888,6 +1946,72 @@
      "text": "c. The unity and truth of these two abstract elements. The thought idea of the good is realized both in the will turned back into itself, and also in the external world. Thus freedom exists as real substance, which is quite as much actuality and necessity as it is subjective will. The idea here is its absolutely universal existence, viz., ethical observance."
     }
    ]
+  },
+  {
+   "t": "16:51",
+   "end": "17:11",
+   "event": "Ramesh brings tea: tea and a few samosas from the market.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The grey sky presses down, making the overcast feel like a lid on the pot. Ramesh presents the tea and samosas with his usual quiet efficiency; the samosas are fried, a concession to the afternoon's hunger. I accept the plate. It is a small act of civil society, a satisfaction of a need, but done within the domestic sphere where the master's will is law. I will eat, and then perhaps walk to the IIC before the light fails completely.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 20,
+    "says": "Thank you, Ramesh. The samosas are a welcome addition. Please leave the tray here.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, overcast. Air quality index: 122.",
+    "Ramesh brings tea: tea and a few samosas from the market."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "tea"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. You are welcome. I will keep the tray right here on the side table.",
+    "does": "He places the tray steadily on the side table and adjusts the saucer slightly."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.0,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "id": "dyde-right:549"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "id": "welt-1:528"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "text": "Note. — In contrast with freedom of business and trade in the civic community stands the other extreme of the establishment and direction of the work of all by means of official regulation. Under this head comes perhaps the construction of the pyramids and other monstrous Egyptian and Asiatic works."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1924,10 +2048,10 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T16:51+05:30",
+  "until": "2026-12-10T17:11+05:30",
   "asleep": false,
   "imprest": 3726,
-  "wearing": "bandhgala",
+  "wearing": "kurta",
   "wardrobe": [
    {
     "id": "frock",
@@ -1947,12 +2071,12 @@
    {
     "id": "kurta",
     "item": "White cotton kurta",
-    "status": "Taken off at 14:39."
+    "status": "Worn from 16:51."
    },
    {
     "id": "bandhgala",
     "item": "Bandhgala, charcoal",
-    "status": "Worn from 14:39."
+    "status": "Taken off at 16:51."
    }
   ],
   "people": [
@@ -2024,7 +2148,7 @@
    "lunch": true,
    "walked": 3900,
    "strain": 3900,
-   "recouped": true
+   "tea": true
   },
   "account": {
    "advance": 15000,
@@ -2356,7 +2480,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-10T13:39+05:30",
+  "last_meal": "2026-12-10T16:51+05:30",
   "snacks": 0,
   "works": [
    {
@@ -2552,7 +2676,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "e1d6523f3afc42ff2edd03aecc3d73ea15d58668a09eac7076932d32ab0b4a1b",
+  "source_sha256": "381c5dc7002d2863181887728a073346f2b058520fd1d96730825ec4cfdc4335",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3107,6 +3231,77 @@
     "verified": false,
     "time": "16:25",
     "place": "estates"
+   },
+   {
+    "id": "2026-12-10:event:efb6192900aad1ae:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 50,
+     "sha256": "efb6192900aad1aed6e2f515afd001ca5bfe5c6b41088330d87714102a85182e"
+    },
+    "type": "world",
+    "text": "Ramesh brings tea.",
+    "time": "16:51",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:0905bc0c1240c470:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 52,
+     "sha256": "0905bc0c1240c470c4cda2eedfa135da41d3da5b704830db0c9b0036cb464bea"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. The samosas are a welcome addition. Please leave the tray here.",
+    "verified": false,
+    "time": "16:51",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:913cb226246a3bf3:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 53,
+     "sha256": "913cb226246a3bf36c99eaeebcc9c55e9d1560ef8997eaa45adb81bae78dd26f"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. You are welcome. I will keep the tray right here on the side table.",
+    "verified": false,
+    "time": "16:51",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:fa996a40a2cf7f43:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 54,
+     "sha256": "fa996a40a2cf7f439b46e8b2f86004ff7877e30fa95e7b18c694a0db15d1f00f"
+    },
+    "type": "wear",
+    "item": "White cotton kurta",
+    "status": "Worn from 16:51.",
+    "gone": false,
+    "time": "16:51",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:0c0aea2cc41cfa4d:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 55,
+     "sha256": "0c0aea2cc41cfa4d9664d299afc202e61e6ae36d7ddff63f3378c6bc5c6fca25"
+    },
+    "type": "world",
+    "text": "Ramesh puts a plate together: parathas kept from the morning, with curd and pickle.",
+    "time": "16:51",
+    "place": "home"
    },
    {
     "id": "2026-12-10:event:d8a3469e14c59265:1",
@@ -3771,68 +3966,114 @@
     "text": "Weather: 22 °C, overcast. Air quality index: 122."
    },
    {
-    "id": "2026-12-10:event:95d226a35ec45fc9:1",
+    "id": "2026-12-10:event:57941819c64369e8:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 16,
+     "sha256": "57941819c64369e8a3dd51ed32baca095f040a09763ebd54e0ea8ce2510c0187"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "16:51",
+    "end": "17:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:4f02aa0786575efc:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      0
+     ],
+     "sha256": "4f02aa0786575efcea397123c9f174a171c4efce3009b65d321ab535456e1793"
+    },
+    "type": "observation",
+    "time": "16:51",
+    "place": "home",
+    "text": "Weather: 22 °C, overcast. Air quality index: 122."
+   },
+   {
+    "id": "2026-12-10:event:95c273d0590b0679:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      1
+     ],
+     "sha256": "95c273d0590b06798832dcbe36aa56e108d70e7d0b4bfbf7bbc39c2ac4d4cd2d"
+    },
+    "type": "observation",
+    "time": "16:51",
+    "place": "home",
+    "text": "Ramesh brings tea: tea and a few samosas from the market."
+   },
+   {
+    "id": "2026-12-10:event:eb9c302ada838ce6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "95d226a35ec45fc9d442d43ec82438e0e40a06b8671ea8953e006664bd4df3e0"
+     "sha256": "eb9c302ada838ce6900272666dcc8d140c083584c2b020782287f9d6dea5ef3e"
     },
     "type": "cash",
-    "time": "16:51",
+    "time": "17:11",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:0350ee4cb74dc0f6:1",
+    "id": "2026-12-10:event:f56336b61932b313:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "0350ee4cb74dc0f67d61e8fac2685197a244d4edb0d158cdd779820c6138b1b7"
+     "sha256": "f56336b61932b3133065e6fc07d6a6fcda41f2449ac572a4b3a43bb56124a8f7"
     },
     "type": "location",
-    "time": "16:51",
+    "time": "17:11",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:f491efc44d64d23e:1",
+    "id": "2026-12-10:event:0000cab861b526c0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "f491efc44d64d23e90f788515f2d851dca4cbb21cc4c5d53a5799b77fd661a3e"
+     "sha256": "0000cab861b526c078c8ae3b74e21745dcff342e816f4176a894095b0683ce81"
     },
     "type": "inventory",
-    "time": "16:51",
+    "time": "17:11",
     "place": null,
-    "text": "Recorded wearing at this horizon only: \"bandhgala\""
+    "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:0217ba655bd94801:1",
+    "id": "2026-12-10:event:f362b23e79ede907:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "0217ba655bd94801373f6215797393186ae3577a44ef2d598c9eb640b5417da1"
+     "sha256": "f362b23e79ede907ac0ffbfb98fdc57cfbc54bc7d7e2307230b18ae6108d0750"
     },
     "type": "inventory",
-    "time": "16:51",
+    "time": "17:11",
     "place": null,
-    "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Taken off at 14:39.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Worn from 14:39.\"}]"
+    "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:e840cdef8572faae:1",
+    "id": "2026-12-10:event:84161bf8fa753c3c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "e840cdef8572faaec711b26b256ec944400eeffbf9396688cc11f1e9e221dc90"
+     "sha256": "84161bf8fa753c3cb4af4922b4eeffb9b23e6374a7c92a2cbd53c381900db0b1"
     },
     "type": "inventory",
-    "time": "16:51",
+    "time": "17:11",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3851,7 +4092,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "16:51",
+    "time": "17:11",
     "place": null
    }
   ]
