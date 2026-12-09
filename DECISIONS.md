@@ -319,6 +319,9 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
     - **Inkling is out.** The bake-off settled it on 28 November (`pc/INKLING-BAKEOFF.md`): it does not beat Qwen, and with time to think it invents more.
     - **The adapters.** The next one is Training 5, his public pen. The cloud declares it once its cards' check is back; the run needs his word.
     - **Not covered.** Any training run. Loading any adapter for him.
+87. **Q4LI gets tonight's swap night** (Welt, 9 December, about 15:40 Berlin, in the cloud session: "yes for tonight". He was answering the cloud's question whether Q4LI, Q4L with W43's block of instructions, may have one night with the live server swapped while Hegel sleeps.)
+    - **Covered:** W43's third part on the night of 9 December. It runs from his sleep, as Q4L ran on 5 December, in the sealed box, and is inference only. 8082 comes back with its pin checked by 08:15 Berlin.
+    - **Not covered:** Training 5's run, which needs his own word; any other night; loading anything for him.
 
 ## Ideas, not yet decided
 
