@@ -273,6 +273,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "10:54",
+   "to": "11:09",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -378,6 +385,37 @@
    "k": "world",
    "text": "Ramesh puts a plate together: an omelette, toast and a pot of tea.",
    "t": "10:34",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh’s attention is divided between the omelette and the tea, a practical bifurcation of the household. Hegde stands there, a ghost of the man who was meant to be, and the tension of the error is palpable in the silence. I shall pour the tea; the ritual will settle us.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§3"
+    }
+   ],
+   "t": "10:54",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, thank you. Hegde, please, sit. The tea is ready.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "10:54",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, the omelette is in the pan. It will be ready in a minute.",
+   "t": "10:54",
    "place": "home"
   }
  ],
@@ -525,6 +563,72 @@
      "text": "Those who delight in grumbling and censure may set down this phenomenon for a corruption, and ascribe it to the predominance of passion and selfish interests, which scare away at once the seriousness and the cheerfulness of art."
     }
    ]
+  },
+  {
+   "t": "10:54",
+   "end": "11:09",
+   "event": "Ramesh says: “Ji, the samovar is already on the table. You just have to pour.” He glances back toward the kitchen to check the omelette before turning his face forward again.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh’s attention is divided between the omelette and the tea, a practical bifurcation of the household. Hegde stands there, a ghost of the man who was meant to be, and the tension of the error is palpable in the silence. I shall pour the tea; the ritual will settle us.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Ramesh, thank you. Hegde, please, sit. The tea is ready.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, clear. Air quality index: 110."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, the omelette is in the pan. It will be ready in a minute.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§3",
+     "id": "dyde-right:57"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence. So also it is not a matter merely external and particular, the performance of which is intrusted to him."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§3",
+     "text": "' In this -work Mr. Hugo says (5th edition § 53) that \" Cicero praises the twelve tables with a side glance at philosophy,\" \" but the philosopher Phavorinus treats them exactly as many a great philosopher since has treated positive right.\""
+    }
+   ]
   }
  ],
  "funnel": {
@@ -561,7 +665,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T10:54+05:30",
+  "until": "2026-12-10T11:09+05:30",
   "asleep": false,
   "imprest": 4736,
   "wearing": "kurta",
@@ -1187,7 +1291,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "8b42ff55557421940e28e8a2e0097157cdb3ce856057d5e87d7f3146592eb61f",
+  "source_sha256": "04370b978ff77be0d86790556d28f49484517f9f8626c0b8aa3826f4d797b345",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1329,6 +1433,36 @@
     "place": "home"
    },
    {
+    "id": "2026-12-10:statement:ac34d2ac85b22bee:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 12,
+     "sha256": "ac34d2ac85b22bee1f502dbe03de5cf0de733c788cadbed945c67678362a2f50"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Ramesh, thank you. Hegde, please, sit. The tea is ready.",
+    "verified": false,
+    "time": "10:54",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:6a70af98ad31e1e6:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 13,
+     "sha256": "6a70af98ad31e1e638ac9cabe9b27f4890640cee797037a0ba930ae1dd807be8"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, the omelette is in the pan. It will be ready in a minute.",
+    "verified": false,
+    "time": "10:54",
+    "place": "home"
+   },
+   {
     "id": "2026-12-10:event:d8a3469e14c59265:1",
     "kind": "event",
     "source": {
@@ -1453,68 +1587,98 @@
     "text": "Weather: 18 °C, clear. Air quality index: 110."
    },
    {
-    "id": "2026-12-10:event:db72bf3f7c613b64:1",
+    "id": "2026-12-10:event:8cb79618649bb0f6:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 3,
+     "sha256": "8cb79618649bb0f67cb0e91ed588dcf825b925eaa65bd6c14b8ce62f368b2bda"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "10:54",
+    "end": "11:09",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:56a7dca56802d375:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      3,
+      0
+     ],
+     "sha256": "56a7dca56802d375a27fe9be12cfe5381ad54bb2cf7b1cdfbcc150c85c223599"
+    },
+    "type": "observation",
+    "time": "10:54",
+    "place": "home",
+    "text": "Weather: 18 °C, clear. Air quality index: 110."
+   },
+   {
+    "id": "2026-12-10:event:60779e07e31d9f23:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "db72bf3f7c613b64ab57b11210b795c5c305f9064849e9eb283cc48f6b1767de"
+     "sha256": "60779e07e31d9f23df1d7d4bc28a3b12dfb178dcdec84bc89c4f07de966f2d18"
     },
     "type": "cash",
-    "time": "10:54",
+    "time": "11:09",
     "amount": 4736,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:ebbe9b5f227408bc:1",
+    "id": "2026-12-10:event:09ab068a39dcd287:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "ebbe9b5f227408bc884d02f53344dbc2493fa346cc48f22cc0ada1e8bc9ecf6a"
+     "sha256": "09ab068a39dcd28716f1d7eb3cfef379f6ae4f901f74940b5ce28e68ae191c3b"
     },
     "type": "location",
-    "time": "10:54",
+    "time": "11:09",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:b2e6ca64f19e6252:1",
+    "id": "2026-12-10:event:5ac993fea9e007ef:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b2e6ca64f19e6252475d4a91c4c4667c968b8c75830ac37215b0dae5bdc2a0d5"
+     "sha256": "5ac993fea9e007ef304d1d549f7de7d2d9073ba95b50f1ae8a89099eeb796189"
     },
     "type": "inventory",
-    "time": "10:54",
+    "time": "11:09",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:df430e9307a50033:1",
+    "id": "2026-12-10:event:6be8e2a9fdd98cee:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "df430e9307a500338c348cf5655060f40e09f6f2931327ceca3f806da0d1bbae"
+     "sha256": "6be8e2a9fdd98ceef63f39eb32b944f944f0963d51f4fed1b97aae54fdf00ac4"
     },
     "type": "inventory",
-    "time": "10:54",
+    "time": "11:09",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-10:event:55c0f054b6a16479:1",
+    "id": "2026-12-10:event:1a0a27d352dd512b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "55c0f054b6a1647909485df7d377227472973d5a86fbbc5256055d8363ac1395"
+     "sha256": "1a0a27d352dd512b76fff8870ca95f65f07db5e37080ab2a19d5b5d35ef8931e"
     },
     "type": "inventory",
-    "time": "10:54",
+    "time": "11:09",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -1533,7 +1697,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "10:54",
+    "time": "11:09",
     "place": null
    }
   ]
