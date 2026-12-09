@@ -241,3 +241,18 @@ Welt, 9 December, in the PC session: "better work with anti-gravity and not with
 1. **Training 4 is read.** Its final checkpoint failed voice on 4 December, and checkpoint 100 fails it now in one of the two families. No checkpoint goes to Paris, Welt's page, the fork night or the shadow week. Paris stays sealed for the next candidate.
 2. **The next adapter is Training 5,** his public pen (`pc/TRAINING-5.md`). Its declaration waited for this reading. The symmetry check of its cards is under way (W34). The cloud declares the run once the check is back. The run needs Welt's word.
 3. Neon's `packet-t4` reading is reported once its keys are rebuilt and matched to `PACKET-T4.json`.
+
+## The final checkpoint, read by the second family (9 December): the same as the first
+
+**Neon tells the final checkpoint's letters from his own 79 times in 86 at full scale (91.9%), the very count the Claude family gave on 4 December. It stands 8.1 points under the plain rungs' 100%, short of the 15-point bar, so it fails in both families.** Nothing changes: Training 4 was already read.
+
+- **The keys, rebuilt.** The `packet-t4` keys had been kept outside the repository and were lost with a session's scratchpad. A Sonnet agent rebuilt them from the committed sheets: every row matched exactly one passage, on both sides. All four keys, the packet's label file and the four texts equal their hashes in `PACKET-T4.json`, and with these keys the Claude family's ballots give its sealed score of 4 December again. The keys are now in `keys-t4/`, and the score is in `PAIRS-SCORE-T4.json`. The even packet's six keys were rebuilt the same way from the packet texts (`keys-even/`, every hash equal to `PACKET-EVEN.json`'s). The mirror flag is the one field the texts cannot show; it matches the sheet's name in the packet's label file. Neon's even ballots score 86 of 86 on P0, P1 and P2, as the Claude family's did.
+
+| Arm (form evened) | Claude family (4 December) | Neon (9 December) | Bar: at most |
+|---|---|---|---|
+| T4@0.5 | 86 of 86 (100%) | 83 of 86 (96.5%) | 73 of 86 |
+| **T4@1** | **79 of 86 (91.9%)** | **79 of 86 (91.9%)** | 73 of 86 |
+
+- **The interval of the difference** runs from 2.2 to 15.9 points in both families. That is clear of zero, and short of the bar.
+- **Passages:** Neon got 39 right both ways, 3 wrong both ways and 1 right one way (the Claude family: 38, 2 and 3). Neon said X in 48.8% of its answers.
+- **Beside it, with no ruling:** the checkpoint taken earlier (100) came nearer to him than the final one in both families: 77 and 73 against 79 and 79. Held-out loss said the same on 4 December.
