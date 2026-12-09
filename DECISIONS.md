@@ -328,6 +328,12 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
 89. **Training 5 runs tonight** (Welt, 9 December, about 18:40 Berlin, in the cloud session: "yes, run it tonight". He was answering the cloud's question whether Training 5's run may go tonight, after Q4LI.)
     - **Covered:** W45 on the night of 9 December, from his sleep, after W43's Q4LI. That is the rehearsal, one run and the asking on the development work, as declared in `pc/TRAINING-5.md`, "Training 5, declared 9 December". 8082 comes back with its pin checked by 08:15 Berlin.
     - **Not covered:** a second run if this one fails; opening the sealed work before the bars are met; loading the adapter for him; the world's writing branch.
+90. **One chat: the cloud session is the main chat for the project** (Welt, 9 December, about 22:20 Berlin, in the cloud session: "can you not be the main chat now for hegel in delhi? i dint want to have to run through 3 chats / you have full permissions..". In the same message he said the Guard was renewed.)
+    - **Covered:** Welt talks to this chat alone.
+      - The PC's work runs through it. Once his computer serves a Remote Control folder to cloud sessions, the cloud runs that work there itself. Until then, the cloud drives a PC session as its worker by message, and Welt does not have to open it. Its posts on PR #1 stay its records.
+      - "Full permissions": the cloud acts without asking on all work inside what is declared and decided.
+    - **Still his word, one line in this chat:** the hard limits, because they cannot be undone: a training run or a change to an adapter, loading one for him, the public world, deleting data or history, the firewall, power, ML packages, secrets and money. The cloud names each one when it comes up and acts on his yes.
+    - **Found on 9 December:** both folders in his Remote Control list (`hegel`, `local-ai` on `weltogeisto`) are listed but not offered to cloud sessions. The usual causes are a Claude app on Windows that needs updating, or cloud sessions not allowed to run commands on that computer.
 
 ## Ideas, not yet decided
 
