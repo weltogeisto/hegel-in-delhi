@@ -256,6 +256,7 @@ Inference only. Nothing is trained, nothing is loaded, nothing reaches his world
 **9 December, 22:22 Berlin: the rehearsal passed and the run FAILED** (`codex/training5-run-20261209` `4230d853`). It stopped at step 52 of about 175 with "authorized one-night power state changed": Welt renewed the Guard mid-run, on the cloud's advice. Nothing of it is evaluated or used. His server came back with its pin checked, and the asking did not run.
 
 ### W45b · PC seat · Training 5's second run and the asking · **GO tonight, 9 December** (Welt's yes, `DECISIONS.md` 91), ordered by message at about 22:30 Berlin
+**STARTED 22:41 Berlin** (PR #1): `t5-run2`, cap 262 W, `--restore-by 2026-12-10T07:15:00Z` VERIFIED, intent `14ad6316…`. It runs in the worker session the cloud started on the PC (`DECISIONS.md` 92).
 As W45 from step 3, with these differences:
 - the same checkout `c2da5793` and configuration; the rehearsal is not repeated;
 - a new job folder `t5-run2`, new `pi_receipts`, and a new power receipt against the renewed Guard;
