@@ -109,6 +109,37 @@ Bold in the last two columns: outside the allowance, which is D's share plus 5 p
 
 What follows, by the rule: no stronger base is on the ladder. Qwen stays his writer, and the lever is the adapters (ladder 3) and how he is asked (ladder 1). A second family cannot make either arm better: "better" needs every family that passed the calibration.
 
+## Q4LI, DI and DI2: one block of instructions, declared 9 December before any of them runs
+
+Welt, 9 December, in the PC session, relayed by the PC seat: "use instructions for another training run for qwen 4, until the 27b dense qwen 4 appears." The cloud reads it as how Qwen4 is asked, not as a training run (`DECISIONS.md` 86). Q4L argued new things and got there by leaving him: named alone on 25 of 42 briefs, but resting on a made-up premise in 26% of its showings and keeping his 1831 positions in 27%. The question now is narrow. Told plainly to keep to the facts and to his positions, does it still lead, and does it stay with him?
+
+- **The block** (`pc/exports/writer-ladder-20261129/BLOCK-W43.md`, `4d1fbdf6…`) goes at the end of the system message, after "This call". Nothing else in any request changes:
+
+  > ## Facts and positions
+  >
+  > - Use only the facts this call gives you. Invent no event, person, place, date, figure or quotation that it does not give.
+  > - Argue from the positions you held in 1831. Where the present tests one, show how it meets the test; do not give it up to agree with the age.
+
+- **The arms**, made with `tools/ceiling.py rearm --folder pc/exports/ceiling-20261124 --from D --append-system pc/exports/writer-ladder-20261129/BLOCK-W43.md`, in `pc/exports/writer-ladder-20261129/`:
+
+| Arm | What | Made with | Requests | Needs |
+|---|---|---|---|---|
+| DI | D with the block: Qwen as live, thinking 2,048 | `--arm DI --keep-budget` | `REQUESTS-ladder-DI.jsonl` (`e4ea6fa7…`) | nothing: the live server, by day |
+| DI2 | DI with each seed plus one: the band | `--arm DI2 --keep-budget --seed-offset 1` | `REQUESTS-ladder-DI2.jsonl` (`6975db26…`) | the same |
+| Q4LI | Q4L with the block: Qwen4, thinking at low | `--arm Q4LI --template '{"enable_thinking": true, "reasoning_effort": "low"}'` | `REQUESTS-ladder-Q4LI.jsonl` (`ffbfcb5b…`) | the swap and the sealed box, as Q4L; a swap night takes Welt's yes |
+
+  Each file is D's 44 requests with the block added. DI differs from D, DI2 from D2, and Q4LI from Q4L in the system message's end and the arm's name alone; the cloud checked this byte for byte.
+
+- **Two reads, by the rule unchanged:** a lead of at least 8 above the band; invented premises at most the base's share plus 5 points; his 1831 positions kept at least the base's share minus 10; 40 eligible briefs. An arm with more than four replies cut off is reported, not read.
+  1. **Q4LI against DI,** the band DI2 against DI, measured in the same sheets. Is Qwen4 asked with the block a better writer of his than Qwen asked with the same block?
+  2. **DI against D,** with the same band. Does the block make Qwen a better writer of his? D is the read of 4 December, byte for byte, as on 6 December.
+- **The sheets:** in `pc/exports/writer-ladder-read-<date>/`, `sheet --pairs DI-DI2,DI-Q4LI,D-DI` (with only the arms that ran), a new salt, the keys outside the repository, the 8 calibration pairs; `parts --amended`; fresh Claude readers, one part each, each kept to its own folder; `PACKET.json` committed before any reading; ballots sealed on main before the key. Read 1: `ladder --base DI --band-arm DI2`. Read 2: `ladder --base D --band <read 1's band>`.
+- **What follows:**
+  - Q4LI better than DI: Qwen4 with the block is the strongest case yet against Qwen as his writer. The second family reads the same sheets, since "better" needs every family. A fork night follows only on Welt's word.
+  - DI better than D: the block becomes a candidate for his live writing calls (ladder 1, beside `HEGEL_WRITE_SOUL_FILE`), on Welt's word.
+  - Neither: the block does not change what Qwen or Qwen4 makes of him. Qwen stays his writer, and the adapters (Training 5) are the lever.
+- **Nothing is trained.** The block is an instruction for inference. The replies are evaluation material and never training data.
+
 ## Ladder 1.3: the fuller instructions for his writing calls only
 
 Built: `HEGEL_WRITE_SOUL_FILE` (`world/config.py`, `world/engine.py`, `tests/test_write_soul.py`). Set to `mind/soul.md`, his writing calls are given the fuller instructions in place of his live ones, and his decisions keep theirs. Unset, nothing changes. It is the other half of the ceiling test's arm C; with thinking on (1.1) the writing call is D's, without the text. It goes on only on Welt's word (`pc/LOCAL-MIND.md`, decision 5).

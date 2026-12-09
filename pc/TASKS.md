@@ -246,6 +246,12 @@ Training 4's check, unchanged, on the 920 essay cards W26 brought back. Inferenc
 - **Round 2, now:** as round 1 in every step, with `pc/exports/training5-20261202/REQUESTS-check2.jsonl` (637 calls, sha256 `795e8f56…`, temperature 0, at most 600 tokens) into `REPLIES-check2.jsonl`, the ledger as `LEDGER-check2.json`. These are only the 637 cards round 1 added to. By day today; stop by 20:30 Berlin wherever it is, and whatever is left runs tomorrow by day in the same job (the ledger keeps what came back).
 - Push to `codex/day-jobs-20261202`, post DONE on PR #1 with the ledger's counts. Do not read the replies.
 
+### W43 · PC seat · the ladder's instructed arms: DI and DI2 by day, Q4LI on a swap night Welt says yes to (`pc/WRITER-LADDER.md`, "Q4LI, DI and DI2"; `DECISIONS.md` 86)
+Inference only. Nothing is trained, nothing is loaded, nothing reaches his world.
+- **DI and DI2, by day after W34's round 2, in the spare slot, as W26 ran D2:** plain Qwen on 8082 as live, slot 1, the latency guard (limit 180 s). Run `pc/exports/writer-ladder-20261129/REQUESTS-ladder-DI.jsonl` (44 calls, sha256 `e4ea6fa7…`) and `REQUESTS-ladder-DI2.jsonl` (44, `6975db26…`) into `REPLIES-ladder-DI.jsonl` and `REPLIES-ladder-DI2.jsonl`, with their ledgers. If round 2 fills today, run them tomorrow by day.
+- **Q4LI, only on a night Welt has said yes to:** as Q4L ran on 5 December, in the sealed box with the same serving. Run `pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q4LI.jsonl` (44, `ffbfcb5b…`) into `REPLIES-ladder-Q4LI.jsonl`. Write down the server's arguments and the number of replies cut off. Restore 8082 and check the pin by 08:15 Berlin.
+- Push to `codex/writer-ladder-20261129`, post DONE on PR #1 for each part. Do not read the replies.
+
 ### W33 · PC seat · the ladder's arm HM4k · after W32, the same night if it fits, else the next
 The PC seat's proposal of 4 December, declared in `pc/WRITER-LADDER.md` ("HM4k"). As HM ran in W27, with `pc/exports/writer-ladder-20261129/REQUESTS-ladder-HM4k.jsonl` (44, sha256 `3e33a801…`) into `REPLIES-ladder-HM4k.jsonl`. Write down the cut-off count. Restore 8082 and check the pin by 08:15 Berlin. Push to `codex/writer-ladder-20261129`, post DONE on PR #1. Do not read the replies.
 
