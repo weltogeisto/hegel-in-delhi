@@ -441,6 +441,15 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Shri G. Hegde at home."
+  },
+  {
+   "from": "21:00",
+   "to": "24:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "Asleep.",
+   "asleep": true,
+   "owl": true
   }
  ],
  "entries": [
@@ -3009,6 +3018,36 @@
      "text": "It is true that the general spirit of an age leaves its imprint in the character of its celebrated individuals, and even their particularities are but the very distant and the dim media through which the collective light still plays in fainter colours."
     }
    ]
+  },
+  {
+   "t": "21:00",
+   "end": "24:00",
+   "event": "Shri G. Hegde says: “Sir, it is nearly nine o'clock and the file will not go anywhere until Monday. Please, let us drink the tea first.” He gestures vaguely towards the kettle on the stove.",
+   "present": [
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": null,
+    "action": "sleep",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "revision": null,
+    "buys": []
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 18 °C, partly cloudy. Air quality index: 134."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "bedtime",
+    "attempts": 0,
+    "latency_s": 0.0
+   }
   }
  ],
  "funnel": {
@@ -3045,8 +3084,8 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T21:00+05:30",
-  "asleep": false,
+  "until": "2026-12-11T00:00+05:30",
+  "asleep": true,
   "imprest": 3726,
   "wearing": "kurta",
   "wardrobe": [
@@ -3681,7 +3720,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "4465c746b40cc089ed153e8d6e518c7f25c75564e74fa4101f7d6a48aebcf928",
+  "source_sha256": "cfa29937a305f29613dfae06fd58d0caae6a9599df621d64fca623467e59c208",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -5653,68 +5692,98 @@
     "text": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing."
    },
    {
-    "id": "2026-12-10:event:a2c37cc94513c9f3:1",
+    "id": "2026-12-10:event:1cbd06880cf2e4f3:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 27,
+     "sha256": "1cbd06880cf2e4f3f789e3cc8726f76778dd80ea258f7025761930be7157a84b"
+    },
+    "type": "action",
+    "action": "sleep",
+    "time": "21:00",
+    "end": "24:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:0c7847ef29599e24:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      27,
+      0
+     ],
+     "sha256": "0c7847ef29599e24637315cef8ae81a892015b2b4144fdc1d815c03523b521ec"
+    },
+    "type": "observation",
+    "time": "21:00",
+    "place": "home",
+    "text": "Weather: 18 °C, partly cloudy. Air quality index: 134."
+   },
+   {
+    "id": "2026-12-10:event:1836c6efd542e1b6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a2c37cc94513c9f3a59562a0743a7a4e5403100ac035e8331c4e3c20f8a7f617"
+     "sha256": "1836c6efd542e1b689d286655233dcf10e7ee4c80952a3308bf82a170d459db6"
     },
     "type": "cash",
-    "time": "21:00",
+    "time": "00:00",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:a930e9421f2622ed:1",
+    "id": "2026-12-10:event:6a1c4e81c3025ac7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "a930e9421f2622ed502bb4e6c07a379d6c6c2030b6524528a1cdacda0f50cc93"
+     "sha256": "6a1c4e81c3025ac73edf3f9dbaad8dae2d3d8ed9a6db23b46338c5d0912a942c"
     },
     "type": "location",
-    "time": "21:00",
+    "time": "00:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:694fb16ae83ed1ef:1",
+    "id": "2026-12-10:event:ae3361db3581163a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "694fb16ae83ed1ef573f1ce7e8ac2b66231963cf53464910769345c724879e30"
+     "sha256": "ae3361db3581163a71b09d49e5f91235707e272f6aa00cc63bd5449fb2108f32"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:8171010b8cd442db:1",
+    "id": "2026-12-10:event:ffc7b3cbb553a8da:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "8171010b8cd442dbee67be2d75f58ff2d70d07e2043ff6315bcfafccd0d1f07e"
+     "sha256": "ffc7b3cbb553a8dac6a67f4eb88642d56f613f671ed41b2e239e3d7a61421914"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:2946c9c58b5cde5d:1",
+    "id": "2026-12-10:event:e87ae4369f0c4b16:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "2946c9c58b5cde5d91a1228eed26b26621adc173982c15f863dc89f0bcdc03b8"
+     "sha256": "e87ae4369f0c4b163129485dda360b8ba5c40785370c45f42cbf0663325eb5b3"
     },
     "type": "inventory",
-    "time": "21:00",
+    "time": "00:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -5733,7 +5802,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "21:00",
+    "time": "00:00",
     "place": null
    }
   ]
