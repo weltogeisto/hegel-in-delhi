@@ -378,6 +378,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "17:21",
+   "to": "17:51",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -1000,6 +1007,22 @@
    "to": "Hegel",
    "text": "Ji, sir. I will be in the kitchen.",
    "t": "17:11",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh retreats to the kitchen, leaving me with the silence of the bungalow and the weight of the day's bureaucracy. The query from Malhotra still hangs unanswered, a knot in the file that requires the state's logic to untangle, yet I am merely a man in a white kurta, eating my supper. I will sit with the grey light and the unfinished letter for a while, letting the dust settle before I attempt to write.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§269"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157"
+    }
+   ],
+   "t": "17:21",
    "place": "home"
   }
  ],
@@ -2118,6 +2141,66 @@
      "text": "Like the solar system, so for example in the practical sphere the state is a system of three syllogisms. (1) The Individual or person, through his particularity or physical or mental needs (which when carried out to their full development give civil society), is coupled with the universal, i.e. with society, law, right, government."
     }
    ]
+  },
+  {
+   "t": "17:21",
+   "end": "17:51",
+   "event": "Ramesh says: “Ji, sir. I will be in the kitchen.” He gives a small nod and turns to walk out of the room.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh retreats to the kitchen, leaving me with the silence of the bungalow and the weight of the day's bureaucracy. The query from Malhotra still hangs unanswered, a knot in the file that requires the state's logic to untangle, yet I am merely a man in a white kurta, eating my supper. I will sit with the grey light and the unfinished letter for a while, letting the dust settle before I attempt to write.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, overcast. Air quality index: 125."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.0,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§269",
+     "id": "dyde-right:640"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "id": "dyde-right:396"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§269",
+     "text": "When well organized and strong, the state can afford to be liberal in this matter, and may overlook small details affecting itself. It may even give room within itself to congregations, whose creed prevents them from recognizing any direct duties to it. But this concession must depend upon the numerical strength of the sects in question."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2154,7 +2237,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T17:21+05:30",
+  "until": "2026-12-10T17:51+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -2782,7 +2865,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "debb569349bef3b4b7065dad9d4cd7cee28952b11c3198bf49e261a99fa191b9",
+  "source_sha256": "e8b0f52f7369ce6d184c935ee76c08d8497ff9319cda64056487954cc135acf3",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4178,68 +4261,98 @@
     "text": "Weather: 21 °C, overcast. Air quality index: 125."
    },
    {
-    "id": "2026-12-10:event:94fe9159a4167783:1",
+    "id": "2026-12-10:event:6e7ecad324e2d195:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 18,
+     "sha256": "6e7ecad324e2d195bd8a978751f4a52d8030c47f64f91f0722f5880fff342a5f"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "17:21",
+    "end": "17:51",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:8833d62f2be37ab3:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      18,
+      0
+     ],
+     "sha256": "8833d62f2be37ab30c7ea1aa543b03f46cb7cc9c499676ddf328775d07f996d0"
+    },
+    "type": "observation",
+    "time": "17:21",
+    "place": "home",
+    "text": "Weather: 21 °C, overcast. Air quality index: 125."
+   },
+   {
+    "id": "2026-12-10:event:70c677a8b1c2b1fe:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "94fe9159a41677834bc46c5c5c9b49e91a7e10ac5bd7ffb4740b86633159cd50"
+     "sha256": "70c677a8b1c2b1fefea6846a90a2092e7e487692eeb3d85360c9fba771509094"
     },
     "type": "cash",
-    "time": "17:21",
+    "time": "17:51",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:e04e2541e1a411c2:1",
+    "id": "2026-12-10:event:b06ecf97be180d15:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "e04e2541e1a411c2784a1bc8e3e70ce0db79b3a14fca25fd484decef4ccbc341"
+     "sha256": "b06ecf97be180d158f3491faeabcff13f96ce3d05d5e40a6264ee8e4c813e60b"
     },
     "type": "location",
-    "time": "17:21",
+    "time": "17:51",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:8c884e13aa764cbf:1",
+    "id": "2026-12-10:event:263bf0f2c332edcb:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "8c884e13aa764cbf791e96cfeea746269e8665b2966cc9fbee5a34f0f572960f"
+     "sha256": "263bf0f2c332edcbeeedc6addcdbe432a8b4c3118eeca99e543362dc909e08ae"
     },
     "type": "inventory",
-    "time": "17:21",
+    "time": "17:51",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:3541e09f5fdad892:1",
+    "id": "2026-12-10:event:ec3ab07ffaab0eab:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "3541e09f5fdad89296be47a6a17c8240061868d0d3c91bfbcfcc4b5ec064cc95"
+     "sha256": "ec3ab07ffaab0eab99ab8577542096431450f74c77108a68c1da91388a71a78a"
     },
     "type": "inventory",
-    "time": "17:21",
+    "time": "17:51",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:5497557e525c6df8:1",
+    "id": "2026-12-10:event:b320f6d339967a3c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "5497557e525c6df8eee535847e8581bc6f7046138b55620698b8b492fa388b57"
+     "sha256": "b320f6d339967a3c26d3a92cc85f77a56ad1955a52d2ef9aa61fb85881dda4ca"
     },
     "type": "inventory",
-    "time": "17:21",
+    "time": "17:51",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -4258,7 +4371,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "17:21",
+    "time": "17:51",
     "place": null
    }
   ]
