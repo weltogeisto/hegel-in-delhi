@@ -341,7 +341,11 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
       - The rehearsal passed tonight on that checkout and is not repeated.
       - The run gets a new power receipt against the renewed Guard, and its restore-by is 08:15 Berlin if the receipt allows it.
       - The Guard is not touched until the run has restored.
-    - **Not covered:** a third run if this one fails; opening the sealed work; loading the adapter for him; the world's writing branch.
+    - **Not covered:** a third run if this one fails; opening the sealed work; loading the adapter for him; the world's writing branch. Decision 92 widens this.
+92. **Act, do not ask; use the night** (Welt, 9 December, about 22:40 Berlin, in the cloud session: "dont ask me for permissions all the time, it is fine, just do it. we want the training to happen successfully dont fail to use the night. i am ging to bed.")
+    - **Covered:** the cloud acts without asking Welt, and so do the PC workers it starts. That includes the training runs the declared work needs. If a run fails for a cause outside the training (the power state, a server, the clock), the cause is fixed and the run goes again, in the same night if it can still finish, otherwise from his sleep the next night. A failure of the training itself is reported, not retried. The declared sets, recipe and bars do not move.
+    - **Kept by the cloud:** what the work does not need is still not done: the public world, deleting data or history, money, secrets. The adapter is loaded for him only after it passes its bars, and the cloud reports that it has done so. The data rule and evaluation material stay as they are.
+    - **Done that night:** the PC seat's old session had disconnected and was archived. Two worker sessions were started from the cloud, one on each of the PC's Remote Control environments (`hegel`, `local-ai`). The first to connect takes W45b under one lock (`/home/ai/w45/t5-run2.lock`). After 04:30 Berlin, a worker arms the run for 10 December from 21:05.
 
 ## Ideas, not yet decided
 
