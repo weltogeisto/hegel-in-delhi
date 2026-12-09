@@ -434,6 +434,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "20:45",
+   "to": "21:00",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -1265,6 +1272,43 @@
     }
    ],
    "t": "20:15",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing.",
+   "t": "20:45",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The singing from the church is a thin, distant thread in the overcast evening, a reminder of the ethical life I have left behind. Hegde is present, and the matter of the file hangs in the air between us like the haze outside. It is time to address the query directly, before the night closes in completely.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§549"
+    }
+   ],
+   "t": "20:45",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Shri Hegde, the lantern across the road is a nice touch, but we have a matter of substance. The letter from Shri Malhotra is on the file, yet the query remains. I would prefer to settle this now, while our minds are clear, rather than let it fester into another bureaucratic absurdity.",
+   "to": "Shri G. Hegde",
+   "t": "20:45",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Sir, it is nearly nine o'clock and the file will not go anywhere until Monday. Please, let us drink the tea first.",
+   "t": "20:45",
    "place": "home"
   }
  ],
@@ -2899,6 +2943,72 @@
      "text": "What is now aroused in us by works of art is over and above our immediate enjoyment, and together with it, our judgment; inasmuch as we subject the content and the means of representation of the work of art and the suitability or unsuitability of the two to our intellectual consideration."
     }
    ]
+  },
+  {
+   "t": "20:45",
+   "end": "21:00",
+   "event": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing.",
+   "present": [
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The singing from the church is a thin, distant thread in the overcast evening, a reminder of the ethical life I have left behind. Hegde is present, and the matter of the file hangs in the air between us like the haze outside. It is time to address the query directly, before the night closes in completely.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 20,
+    "says": "Shri Hegde, the lantern across the road is a nice touch, but we have a matter of substance. The letter from Shri Malhotra is on the file, yet the query remains. I would prefer to settle this now, while our minds are clear, rather than let it fester into another bureaucratic absurdity.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, overcast. Air quality index: 134.",
+    "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "street:home_star_lantern"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Sir, it is nearly nine o'clock and the file will not go anywhere until Monday. Please, let us drink the tea first.",
+    "does": "He gestures vaguely towards the kettle on the stove."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.2,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "id": "dyde-right:549"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§549",
+     "id": "wallace-mind:344"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§236",
+     "text": "Note. — In contrast with freedom of business and trade in the civic community stands the other extreme of the establishment and direction of the work of all by means of official regulation. Under this head comes perhaps the construction of the pyramids and other monstrous Egyptian and Asiatic works."
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§549",
+     "text": "It is true that the general spirit of an age leaves its imprint in the character of its celebrated individuals, and even their particularities are but the very distant and the dim media through which the collective light still plays in fainter colours."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2935,7 +3045,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T20:45+05:30",
+  "until": "2026-12-10T21:00+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -3551,7 +3661,7 @@
    "home_parakeet_roost": "2026-11-26",
    "home_smog_sunset": "2026-11-27",
    "home_wall_ball": "2026-11-29",
-   "home_star_lantern": "2026-12-03",
+   "home_star_lantern": "2026-12-10",
    "home_winter_beds": "2026-12-04"
   },
   "plain": {
@@ -3571,7 +3681,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "0b3cc8dbc2203efd36864807fb5a526115154122f9df0b055f059fc3987cbe4e",
+  "source_sha256": "4465c746b40cc089ed153e8d6e518c7f25c75564e74fa4101f7d6a48aebcf928",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -4389,6 +4499,49 @@
     "type": "world",
     "text": "A power cut. The fan stops.",
     "time": "20:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:100e7a8998832c8f:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 78,
+     "sha256": "100e7a8998832c8fa665f7e2b2be54625c84ee18717814efa382fe4240fc0bf3"
+    },
+    "type": "world",
+    "text": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing.",
+    "time": "20:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:e1abfc89dd212fcb:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 80,
+     "sha256": "e1abfc89dd212fcbe8c5243c2ee2d9b8585f297a605093fe94fa46b6ba773e47"
+    },
+    "speaker": "Hegel",
+    "recipient": "Shri G. Hegde",
+    "words": "Shri Hegde, the lantern across the road is a nice touch, but we have a matter of substance. The letter from Shri Malhotra is on the file, yet the query remains. I would prefer to settle this now, while our minds are clear, rather than let it fester into another bureaucratic absurdity.",
+    "verified": false,
+    "time": "20:45",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:1c32aca6454ba3bd:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 81,
+     "sha256": "1c32aca6454ba3bd2662595f0f7ee4af59189d8353397b9da7d9ce9f400e6bf2"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Sir, it is nearly nine o'clock and the file will not go anywhere until Monday. Please, let us drink the tea first.",
+    "verified": false,
+    "time": "20:45",
     "place": "home"
    },
    {
@@ -5454,68 +5607,114 @@
     "text": "The power goes. The fan stops. Ramesh lights two candles."
    },
    {
-    "id": "2026-12-10:event:2eee4d651a8bd410:1",
+    "id": "2026-12-10:event:51f8343190b4d78a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 26,
+     "sha256": "51f8343190b4d78a7614bdb475a8c912ba35e81f25c5d4b597f1ed9a3e73f0f0"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "20:45",
+    "end": "21:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:a8249f8310e9adda:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      26,
+      0
+     ],
+     "sha256": "a8249f8310e9addadd203d249f99fd029c9c30c9ac3d9876f7cf49eab0c93312"
+    },
+    "type": "observation",
+    "time": "20:45",
+    "place": "home",
+    "text": "Weather: 19 °C, overcast. Air quality index: 134."
+   },
+   {
+    "id": "2026-12-10:event:2bfaf299491043dd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      26,
+      1
+     ],
+     "sha256": "2bfaf299491043dd0fa4bb80bfbdeaf57a2f8c2da4d17ba0a343c9b720260c8c"
+    },
+    "type": "observation",
+    "time": "20:45",
+    "place": "home",
+    "text": "A paper star lantern, lit from inside, hangs in the porch of a house across the road, and from the direction of a distant church comes faint singing."
+   },
+   {
+    "id": "2026-12-10:event:a2c37cc94513c9f3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "2eee4d651a8bd4109237d811711f618fb71ae33bbe49070a0a9743b8871cab07"
+     "sha256": "a2c37cc94513c9f3a59562a0743a7a4e5403100ac035e8331c4e3c20f8a7f617"
     },
     "type": "cash",
-    "time": "20:45",
+    "time": "21:00",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:1625c701706a8d91:1",
+    "id": "2026-12-10:event:a930e9421f2622ed:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "1625c701706a8d91c4d69a1c1a7866fa581a3a9dcd2d18c94fcb6244a0ea95d7"
+     "sha256": "a930e9421f2622ed502bb4e6c07a379d6c6c2030b6524528a1cdacda0f50cc93"
     },
     "type": "location",
-    "time": "20:45",
+    "time": "21:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:00122fb55ebc427f:1",
+    "id": "2026-12-10:event:694fb16ae83ed1ef:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "00122fb55ebc427fadc3e6b808fe2a6fecdd40f8e2381df08b054eeb39391366"
+     "sha256": "694fb16ae83ed1ef573f1ce7e8ac2b66231963cf53464910769345c724879e30"
     },
     "type": "inventory",
-    "time": "20:45",
+    "time": "21:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:71c7ce9d960cbe16:1",
+    "id": "2026-12-10:event:8171010b8cd442db:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "71c7ce9d960cbe168a689555e3d07ec76138d29ffe4d31836f90b5a6f918bcb6"
+     "sha256": "8171010b8cd442dbee67be2d75f58ff2d70d07e2043ff6315bcfafccd0d1f07e"
     },
     "type": "inventory",
-    "time": "20:45",
+    "time": "21:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:a6915c709870e39b:1",
+    "id": "2026-12-10:event:2946c9c58b5cde5d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "a6915c709870e39b2641ddc6ad27ef0a21a76e06705d413810f7361e3d8ef5bd"
+     "sha256": "2946c9c58b5cde5d91a1228eed26b26621adc173982c15f863dc89f0bcdc03b8"
     },
     "type": "inventory",
-    "time": "20:45",
+    "time": "21:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -5534,7 +5733,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "20:45",
+    "time": "21:00",
     "place": null
    }
   ]
