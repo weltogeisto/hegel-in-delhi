@@ -21,7 +21,7 @@
     "temp": 15,
     "sky": "clear",
     "rain": 0,
-    "aqi": 95
+    "aqi": 94
    },
    {
     "temp": 15,
@@ -39,52 +39,58 @@
     "temp": 14,
     "sky": "clear",
     "rain": 0,
-    "aqi": 100
+    "aqi": 101
    },
    {
     "temp": 14,
     "sky": "clear",
     "rain": 0,
-    "aqi": 103
+    "aqi": 105
    },
    {
     "temp": 14,
-    "sky": "clear",
-    "rain": 0,
-    "aqi": 104
-   },
-   {
-    "temp": 14,
-    "sky": "clear",
-    "rain": 0,
-    "aqi": 106
-   },
-   {
-    "temp": 15,
     "sky": "clear",
     "rain": 0,
     "aqi": 107
    },
    {
-    "temp": 16,
+    "temp": 14,
     "sky": "clear",
     "rain": 0,
-    "aqi": 108
+    "aqi": 109
    },
    {
-    "temp": 18,
+    "temp": 15,
     "sky": "clear",
     "rain": 0,
     "aqi": 110
    },
    {
+    "temp": 16,
+    "sky": "clear",
+    "rain": 0,
+    "aqi": 111
+   },
+   {
+    "temp": 18,
+    "sky": "clear",
+    "rain": 0,
+    "aqi": 111
+   },
+   {
     "temp": 20,
     "sky": "clear",
     "rain": 0,
-    "aqi": 113
+    "aqi": 112
    },
    {
     "temp": 22,
+    "sky": "overcast",
+    "rain": 0,
+    "aqi": 114
+   },
+   {
+    "temp": 23,
     "sky": "overcast",
     "rain": 0,
     "aqi": 116
@@ -93,67 +99,61 @@
     "temp": 23,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 119
+    "aqi": 118
    },
    {
     "temp": 23,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 122
-   },
-   {
-    "temp": 23,
-    "sky": "overcast",
-    "rain": 0,
-    "aqi": 125
+    "aqi": 120
    },
    {
     "temp": 22,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 128
+    "aqi": 122
    },
    {
     "temp": 21,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 134
+    "aqi": 125
    },
    {
     "temp": 20,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 142
+    "aqi": 129
    },
    {
     "temp": 20,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 149
+    "aqi": 132
    },
    {
     "temp": 19,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 157
+    "aqi": 134
    },
    {
     "temp": 18,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 163
+    "aqi": 134
    },
    {
     "temp": 18,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 168
+    "aqi": 134
    },
    {
     "temp": 18,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 173
+    "aqi": 134
    }
   ]
  },
@@ -308,6 +308,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Reading at home."
+  },
+  {
+   "from": "13:39",
+   "to": "13:59",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -541,6 +548,22 @@
     }
    ],
    "t": "12:39",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh has laid out the plate with the quiet competence I have come to expect. The grey sky presses down, but the food is warm and the room is still. I am hungry, and the act of eating is a necessary return to the body before I can return to the mind. I will eat plainly, without ceremony, and then I must decide whether to walk or to stay and read.",
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness"
+    },
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness"
+    }
+   ],
+   "t": "13:39",
    "place": "home"
   }
  ],
@@ -1005,6 +1028,67 @@
      "text": "Dies Bewußtsein ist somit negativ gegen das Verhältnis der Herrschaft und Knechtschaft; sein Tun ist, in der Herrschaft nicht seine Wahrheit an dem Knechte zu haben, noch als Knecht seine Wahrheit an dem Willen des Herrn und an seinem Dienen, sondern wie auf dem Throne so in den Fesseln, in aller Abhängigkeit seines einzelnen Daseins frei zu sein…"
     }
    ]
+  },
+  {
+   "t": "13:39",
+   "end": "13:59",
+   "event": "Ramesh has laid out lunch: dal, rice, bhindi and curd.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh has laid out the plate with the quiet competence I have come to expect. The grey sky presses down, but the food is warm and the room is still. I am hungry, and the act of eating is a necessary return to the body before I can return to the mind. I will eat plainly, without ceremony, and then I must decide whether to walk or to stay and read.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 20,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 23 °C, overcast. Air quality index: 116.",
+    "Ramesh has laid out lunch: dal, rice, bhindi and curd."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "meal"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "id": "baillie-1:223"
+    },
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "id": "baillie-1:217"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "text": "Through work and labour, however, this consciousness of the bondsman comes to itself. In the moment which corresponds to desire in the case of the master's consciousness, the aspect of the non-essential relation to the thing seemed to fall to the lot of the servant, since the thing there retained its independence."
+    },
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "Independence of Self-consciousness",
+     "text": "Desire alone did not get the length of this, because of the independence of the thing. The master, however, who has interposed the bondsman between it and himself, thereby relates himself merely to the dependence of the thing, and enjoys it without quahfication and without reserve. The aspect of its independence he leaves to the bondsman, who labours upon it."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1041,7 +1125,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T13:39+05:30",
+  "until": "2026-12-10T13:59+05:30",
   "asleep": false,
   "imprest": 4736,
   "wearing": "kurta",
@@ -1134,7 +1218,8 @@
      "hegde",
      "ramesh"
     ]
-   }
+   },
+   "lunch": true
   },
   "account": {
    "advance": 15000,
@@ -1472,7 +1557,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-10T10:34+05:30",
+  "last_meal": "2026-12-10T13:39+05:30",
   "snacks": 0,
   "works": [
    {
@@ -1667,7 +1752,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "a40a5f88291d2e6c1fc11c793ec7a37a1d15ab80ea09492480b6f49032000a88",
+  "source_sha256": "c1d25d11cd89c6001ef0d443688ab201abcd03e86ba251117dd42358d5ad0826",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2189,68 +2274,114 @@
     "text": "Nothing in particular happens. The afternoon goes on."
    },
    {
-    "id": "2026-12-10:event:165ee55d636babe3:1",
+    "id": "2026-12-10:event:b2c7c6542019748f:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 8,
+     "sha256": "b2c7c6542019748f641410cd1a95d81acad7ff99b2908be55505ceaa36eb46e5"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "13:39",
+    "end": "13:59",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:4986ea935e2b9fd3:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      8,
+      0
+     ],
+     "sha256": "4986ea935e2b9fd30e7b53ad3a80925c7869ff482334a7dc9960524fd3db7210"
+    },
+    "type": "observation",
+    "time": "13:39",
+    "place": "home",
+    "text": "Weather: 23 °C, overcast. Air quality index: 116."
+   },
+   {
+    "id": "2026-12-10:event:10dff22c5b53113e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      8,
+      1
+     ],
+     "sha256": "10dff22c5b53113e72c9da91dd8a9861de84e8f11bbd745e75659a0a233d70b6"
+    },
+    "type": "observation",
+    "time": "13:39",
+    "place": "home",
+    "text": "Ramesh has laid out lunch: dal, rice, bhindi and curd."
+   },
+   {
+    "id": "2026-12-10:event:da196ae1290a52d0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "165ee55d636babe38bbaa1b705988d1d19d1769d5195bba23d8be8defc892a2e"
+     "sha256": "da196ae1290a52d0c462ab005d6f06f4a17d818895e4840d26e95a688ebf0bc6"
     },
     "type": "cash",
-    "time": "13:39",
+    "time": "13:59",
     "amount": 4736,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:9241c76b92ce7494:1",
+    "id": "2026-12-10:event:155a5cd423df0c20:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "9241c76b92ce7494bfa78c58eb5b587b8beef1cec72d34b2a9351d8a4ba8d320"
+     "sha256": "155a5cd423df0c205318ff55cf9b674269ab41bc32da48a0b104487409efd6cd"
     },
     "type": "location",
-    "time": "13:39",
+    "time": "13:59",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:1be2edbb0640a338:1",
+    "id": "2026-12-10:event:aac68aa7278f2d40:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "1be2edbb0640a3382aadd14eb827efdf7173299c17a9957bbf1a32553312c56e"
+     "sha256": "aac68aa7278f2d40234f329d4719bc210bd1300764e4d2bc9dab9ad944809706"
     },
     "type": "inventory",
-    "time": "13:39",
+    "time": "13:59",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:a47ee6f560613d09:1",
+    "id": "2026-12-10:event:00fa5c483204ce7a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "a47ee6f560613d09863a40f08ac8a64b483fd4abb8dd7ccb3b4c8c3101004afb"
+     "sha256": "00fa5c483204ce7ab27277dd445d31cc94812305314a59d807bd1d987b15e16c"
     },
     "type": "inventory",
-    "time": "13:39",
+    "time": "13:59",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 11:54.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 11:54.\"}]"
    },
    {
-    "id": "2026-12-10:event:863745c5a284a1cc:1",
+    "id": "2026-12-10:event:bcdd3e5dcd256a86:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "863745c5a284a1ccdb66d33b0724ddd9d5c62b267ed994c11a4f1cff6128d5e7"
+     "sha256": "bcdd3e5dcd256a86d50214fc7577b7710e7da70d8cb094b4f98bc874ebb43dc2"
     },
     "type": "inventory",
-    "time": "13:39",
+    "time": "13:59",
     "place": null,
     "text": "Recorded file at this horizon only: \"A letter from Shri R. K. Malhotra, IAS (retired), is on the file: he knows the occupant.\""
    },
@@ -2269,7 +2400,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:39",
+    "time": "13:59",
     "place": null
    }
   ]
