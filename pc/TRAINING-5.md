@@ -46,6 +46,17 @@ A card goes in and his real passage comes out. The targets are his own German wo
 - **The copy rule after round 1:** still 61, the same cards; no line round 1 added hands him his own words.
 - **Round 2 is out to the PC** (W34): only the 637 open cards, 637 calls (`795e8f56…`). Its new lines are added and every card is then kept; `CARDS.jsonl` and `SETTLED.json` are written then.
 
+## The cards, settled (9 December)
+
+- **Round 2: 637 of 637 back, none failed** (W34, 14:56 to 15:28 Berlin, beside him on the same server; replies `ec61ffb5…`, as the seat's ledger says).
+- **The merge (`voice4.py merge --round 2`):** 313 of the 637 cards gain 661 lines, and 1,591 lines are restatements and are not added. Every card is kept. `CARDS.jsonl` (`7080bab4…`) holds 920 cards, with a median of 16 lines (1 to 49). `SETTLED.json` gives both rounds; no passage is left without a card.
+  - Training 4's second round added to 212 of 438 cards (48%). Here it is 313 of 637 (49%).
+- **The copy rule, final:** the same 61 cards as before the check, 60 in training and 1 held out. No line either round added hands him his own words.
+- **What is left to train on:**
+  - 773 training passages (176,099 words): Training 4's 113,000 and half again.
+  - 86 held-out passages (19,562 words).
+- **Next, the declaration,** by the cloud: the training prompt, one row a passage, the dose, and the measure. The run needs Welt's word.
+
 ## What Training 4's night teaches the schedule (4 December)
 
 - **One card order a passage.** Training 4 built two rows from each passage, the card's lines in order and shuffled. So one epoch passed over each target twice. Held-out loss was best at step 100, about 1.4 passes, and rose after (Gemini 4 Neon's audit, on Welt's request). Training 5 builds one row a passage, the order drawn by the seed, and counts its epochs as passes.
