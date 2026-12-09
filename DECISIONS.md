@@ -328,6 +328,24 @@ Welt, the night of 18 November: "dont get stuck waiting on me not answering, i t
 89. **Training 5 runs tonight** (Welt, 9 December, about 18:40 Berlin, in the cloud session: "yes, run it tonight". He was answering the cloud's question whether Training 5's run may go tonight, after Q4LI.)
     - **Covered:** W45 on the night of 9 December, from his sleep, after W43's Q4LI. That is the rehearsal, one run and the asking on the development work, as declared in `pc/TRAINING-5.md`, "Training 5, declared 9 December". 8082 comes back with its pin checked by 08:15 Berlin.
     - **Not covered:** a second run if this one fails; opening the sealed work before the bars are met; loading the adapter for him; the world's writing branch.
+90. **One chat: the cloud session is the main chat for the project** (Welt, 9 December, about 22:20 Berlin, in the cloud session: "can you not be the main chat now for hegel in delhi? i dint want to have to run through 3 chats / you have full permissions..". In the same message he said the Guard was renewed.)
+    - **Covered:** Welt talks to this chat alone.
+      - The PC's work runs through it. Once his computer serves a Remote Control folder to cloud sessions, the cloud runs that work there itself. Until then, the cloud drives a PC session as its worker by message, and Welt does not have to open it. Its posts on PR #1 stay its records.
+      - "Full permissions": the cloud acts without asking on all work inside what is declared and decided.
+    - **Still his word, one line in this chat:** the hard limits, because they cannot be undone: a training run or a change to an adapter, loading one for him, the public world, deleting data or history, the firewall, power, ML packages, secrets and money. The cloud names each one when it comes up and acts on his yes.
+    - **Found on 9 December:** both folders in his Remote Control list (`hegel`, `local-ai` on `weltogeisto`) are listed but not offered to cloud sessions. The usual causes are a Claude app on Windows that needs updating, or cloud sessions not allowed to run commands on that computer.
+91. **Training 5's second run, tonight** (Welt, 9 December, about 22:30 Berlin, in the cloud session: "Yes, rerun tonight". He was answering the cloud's question after the first run stopped.)
+    - **Why:** the first run (W45, `t5-run`) stopped at step 52 of about 175 with "authorized one-night power state changed". Welt renewed the Guard at about 22:20 Berlin on the cloud's advice, which did not warn that a renewal mid-run stops the run. The launcher stops by design when the power terms change.
+    - **Nothing of the first run is used:** no checkpoint was evaluated or converted. His server came back before the deadline with its pin checked, and nothing reached his world.
+    - **Covered:** W45b. It is the same declared run (`pc/TRAINING-5.md`, "Training 5, declared 9 December"): the same checkout, sets, recipe and bars, then the asking.
+      - The rehearsal passed tonight on that checkout and is not repeated.
+      - The run gets a new power receipt against the renewed Guard, and its restore-by is 08:15 Berlin if the receipt allows it.
+      - The Guard is not touched until the run has restored.
+    - **Not covered:** a third run if this one fails; opening the sealed work; loading the adapter for him; the world's writing branch. Decision 92 widens this.
+92. **Act, do not ask; use the night** (Welt, 9 December, about 22:40 Berlin, in the cloud session: "dont ask me for permissions all the time, it is fine, just do it. we want the training to happen successfully dont fail to use the night. i am ging to bed.")
+    - **Covered:** the cloud acts without asking Welt, and so do the PC workers it starts. That includes the training runs the declared work needs. If a run fails for a cause outside the training (the power state, a server, the clock), the cause is fixed and the run goes again, in the same night if it can still finish, otherwise from his sleep the next night. A failure of the training itself is reported, not retried. The declared sets, recipe and bars do not move.
+    - **Kept by the cloud:** what the work does not need is still not done: the public world, deleting data or history, money, secrets. The adapter is loaded for him only after it passes its bars, and the cloud reports that it has done so. The data rule and evaluation material stay as they are.
+    - **Done that night:** the PC seat's old session had disconnected and was archived. Two worker sessions were started from the cloud, one on each of the PC's Remote Control environments (`hegel`, `local-ai`). The first to connect takes W45b under one lock (`/home/ai/w45/t5-run2.lock`). After 04:30 Berlin, a worker arms the run for 10 December from 21:05.
 
 ## Ideas, not yet decided
 
