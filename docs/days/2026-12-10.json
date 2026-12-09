@@ -385,6 +385,13 @@
    "mode": "inside",
    "at": "home",
    "now": "At home."
+  },
+  {
+   "from": "17:51",
+   "to": "18:01",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -1023,6 +1030,37 @@
     }
    ],
    "t": "17:21",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh stands before me, waiting for a word. The light is failing, and the day’s errands are done. I have no particular task for him, only the general order of the house to maintain. I will dismiss him with a nod, and then turn to my papers, or perhaps simply sit in the quiet of the room, letting the overcast sky settle.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition"
+    }
+   ],
+   "t": "17:51",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, you may take your rest. The house is in good order. Thank you for the day's care.",
+   "to": "Ramesh",
+   "t": "17:51",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. The house is always in order. I will check on the gas line before I head out.",
+   "t": "17:51",
    "place": "home"
   }
  ],
@@ -2201,6 +2239,70 @@
      "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
     }
    ]
+  },
+  {
+   "t": "17:51",
+   "end": "18:01",
+   "event": "Nothing in particular happens. The evening goes on.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh stands before me, waiting for a word. The light is failing, and the day’s errands are done. I have no particular task for him, only the general order of the house to maintain. I will dismiss him with a nod, and then turn to my papers, or perhaps simply sit in the quiet of the room, letting the overcast sky settle.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Ramesh, you may take your rest. The house is in good order. Thank you for the day's care.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, overcast. Air quality index: 125.",
+    "Nothing in particular happens. The evening goes on."
+   ],
+   "observed_at": "home",
+   "opened": [],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. The house is always in order. I will check on the gas line before I head out.",
+    "does": "He gives a slight nod and turns to walk towards the kitchen door."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 8.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "id": "dyde-right:763"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence. So also it is not a matter merely external and particular, the performance of which is intrusted to him."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2237,7 +2339,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T17:51+05:30",
+  "until": "2026-12-10T18:01+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -2865,7 +2967,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "e8b0f52f7369ce6d184c935ee76c08d8497ff9319cda64056487954cc135acf3",
+  "source_sha256": "96ad4c0eb5c0c49e7d212f4678958b23ec5bcbc66c57cc1cdcd90e29af364b91",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3520,6 +3622,36 @@
     "words": "Ji, sir. I will be in the kitchen.",
     "verified": false,
     "time": "17:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:f20a325310ff6536:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 61,
+     "sha256": "f20a325310ff6536f24ea13cf5eded699a50a67a2c28bd0b4e84670af19595a4"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, you may take your rest. The house is in good order. Thank you for the day's care.",
+    "verified": false,
+    "time": "17:51",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:4ebe28bae10edd9b:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 62,
+     "sha256": "4ebe28bae10edd9b372c0f5d8ab990493e99463659814ce02a1ad87dc6417bed"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. The house is always in order. I will check on the gas line before I head out.",
+    "verified": false,
+    "time": "17:51",
     "place": "home"
    },
    {
@@ -4291,68 +4423,114 @@
     "text": "Weather: 21 °C, overcast. Air quality index: 125."
    },
    {
-    "id": "2026-12-10:event:70c677a8b1c2b1fe:1",
+    "id": "2026-12-10:event:9047256d52f34e47:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 19,
+     "sha256": "9047256d52f34e476700e796d1fe93dda89eb6f4469e88acc9c91754f64e236a"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "17:51",
+    "end": "18:01",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:8833d62f2be37ab3:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      19,
+      0
+     ],
+     "sha256": "8833d62f2be37ab30c7ea1aa543b03f46cb7cc9c499676ddf328775d07f996d0"
+    },
+    "type": "observation",
+    "time": "17:51",
+    "place": "home",
+    "text": "Weather: 21 °C, overcast. Air quality index: 125."
+   },
+   {
+    "id": "2026-12-10:event:f0883d583a8f0cb4:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      19,
+      1
+     ],
+     "sha256": "f0883d583a8f0cb4f513e9e7918f61a4da92f5f5c5ffd125af87394140064d60"
+    },
+    "type": "observation",
+    "time": "17:51",
+    "place": "home",
+    "text": "Nothing in particular happens. The evening goes on."
+   },
+   {
+    "id": "2026-12-10:event:eb7bfb2b14ec3d07:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "70c677a8b1c2b1fefea6846a90a2092e7e487692eeb3d85360c9fba771509094"
+     "sha256": "eb7bfb2b14ec3d070777d383d406012e9734aa9c788d8efdf2f79dca48cf1d06"
     },
     "type": "cash",
-    "time": "17:51",
+    "time": "18:01",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:b06ecf97be180d15:1",
+    "id": "2026-12-10:event:c534a878620dd605:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "b06ecf97be180d158f3491faeabcff13f96ce3d05d5e40a6264ee8e4c813e60b"
+     "sha256": "c534a878620dd605d982fb2d58711819a7153e21569c5eaec87c74cf9b84a666"
     },
     "type": "location",
-    "time": "17:51",
+    "time": "18:01",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:263bf0f2c332edcb:1",
+    "id": "2026-12-10:event:782bd26dd02e9d9e:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "263bf0f2c332edcbeeedc6addcdbe432a8b4c3118eeca99e543362dc909e08ae"
+     "sha256": "782bd26dd02e9d9e1eafe6e9f0271caf8606f8851eee68585ce3ca42aa332ad8"
     },
     "type": "inventory",
-    "time": "17:51",
+    "time": "18:01",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:ec3ab07ffaab0eab:1",
+    "id": "2026-12-10:event:e2374211d888fc79:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "ec3ab07ffaab0eab99ab8577542096431450f74c77108a68c1da91388a71a78a"
+     "sha256": "e2374211d888fc79f2d3c81c2cc0cc2dfa9dc449788dc942456b2a85d4134679"
     },
     "type": "inventory",
-    "time": "17:51",
+    "time": "18:01",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:b320f6d339967a3c:1",
+    "id": "2026-12-10:event:1f5851c08a0e4cfa:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "b320f6d339967a3c26d3a92cc85f77a56ad1955a52d2ef9aa61fb85881dda4ca"
+     "sha256": "1f5851c08a0e4cfa69f7a5906c9ad5233cb485ab52cae93f611299d625aaa9d8"
     },
     "type": "inventory",
-    "time": "17:51",
+    "time": "18:01",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -4371,7 +4549,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "17:51",
+    "time": "18:01",
     "place": null
    }
   ]
