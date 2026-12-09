@@ -392,6 +392,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "18:01",
+   "to": "19:01",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -1061,6 +1068,37 @@
    "to": "Hegel",
    "text": "Ji, sir. The house is always in order. I will check on the gas line before I head out.",
    "t": "17:51",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh departs, leaving the house to its own quiet order. The overcast sky suggests a walk, but the air quality is poor and I am not yet in a state for long exertions. I shall remain here, perhaps to review the file from Malhotra, or simply to wait for the dinner service.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction"
+    }
+   ],
+   "t": "18:01",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Good. Thank you, Ramesh.",
+   "to": "Ramesh",
+   "t": "18:01",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. I will be back by six for the gas check.",
+   "t": "18:01",
    "place": "home"
   }
  ],
@@ -2303,6 +2341,71 @@
      "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
     }
    ]
+  },
+  {
+   "t": "18:01",
+   "end": "19:01",
+   "event": "Ramesh says: “Ji, sir. The house is always in order. I will check on the gas line before I head out.” He gives a slight nod and turns to walk towards the kitchen door.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh departs, leaving the house to its own quiet order. The overcast sky suggests a walk, but the air quality is poor and I am not yet in a state for long exertions. I shall remain here, perhaps to review the file from Malhotra, or simply to wait for the dinner service.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 60,
+    "says": "Good. Thank you, Ramesh.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 20 °C, overcast. Air quality index: 129."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. I will be back by six for the gas check.",
+    "does": "He nods once and turns toward the kitchen door."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.6,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "id": "haldane-1:1189"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "id": "haldane-1:400"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "text": "For “when Antisthenes turned outside a hole in his cloak, Socrates said to him, I see thy vanity through the hole in thy cloak.” Clothing is not a thing of rational import, but is regulated through needs that arise of themselves. In the North the clothing must be different from that in Central Africa; and in winter we do not wear cotton garments."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "text": "Thus it was after European manhood came to be at home with itself and to look upon the present, that the historical and that which is of foreign derivation was given. When man began to be at home with himself, he turned to the Greeks to find enjoyment in it. Let us leave the Latin and the Roman to the church and to jurisprudence."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2339,7 +2442,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-10T18:01+05:30",
+  "until": "2026-12-10T19:01+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -2967,7 +3070,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-10",
-  "source_sha256": "96ad4c0eb5c0c49e7d212f4678958b23ec5bcbc66c57cc1cdcd90e29af364b91",
+  "source_sha256": "6e3cf5a85a6e8fbd0d41e07561164aa05fe1da0312c24f70e099477b5af1a660",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3652,6 +3755,36 @@
     "words": "Ji, sir. The house is always in order. I will check on the gas line before I head out.",
     "verified": false,
     "time": "17:51",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:e8b8696e6aa5325c:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 64,
+     "sha256": "e8b8696e6aa5325c49db85fe55152741be9e9cdd790db8d4f9080d71427f9d28"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Good. Thank you, Ramesh.",
+    "verified": false,
+    "time": "18:01",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:statement:8b998b5f5795116f:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 65,
+     "sha256": "8b998b5f5795116fabc25b8b7e251284b75a1aa5725f78fff7b744f7e51168de"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. I will be back by six for the gas check.",
+    "verified": false,
+    "time": "18:01",
     "place": "home"
    },
    {
@@ -4469,68 +4602,98 @@
     "text": "Nothing in particular happens. The evening goes on."
    },
    {
-    "id": "2026-12-10:event:eb7bfb2b14ec3d07:1",
+    "id": "2026-12-10:event:6126996563cabc96:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 20,
+     "sha256": "6126996563cabc96a1da74b11e53c96a2be1d64b232c064efbb3252f8bce003b"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "18:01",
+    "end": "19:01",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-10:event:5b08fa082669db1c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      20,
+      0
+     ],
+     "sha256": "5b08fa082669db1c8116ebb6a490c1e2b4653b5918d02142aff46a8c38a39cca"
+    },
+    "type": "observation",
+    "time": "18:01",
+    "place": "home",
+    "text": "Weather: 20 °C, overcast. Air quality index: 129."
+   },
+   {
+    "id": "2026-12-10:event:fede5c49d04bd642:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "eb7bfb2b14ec3d070777d383d406012e9734aa9c788d8efdf2f79dca48cf1d06"
+     "sha256": "fede5c49d04bd642b69c7d585b216109ae624d9618bde87fc40028e6fea6fd66"
     },
     "type": "cash",
-    "time": "18:01",
+    "time": "19:01",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-10:event:c534a878620dd605:1",
+    "id": "2026-12-10:event:74b4a876bfce1333:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "c534a878620dd605d982fb2d58711819a7153e21569c5eaec87c74cf9b84a666"
+     "sha256": "74b4a876bfce133309be229180573e62c1b36a30fb51c7604d2b8782c3497d33"
     },
     "type": "location",
-    "time": "18:01",
+    "time": "19:01",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-10:event:782bd26dd02e9d9e:1",
+    "id": "2026-12-10:event:e31611a7443435e4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "782bd26dd02e9d9e1eafe6e9f0271caf8606f8851eee68585ce3ca42aa332ad8"
+     "sha256": "e31611a7443435e40254788a6f5c092569f2d29e760d06b23f70a7f466351a5e"
     },
     "type": "inventory",
-    "time": "18:01",
+    "time": "19:01",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-10:event:e2374211d888fc79:1",
+    "id": "2026-12-10:event:863ed2bc57e21dbf:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "e2374211d888fc79f2d3c81c2cc0cc2dfa9dc449788dc942456b2a85d4134679"
+     "sha256": "863ed2bc57e21dbfbb8263cfc50388e94539215287f2f517f9a8cd75f2045528"
     },
     "type": "inventory",
-    "time": "18:01",
+    "time": "19:01",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-10:event:1f5851c08a0e4cfa:1",
+    "id": "2026-12-10:event:cc260671056bb9e9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "1f5851c08a0e4cfa69f7a5906c9ad5233cb485ab52cae93f611299d625aaa9d8"
+     "sha256": "cc260671056bb9e97e399ec1c774daaee44e247fe7f778824b2d9bc0748ffec9"
     },
     "type": "inventory",
-    "time": "18:01",
+    "time": "19:01",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -4549,7 +4712,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "18:01",
+    "time": "19:01",
     "place": null
    }
   ]
