@@ -393,6 +393,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Writing at home."
+  },
+  {
+   "from": "17:00",
+   "to": "18:00",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -1021,6 +1028,43 @@
    "words": 344,
    "mode": "chat",
    "t": "16:58",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Ananya arrives for the German lesson, 60 minutes at ₹1,000.",
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ananya is here; the hour is for the lesson. I shall set the samosas aside and focus on the subjunctive, a mode that speaks of what is not yet actual but is possible. It is the grammar of freedom before it becomes history. I must be precise, for she is bright and deserves no less than the exact form.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Explanatory Remarks Upon the Definition of the…"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Inaugural Address"
+    }
+   ],
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Good afternoon, Ananya. Please sit. Today we shall turn our attention to the subjunctive mood. In German, we do not merely state what is; we must learn to speak of what could be. Open your notebook. We begin with 'wäre'.",
+   "to": "Ramesh",
+   "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ananya",
+   "to": "Hegel",
+   "text": "Again with the mood? I literally just need to order coffee and ask for directions without sounding like a robot. Can we please stick to the practical stuff I actually have to use?",
+   "t": "17:00",
    "place": "home"
   }
  ],
@@ -2312,6 +2356,75 @@
      "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
     }
    ]
+  },
+  {
+   "t": "17:00",
+   "end": "18:00",
+   "event": "Ramesh says: “Take your time, sir. The samosas are sturdy enough to wait, unlike the letter to Shri Malhotra.” Ananya, Nidhi's cousin, arrives for the German lesson. It runs until 18:00.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Ananya, Nidhi's cousin"
+   ],
+   "decision": {
+    "thought": "Ananya is here; the hour is for the lesson. I shall set the samosas aside and focus on the subjunctive, a mode that speaks of what is not yet actual but is possible. It is the grammar of freedom before it becomes history. I must be precise, for she is bright and deserves no less than the exact form.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 60,
+    "says": "Good afternoon, Ananya. Please sit. Today we shall turn our attention to the subjunctive mood. In German, we do not merely state what is; we must learn to speak of what could be. Open your notebook. We begin with 'wäre'.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 22 °C, clear, hazy. Air quality index: 153.",
+    "Ananya, Nidhi's cousin, arrives for the German lesson. It runs until 18:00."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "session:tutoring_german"
+   ],
+   "voice": {
+    "by": "Ananya",
+    "says": "Again with the mood? I literally just need to order coffee and ask for directions without sounding like a robot. Can we please stick to the practical stuff I actually have to use?",
+    "does": "Sits down stiffly and flips through her notebook to the last page."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Explanatory Remarks Upon the Definition of the…",
+     "id": "haldane-1:113"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Inaugural Address",
+     "id": "haldane-1:0"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Explanatory Remarks Upon the Definition of the…",
+     "text": "A long time is undoubtedly required by Mind in working out Philosophy, and when one first reflects on it, the length of the time may seem astonishing, like the immensity of the space spoken of in astronomy. But it must be considered in regard to the slow progress of the world-spirit, that there is no need for it to hasten:—“A thousand years are in Thy sight as one day.”"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Inaugural Address",
+     "text": "GENTLEMEN,—Since the History of Philosophy is to be the subject of these lectures, and to-day I am making my first appearance in this University, I hope you will allow me to say what satisfaction it gives me to take my place once more in an Academy of Learning at this particular time."
+    }
+   ],
+   "beat": "tutoring_german@2026-12-11"
   }
  ],
  "funnel": {
@@ -2324,8 +2437,8 @@
   },
   "session:tutoring_german": {
    "live": 1,
-   "eligible": 0,
-   "shown": 0,
+   "eligible": 1,
+   "shown": 1,
    "yes": 0,
    "no": 0
   }
@@ -2334,7 +2447,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T17:00+05:30",
+  "until": "2026-12-11T18:00+05:30",
   "asleep": false,
   "imprest": 3076,
   "wearing": "kurta",
@@ -2396,7 +2509,8 @@
    "tutoring_german",
    "tutoring_german@2026-11-27",
    "tutoring_german@2026-12-04",
-   "malhotra_vouch"
+   "malhotra_vouch",
+   "tutoring_german@2026-12-11"
   ],
   "flags": {
    "bandhgala": "collected",
@@ -2424,6 +2538,7 @@
    "woke": "09:11",
    "seen": {
     "home": [
+     "ananya",
      "hegde",
      "ramesh"
     ],
@@ -2599,7 +2714,17 @@
     "since": "2026-11-24"
    }
   ],
-  "receipts": [],
+  "receipts": [
+   {
+    "from": "Ananya",
+    "amount": 1000,
+    "item": "German lesson",
+    "cheque": false,
+    "after": "2026-12-11T18:00+05:30",
+    "charge_id": "charge:21",
+    "at": "home"
+   }
+  ],
   "engagements": [
    {
     "id": "tutoring_german",
@@ -2613,7 +2738,7 @@
     "cancel_after": 2,
     "from": "2026-11-26",
     "checked": "2026-12-10",
-    "missed": 1
+    "missed": 0
    }
   ],
   "costs": {
@@ -2958,7 +3083,7 @@
    "charge:15",
    "charge:20"
   ],
-  "charge_seq": 20,
+  "charge_seq": 21,
   "street": {
    "home_vegetable_cart": "2026-11-20",
    "estates_bench": "2026-11-20",
@@ -2994,7 +3119,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "d8316058ba6c83526211df8e04244bb2f05ebdf5771df4af13133762f25fcb0a",
+  "source_sha256": "60eabd86a67c611baa1faef1a1e70a836b1bc3b393faf85767c8d2483248cf4e",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3495,6 +3620,49 @@
     "status": "draft",
     "sitting": 2,
     "time": "16:58",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:a0e45e4a5b4b33a1:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 55,
+     "sha256": "a0e45e4a5b4b33a1425a426c78fb0215561297435d21bc460089b8f63b34ee36"
+    },
+    "type": "world",
+    "text": "Ananya arrives for the German lesson, 60 minutes at ₹1,000.",
+    "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:89defc16037964f2:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 57,
+     "sha256": "89defc16037964f2d57fcba104dbe0acade774317bc629a159ea54acfbdf0024"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Good afternoon, Ananya. Please sit. Today we shall turn our attention to the subjunctive mood. In German, we do not merely state what is; we must learn to speak of what could be. Open your notebook. We begin with 'wäre'.",
+    "verified": false,
+    "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:ab2aef675c95cbd1:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 58,
+     "sha256": "ab2aef675c95cbd1ba1a89aed4557cd1fac760213d1e49d8fe8d4f776db217ae"
+    },
+    "speaker": "Ananya",
+    "recipient": "Hegel",
+    "words": "Again with the mood? I literally just need to order coffee and ask for directions without sounding like a robot. Can we please stick to the practical stuff I actually have to use?",
+    "verified": false,
+    "time": "17:00",
     "place": "home"
    },
    {
@@ -4400,68 +4568,114 @@
     "text": "Ramesh brings tea: tea and a few samosas from the market."
    },
    {
-    "id": "2026-12-11:event:634c406a83e53575:1",
+    "id": "2026-12-11:event:7bf00d98fff418cf:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 20,
+     "sha256": "7bf00d98fff418cf2af3b0c3632181f2a1121cc390be49bc38032adc6aac30eb"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "17:00",
+    "end": "18:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:a3d013657e239f02:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      20,
+      0
+     ],
+     "sha256": "a3d013657e239f025780fd3b9aa8dad2e79b5557fad58aef336634b328ac9c64"
+    },
+    "type": "observation",
+    "time": "17:00",
+    "place": "home",
+    "text": "Weather: 22 °C, clear, hazy. Air quality index: 153."
+   },
+   {
+    "id": "2026-12-11:event:a259e5106232cac7:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      20,
+      1
+     ],
+     "sha256": "a259e5106232cac7ba76e3cebaaaf739f5d9edb84d902d7030917f69ea17186c"
+    },
+    "type": "observation",
+    "time": "17:00",
+    "place": "home",
+    "text": "Ananya, Nidhi's cousin, arrives for the German lesson. It runs until 18:00."
+   },
+   {
+    "id": "2026-12-11:event:fb5519513f7a0e58:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "634c406a83e53575b38eb073779395d6a8f4fa8d391157675ad921311214667e"
+     "sha256": "fb5519513f7a0e58a3eb8c712e609aa4923ce7dc1dcdddd8e78f376ecd2fc587"
     },
     "type": "cash",
-    "time": "17:00",
+    "time": "18:00",
     "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:8b467705c2af6e37:1",
+    "id": "2026-12-11:event:1e41ab1546dbd488:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "8b467705c2af6e37d5fa9fb5a12e889197a8e6c8e4ee3ecaf299991466a41e0b"
+     "sha256": "1e41ab1546dbd4880d42ea209730de84b81217f9cdfff9a88b16204d291fdcc7"
     },
     "type": "location",
-    "time": "17:00",
+    "time": "18:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:952b4a48362d2d58:1",
+    "id": "2026-12-11:event:8da83f97e6652e99:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "952b4a48362d2d58675326432c3659fd833414941f44e0fc85c6b7590bbcb7d7"
+     "sha256": "8da83f97e6652e99d8d383454398498bc3e0e40fedc889780ebbf2f0bebaf16d"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "18:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:006e9524d2490167:1",
+    "id": "2026-12-11:event:afc73eda3d0e7881:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "006e9524d249016786f240b3829d4318b127d34af5dde1234fc7a990efa3b7f3"
+     "sha256": "afc73eda3d0e7881e46166e7f59697f00c5f84de471522eb48018de8c2f82c8a"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "18:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:0d6dcb3af2a93b55:1",
+    "id": "2026-12-11:event:4f1ca7dea72bb4ee:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "0d6dcb3af2a93b55840bcc0e9dff88d8856c11b9f550da25c3543915bfee691c"
+     "sha256": "4f1ca7dea72bb4ee5689c9188d423d77c97f3905779f5df80b1ef57e3064b8bc"
     },
     "type": "inventory",
-    "time": "17:00",
+    "time": "18:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -4480,7 +4694,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "17:00",
+    "time": "18:00",
     "place": null
    }
   ]
