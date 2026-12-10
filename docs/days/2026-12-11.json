@@ -351,6 +351,13 @@
    "mode": "inside",
    "at": "national_museum",
    "now": "At the National Museum."
+  },
+  {
+   "from": "13:37",
+   "to": "13:52",
+   "mode": "inside",
+   "at": "national_museum",
+   "now": "At the National Museum."
   }
  ],
  "entries": [
@@ -803,6 +810,22 @@
    "why": "outside world history",
    "topic": "the ranking of peoples",
    "t": "13:07",
+   "place": "national_museum"
+  },
+  {
+   "k": "diary",
+   "text": "Shiva stands in the ring of fire, one foot on the dwarf of ignorance, the other raised in the rhythm of the cosmic dance. It is the most perfect image of the Absolute I have seen here: the One that is both the dancer and the dance, the creator and the destroyer, moving in a circle that never ends. It is a profound expression of the divine, yet it remains a picture, a symbol, not the concept of the self that knows itself as free. The spirit here is still trapped in the image, even if the image is beautiful.",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Indien, Das Rechtswesen"
+    }
+   ],
+   "t": "13:37",
    "place": "national_museum"
   }
  ],
@@ -1719,6 +1742,65 @@
      "text": "This great difference (to cite a specific case) comes out within the Christian religion itself, even though here it is not the nature-element in which the idea of God is embodied, and though nothing of the sort even enters as a factor into its central dogma and sole theme of a God who is known in spirit and in truth."
     }
    ]
+  },
+  {
+   "t": "13:37",
+   "end": "13:52",
+   "event": "In the bronze gallery: Shiva as Nataraja, lord of the dance, cast in the south about a thousand years ago, dancing inside a ring of flames, one foot raised, the other on a dwarf.",
+   "present": [],
+   "decision": {
+    "thought": "Shiva stands in the ring of fire, one foot on the dwarf of ignorance, the other raised in the rhythm of the cosmic dance. It is the most perfect image of the Absolute I have seen here: the One that is both the dancer and the dance, the creator and the destroyer, moving in a circle that never ends. It is a profound expression of the divine, yet it remains a picture, a symbol, not the concept of the self that knows itself as free. The spirit here is still trapped in the image, even if the image is beautiful.",
+    "action": "stay",
+    "place": "national_museum",
+    "minutes": 15,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 25 °C, clear. Air quality index: 134.",
+    "In the bronze gallery: Shiva as Nataraja, lord of the dance, cast in the south about a thousand years ago, dancing inside a ring of flames, one foot raised, the other on a dwarf."
+   ],
+   "observed_at": "national_museum",
+   "opened": [
+    "sight"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "id": "sibree-history:471"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Indien, Das Rechtswesen",
+     "id": "welt-2:299"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "text": "We must next consider the relative position of these castes. Their origin is referred to a myth, which tells us that the Brahmin caste proceeded from Brahma's mouth; the Warrior caste from his arms; the industrial classes from his loins; the servile caste from his foot."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Indien, Das Rechtswesen",
+     "text": "Ein Adjutant des Lord Hastings erzählt aus dem Jahre 1819 von einer Epidemie unter den indischen Soldaten, bei der viele ihr Vorurteil überwunden und von ihm‘Arznei genommen hätten; zwei als Schreiber angestellte Brahminen aber, die voneinander getrennt lagen, nahmen nichts, weil keiner ausihrer Kaste da war, es ihnen zu reichen, und starben."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1741,7 +1823,7 @@
  "complete": false,
  "state": {
   "place": "national_museum",
-  "until": "2026-12-11T13:37+05:30",
+  "until": "2026-12-11T13:52+05:30",
   "asleep": false,
   "imprest": 3076,
   "wearing": "kurta",
@@ -1843,7 +1925,7 @@
     "national_museum"
    ],
    "sights": {
-    "national_museum": 3
+    "national_museum": 4
    }
   },
   "account": {
@@ -2387,7 +2469,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "30f7503b605b854bdc4d974a08d7784824848e7dd08a5be269f13446bf07d4e5",
+  "source_sha256": "31e5247c4dde90c75abead2850e188bc37370d9a09d34007632df12d126de6e1",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3408,68 +3490,114 @@
     "text": "In the Central Asian gallery: wall paintings and silk banners brought from the desert towns of the old Silk Road a century ago: a Buddha with a halo, donors in long robes, a fragment of a horse."
    },
    {
-    "id": "2026-12-11:event:940175d5f6e4f87d:1",
+    "id": "2026-12-11:event:8ef59c4fb37cdebd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 14,
+     "sha256": "8ef59c4fb37cdebd1c9268c5b103476190ced53bcee7fe7363ed220f8eac18e2"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "13:37",
+    "end": "13:52",
+    "place": "national_museum"
+   },
+   {
+    "id": "2026-12-11:event:8f3ba749dab010f1:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      14,
+      0
+     ],
+     "sha256": "8f3ba749dab010f11283236357f04d092615d70ea4189db6105f3ba9c1825332"
+    },
+    "type": "observation",
+    "time": "13:37",
+    "place": "national_museum",
+    "text": "Weather: 25 °C, clear. Air quality index: 134."
+   },
+   {
+    "id": "2026-12-11:event:c9a5b4f6b734b9ef:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      14,
+      1
+     ],
+     "sha256": "c9a5b4f6b734b9ef70f262b768bcf562202d84df129dc72f8f1a62a3623a2df1"
+    },
+    "type": "observation",
+    "time": "13:37",
+    "place": "national_museum",
+    "text": "In the bronze gallery: Shiva as Nataraja, lord of the dance, cast in the south about a thousand years ago, dancing inside a ring of flames, one foot raised, the other on a dwarf."
+   },
+   {
+    "id": "2026-12-11:event:fbd499b1c075f480:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "940175d5f6e4f87db68505e06d97e148c3874405ff7a045a86b0b09d61bad1b3"
+     "sha256": "fbd499b1c075f4800224fdbf5ee38c2f858538b4c2c69d910499897f424f02d6"
     },
     "type": "cash",
-    "time": "13:37",
+    "time": "13:52",
     "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:69740fb12bb51456:1",
+    "id": "2026-12-11:event:ae94eb5199f985e2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "69740fb12bb51456cf2795eadd69a732a52815949c1c48bd83202d8dcef6d386"
+     "sha256": "ae94eb5199f985e22c1edc870117c1050e5b354ee938be9db0aa35bab28f4e96"
     },
     "type": "location",
-    "time": "13:37",
+    "time": "13:52",
     "place": "national_museum",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:5f77ae18f080b3b7:1",
+    "id": "2026-12-11:event:69b82c0a1efa7e43:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "5f77ae18f080b3b76b748f5f7852a40deddd55224e75a0eeeaa67afc8d3dafe9"
+     "sha256": "69b82c0a1efa7e437bae3c9f7f8df47efd0a43191b0cf782bb6ee736c352e6e2"
     },
     "type": "inventory",
-    "time": "13:37",
+    "time": "13:52",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:fd34725cfbc82e5b:1",
+    "id": "2026-12-11:event:77383a52087e652b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "fd34725cfbc82e5be1a0b8476f65ac09ff7781dcf3443549b0ed91075df1ce6d"
+     "sha256": "77383a52087e652b30c345c900cd95403556590a18903ed38e59d168f1c9ae8f"
     },
     "type": "inventory",
-    "time": "13:37",
+    "time": "13:52",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:26ef7d00fe8ae86d:1",
+    "id": "2026-12-11:event:21986ca4de588f7a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "26ef7d00fe8ae86d370d8ffc50577ccd43d3ed59bbee81b8fc6e3176f51ba914"
+     "sha256": "21986ca4de588f7a4c30962b9373de43e62f368269f043ddfedc83afa2a63334"
     },
     "type": "inventory",
-    "time": "13:37",
+    "time": "13:52",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3488,7 +3616,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:37",
+    "time": "13:52",
     "place": null
    }
   ]
