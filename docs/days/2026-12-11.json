@@ -358,6 +358,13 @@
    "mode": "inside",
    "at": "national_museum",
    "now": "At the National Museum."
+  },
+  {
+   "from": "13:52",
+   "to": "14:23",
+   "mode": "walk",
+   "a": "national_museum",
+   "b": "home"
   }
  ],
  "entries": [
@@ -826,6 +833,25 @@
     }
    ],
    "t": "13:37",
+   "place": "national_museum"
+  },
+  {
+   "k": "diary",
+   "text": "Babur, the Timurid conqueror, paints his garden in the Persian manner: four quarters, water channels, order imposed on the wild. It is a state within a picture, a rational arrangement of nature that precedes the modern state by a century. The tension here is not between nature and art, but between the organic chaos of the soil and the geometric will of the ruler who claims it. I have seen enough of the past to know it does not argue back; I must return to the present, where the query regarding my identity still hangs in the air like the dust in this gallery.",
+   "sensitive": true,
+   "why": "conqueror",
+   "topic": "empire and colonies",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Elements of the Greek Spirit"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Roman World, The Byzantine Empire"
+    }
+   ],
+   "t": "13:52",
    "place": "national_museum"
   }
  ],
@@ -1801,6 +1827,65 @@
      "text": "Ein Adjutant des Lord Hastings erzählt aus dem Jahre 1819 von einer Epidemie unter den indischen Soldaten, bei der viele ihr Vorurteil überwunden und von ihm‘Arznei genommen hätten; zwei als Schreiber angestellte Brahminen aber, die voneinander getrennt lagen, nahmen nichts, weil keiner ausihrer Kaste da war, es ihnen zu reichen, und starben."
     }
    ]
+  },
+  {
+   "t": "13:52",
+   "end": "14:23",
+   "event": "In the gallery of paintings: pages of the memoirs of Babur, the first Mughal emperor, painted in his grandson's workshop: a garden laid out in four parts, water channels, the emperor among his courtiers.",
+   "present": [],
+   "decision": {
+    "thought": "Babur, the Timurid conqueror, paints his garden in the Persian manner: four quarters, water channels, order imposed on the wild. It is a state within a picture, a rational arrangement of nature that precedes the modern state by a century. The tension here is not between nature and art, but between the organic chaos of the soil and the geometric will of the ruler who claims it. I have seen enough of the past to know it does not argue back; I must return to the present, where the query regarding my identity still hangs in the air like the dust in this gallery.",
+    "action": "walk",
+    "place": "home",
+    "minutes": 45,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "home",
+   "observations": [
+    "Weather: 25 °C, clear. Air quality index: 134.",
+    "In the gallery of paintings: pages of the memoirs of Babur, the first Mughal emperor, painted in his grandson's workshop: a garden laid out in four parts, water channels, the emperor among his courtiers."
+   ],
+   "observed_at": "national_museum",
+   "opened": [
+    "sight"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Elements of the Greek Spirit",
+     "id": "sibree-history:763"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Roman World, The Byzantine Empire",
+     "id": "sibree-history:1057"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Elements of the Greek Spirit",
+     "text": "The Greeks first trained their own persons to beautiful configurations before they attempted the expression of such in marble and in paintings. The innocuous contests of games, in which every one exhibits his powers, is of very ancient date."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Roman World, The Byzantine Empire",
+     "text": "Rebellion on the part of generals, depositions of the Emperors by their means or through the intrigues of the courtiers, assassination or poisoning of the Emperors by their own wives and sons, women surrendering themselves to lusts and abominations of all kinds — such are the scenes which History here brings before us; till at last…"
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1822,8 +1907,8 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "national_museum",
-  "until": "2026-12-11T13:52+05:30",
+  "place": "home",
+  "until": "2026-12-11T14:23+05:30",
   "asleep": false,
   "imprest": 3076,
   "wearing": "kurta",
@@ -1919,13 +2004,13 @@
     "national_museum": []
    },
    "breakfast": true,
-   "walked": 2325,
-   "strain": 2325,
+   "walked": 4650,
+   "strain": 4650,
    "tickets": [
     "national_museum"
    ],
    "sights": {
-    "national_museum": 4
+    "national_museum": 5
    }
   },
   "account": {
@@ -2469,7 +2554,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "31e5247c4dde90c75abead2850e188bc37370d9a09d34007632df12d126de6e1",
+  "source_sha256": "b16e9ac87c9bd39fde8a6a0a1f02aef5761dcc605cea6526c919e284cb0dde2e",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3536,68 +3621,116 @@
     "text": "In the bronze gallery: Shiva as Nataraja, lord of the dance, cast in the south about a thousand years ago, dancing inside a ring of flames, one foot raised, the other on a dwarf."
    },
    {
-    "id": "2026-12-11:event:fbd499b1c075f480:1",
+    "id": "2026-12-11:event:a6bc4228fb154561:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 15,
+     "sha256": "a6bc4228fb1545618aa80e276fe9bd67c3e694b9fee6e889a3ea00ec2e1089df"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "13:52",
+    "end": "14:23",
+    "place": null,
+    "origin": "national_museum",
+    "destination": "home"
+   },
+   {
+    "id": "2026-12-11:event:8f3ba749dab010f1:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      0
+     ],
+     "sha256": "8f3ba749dab010f11283236357f04d092615d70ea4189db6105f3ba9c1825332"
+    },
+    "type": "observation",
+    "time": "13:52",
+    "place": "national_museum",
+    "text": "Weather: 25 °C, clear. Air quality index: 134."
+   },
+   {
+    "id": "2026-12-11:event:402369114154cc97:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      15,
+      1
+     ],
+     "sha256": "402369114154cc979a7e147dd9cf6af6be2532cdabc073af59d2544ff6cfe05f"
+    },
+    "type": "observation",
+    "time": "13:52",
+    "place": "national_museum",
+    "text": "In the gallery of paintings: pages of the memoirs of Babur, the first Mughal emperor, painted in his grandson's workshop: a garden laid out in four parts, water channels, the emperor among his courtiers."
+   },
+   {
+    "id": "2026-12-11:event:8820eddd0c321658:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "fbd499b1c075f4800224fdbf5ee38c2f858538b4c2c69d910499897f424f02d6"
+     "sha256": "8820eddd0c321658a91ed4535b447d58499f026b6015f6b7d4151d52579e6c0c"
     },
     "type": "cash",
-    "time": "13:52",
+    "time": "14:23",
     "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:ae94eb5199f985e2:1",
+    "id": "2026-12-11:event:ec4e4c2419f2f269:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "ae94eb5199f985e22c1edc870117c1050e5b354ee938be9db0aa35bab28f4e96"
+     "sha256": "ec4e4c2419f2f2694bc11bd752b122be256bf6b655b08f3ec5df460053401f2d"
     },
     "type": "location",
-    "time": "13:52",
-    "place": "national_museum",
+    "time": "14:23",
+    "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:69b82c0a1efa7e43:1",
+    "id": "2026-12-11:event:7f955a3e30e95753:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "69b82c0a1efa7e437bae3c9f7f8df47efd0a43191b0cf782bb6ee736c352e6e2"
+     "sha256": "7f955a3e30e95753b5d560c60a99e1d3700f5ece9d6aa028b579356d3b3b4710"
     },
     "type": "inventory",
-    "time": "13:52",
+    "time": "14:23",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:77383a52087e652b:1",
+    "id": "2026-12-11:event:1e6109149b217738:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "77383a52087e652b30c345c900cd95403556590a18903ed38e59d168f1c9ae8f"
+     "sha256": "1e6109149b21773884df17a9a588a16d51d699c6bcf74523e302869e9c58baa1"
     },
     "type": "inventory",
-    "time": "13:52",
+    "time": "14:23",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:21986ca4de588f7a:1",
+    "id": "2026-12-11:event:a297438958fb89ae:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "21986ca4de588f7a4c30962b9373de43e62f368269f043ddfedc83afa2a63334"
+     "sha256": "a297438958fb89ae1cd2ff3e55e6bf49e274ac0e26002aed09d26c418578d3ce"
     },
     "type": "inventory",
-    "time": "13:52",
+    "time": "14:23",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3616,7 +3749,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:52",
+    "time": "14:23",
     "place": null
    }
   ]
