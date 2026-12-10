@@ -6,6 +6,7 @@ interface the world will use.
 import copy
 import json
 import re
+from datetime import date
 
 
 PLACES = ["home", "lodhi", "safdarjung", "khan", "gandhi", "gym", "iic", "estates"]
@@ -208,14 +209,16 @@ def manuscript_end(text, n=TAIL_CHARS):
     return "…" + window.strip()
 
 
-def render_sitting(when, place, thought, material=None, manuscript=None, words=SITTING_WORDS[0], chars=MATERIAL_CHARS[0]):
+def render_sitting(when, place, thought, material=None, manuscript=None, words=SITTING_WORDS[0], chars=MATERIAL_CHARS[0], letter=None):
     """The user message of a writing sitting in the compact form (HEGEL_WRITE_MATERIAL): the header (weekday, date, time, place); what he was
     thinking as he sat down; what is before him; the end of his latest manuscript, when there is one; and the request, with WRITE_FORMAT.
 
     when: a datetime; place: the place as he knows it (its short name); thought: his decision's thought; material: {title, source, text},
     the piece he read most recently today, uncut (its text is quoted as data, cut at a sentence end to `chars`, and each line set after
     QUOTE_MARK), or None; manuscript: {title, text}, his latest manuscript with the text of its latest sitting (its end is shown, at most
-    TAIL_CHARS), or None. It reads nothing and changes nothing: the same arguments give the same message."""
+    TAIL_CHARS), or None; letter: {name, date, text}, the last letter to him (HEGEL_CORRESPONDENT), quoted and cut as the piece is, or None
+    (the training rows have none, so their sittings are as before). It reads nothing and changes nothing: the same arguments give the same
+    message."""
     from .clock import long_date
     parts = [f"{long_date(when)}, {when.strftime('%H:%M')} Delhi time. You are at: {place}."]
     if thought and thought.strip():
@@ -226,12 +229,22 @@ def render_sitting(when, place, thought, material=None, manuscript=None, words=S
         head = ", ".join(x for x in (source, f"“{title}”" if title else "") if x)
         body = "\n".join(QUOTE_MARK + line for line in text.splitlines())
         parts.append("Before you:" + (f" {head}." if head else "") + ("\n" + body if body else ""))
-    else:
+    said = cut_material(quoted((letter or {}).get("text")), chars)
+    if said:
+        try:
+            of = long_date(date.fromisoformat(letter.get("date") or ""))
+        except ValueError:
+            of = " ".join(str(letter.get("date") or "").split())
+        who = heading(letter.get("name")) or "Your correspondent"
+        lines = "\n".join(QUOTE_MARK + line for line in said.splitlines())
+        parts.append(("Also before you: " if len(parts) > 1 and parts[-1].startswith("Before you:") else "Before you: ")
+                     + f"{who}'s last letter to you" + (f", of {of}" if of else "") + ":\n" + lines)
+    if not (source or title or text or said):
         parts.append(f"Before you: {NOTHING_BEFORE}.")
     end = manuscript_end(manuscript.get("text")) if manuscript else ""
     if end:
         parts.append(f"The end of your manuscript “{' '.join(manuscript['title'].split())}”:\n{end}")
-    parts.append(SITTING_REQUEST.format(words=words) + (QUOTED_NOTE if text else "") + (SITTING_GOES_ON if end else SITTING_NEW)
+    parts.append(SITTING_REQUEST.format(words=words) + (QUOTED_NOTE if text or said else "") + (SITTING_GOES_ON if end else SITTING_NEW)
                  + WRITE_FORMAT)
     return "\n\n".join(parts)
 

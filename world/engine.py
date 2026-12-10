@@ -718,13 +718,16 @@ class Engine:
 
     def sitting(self, day, ctx, st, ans, plan):
         """HEGEL_WRITE_MATERIAL: the user message of the writing call in the compact form (contract.render_sitting), for the moment he sits down
-        where the decision takes him: his decision's thought, the piece he read most recently today and the end of his latest manuscript."""
+        where the decision takes him: his decision's thought, the piece he read most recently today, the last letter to him (as the writing
+        request without the switch shows it, when the post is on) and the end of his latest manuscript."""
         dest = plan.get("dest") or ans["place"]
         place = (self.world.places.get(dest) or {}).get("short") or dest
         manuscript = self.latest_manuscript(day, st)
         ctx["sitting_title"] = manuscript["title"] if manuscript else None
+        letter = post.last_letter_of(st, self.post_card()) if st.get("post") else None
         return contract.render_sitting(plan.get("arrival") or ctx["t"], place, ans.get("thought"), self.material(ctx, st), manuscript,
-                                       words=getattr(self.cfg, "write_words", 300), chars=getattr(self.cfg, "write_material_chars", 800))
+                                       words=getattr(self.cfg, "write_words", 300), chars=getattr(self.cfg, "write_material_chars", 800),
+                                       letter=letter)
 
     def material(self, ctx, st):
         """HEGEL_WRITE_MATERIAL: the piece of the papers he read most recently today, {title, source, text}, or None (the papers off, or nothing
