@@ -330,6 +330,13 @@
    "mode": "inside",
    "at": "national_museum",
    "now": "At the National Museum."
+  },
+  {
+   "from": "12:02",
+   "to": "12:47",
+   "mode": "inside",
+   "at": "national_museum",
+   "now": "At the National Museum."
   }
  ],
  "entries": [
@@ -718,6 +725,25 @@
    "price": 650,
    "charge_id": "charge:20",
    "t": "11:47",
+   "place": "national_museum"
+  },
+  {
+   "k": "diary",
+   "text": "The grey schist stands in the gallery, the robe falling in regular folds that mimic the drape of a Hellenic mantle. Here, the rigid nature of the caste system yields to the form of the artist, and the face, though half-closed in meditation, bears the calm of a Greek god. It is a strange hybrid: the spirit of the East taking on the body of the West, a moment where the unconsciousness of the Orient is made visible through the sensuous form of art.",
+   "sensitive": true,
+   "why": "caste",
+   "topic": "caste",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Indien, Das Rechtswesen"
+    }
+   ],
+   "t": "12:02",
    "place": "national_museum"
   }
  ],
@@ -1457,6 +1483,65 @@
      "text": "Diese abi Sittlichkeit, so. höchst schön, u liebenswürdig und interessant sie ist in ihrer Erscheinung, ist dennoch nicht der höchste Standpunkt des geistigen elbstbewußtseins; es fehlt ihr die unendliche Form, eben jene Reflexion des Denkens in sich, die Befreiung von dem natürlichen Momente, dem Sinnlichen…"
     }
    ]
+  },
+  {
+   "t": "12:02",
+   "end": "12:47",
+   "event": "In the Gandhara gallery: a standing Buddha in grey schist from the north-west, the robe falling in deep, regular folds like a Greek mantle, the face calm and the eyes half closed.",
+   "present": [],
+   "decision": {
+    "thought": "The grey schist stands in the gallery, the robe falling in regular folds that mimic the drape of a Hellenic mantle. Here, the rigid nature of the caste system yields to the form of the artist, and the face, though half-closed in meditation, bears the calm of a Greek god. It is a strange hybrid: the spirit of the East taking on the body of the West, a moment where the unconsciousness of the Orient is made visible through the sensuous form of art.",
+    "action": "stay",
+    "place": "national_museum",
+    "minutes": 45,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 24 °C, clear. Air quality index: 131.",
+    "In the Gandhara gallery: a standing Buddha in grey schist from the north-west, the robe falling in deep, regular folds like a Greek mantle, the face calm and the eyes half closed."
+   ],
+   "observed_at": "national_museum",
+   "opened": [
+    "sight"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.4,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "id": "sibree-history:536"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Indien, Das Rechtswesen",
+     "id": "welt-2:359"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "text": "We shall not examine the special individualities of these peoples, but merely characterize their Religion, which constitutes the most interesting side of their existence. The Keligion of these peoples is Buddhism, which is the most widely extended religion on our globe. In China Buddha is reverenced as!be; in Ceylon as Gautama; in Thibet and among the"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Indien, Das Rechtswesen",
+     "text": "Daß Buddhisten damit gemeint sind, erhellt aus dem Namen: Samanä, mit dem Gautama bezeichnet wird. Buddha kommt zunächst als eine der Inkarnationen der Gottheit vor, ferner als einer der lunarischen Könige, denen die solarischen Könige gegenüberstehen, endlich als alter Lehrer. Seine letzten Schüler werden von den Buddhisten “= verehrt."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1479,7 +1564,7 @@
  "complete": false,
  "state": {
   "place": "national_museum",
-  "until": "2026-12-11T12:02+05:30",
+  "until": "2026-12-11T12:47+05:30",
   "asleep": false,
   "imprest": 3076,
   "wearing": "kurta",
@@ -1579,7 +1664,10 @@
    "strain": 2325,
    "tickets": [
     "national_museum"
-   ]
+   ],
+   "sights": {
+    "national_museum": 1
+   }
   },
   "account": {
    "advance": 15000,
@@ -2122,7 +2210,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "8b45b9b40e9c4192a1886f5c718125e4f4e4c49c0004e8f9202eb15bfb5e843f",
+  "source_sha256": "d220cc8849e25b561a60bc3ac5064d3bccde19cb446bdd5067e0308ff8d37f16",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3005,68 +3093,114 @@
     "text": "You arrive at the National Museum, Janpath. It closes at 18:00."
    },
    {
-    "id": "2026-12-11:event:261a6ed68c5f33a4:1",
+    "id": "2026-12-11:event:36a0e5b89bb00eff:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 11,
+     "sha256": "36a0e5b89bb00efff548be3a62793660ae15994f1541d4687e98a29aa0294b46"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "12:02",
+    "end": "12:47",
+    "place": "national_museum"
+   },
+   {
+    "id": "2026-12-11:event:abaad12a20ebc482:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      11,
+      0
+     ],
+     "sha256": "abaad12a20ebc482de55b194372c058fd6d6e5aec2638608377586fb94db3583"
+    },
+    "type": "observation",
+    "time": "12:02",
+    "place": "national_museum",
+    "text": "Weather: 24 °C, clear. Air quality index: 131."
+   },
+   {
+    "id": "2026-12-11:event:1c68caafed5d264e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      11,
+      1
+     ],
+     "sha256": "1c68caafed5d264ef1cbcaf980fca569b8b7ec745e10f3569b7afa233952e55c"
+    },
+    "type": "observation",
+    "time": "12:02",
+    "place": "national_museum",
+    "text": "In the Gandhara gallery: a standing Buddha in grey schist from the north-west, the robe falling in deep, regular folds like a Greek mantle, the face calm and the eyes half closed."
+   },
+   {
+    "id": "2026-12-11:event:bfa874ddf2c70ee8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "261a6ed68c5f33a4d96edc457cbdc5df3f0dca940f5e0aa085988641687ef474"
+     "sha256": "bfa874ddf2c70ee8cdfca08cf4ce1b465566747e543b419c6c0fdeb290b9d1d9"
     },
     "type": "cash",
-    "time": "12:02",
+    "time": "12:47",
     "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:cf3826871bca194f:1",
+    "id": "2026-12-11:event:37b129d9cda1a9fe:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "cf3826871bca194f936613de1c702dffb63151d271e531d3259c6f39d47b4236"
+     "sha256": "37b129d9cda1a9fe21489c59cc24970d81e129c0f4164168688a68c9765a3fff"
     },
     "type": "location",
-    "time": "12:02",
+    "time": "12:47",
     "place": "national_museum",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:b8af6954d84b6988:1",
+    "id": "2026-12-11:event:9d0ea95e6346ba31:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b8af6954d84b69884539471052d35a86d0d4a0cc34f3805f6dbdae22d3b9f93a"
+     "sha256": "9d0ea95e6346ba31d2cd10e4bd59b9f7d845fe3f2c29c00273fb0a0bd4300ae6"
     },
     "type": "inventory",
-    "time": "12:02",
+    "time": "12:47",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:82cac9200c9ddce3:1",
+    "id": "2026-12-11:event:2fa552fbf55519fe:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "82cac9200c9ddce34a486fef098976f99c559da299da72ec74fbcac593735a13"
+     "sha256": "2fa552fbf55519fe2591c229e65413f26534c119aa0d4726fa0f22daff811c93"
     },
     "type": "inventory",
-    "time": "12:02",
+    "time": "12:47",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:c711a05bfac332e6:1",
+    "id": "2026-12-11:event:7e9b4742de48d7b3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "c711a05bfac332e6ffdbfdf635171a019ea0ed9d6078e709880bbac7e23b5415"
+     "sha256": "7e9b4742de48d7b3608a3edf741a45a168740008cfe011fa3534679d2e237624"
     },
     "type": "inventory",
-    "time": "12:02",
+    "time": "12:47",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3085,7 +3219,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "12:02",
+    "time": "12:47",
     "place": null
    }
   ]
