@@ -59,13 +59,23 @@ class BriefTest(unittest.TestCase):
         self.assertEqual(nr.check_reply(passage("b:1"), "not json")[1], ["not json"])
         self.assertEqual(nr.check_reply(passage("b:1"), json.dumps({"subject": "x"}))[1], ["fields"])
 
-    def test_a_thought_or_question_that_gives_the_answer_gives_way_to_the_open_question(self):
-        rec, _ = nr.check_reply(passage("b:1"), reply(why="I want to show that the thing is a mere bundle.", reader_question="Why is the thing only a bundle?"))
-        self.assertEqual(rec["why"], nr.THINK_THROUGH + "How can a thing be one and many at once?")
-        self.assertEqual(rec["question"], "How can a thing be one and many at once?")
-        self.assertTrue(rec["why_replaced"] and rec["question_replaced"])
-        rec, _ = nr.check_reply(passage("b:1"), reply())
-        self.assertFalse(rec["why_replaced"] or rec["question_replaced"])
+    def test_a_thought_that_states_the_answer_gives_way_by_the_rows_kind(self):
+        rec, _ = nr.check_reply(passage("b:1"), reply(why="I need to explain how the thing becomes a mere bundle.",
+                                                      reader_question="Why is the thing only a bundle?"))
+        self.assertTrue(rec["why_states"] and rec["question_leads"])
+        self.assertEqual(nr.question_of(rec), "How can a thing be one and many at once?")
+        self.assertIn(nr.thought_of(rec, "question", "b:1"), nr.ASKED)
+        self.assertIn(nr.thought_of(rec, "notes", "b:1"), nr.NOTES_Q)
+        self.assertTrue(nr.thought_of(rec, "nothing", "b:1").endswith(": How can a thing be one and many at once?"))
+        rec, _ = nr.check_reply(passage("b:1"), reply(why="I want to show that the thing is a bundle."))
+        self.assertTrue(nr.thought_of(rec, "notes", "b:1").endswith(": Is a thing more than its properties?"))
+        rec, _ = nr.check_reply(passage("b:1"), reply(why="I need to reconsider estimates of thought that exist only in name."))
+        self.assertFalse(rec["why_states"] or rec["question_leads"])                 # a later relative "that" is no answer
+        self.assertEqual(nr.thought_of(rec, "notes", "b:1"), rec["why"])
+        self.assertEqual(nr.question_of(rec), "Is a thing more than its properties?")
+        rec, _ = nr.check_reply(passage("b:1"), reply(question="Why is the thing only a bundle?", why="I want to show that it is."))
+        self.assertTrue(rec["brief"].endswith("The question: Is a thing more than its properties?"))
+        self.assertIn(nr.thought_of(rec, "notes", "b:1"), nr.NOTES_Q)              # never the notes' own question twice
 
     def test_only_real_particulars_join_the_notes(self):
         text = "Meanwhile Kant said so (see § 34) in 1807. § 35. The \"Gott ist tot\" line and Gott again. Here it ends with words."

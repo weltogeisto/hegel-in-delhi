@@ -131,10 +131,20 @@ def missing_particulars(p, brief):
     return out
 
 
+# A thought that states his answer: the verb's own clause ("I want to show that ...", "explain how quantity becomes quality"), not a
+# later relative "that"; such a thought is replaced where the rows are built (thought_of), by the row's kind.
 WHY_STATES = re.compile(r"\b(?:explain|show|showing|demonstrate|argue|prove|establish|clarify|correct|expose|refute|reveal|illustrate|"
-                        r"examine|explore|understand|determine|investigate|consider|trace|distinguish|articulate)\b[^.?]*?\b(?:why|that|how)\b", re.I)
-LEADING = re.compile(r"\s*why\b", re.I)
-THINK_THROUGH = "I want to think a question through: "
+                        r"examine|explore|understand|determine|investigate|consider|trace|articulate|grasp|see|emphasi[sz]e|insist|"
+                        r"point out|make clear)\b(?:\s+[\w'-]+){0,3}?\s+(?:why|that|how)\b|\bby showing\b", re.I)
+LEADING = re.compile(r"\s*why\b", re.I)     # a reader's "Why ...?" presupposes the answer
+ASKING = ("A question I want to think through: ", "The question I sat down with: ", "What I keep coming back to: ",
+          "I want to get clear about this: ", "Something I have not yet thought through: ", "The question on my mind: ")
+ASKED = ("A reader's question has stayed with me since this morning.", "Someone has asked me something I cannot answer in a line.",
+         "I owe a reader a proper answer.", "A question came to me today, and it deserves more than a quick reply.",
+         "I want to answer the question I was asked, and answer it properly.", "The question I was given is better than it looks.")
+NOTES_Q = ("The question in my notes will not leave me alone.", "I want to work out the question I noted down.",
+           "My notes end in a question I have not answered yet.", "I have the material; the question at the end of it is what matters.",
+           "I want to think through what my notes leave open.", "The notes are ready; now the question they raise.")
 
 
 def check_reply(p, reply):
@@ -148,15 +158,13 @@ def check_reply(p, reply):
         return None, ["fields"]
     dropped = [x for k in ("others", "facts") for x in d[k] if shares_run(x, p["text"])]   # a line that copies the passage goes
     d = dict(d, others=[x for x in d["others"] if x not in dropped], facts=[x for x in d["facts"] if x not in dropped])
+    if LEADING.match(d["question"]) and not LEADING.match(d["reader_question"]):
+        d = dict(d, question=d["reader_question"])   # the notes end in an open question: a "Why ...?" there gives the answer away
     brief = compose(d)
     why, question = " ".join(d["why"].split()), " ".join(d["reader_question"].split())
-    open_q = " ".join(d["question"].split())
     rec = {"id": p["id"], "brief": brief, "dropped_lines": dropped, "why": why, "question": question, "fields": d,
-           "brief_words": len(brief.split()), "why_replaced": False, "question_replaced": False}
-    if WHY_STATES.search(why):        # the thought states his answer ("I want to show that ..."): the open question takes its place
-        rec["why"], rec["why_replaced"] = THINK_THROUGH + open_q, True
-    if LEADING.match(question):       # "Why is it that ...?" presupposes the answer; the brief's open question takes its place
-        rec["question"], rec["question_replaced"] = open_q, True
+           "open_question": " ".join(d["question"].split()), "brief_words": len(brief.split()),
+           "why_states": bool(WHY_STATES.search(why)), "question_leads": bool(LEADING.match(question))}
     problems = []                    # the length is judged where the rows are built: the notes must fit NOTES_CHARS whole
     for k in ("brief", "why", "question"):
         if shares_run(rec[k], p["text"]):
@@ -322,12 +330,33 @@ def previous_of(pid, ps):
     return q if q and p.get("heading") and q.get("heading") == p["heading"] else None
 
 
+def question_of(b):
+    """The reader's question a "question" row puts before him: the brief's open question when the reader's begins "Why"."""
+    return b["open_question"] if b["question_leads"] else b["question"]
+
+
+def thought_of(b, kind, pid):
+    """What he was thinking as he sat down: the brief's "why", unless it states his answer (WHY_STATES); then, by the row's kind and
+    never repeating what the sitting shows: a reader's question that stays with him (question rows), the reader's question or the
+    question his notes end in (notes rows), the brief's open question (an empty desk). The wording varies by the passage's id."""
+    if not b["why_states"]:
+        return b["why"]
+    h = int(hashlib.sha256(pid.encode()).hexdigest(), 16)
+    if kind == "question":
+        return ASKED[h % len(ASKED)]
+    if kind == "notes":
+        if b["question_leads"] or b["question"] == b["open_question"]:
+            return NOTES_Q[h % len(NOTES_Q)]
+        return ASKING[h % len(ASKING)] + b["question"]
+    return ASKING[h % len(ASKING)] + b["open_question"]
+
+
 def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=SEQ, served_system=None, briefed_texts=None):
     """(train, heldout, report). One row a usable passage of at most MAX_WORDS words with a kept brief (no problem; the brief made from
     this very text). Its prompt is the served writing call, system and user, through the server's chat template with thinking off; the
     user message is world.contract.render_sitting(when, place, why, material, manuscript) with:
       when, place: a day of October or November 2026 between 07:00 and 21:50, one of his places, by the seed;
-      thought: the brief's "why";
+      thought: the brief's "why", or in its place, when it states his answer, a line by the row's kind (thought_of);
       material: the notes (notes_of) as "Your notes"; for "question" rows the reader's question; for "nothing" rows none;
       manuscript: for about MANUSCRIPT_SHARE of the rows whose passage has at most TAIL_WORDS words and a previous passage in the same
         chapter that is not held out: that passage, under the chapter's title; the row then continues it, under the same title.
@@ -399,13 +428,14 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
                 continue
             material = {"source": NOTES, "title": None, "text": notes}
         elif kind == "question":
-            material = {"source": QUESTION_SOURCE, "title": None, "text": b["question"]}
+            material = {"source": QUESTION_SOURCE, "title": None, "text": question_of(b)}
         else:
             material = None
         day = FIRST_DAY + timedelta(days=rng.randrange(DAYS))
         when = datetime(day.year, day.month, day.day, rng.randrange(7, 22), rng.choice((0, 10, 20, 30, 40, 50)))
         place = rng.choice(PLACE_SHORTS)
-        user = contract.render_sitting(when, place, b["why"], material, manuscript)
+        why = thought_of(b, kind, pid)
+        user = contract.render_sitting(when, place, why, material, manuscript)
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         prompt = server.prompt(messages)
         target = target_of(title, manuscript is not None, text)
@@ -414,8 +444,10 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
             drop("over the sequence")
             continue
         row = {"id": f"t6a|{pid}", "prompt": prompt, "target": target, "kind": kind + ("+manuscript" if manuscript else ""),
-               "tokens": n, "passage": text, "messages": messages}
+               "tokens": n, "passage": text, "messages": messages, "thought_replaced": why != b["why"]}
         (heldout if pid in held_ids else train).append(row)
+    report["thoughts_replaced"] = sum(r["thought_replaced"] for r in train + heldout)
+    report["questions_opened"] = sum(r["kind"] == "question" and bs[r["id"].split("|", 1)[1]]["question_leads"] for r in train + heldout)
     report.update(train=len(train), heldout=len(heldout), kinds={k: sum(r["kind"] == k for r in train + heldout)
                                                                 for k in sorted({r["kind"] for r in train + heldout})},
                   tokens_max=max((r["tokens"] for r in train + heldout), default=0),
