@@ -1,0 +1,147 @@
+"""NEEDLE Training 6a rows (tools/needle_rows.py): the brief's checks, the passage as his piece, and rows in the served sitting form."""
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(REPO / "tools"))
+import needle_rows as nr  # noqa: E402
+from world import contract  # noqa: E402
+
+HEAD = "<|im_start|>system\n"
+
+
+class FakeServer:
+    """The chat template as the served one ends (thinking off); a token a word."""
+
+    def prompt(self, messages):
+        return "".join(f"<|im_start|>{m['role']}\n{m['content']}<|im_end|>\n" for m in messages) + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+
+    def tokens(self, text):
+        return len(text.split())
+
+
+def passage(pid, words=60, heading="Perception", bare=False, text=None, **more):
+    body = text or ("The thing is one and many. " * (words // 6 + 1)).strip()
+    p = {"id": pid, "source": pid.split(":")[0], "heading": heading, "words": len(body.split()), "excluded": False, "debris": False,
+         "torn": False, "scan_suspects": [], "unknown": [], "bare": bare,
+         "particulars": {} if bare else {"names": ["Kant"], "numbers": ["3", "1807"]}, "text": body}
+    p.update(more)
+    return p
+
+
+def reply(**more):
+    d = {"subject": "the thing and its properties", "others": ["Kant held that the thing in itself is unknown."], "facts": ["A book of 1807."],
+         "question": "How can a thing be one and many at once?", "why": "I want to settle what perception gives.",
+         "reader_question": "Is a thing more than its properties?"}
+    d.update(more)
+    return json.dumps(d)
+
+
+class BriefTest(unittest.TestCase):
+    def test_the_brief_is_composed_by_code_and_ends_with_the_question(self):
+        rec, problems = nr.check_reply(passage("b:1"), reply())
+        self.assertEqual(problems, [])
+        self.assertTrue(rec["brief"].startswith("The thing and its properties.") or rec["brief"].startswith("the thing and its properties."))
+        self.assertTrue(rec["brief"].endswith("The question: How can a thing be one and many at once?"))
+        self.assertEqual(rec["missing"], [])          # Kant and 1807 are in the brief; 3 is a small figure
+
+    def test_a_line_copying_eight_words_goes_and_a_cited_quotation_may_stay(self):
+        p = passage("b:1", text="He said that the whole is the true and nothing else is, and so on for many more words in this passage here today.")
+        rec, problems = nr.check_reply(p, reply(facts=["The whole is the true and nothing else is, and so on.", "\"the whole is the true and nothing else is, and so on\" is cited."]))
+        self.assertEqual(rec["dropped_lines"], ["The whole is the true and nothing else is, and so on."])
+        self.assertEqual(problems, [])
+
+    def test_a_reply_without_its_fields_is_refused(self):
+        self.assertEqual(nr.check_reply(passage("b:1"), "not json")[1], ["not json"])
+        self.assertEqual(nr.check_reply(passage("b:1"), json.dumps({"subject": "x"}))[1], ["fields"])
+
+    def test_what_the_passage_names_and_the_brief_does_not_is_missing(self):
+        rec, _ = nr.check_reply(passage("b:1"), reply(others=[], facts=[]))
+        self.assertEqual(sorted(rec["missing"]), ["names:Kant", "numbers:1807"])
+
+
+class OpeningTest(unittest.TestCase):
+    TAIL = " one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen."
+
+    def test_the_editors_marks_go_and_the_printers_capitals_too(self):
+        for given, want in (("§ 1. PHILOSOPHY misses", "Philosophy misses"), ("§ 53. (b) The Practical", "The Practical"),
+                            ("Addition.- — Man does", "Man does"), ("Note. — Philosophy at", "Philosophy at"), ("(3.) The third", "The third"),
+                            ("The neglect of", "The neglect of")):
+            self.assertTrue(nr.opening_cleaned(given + self.TAIL).startswith(want), given)
+
+    def test_a_short_passage_keeps_its_head(self):
+        self.assertEqual(nr.opening_cleaned("§ 1. Short."), "§ 1. Short.")
+
+
+class RowsTest(unittest.TestCase):
+    def setUp(self):
+        self.ps = [passage(f"bk:{i}", bare=i % 3 == 0) for i in range(1, 41)]
+        self.briefs = []
+        for p in self.ps:
+            rec, problems = nr.check_reply(p, reply())
+            self.briefs.append(dict(rec, problems=problems))
+        patcher = mock.patch.object(nr, "dictionary_words", return_value=frozenset({"perception"}))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def build(self, **kw):
+        return nr.build_rows(self.ps, self.briefs, FakeServer(), 2, held=5, served_system="SYSTEM", **kw)
+
+    def test_rows_are_the_served_sitting_and_the_writing_json(self):
+        train, held, report = self.build()
+        self.assertEqual((len(train), len(held)), (35, 5))
+        for r in train + held:
+            sys_msg, user = r["messages"]
+            self.assertEqual(sys_msg, {"role": "system", "content": "SYSTEM"})
+            self.assertEqual(r["prompt"], FakeServer().prompt(r["messages"]))
+            self.assertTrue(r["prompt"].endswith("\n\n"))
+            t = json.loads(r["target"])
+            self.assertEqual(list(t), ["title", "kind", "to", "continues", "text"])
+            self.assertEqual((t["kind"], t["to"]), ("essay", None))
+            self.assertLessEqual(len(t["title"]), 100)
+            self.assertEqual(t["continues"], "manuscript" in r["kind"])
+            if t["continues"]:
+                self.assertIn(f"The end of your manuscript “{t['title']}”", user["content"])
+            if r["kind"].startswith("nothing"):
+                self.assertIn("Before you: nothing but your own drafts.", user["content"])
+        self.assertEqual(len({r["id"] for r in train} & {r["id"] for r in held}), 0)
+
+    def test_question_and_empty_desk_rows_come_only_from_bare_passages(self):
+        train, held, _ = self.build()
+        bare = {p["id"] for p in self.ps if p["bare"]}
+        for r in train + held:
+            if r["kind"].split("+")[0] in ("question", "nothing"):
+                self.assertIn(r["id"].split("|", 1)[1], bare)
+
+    def test_a_row_over_the_sequence_is_dropped_never_cut(self):
+        train, held, report = self.build(seq=50)
+        self.assertEqual(train + held, [])
+        self.assertEqual(report["dropped"]["over the sequence"], 40)
+
+    def test_a_passage_changed_since_its_brief_is_dropped(self):
+        texts = {p["id"]: p["text"] for p in self.ps}
+        texts["bk:1"] = "another text"
+        train, held, report = self.build(briefed_texts=texts)
+        self.assertEqual(report["dropped"]["passage changed since its brief"], 1)
+
+    def test_a_heading_that_does_not_read_gives_way_to_the_subject(self):
+        p = passage("bk:1", heading="Ahsolvte Freedom")
+        b = dict(nr.check_reply(p, reply())[0], problems=[])
+        self.assertEqual(nr.title_of(p, b, {"freedom"}), "The thing and its properties")
+        self.assertEqual(nr.title_of(passage("bk:1", heading="Absolute Freedom"), b, {"absolute", "freedom"}), "Absolute Freedom")
+
+    def test_the_sitting_is_render_sitting_itself(self):
+        train, held, _ = self.build()
+        r = next(x for x in train if x["kind"] == "notes")
+        user = r["messages"][1]["content"]
+        self.assertTrue(user.endswith(contract.WRITE_FORMAT))
+        self.assertIn("What you were thinking as you sat down: I want to settle what perception gives.", user)
+        self.assertIn("Before you: Your notes.\n> ", user)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,432 @@
+#!/usr/bin/env python3
+"""NEEDLE Training 6a (pc/NEEDLE.md): the rows of his writing sitting, built from his English passages (tools/needle_passages.py).
+
+    python3 tools/needle_rows.py briefs  --passages P/PASSAGES.jsonl --out DIR [--streams 3]   # REQUESTS-briefs-<n>.jsonl, one call a passage
+    python3 tools/needle_rows.py check   --passages P/PASSAGES.jsonl --replies DIR/REPLIES-briefs-*.jsonl --out DIR/BRIEFS.jsonl
+    python3 tools/needle_rows.py rows    --passages P/PASSAGES.jsonl --briefs DIR/BRIEFS.jsonl --out DIR --template-server URL
+
+**briefs:** plain Qwen (no adapter, thinking off, temperature 0, a fixed seed) reads each candidate passage once and gives, as one JSON
+object (BRIEF_SCHEMA): the brief (BRIEF: what lay before him and the question the passage answers, at most 120 words, never his own
+thesis or a step of his argument), "why" (one sentence of why he sits down to write about it: the thinking line) and "question" (a
+reader's question the passage answers, for the rows that put a question before him). A candidate is a passage that is not excluded,
+not debris and not torn; whether it is usable is decided again when the rows are built, so a later mend of the passages keeps its brief
+(the passage's id stays).
+
+**check:** the gates on each reply (pc/NEEDLE.md): the object parses and holds the three fields; the brief has at most BRIEF_WORDS words
+and shares no run of COPY_RUN words with the passage (nor do why and question); the particulars of the passage (figures, years, names,
+quoted titles, as tools/needle_passages.py finds them) are counted when they are missing from the brief (symmetry: a row whose
+passage states what its brief does not would teach him to invent; such a row is kept only when nothing is missing).
+
+**rows:** see build_rows: TRAIN.jsonl, HELDOUT.jsonl ({id, prompt, target} for pc/train_letters.py, with kind, tokens,
+passage and messages beside them) and ROWS.json (the counts, the drops and the hashes).
+"""
+import argparse
+import hashlib
+import json
+import random
+import re
+import sys
+import urllib.request
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(REPO / "tools"))
+
+SEED = 1831
+BRIEF_WORDS = 120
+COPY_RUN = 8                 # pc/NEEDLE.md: a brief that shares an 8-word run with its passage is dropped
+BRIEF = """You prepare the desk of a philosopher before he sits down to write. You are given a passage he wrote and the heading it stands under. Note only what lay before him: what he was writing about, what others had said, the facts he used, and the question he set out to answer. Leave out everything he himself thought: someone else must be able to write his argument from your notes without your notes giving any of it away.
+
+Answer with one JSON object:
+- "subject": what the passage is about, in at most 12 words, as a topic (a noun phrase), not a claim.
+- "others": a list of the views, claims or sayings of OTHER people or schools that the passage reports or argues against, each one short sentence saying whose view it is ("Some hold that ...", "Kant held that ...", "The common view is that ..."). Only views the passage itself attributes to others; never the writer's own. Often this list is empty.
+- "facts": a list of the facts the passage uses, each one short line: names, events, places, dates, figures, titles of books, and any quotation it cites (with its source). Never the writer's judgments or conclusions. Often this list is empty.
+- "question": the question the passage answers, in one sentence of at most 25 words. It must be open: it must not contain or presuppose his answer, nor his special terms for it.
+- "why": one sentence in the first person ("I ..."), of why he sits down now to write about this, without his answer.
+- "reader_question": one question a thoughtful reader might put to him, in one sentence of at most 25 words, that the passage answers, without its answer.
+Use plain present-day English, in your own words: do not copy six words in a row from the passage, except a quotation the passage itself cites, which you give in quotation marks. Do not note the heading, section numbers or what kind of text it is. Do not mention "the passage", "the text" or "the author"."""
+BRIEF_SCHEMA = {"type": "object", "properties": {"subject": {"type": "string"}, "others": {"type": "array", "items": {"type": "string"}},
+                                                 "facts": {"type": "array", "items": {"type": "string"}}, "question": {"type": "string"},
+                                                 "why": {"type": "string"}, "reader_question": {"type": "string"}},
+                "required": ["subject", "others", "facts", "question", "why", "reader_question"], "additionalProperties": False}
+
+
+def compose(d):
+    """The brief, as code writes it from the fields: the subject, then what others said, then the facts, then the question."""
+    parts = [d["subject"].strip().rstrip(".") + "."]
+    parts += [x.strip() if x.strip()[-1:] in ".!?\"'”" else x.strip() + "." for x in d["others"] if x.strip()]
+    parts += [x.strip() if x.strip()[-1:] in ".!?\"'”" else x.strip() + "." for x in d["facts"] if x.strip()]
+    parts.append("The question: " + d["question"].strip())
+    return " ".join(" ".join(parts).split())
+
+
+def rows(path):
+    return [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def put(path, items):
+    body = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in items)
+    Path(path).write_text(body, encoding="utf-8", newline="\n")
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+
+def candidate(p):
+    """A passage that may become a row: not excluded, no debris, not torn (scan words are judged again when the rows are built)."""
+    return not p["excluded"] and not p["debris"] and not p["torn"] and len(p.get("unknown", [])) <= 6
+
+
+def brief_request(p):
+    user = (f"Heading: {p['heading']}\n\n" if p.get("heading") else "") + "Passage:\n" + p["text"]
+    return {"id": f"brief|{p['id']}", "messages": [{"role": "system", "content": BRIEF}, {"role": "user", "content": user}],
+            "params": {"seed": SEED, "temperature": 0, "max_tokens": 600, "cache_prompt": False}, "schema": BRIEF_SCHEMA}
+
+
+def cmd_briefs(passages, out, streams=3):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    cands = [p for p in rows(passages) if candidate(p)]
+    reqs = [brief_request(p) for p in cands]
+    shas = [put(out / f"REQUESTS-briefs-{n}.jsonl", reqs[n::streams]) for n in range(streams)]
+    return {"candidates": len(cands), "streams": streams, "sha256": shas}
+
+
+def word_list(text):
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+QUOTED = re.compile(r"[\"“][^\"”]{0,600}[\"”]|(?<![A-Za-z])['‘][^'’]{0,400}['’](?![A-Za-z])")
+
+
+def shares_run(a, b, n=COPY_RUN):
+    """Whether text a shares a run of n words with text b (case and marks ignored), leaving out what a gives in quotation marks: a
+    quotation the passage cites is material, and the brief may give it word for word."""
+    wa, wb = word_list(QUOTED.sub(" | ", a)), word_list(b)
+    grams = {tuple(wb[i:i + n]) for i in range(len(wb) - n + 1)}
+    return any(tuple(wa[i:i + n]) in grams for i in range(len(wa) - n + 1))
+
+
+SMALL = 20        # a figure up to this is mostly a list's or a section's number, not a fact the brief must give
+
+
+def missing_particulars(p, brief):
+    """The particulars of the passage (tools/needle_passages.py particulars: figures, years, names, quoted titles ...) that the brief
+    does not hold, compared word by word in small letters; small figures, Roman numerals and number words are left out (they number
+    lists and sections, or count what the argument counts)."""
+    have = " " + " ".join(word_list(brief)) + " "
+    out = []
+    for kind, items in (p.get("particulars") or {}).items():
+        if kind in ("roman", "number_words"):
+            continue
+        for x in items:
+            if kind == "numbers" and re.fullmatch(r"\d+", str(x)) and int(x) <= SMALL:
+                continue
+            w = " ".join(word_list(str(x)))
+            if w and f" {w} " not in have:
+                out.append(f"{kind}:{x}")
+    return out
+
+
+def check_reply(p, reply):
+    """(record, problems) for one reply to a brief request: the brief composed by code from the fields (compose)."""
+    try:
+        d = json.loads(reply)
+    except (TypeError, ValueError):
+        return None, ["not json"]
+    if (not isinstance(d, dict) or not all(isinstance(d.get(k), str) and d[k].strip() for k in ("subject", "question", "why", "reader_question"))
+            or not all(isinstance(d.get(k), list) and all(isinstance(x, str) for x in d[k]) for k in ("others", "facts"))):
+        return None, ["fields"]
+    dropped = [x for k in ("others", "facts") for x in d[k] if shares_run(x, p["text"])]   # a line that copies the passage goes
+    d = dict(d, others=[x for x in d["others"] if x not in dropped], facts=[x for x in d["facts"] if x not in dropped])
+    brief = compose(d)
+    rec = {"id": p["id"], "brief": brief, "dropped_lines": dropped, "why": " ".join(d["why"].split()), "question": " ".join(d["reader_question"].split()),
+           "fields": d, "brief_words": len(brief.split())}
+    problems = []                    # the length is judged where the rows are built: the notes must fit NOTES_CHARS whole
+    for k in ("brief", "why", "question"):
+        if shares_run(rec[k], p["text"]):
+            problems.append(f"{k} copies the passage")
+    rec["missing"] = missing_particulars(p, brief)
+    return rec, problems
+
+
+def cmd_check(passages, replies, out):
+    ps = {p["id"]: p for p in rows(passages)}
+    got, bad = [], {}
+    for f in replies:
+        for r in rows(f):
+            pid = r["id"].split("|", 1)[1]
+            rec, problems = check_reply(ps[pid], r.get("reply"))
+            if rec is None or problems:
+                bad[pid] = problems
+                if rec is None:
+                    continue
+            got.append(dict(rec, problems=problems))
+    got.sort(key=lambda r: r["id"])
+    sha = put(out, got)
+    return {"replies": len(got) + sum(1 for v in bad.values() if v in (["not json"], ["fields"])), "kept": sum(not r["problems"] for r in got),
+            "problems": {k: sum(k in v for v in bad.values()) for k in {x for v in bad.values() for x in v}},
+            "with_missing": sum(bool(r["missing"]) for r in got if not r["problems"]), "sha256": sha}
+
+
+# ── the rows ────────────────────────────────────────────────────────
+SEQ = 1536                    # the trainer's --seq: Training 5's, proven at 23.2 GiB reserved (pc/NEEDLE.md: "otherwise 1,536")
+SEQ_MARGIN = 8                # the rows are counted by the server's tokenizer; the trainer counts again with the model's, and must drop none
+MAX_WORDS, TAIL_WORDS, NOTES_CHARS = 300, 220, 800   # pc/NEEDLE.md's budget at 1,536: passages, the manuscript tail, the material
+HELD = 100
+QUESTION_SHARE, NOTHING_SHARE, MANUSCRIPT_SHARE = 0.15, 0.10, 0.15
+NOTES = "Your notes"
+QUESTION_SOURCE = "A reader's question"
+TITLE_MAX = 100
+FIRST_DAY, DAYS = date(2026, 10, 1), 61               # October and November 2026
+PLACE_SHORTS = ("home", "Lodhi Gardens", "Khan Market", "the IIC", "the Gymkhana", "Gandhi Smriti", "Safdarjung's Tomb", "the Directorate")
+READ_WORD = 3                 # a heading's word not in the dictionary must stand at least this often in the passages' text
+
+
+def usable(p, unknown_max):
+    """tools/needle_passages.py's usable: not excluded, no debris, not torn, no scan suspect, at most unknown_max unknown words."""
+    return (not p["excluded"] and not p["debris"] and not p["torn"] and not p["scan_suspects"]
+            and len(p.get("unknown", [])) <= unknown_max)
+
+
+def cut_title(text, n=TITLE_MAX):
+    """text in one line, cut at a word to at most n characters, without a closing mark."""
+    t = " ".join(text.split()).strip(" .;:,")
+    if len(t) > n:
+        t = t[:n + 1].rsplit(" ", 1)[0].rstrip(" .;:,—-")
+    return t
+
+
+def title_of(p, brief, known):
+    """The title of the piece: the chapter's heading, when every word of it reads (in the dictionary, or often in the passages' text);
+    else the brief's subject. At most TITLE_MAX characters (WRITE_SCHEMA)."""
+    h = " ".join((p.get("heading") or "").split())
+    if h and all(w.lower() in known for w in re.findall(r"[A-Za-z]{3,}", h)):
+        return cut_title(h)
+    subject = cut_title(brief["fields"]["subject"])
+    return subject[:1].upper() + subject[1:]
+
+
+OPENING = re.compile(r"^(?:\s*(?:§+\s*\d+[a-z]?\.?|\(?\d{1,3}\.?\)|\d{1,3}\.(?=\s)|\(?[a-z]\)|[a-z]\.(?=\s)|[IVX]{1,5}\.(?=\s)"
+                     r"|(?:Note|Addition|Remark)\.?[\s\-—–]*))+\s*")
+CAPS_WORD = re.compile(r"^([A-Z])([A-Z’']+)(?=\s+[a-z])")
+
+
+def opening_cleaned(text):
+    """The passage as his piece: without the editor's marks at its head (a section's §, a number, a list letter, "Note. —",
+    "Addition. —"), and with a first word in capitals (the printer's) in ordinary letters."""
+    t = OPENING.sub("", text, count=1)
+    t = CAPS_WORD.sub(lambda m: m.group(1) + m.group(2).lower(), t, count=1)
+    return t if len(t.split()) >= 20 else text
+
+
+def notes_of(b, text):
+    """The notes before him: the brief, and what the passage (as text, his piece) names that the brief does not, so that the passage
+    states nothing the material does not give (the symmetry rule)."""
+    extra = [v for v in (x.split(":", 1)[1] for x in b["missing"]) if v in text]
+    return b["brief"] + (" Also in the material: " + "; ".join(extra) + "." if extra else "")
+
+
+def target_of(title, continues, text):
+    return json.dumps({"title": title, "kind": "essay", "to": None, "continues": continues, "text": text}, ensure_ascii=False)
+
+
+def post(url, body, timeout=120):
+    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+class Server:
+    """The plain server's /apply-template and /tokenize: the prompt as the served writing call makes it, thinking off."""
+
+    def __init__(self, url):
+        self.url = url.rstrip("/")
+
+    def prompt(self, messages):
+        return post(self.url + "/apply-template", {"messages": messages, "chat_template_kwargs": {"enable_thinking": False}})["prompt"]
+
+    def tokens(self, text):
+        return len(post(self.url + "/tokenize", {"content": text, "add_special": False, "parse_special": True})["tokens"])
+
+
+def plan_kinds(ids, bare, rng):
+    """{passage id: kind}: "question" and "nothing" only for bare passages (no particulars: the question and the empty desk give no fact,
+    so the passage may state none), in the ratio QUESTION_SHARE : NOTHING_SHARE of all rows, as far as the bare passages go; "notes"
+    for the rest."""
+    want_q, want_n = round(QUESTION_SHARE * len(ids)), round(NOTHING_SHARE * len(ids))
+    pool = [i for i in ids if i in bare]
+    rng.shuffle(pool)
+    if len(pool) < want_q + want_n:
+        want_q = round(len(pool) * QUESTION_SHARE / (QUESTION_SHARE + NOTHING_SHARE))
+        want_n = len(pool) - want_q
+    kinds = {i: "notes" for i in ids}
+    kinds.update({i: "question" for i in pool[:want_q]})
+    kinds.update({i: "nothing" for i in pool[want_q:want_q + want_n]})
+    return kinds
+
+
+def previous_of(pid, ps):
+    """The passage before this one in the same chapter (the same book and the same heading, not empty), or None."""
+    src, n = pid.rsplit(":", 1)
+    q = ps.get(f"{src}:{int(n) - 1}")
+    p = ps[pid]
+    return q if q and p.get("heading") and q.get("heading") == p["heading"] else None
+
+
+def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=SEQ, served_system=None, briefed_texts=None):
+    """(train, heldout, report). One row a usable passage of at most MAX_WORDS words with a kept brief (no problem; the brief made from
+    this very text). Its prompt is the served writing call, system and user, through the server's chat template with thinking off; the
+    user message is world.contract.render_sitting(when, place, why, material, manuscript) with:
+      when, place: a day of October or November 2026 between 07:00 and 21:50, one of his places, by the seed;
+      thought: the brief's "why";
+      material: the notes (notes_of) as "Your notes"; for "question" rows the reader's question; for "nothing" rows none;
+      manuscript: for about MANUSCRIPT_SHARE of the rows whose passage has at most TAIL_WORDS words and a previous passage in the same
+        chapter that is not held out: that passage, under the chapter's title; the row then continues it, under the same title.
+    The target is the writing call's JSON (WRITE_SCHEMA's order): the title (title_of), "essay", null, continues, and the passage.
+    A row longer than seq - SEQ_MARGIN tokens (the server's count of prompt + target + the end token) is dropped, never cut; so is one
+    whose notes pass NOTES_CHARS (render_sitting would cut them, and with them the question)."""
+    from world import contract
+    rng = random.Random(seed)
+    ps = {p["id"]: p for p in passages}
+    known = set(dictionary_words())
+    counts = {}
+    for p in passages:
+        for w in re.findall(r"[a-z]{3,}", p["text"].lower()):
+            counts[w] = counts.get(w, 0) + 1
+    known |= {w for w, c in counts.items() if c >= READ_WORD}
+    report = {"passages": len(passages), "briefs": len(briefs), "dropped": {}}
+
+    def drop(why):
+        report["dropped"][why] = report["dropped"].get(why, 0) + 1
+
+    bs = {}
+    for b in briefs:
+        p = ps.get(b["id"])
+        if p is None:
+            drop("brief without passage")
+        elif b["problems"]:
+            drop("brief problem")
+        elif briefed_texts is not None and briefed_texts.get(b["id"]) != p["text"]:
+            drop("passage changed since its brief")
+        elif not usable(p, unknown_max):
+            drop("passage not usable")
+        elif p["words"] > MAX_WORDS:
+            drop("passage over the words")
+        else:
+            bs[b["id"]] = b
+    ids = sorted(bs)
+    rng.shuffle(ids)
+    held_ids = set(ids[:held])
+    kinds = plan_kinds(ids, {i for i in ids if ps[i]["bare"]}, rng)
+    tail_ok = [i for i in ids if kinds[i] == "notes" and ps[i]["words"] <= TAIL_WORDS and previous_of(i, ps)
+               and previous_of(i, ps)["id"] not in held_ids]
+    rng.shuffle(tail_ok)
+    with_tail = set(tail_ok[:round(MANUSCRIPT_SHARE * len(ids))])
+    system = served_system if served_system is not None else served()
+    train, heldout = [], []
+    for pid in sorted(ids):
+        p, b = ps[pid], bs[pid]
+        kind = kinds[pid]
+        title = title_of(p, b, known)
+        manuscript = None
+        if pid in with_tail:
+            prev = previous_of(pid, ps)
+            title = title_of(prev, bs[prev["id"]], known) if prev["id"] in bs else title
+            manuscript = {"title": title, "text": prev["text"]}
+        text = opening_cleaned(p["text"])
+        if kind == "notes":
+            notes = notes_of(b, text)
+            if len(notes) > NOTES_CHARS:
+                drop("notes over the characters")
+                continue
+            material = {"source": NOTES, "title": None, "text": notes}
+        elif kind == "question":
+            material = {"source": QUESTION_SOURCE, "title": None, "text": b["question"]}
+        else:
+            material = None
+        day = FIRST_DAY + timedelta(days=rng.randrange(DAYS))
+        when = datetime(day.year, day.month, day.day, rng.randrange(7, 22), rng.choice((0, 10, 20, 30, 40, 50)))
+        place = rng.choice(PLACE_SHORTS)
+        user = contract.render_sitting(when, place, b["why"], material, manuscript)
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        prompt = server.prompt(messages)
+        target = target_of(title, manuscript is not None, text)
+        n = server.tokens(prompt) + server.tokens(target) + 1
+        if n > seq - SEQ_MARGIN:
+            drop("over the sequence")
+            continue
+        row = {"id": f"t6a|{pid}", "prompt": prompt, "target": target, "kind": kind + ("+manuscript" if manuscript else ""),
+               "tokens": n, "passage": text, "messages": messages}
+        (heldout if pid in held_ids else train).append(row)
+    report.update(train=len(train), heldout=len(heldout), kinds={k: sum(r["kind"] == k for r in train + heldout)
+                                                                for k in sorted({r["kind"] for r in train + heldout})},
+                  tokens_max=max((r["tokens"] for r in train + heldout), default=0),
+                  words=sum(ps[r["id"].split("|", 1)[1]]["words"] for r in train))
+    return train, heldout, report
+
+
+def dictionary_words():
+    import needle_passages
+    return needle_passages.dictionary()
+
+
+def served():
+    """The writing call's system message, as the engine serves it (tests/test_soul_write.py SERVED)."""
+    from world.task_prompt import CONTRACTS
+    return (REPO / "mind/soul-write.md").read_text(encoding="utf-8").rstrip() + "\n\n## This call\n\n" + CONTRACTS["writing"] + "\n"
+
+
+def briefed(requests):
+    """{passage id: the passage text its brief was made from}, read back from the brief requests."""
+    out = {}
+    for f in requests:
+        for r in rows(f):
+            user = r["messages"][1]["content"]
+            out[r["id"].split("|", 1)[1]] = user.split("Passage:\n", 1)[1]
+    return out
+
+
+def cmd_rows(passages, briefs, requests, out, server_url, unknown_max=None):
+    import needle_passages
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    um = needle_passages.UNKNOWN_MAX if unknown_max is None else unknown_max
+    train, heldout, report = build_rows(rows(passages), rows(briefs), Server(server_url), um, briefed_texts=briefed(requests))
+    sys_text = served()
+    report.update(seq=SEQ, seed=SEED, unknown_max=um, template_server=server_url,
+                  system_sha256=hashlib.sha256(sys_text.encode("utf-8")).hexdigest(),
+                  inputs={str(Path(x)): hashlib.sha256(Path(x).read_bytes()).hexdigest() for x in [passages, briefs, *requests]},
+                  TRAIN=put(out / "TRAIN.jsonl", train), HELDOUT=put(out / "HELDOUT.jsonl", heldout))
+    (out / "ROWS.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    return report
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("briefs")
+    b.add_argument("--passages", required=True)
+    b.add_argument("--out", required=True)
+    b.add_argument("--streams", type=int, default=3)
+    c = sub.add_parser("check")
+    c.add_argument("--passages", required=True)
+    c.add_argument("--replies", nargs="+", required=True)
+    c.add_argument("--out", required=True)
+    w = sub.add_parser("rows")
+    w.add_argument("--passages", required=True)
+    w.add_argument("--briefs", required=True)
+    w.add_argument("--requests", nargs="+", required=True, help="the brief requests, to check each passage is the text its brief read")
+    w.add_argument("--out", required=True)
+    w.add_argument("--template-server", required=True, help="the plain server whose /apply-template and /tokenize make the prompt")
+    a = ap.parse_args(argv)
+    if a.cmd == "briefs":
+        print(json.dumps(cmd_briefs(a.passages, a.out, a.streams)))
+    elif a.cmd == "check":
+        print(json.dumps(cmd_check(a.passages, a.replies, a.out)))
+    elif a.cmd == "rows":
+        print(json.dumps(cmd_rows(a.passages, a.briefs, a.requests, a.out, a.template_server), ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

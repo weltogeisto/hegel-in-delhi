@@ -318,15 +318,27 @@ def verify_intent(data):
         validate_rehearsal(data)
 
 
+def renewed(state, power):
+    """Whether `state` is the authorised power state `power` renewed by hand in the same boot: the Guard's own record of an explicit
+    renewal (reason "explicit renewal"), a new request id, and a cutoff no earlier than the authorised one. A renewal only moves the
+    cutoff later, so it never shortens the night; on 9 December one ended Training 5's first run at step 52 (DECISIONS: Welt renews)."""
+    return (state.get("reason") == "explicit renewal" and state.get("lastRequestId") != power.get("lastRequestId")
+            and epoch(state["deadlineUtc"]) >= epoch(power["deadlineUtc"]))
+
+
 def deadline(data):
+    """The time compute must stop: RESTORE_RESERVE before the restore deadline or before the authorised power cutoff, whichever is
+    earlier. Raises on a new boot, a pending shutdown, a changed WSL boot, or a power state that changed other than by a renewal (renewed);
+    a renewal keeps the authorised cutoff, the earlier one."""
     state = read(data["power_state"])
     if epoch(state["boot"]) != epoch(data["power"]["boot"]) or state.get("pendingUtc"):
         raise RuntimeError("new boot or pending shutdown")
-    if epoch(state["deadlineUtc"]) != epoch(data["power"]["deadlineUtc"]) or state["lastRequestId"] != data["power"]["lastRequestId"]:
+    same = epoch(state["deadlineUtc"]) == epoch(data["power"]["deadlineUtc"]) and state["lastRequestId"] == data["power"]["lastRequestId"]
+    if not same and not renewed(state, data["power"]):
         raise RuntimeError("authorized one-night power state changed")
     if Path("/proc/sys/kernel/random/boot_id").read_text().strip() != data["linux_boot"]:
         raise RuntimeError("WSL boot changed")
-    return min(epoch(data["restore_by"]) - RESTORE_RESERVE, epoch(state["deadlineUtc"]) - RESTORE_RESERVE)
+    return min(epoch(data["restore_by"]) - RESTORE_RESERVE, epoch(data["power"]["deadlineUtc"]) - RESTORE_RESERVE)
 
 
 def projection(step_seconds, evaluation_seconds, steps=517, interval=100, overhead=180):
