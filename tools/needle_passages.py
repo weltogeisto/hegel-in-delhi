@@ -14,21 +14,29 @@ names anything on world/data/after_1831.txt). Every passage carries:
 - pen: "occasional" for haldane-1, sibree-history, and in dyde-right the Notes (Hegel's Remarks) and Additions; "systematic" for the
   rest. NEEDLE (Neon's amendment 4) draws rows first from the occasional pen. In dyde-right, "occasional_share" is the share of its
   words that stand in a Note or an Addition, and the pen is occasional when that share is at least one half;
-- bare: true when it has no particulars (no figure, no number word, no year, no name, no quoted title), so that it can serve the rows
-  that have no material (NEEDLE: a tenth of the rows);
-- debris: the marks of the scan it still holds (■, •, {, ^ ...); a passage with any stays out of the rows ("usable" counts those
-  with no debris and no exclusion);
-- excluded: the EXCLUDE.json entries it matches (by its sha256 or by a run of 12 words in common), when --exclude is given.
+- bare: true when it has no particulars (no figure or year, no number word of a quantity or a time, no Roman numeral, month or day,
+  no name, no quoted title or quoted words of others), so that it can serve the rows that have no material (NEEDLE: a tenth of the
+  rows);
+- scan_mends: in the five scanned books, the words the scan spoiled in a known way (reahty, aud, AVhat) and what they were mended to:
+  a word the proofread books (CLEAN) never use, one slip (SLIPS) away from a word they use;
+- debris: the marks of the scan it still holds (■, •, {, ^ ...); torn: it does not begin or end as a sentence does (the scan split a
+  paragraph there). A passage with debris, torn, or excluded stays out of the rows ("usable" counts the rest);
+- excluded: the EXCLUDE.json entries it matches (by its sha256 or by a run of 12 words in common, of its text or of the shelf's text
+  before mending), when --exclude is given.
 It writes PASSAGES.jsonl and SUMMARY.json (counts by source and pen, words, what was dropped and why, the sha256 of PASSAGES.jsonl and of
 the EXCLUDE.json applied).
 
 **exclude** builds EXCLUDE.json from SOURCES.json, a list of {"what", "path" (a file or a folder, relative to the repository or
-absolute), "rule" ("sha" or "run12"), "skip" (parts of paths left out, such as "/contexts/"), "note"}: every source is read (text, .jsonl, .json and .md files; .gz is read too) and recorded
-with its sha256, so that applying the manifest later finds the same bytes or refuses. The manifest's own sha256 is written beside it
-(EXCLUDE.json.sha256) and printed."""
+absolute), "rule" ("sha" or "run12"), "include" and "skip" (patterns of the paths inside the source's folder, such as "hegeltest*"
+or "contexts/*": the models' inputs are left out, the references kept), "note"}: every file is read (.txt, .jsonl, .json, .md and
+.html, each also as .gz; JSON as its strings, alone and joined per record; HTML without its tags) and recorded with its sha256, so that
+applying the manifest later finds the same bytes or refuses. A source that holds no file is refused. The manifest's own sha256 is
+written beside it (EXCLUDE.json.sha256) and printed."""
 import argparse
+import fnmatch
 import gzip
 import hashlib
+import html
 import json
 import re
 import sys
@@ -48,12 +56,31 @@ LO, HI = 180, 300
 RUN = 12
 OUT = Path("C:/Users/hendr/hegel-eval/needle/passages")
 FRONT = re.compile(r"translator|index|contents|appendix|errat|footnote|editor", re.I)   # translators' front and back matter, by heading
-NOTE, ADDITION, SECTION = re.compile(r"^Note\.\s*—"), re.compile(r"^Addition\.\s*—"), re.compile(r"^§\s*\d+")
+NOTE = re.compile(r"^(?:Note|Hfote|Kote|Nole)\.")      # a Note (Hegel's Remark) opens: the scan lost or changed the dash after it at times
+ADDITION = re.compile(r"^Addition\.")
+SECTION = re.compile(r"^§\s*(\d+)")
+NUMBERED = re.compile(r"^(\d{1,3})\.\s")             # a section whose § the scan lost: "112. (c) Though I preserve ..."
+NUMBER = re.compile(r"\d[\d,.]*\d|\d")              # any figure, inside a word too (6th, a footnote's 6)
 YEAR = re.compile(r"\b1[0-9]{3}\b|\b[0-9]{1,4}\s*(?:B\.\s*C|A\.\s*D)\b")
-TITLE = re.compile(r"[\"“][A-Z][^\"”]{2,80}[\"”]")
-CAPITAL = re.compile(r"\b[A-ZÄÖÜ][a-zäöüßé'-]{2,}")     # any capitalised word, a sentence's first included: a name if the shelf never writes it lowercased
-TEXT_MARKS = set(".,;:!?'\"()[]-—–“”‘’&§*/%")   # what a clean passage holds besides letters, figures and spaces
+NUMBER_WORD = re.compile(r"\b(?:hundreds?|thousands?|millions?|centur(?:y|ies)|decades?)\b|\b(?:two|three|four|five|six|seven|eight|nine|"
+                         r"ten|eleven|twelve|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\s+(?:years?|days|months|weeks|"
+                         r"generations|times|men|people|nations|books|volumes)\b", re.I)
+ROMAN = re.compile(r"\b[IVXLC]{2,}\b")
+DATE_WORD = re.compile(r"\b(?:January|February|March|April|June|July|August|September|October|November|December|Monday|Tuesday|"
+                       r"Wednesday|Thursday|Friday|Saturday|Sunday)\b|\bMay\s+\d")
+TITLE = re.compile(r"[\"“]\s*[A-Z][^\"”]{0,80}[\"”]?|['‘]\s*[A-Z][\w-]*(?:[ ,]+[\w-]+)+[,.]?['’]")   # quoted titles, quoted words of others
+CAPITAL = re.compile(r"\b[A-ZÄÖÜÆŒ][a-zäöüßéèæœ]+(?:['’-][a-zäöüßéèæœ]+)*")   # any capitalised word, a sentence's first included
+NOT_NAMES = {"God", "Lord"}
+TEXT_MARKS = set(".,;:!?'\"()[]-—–“”‘’&§*/%=+")   # what a clean passage holds besides letters, figures and spaces
+START = re.compile(r"^[\"“‘'(\[§A-ZÄÖÜÆŒ0-9]")
+END = re.compile(r"[.!?][\"'”’)\]]*$")
 CONCEPT_MIN = 5            # a capitalised word is a concept, not a name, when the shelf uses it lowercased at least this often
+CLEAN = ("wallace-logic", "wallace-mind", "bosanquet-art")   # proofread texts (Project Gutenberg); the other books are scans
+SLIPS = (("h", "li"), ("h", "b"), ("rn", "m"), ("m", "rn"), ("vv", "w"), ("vp", "w"), ("av", "w"), ("cl", "d"), ("ii", "u"), ("ii", "n"),
+         ("o", "e"), ("a", "n"), ("i", "l"), ("l", "i"), ("id", "ul"), ("c", "e"), ("e", "c"), ("ti", "h"), ("u", "n"), ("n", "u"))
+SLIP_MIN = 3               # a mend's word must stand at least this often in the proofread texts
+KEEP = {"hero", "heroes", "beat", "tolls", "laud", "alms", "riding", "cat", "car", "rod", "polo", "loads", "loading", "wore", "boasts",
+        "oven", "tie", "hut", "clay", "horn", "ease", "eases", "band", "bear", "hare", "rid", "lead", "hold", "mould"}   # English words, never mended
 
 
 def words(text):
@@ -83,25 +110,28 @@ def read(source):
 def segments(text, dyde=False):
     """[(heading, [(paragraph, occasional)])]: the paragraphs of a cleaned work under each heading. occasional is True for a paragraph
     inside a Note or an Addition (dyde-right only), carried on until the next section opens."""
-    out, h1, h2, state = [], "", "", False
+    out, h1, h2, state, last = [], "", "", False, 0
     cur = None
     for para in (p.strip() for p in text.split("\n\n")):
         if not para:
             continue
-        if para.startswith("# ") or para.startswith("## "):
+        if re.match(r"#{1,6} ", para):
+            if "\n" in para or para.startswith("###"):
+                raise ValueError(f"a heading the cutting does not know: {para[:80]!r}")
             if para.startswith("## "):
                 h2 = para[3:].strip()
             else:
                 h1, h2 = para[2:].strip(), ""
             if FRONT.search(h1) or FRONT.search(h2):
                 raise ValueError(f"front or back matter on the shelf: {h1!r} {h2!r}")
-            cur = None
+            cur, state = None, False
             continue
         if dyde:
+            s, m = SECTION.match(para), NUMBERED.match(para)
             if NOTE.match(para) or ADDITION.match(para):
                 state = True
-            elif SECTION.match(para):
-                state = False
+            elif s or (m and (last < int(m.group(1)) <= last + 20 or len(m.group(1)) == 3)):
+                state, last = False, int((s or m).group(1))
         if cur is None:
             cur = (", ".join(x for x in (h1, h2) if x), [])
             out.append(cur)
@@ -110,83 +140,152 @@ def segments(text, dyde=False):
 
 
 def sentence_groups(para, lo=LO, hi=HI):
-    """A paragraph longer than hi words, cut at sentence ends into groups of at most hi words (a last group shorter than lo joins the one
-    before when they fit, else stands as it is)."""
-    groups, cur = [], []
-    for s in shelf.sentences(para):
-        if cur and words(" ".join(cur + [s])) > hi:
+    """A paragraph longer than hi words, cut at sentence ends into as few groups as fit in hi words, of about equal length, so that the
+    last is not left shorter than lo. A sentence longer than hi stays whole (and its passage is then dropped)."""
+    sents = shelf.sentences(para)
+    k = -(-words(para) // hi)
+    while True:
+        target, groups, cur = words(para) / k, [], []
+        if target < lo:                                  # even pieces would all be too short: fill the first ones to hi instead
+            target = hi
+        for s in sents:
+            if cur and (words(" ".join(cur + [s])) > hi or (len(groups) < k - 1 and words(" ".join(cur)) >= target)):
+                groups.append(" ".join(cur))
+                cur = []
+            cur.append(s)
+        if cur:
             groups.append(" ".join(cur))
-            cur = []
-        cur.append(s)
-    if cur:
-        groups.append(" ".join(cur))
-    if len(groups) > 1 and words(groups[-1]) < lo and words(groups[-2] + " " + groups[-1]) <= hi:
-        groups[-2:] = [groups[-2] + " " + groups[-1]]
-    return groups
+        if len(groups) <= k or k >= len(sents):
+            return groups
+        k += 1
 
 
 def cut(paragraphs, lo=LO, hi=HI, dyde=False):
-    """[(text, occasional_share)] from the paragraphs under one heading: whole paragraphs, lo-hi words; a run shorter than lo is
-    dropped. In dyde-right a passage is closed where the text passes between Hegel's sections and his Notes or Additions, once it holds
-    lo words, so that a passage keeps to one pen where it can."""
+    """[(text, occasional_share)] from the paragraphs under one heading: whole paragraphs, lo-hi words; a run shorter than lo, or a
+    single sentence longer than hi, is dropped. A paragraph longer than hi is cut at sentence ends and its pieces stand alone, never
+    joined to their neighbours. In dyde-right a passage is closed where the text passes between Hegel's sections and his Notes or
+    Additions, once it holds lo words, so that a passage keeps to one pen where it can."""
     out, buf = [], []                                   # buf: [(text, occasional)]
 
     def flush():
         n = sum(words(t) for t, _ in buf)
-        if n >= lo:
+        if lo <= n <= hi:
             occ = sum(words(t) for t, o in buf if o)
             out.append((" ".join(t for t, _ in buf), round(occ / n, 3)))
         buf.clear()
 
     for para, occ in paragraphs:
-        parts = sentence_groups(para, lo, hi) if words(para) > hi else [para]
-        for part in parts:
-            n = sum(words(t) for t, _ in buf)
-            if buf and (n + words(part) > hi or (dyde and n >= lo and buf[-1][1] != occ)):
+        if words(para) > hi:
+            flush()
+            for part in sentence_groups(para, lo, hi):
+                buf.append((part, occ))
                 flush()
-            buf.append((part, occ))
-            if sum(words(t) for t, _ in buf) >= hi:
-                flush()
+            continue
+        n = sum(words(t) for t, _ in buf)
+        if buf and (n + words(para) > hi or (dyde and n >= lo and any(o != occ for _, o in buf))):
+            flush()
+        buf.append((para, occ))
+        if sum(words(t) for t, _ in buf) >= hi:
+            flush()
     flush()
     return out
 
 
 def debris(text):
-    """The marks of the scan left in a passage (■, •, {, ^ and the like): such a passage stays out of the rows."""
-    return sorted({c for c in text if not (c.isalnum() or c.isspace() or c in TEXT_MARKS)})
+    """The marks of the scan left in a passage (■, •, {, ^, superscript figures and the like): such a passage stays out of the rows."""
+    return sorted({c for c in text if not (c.isalpha() or c.isdecimal() or c.isspace() or c in TEXT_MARKS)})
+
+
+def torn(text):
+    """True when a passage does not begin as a sentence begins or does not end on a sentence's end: the scan split a paragraph there,
+    and such a passage stays out of the rows."""
+    return not START.match(text) or not END.search(text)
+
+
+def clean_vocabulary():
+    """{word: count} of the proofread texts on the shelf, folded."""
+    return Counter(w for sid in CLEAN for w in re.findall(r"[a-z]+", shelf.fold(read(sid))))
+
+
+def slips(word):
+    """The words one slip of the scan away (reahty: reality; aud: and; AVhat: what)."""
+    for x, y in SLIPS:
+        i = word.find(x)
+        while i >= 0:
+            yield word[:i] + y + word[i + len(x):]
+            i = word.find(x, i + 1)
+
+
+def mend_slips(text, clean, cache):
+    """(text, [[from, to]]): every word of a scanned passage that the proofread texts never use, and that one slip of the scan turns into
+    a word they use at least SLIP_MIN times, mended to that word (the most used, when there are more), keeping its capital."""
+    mends = []
+
+    def fix(m):
+        w = m.group(0)
+        low = w.lower()
+        if low not in cache:
+            best = max(slips(low), key=lambda v: clean[v], default=None) if low not in clean and low not in KEEP and len(low) >= 3 else None
+            cache[low] = best if best and clean[best] >= SLIP_MIN else None
+        to = cache[low]
+        if to is None:
+            return w
+        to = to.capitalize() if w[0].isupper() else to
+        mends.append([w, to])
+        return to
+
+    return re.sub(r"\b[A-Za-z]+\b", fix, text), mends
 
 
 def concepts(texts):
-    """The capitalised words the shelf also uses lowercased (Spirit, Notion, State): concepts of the translation, not names."""
-    low = Counter(w for t in texts for w in re.findall(r"\b[a-z][a-z'-]{2,}\b", t))
+    """The lowercase words of the shelf used at least CONCEPT_MIN times (spirit, notion, state, world): a capitalised word made of them
+    is a concept of the translation, not a name."""
+    low = Counter(w for t in texts for w in re.findall(r"(?<![A-Za-zÄÖÜäöüß])[a-zäöüßéèæœ]{2,}(?![A-Za-zÄÖÜäöüß])", t))
     return {w for w, n in low.items() if n >= CONCEPT_MIN}
 
 
 def particulars(text, known):
-    """The particulars of a passage: figures and years, names (a capitalised word, wherever it stands, that the shelf never uses as a
-    common word: Plato, India, Greek), and quoted titles."""
-    from voice4 import NAME, COMMON
-    names = sorted({m for m in NAME.findall(text) + CAPITAL.findall(text) if m not in COMMON and m.lower() not in known})
-    return {"numbers": sorted(set(re.findall(r"\b\d+\b", text))), "years": sorted(set(YEAR.findall(text))), "names": names,
-            "titles": sorted(set(TITLE.findall(text)))}
+    """The particulars of a passage: figures, years, number words of a quantity or a time (two thousand years, the nineteenth century),
+    Roman numerals, months and days, names (a capitalised word, wherever it stands, with a part the shelf never writes lowercased:
+    Plato, India, Greek), and quoted titles or words of others ('Cogito, ergo sum')."""
+    names = set()
+    for m in CAPITAL.findall(text):
+        base = re.sub(r"['’]s$", "", m)
+        if base not in NOT_NAMES and any(p.lower() not in known for p in re.split(r"['’-]", base) if p):
+            names.add(base)
+    return {"numbers": sorted(set(NUMBER.findall(text))), "years": sorted(set(YEAR.findall(text))),
+            "number_words": sorted({m.lower() for m in NUMBER_WORD.findall(text)}), "roman": sorted(set(ROMAN.findall(text))),
+            "dates": sorted(set(DATE_WORD.findall(text))), "names": sorted(names), "titles": sorted(set(TITLE.findall(text)))}
 
 
 # ── the manifest ────────────────────────────────────────────────────
+TEXT_FILE = re.compile(r"\.(txt|jsonl|json|md|html?)(\.gz)?$", re.I)
+
+
 def source_files(path):
     p = Path(path)
     p = p if p.is_absolute() else REPO / p
     if p.is_file():
         return [p]
     if p.is_dir():
-        return sorted(f for f in p.rglob("*") if f.is_file() and re.search(r"\.(txt|jsonl|json|md|gz)$", f.name))
+        return sorted(f for f in p.rglob("*") if f.is_file() and TEXT_FILE.search(f.name))
     raise FileNotFoundError(f"an exclusion source is missing: {path}")
+
+
+def matches(rel, patterns):
+    """True when a path inside a source (posix, relative to the source's folder) matches a pattern, at its start or after any "/"
+    ("contexts/*" matches contexts/a.json and x/contexts/a.json; "TRAIN.jsonl" matches only a file of that name)."""
+    return any(fnmatch.fnmatchcase(rel, p) or fnmatch.fnmatchcase(rel, "*/" + p) for p in patterns)
 
 
 def file_text(f):
     data = f.read_bytes()
-    if f.suffix == ".gz":
+    if f.suffix.lower() == ".gz":
         data = gzip.decompress(data)
-    return data, data.decode("utf-8", "replace")
+    text = data.decode("utf-8", "replace")
+    if re.search(r"\.html?(\.gz)?$", f.name, re.I):
+        text = html.unescape(re.sub(r"<(script|style)\b.*?</\1>|<[^>]+>", " ", text, flags=re.S | re.I))
+    return data, text
 
 
 def build_exclude(sources, out):
@@ -194,14 +293,19 @@ def build_exclude(sources, out):
     for s in sources:
         if s.get("rule") not in ("sha", "run12"):
             raise ValueError(f"unknown rule {s.get('rule')!r} for {s.get('what')!r}")
-        files, skip = [], s.get("skip") or []
+        files, skip, include = [], s.get("skip") or [], s.get("include") or ["*"]
+        base = Path(s["path"]) if Path(s["path"]).is_absolute() else REPO / s["path"]
         for f in source_files(s["path"]):
-            rel = f.relative_to(REPO).as_posix() if f.is_relative_to(REPO) else f.as_posix()
-            if any(x in "/" + rel for x in skip):
+            inner = f.relative_to(base).as_posix() if base.is_dir() else f.name
+            if matches(inner, skip) or not matches(inner, include):
                 continue
+            rel = f.relative_to(REPO).as_posix() if f.is_relative_to(REPO) else f.as_posix()
             data, _ = file_text(f)
             files.append({"path": rel, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "bytes": len(data)})
-        entries.append({"what": s["what"], "path": s["path"], "rule": s["rule"], "skip": skip, "note": s.get("note", ""), "files": files})
+        if not files:
+            raise ValueError(f"an exclusion source holds no file: {s['what']!r}")
+        entries.append({"what": s["what"], "path": s["path"], "rule": s["rule"], "include": include, "skip": skip,
+                        "note": s.get("note", ""), "files": files})
     body = json.dumps({"format": 1, "run_words": RUN, "entries": entries}, indent=1, ensure_ascii=False) + "\n"
     Path(out).write_text(body, encoding="utf-8")
     digest = sha(body)
@@ -221,18 +325,33 @@ def strings(value):
             yield from strings(v)
 
 
+def record_texts(value):
+    """The strings of one parsed JSON record, each alone and all of them joined, so that a passage quoted across two fields or two items
+    of a list (a prompt and its reference) is found too."""
+    parts = list(strings(value))
+    return parts + ([" ".join(parts)] if len(parts) > 1 else [])
+
+
 def texts_of(p):
     """The texts a source file holds: for .json and .jsonl the strings inside it (so that escapes are read as the characters they
-    stand for), else the file's text."""
+    stand for), a line that does not parse read as it stands; for .html the text without its tags and entities; else the file's
+    text."""
     _, text = file_text(p)
-    name = p.name[:-3] if p.name.endswith(".gz") else p.name
-    try:
-        if name.endswith(".jsonl"):
-            return [x for line in text.splitlines() if line.strip() for x in strings(json.loads(line))]
-        if name.endswith(".json"):
-            return list(strings(json.loads(text)))
-    except ValueError:
-        pass
+    name = (p.name[:-3] if p.name.lower().endswith(".gz") else p.name).lower()
+    if name.endswith(".jsonl"):
+        out = []
+        for line in text.splitlines():
+            if line.strip():
+                try:
+                    out += record_texts(json.loads(line))
+                except ValueError:
+                    out.append(line)
+        return out
+    if name.endswith(".json"):
+        try:
+            return record_texts(json.loads(text))
+        except ValueError:
+            pass
     return [text]
 
 
@@ -250,13 +369,21 @@ def load_exclude(path):
 
 
 def apply_exclude(rows, entries, n=RUN):
-    """Mark in each row the entries it matches: "run12" when a run of n words of the passage stands in a source, "sha" when a paragraph
-    or string of a source is the passage itself. The sources are streamed against the passages' own runs, so a large folder costs
-    no memory."""
-    owner, by_sha = {}, {r["sha256"]: r for r in rows}
+    """Mark in each row the entries it matches: "run12" when a run of n words of the passage, as it stands or as the shelf had it before
+    any mending (a row's "before"), stands in a source; "sha" when a source's text, one of its paragraphs or one of its strings is the
+    passage itself. The sources are streamed against the passages' own runs, so a large folder costs no memory."""
+    owner, by_sha = {}, {}
     for r in rows:
-        for run in runs(r["text"], n):
-            owner.setdefault(run, []).append(r)
+        for t in {r["text"], r.get("before") or r["text"]}:
+            by_sha.setdefault(sha(" ".join(t.split())), []).append(r)
+            for run in runs(t, n):
+                owner.setdefault(run, set()).add(id(r))
+    rows_by_id = {id(r): r for r in rows}
+
+    def mark(r, what):
+        if what not in r["excluded"]:
+            r["excluded"].append(what)
+
     for e in entries:
         for f in e["files"]:
             p = Path(f["path"])
@@ -264,14 +391,13 @@ def apply_exclude(rows, entries, n=RUN):
             for text in texts_of(p):
                 if e["rule"] == "sha":
                     for block in [text] + re.split(r"\n\s*\n", text):
-                        r = by_sha.get(sha(" ".join(block.split())))
-                        if r is not None and e["what"] not in r["excluded"]:
-                            r["excluded"].append(e["what"])
-                w = fold_words(text)
-                for i in range(len(w) - n + 1):
-                    for r in owner.get(" ".join(w[i:i + n]), ()):
-                        if e["what"] not in r["excluded"]:
-                            r["excluded"].append(e["what"])
+                        for r in by_sha.get(sha(" ".join(block.split())), ()):
+                            mark(r, e["what"])
+                else:
+                    w = fold_words(text)
+                    for i in range(len(w) - n + 1):
+                        for k in owner.get(" ".join(w[i:i + n]), ()):
+                            mark(rows_by_id[k], e["what"])
     return rows
 
 
@@ -285,46 +411,54 @@ def make(exclude=None):
     for sid in SOURCES + WAITING:                       # the waiting volumes are cut too, so that the shelf's vocabulary is the shelf's
         dyde = sid == "dyde-right"
         cut_works[sid] = [(head, text, occ) for head, paras in segments(read(sid), dyde) for text, occ in cut(paras, dyde=dyde)]
-    judged = {w["id"]: w for w in corpus.judge({sid: [(h, t) for h, t, _ in c] for sid, c in cut_works.items()}, later)}
-    known = concepts(t for sid in SOURCES for _, t, _ in cut_works[sid])
+    # the judge hands each passage's ref back untouched: the ref is the passage's index in its cut, so judged and cut pair exactly
+    judged = {w["id"]: w for w in corpus.judge({sid: [(i, t) for i, (_, t, _) in enumerate(c)] for sid, c in cut_works.items()}, later)}
+    known = concepts(t for sid in SOURCES for _, t in judged[sid]["passages"])
+    clean, cache = clean_vocabulary(), {}
     entries, ex_digest = load_exclude(exclude) if exclude else ([], None)
     out, summary = [], {"sources": {}, "lo": LO, "hi": HI, "run_words": RUN, "exclude_sha256": ex_digest}
+    slip_pairs = Counter()
     for sid in SOURCES:
-        w = judged[sid]
-        kept = list(w["passages"])
         cands = cut_works[sid]
-        k, n = 0, 0
-        for head, text, occ in cands:                      # judge keeps the order and drops some: walk both, matching by heading and words
-            if k < len(kept) and kept[k][0] == head and words(kept[k][1]) == words(text):
-                mended = kept[k][1]
-                k += 1
-            else:
-                continue
+        for n, (i, judged_text) in enumerate(judged[sid]["passages"]):
+            head, before, occ = cands[i]
+            text, mends = (judged_text, []) if sid in CLEAN else mend_slips(judged_text, clean, cache)
+            slip_pairs.update(f"{a.lower()}>{b.lower()}" for a, b in mends)
             pen = "occasional" if sid in OCCASIONAL or (sid == "dyde-right" and occ >= 0.5) else "systematic"
-            parts = particulars(mended, known)
-            row = {"id": f"{sid}:{n}", "source": sid, "heading": head, "words": words(mended), "sha256": sha(mended), "pen": pen,
-                   "bare": not any(parts.values()), "particulars": parts, "debris": debris(mended), "excluded": []}
+            parts = particulars(text, known)
+            row = {"id": f"{sid}:{n}", "source": sid, "heading": head, "words": words(text), "sha256": sha(text), "pen": pen,
+                   "bare": not any(parts.values()), "particulars": parts, "debris": debris(text), "torn": torn(text),
+                   "scan_mends": mends, "excluded": []}
             if sid == "dyde-right":
                 row["occasional_share"] = occ
-            row["text"] = mended
+            row["text"] = text
+            row["before"] = before                         # as the shelf had it: the exclusion matches this too; not written out
             out.append(row)
-            n += 1
-        if k != len(kept):
-            raise AssertionError(f"{sid}: {len(kept) - k} judged passages were not matched to their cut")
     if exclude:
         apply_exclude(out, entries)
+    for r in out:
+        del r["before"]
+
+    def usable(r):
+        return not r["excluded"] and not r["debris"] and not r["torn"]
+
     for sid in SOURCES:
         w, rows = judged[sid], [r for r in out if r["source"] == sid]
         summary["sources"][sid] = {"cut": len(cut_works[sid]), "kept": len(rows), "dropped": w["dropped"], "mended_words": w["mended"],
+                                   "scan_mends": sum(len(r["scan_mends"]) for r in rows),
                                    "words": sum(r["words"] for r in rows), "bare": sum(r["bare"] for r in rows),
                                    "excluded": sum(bool(r["excluded"]) for r in rows), "debris": sum(bool(r["debris"]) for r in rows),
+                                   "torn": sum(r["torn"] for r in rows), "usable": sum(usable(r) for r in rows),
                                    "pen": dict(Counter(r["pen"] for r in rows))}
+    summary["scan_mends_most"] = dict(slip_pairs.most_common(60))
     summary["total"] = {"passages": len(out), "words": sum(r["words"] for r in out),
                         "pen": dict(Counter(r["pen"] for r in out)), "bare": sum(r["bare"] for r in out),
                         "excluded": sum(bool(r["excluded"]) for r in out),
-                        "debris": sum(bool(r["debris"]) for r in out),
-                        "usable": sum(not r["excluded"] and not r["debris"] for r in out),
-                        "usable_by_pen": dict(Counter(r["pen"] for r in out if not r["excluded"] and not r["debris"]))}
+                        "debris": sum(bool(r["debris"]) for r in out), "torn": sum(r["torn"] for r in out),
+                        "scan_mends": sum(len(r["scan_mends"]) for r in out),
+                        "usable": sum(usable(r) for r in out),
+                        "usable_bare": sum(usable(r) and r["bare"] for r in out),
+                        "usable_by_pen": dict(Counter(r["pen"] for r in out if usable(r)))}
     return out, summary
 
 
