@@ -108,7 +108,8 @@ def shares_run(a, b, n=COPY_RUN):
 
 
 SMALL = 20        # a figure up to this is mostly a list's or a section's number, not a fact the brief must give
-COUNTING = re.compile(r"(?:one|two|three|four|five|first|second|third|fourth|fifth|once|twice)(?:\s+\w+)?")   # counting, not a date or span
+COUNTING = re.compile(r"(?:one|two|three|four|five|first|second|third|fourth|fifth|once|twice)"
+                      r"(?:\s+(?!(?:years?|months?|days?|hours?|weeks?|centur(?:y|ies)|ages?|decades?|times|generations?)\b)\w+)?")   # counting, not a date or span
 
 
 def missing_particulars(p, brief):
@@ -135,13 +136,17 @@ def missing_particulars(p, brief):
 # later relative "that"; such a thought is replaced where the rows are built (thought_of), by the row's kind.
 WHY_STATES = re.compile(r"\b(?:explain|show|showing|demonstrate|argue|prove|establish|clarify|correct|expose|refute|reveal|illustrate|"
                         r"examine|explore|understand|determine|investigate|consider|trace|articulate|grasp|see|emphasi[sz]e|insist|"
-                        r"point out|make clear)\b(?:\s+[\w'-]+){0,3}?\s+(?:why|that|how)\b|\bby showing\b", re.I)
+                        r"point out|make clear)\b(?:\s+[\w'-]+){0,3}?\s+(?:why|that|how)\b|\bby showing\b"
+                        r"|\b(?:insufficien\w*|inadequa\w*|to (?:correct|avoid|prevent)|against the (?:charge|view|claim|objection))\b", re.I)
+META = re.compile(r"\bthe (?:text|passage)\b|\bsections?\s+\d|\bparagraphs?\s+\d|\bfootnotes?\b|§", re.I)   # the brief's notes on the book
 LEADING = re.compile(r"\s*why\b", re.I)     # a reader's "Why ...?" presupposes the answer
 ASKING = ("A question I want to think through: ", "The question I sat down with: ", "What I keep coming back to: ",
           "I want to get clear about this: ", "Something I have not yet thought through: ", "The question on my mind: ")
 ASKED = ("A reader's question has stayed with me since this morning.", "Someone has asked me something I cannot answer in a line.",
          "I owe a reader a proper answer.", "A question came to me today, and it deserves more than a quick reply.",
          "I want to answer the question I was asked, and answer it properly.", "The question I was given is better than it looks.")
+EMPTY = ("I want to think something through from the beginning.", "Nothing is before me; I want to begin from the question itself.",
+         "I sat down without notes, to think a thing through.")
 NOTES_Q = ("The question in my notes will not leave me alone.", "I want to work out the question I noted down.",
            "My notes end in a question I have not answered yet.", "I have the material; the question at the end of it is what matters.",
            "I want to think through what my notes leave open.", "The notes are ready; now the question they raise.")
@@ -156,7 +161,7 @@ def check_reply(p, reply):
     if (not isinstance(d, dict) or not all(isinstance(d.get(k), str) and d[k].strip() for k in ("subject", "question", "why", "reader_question"))
             or not all(isinstance(d.get(k), list) and all(isinstance(x, str) for x in d[k]) for k in ("others", "facts"))):
         return None, ["fields"]
-    dropped = [x for k in ("others", "facts") for x in d[k] if shares_run(x, p["text"])]   # a line that copies the passage goes
+    dropped = [x for k in ("others", "facts") for x in d[k] if shares_run(x, p["text"]) or META.search(x)]   # copies and book-notes go
     d = dict(d, others=[x for x in d["others"] if x not in dropped], facts=[x for x in d["facts"] if x not in dropped])
     if LEADING.match(d["question"]) and not LEADING.match(d["reader_question"]):
         d = dict(d, question=d["reader_question"])   # the notes end in an open question: a "Why ...?" there gives the answer away
@@ -221,16 +226,20 @@ def cut_title(text, n=TITLE_MAX):
 
 
 def title_of(p, brief, known):
-    """The title of the piece: the chapter's heading, when every word of it reads (in the dictionary, or often in the passages' text);
+    """The title of the piece: the chapter's heading (its own last part when the book strings its parents before it), when every word of it reads (in the dictionary, or often in the passages' text);
     else the brief's subject. At most TITLE_MAX characters (WRITE_SCHEMA)."""
     h = " ".join((p.get("heading") or "").split())
+    h = h.rsplit("—", 1)[-1].strip()                          # "Period I.—division I.—thales to Anaxagoras": the section's own
+    parts = [x for i, x in enumerate(h.split(", ")) if x and x not in h.split(", ")[:i]]   # "A, B, B": once each
+    h = parts[-1] if parts and len(", ".join(parts)) > TITLE_MAX else ", ".join(parts)    # too long: the last, the section's own
+    h = h[:1].upper() + h[1:]
     if h and all(w.lower() in known for w in re.findall(r"[A-Za-z]{3,}", h)):
         return cut_title(h)
     subject = cut_title(brief["fields"]["subject"])
     return subject[:1].upper() + subject[1:]
 
 
-OPENING = re.compile(r"^(?:\s*(?:§+\s*\d+[a-z]?\.?|\(?\d{1,3}\.?\)|\d{1,3}\.(?=\s)|\(?[a-z]\)|[a-z]\.(?=\s)|[IVX]{1,5}\.(?=\s)"
+OPENING = re.compile(r"^(?:\s*(?:§+\s*\d+[a-z]?\.?|\(?\d{1,3}\.?\)|\d{1,3}\.(?=\s)|\(?[a-zα-ωß]{1,2}\)|[a-zα-ω]\.(?=\s)|[IVX]{1,5}\.(?=\s)"
                      r"|(?:Note|Addition|Remark)\.?[\s\-—–]*))+\s*")
 CAPS_WORD = re.compile(r"^([A-Z])([A-Z’']+)(?=\s+[a-z])")
 WHOLE_START = re.compile(r"^[\"“‘'(]?[A-Z]")              # his piece begins with a capital (a torn start: "the rest of it", ") treats")
@@ -238,12 +247,19 @@ WHOLE_START = re.compile(r"^[\"“‘'(]?[A-Z]")              # his piece begins
 
 MID_SECTION = re.compile(r"\s§+\s*\d+[a-z]?\.\s+")
 CROSS_REF = re.compile(r"\s*\((?:see\s+)?(?:above,?\s+|below,?\s+)?§+\s*\d+[^()]{0,40}\)")
+MID_LABEL = re.compile(r"\s+(?:Note|Addition|Remark)\s*\.\s*[-—–][\s\-—–]*")   # "... persons. Addition. — Since ..."
+FOOT_MARK = re.compile(r"(?<=[A-Za-z.,;:])\(\d{1,4}\)")                         # "Mind(134)"
+EDITORIAL = re.compile(r"§|Sub-Section|\b[A-Z]{4,}\s+SECTION\b|\bCHAPTER\s+[IVXL]+\b|\b[A-Z]{5,},\s+[A-Z]{5,}"
+                       r"|\((?:supra|infra)\.?,?\s*pp?\.|\((?:Vol\.\s*I+\.,\s*)?pp?\.\s*\d+(?:,\s*\d+)*(?:\s+et seq\.)?\)"
+                       r"|[.;:]\s+\d{1,3}\.\s+\(")   # what still refers to the book's own parts or pages: the passage is no row
 
 
 def piece_text(text):
     """The passage as his piece: opening_cleaned, and without the editor's section heads and cross-references inside it
-    ("... theory. § 62. According ...", "(see § 34)"): a live essay has no sections to refer to."""
-    return re.sub(r"[ \t]{2,}", " ", CROSS_REF.sub("", MID_SECTION.sub(" ", opening_cleaned(text))))
+    ("... theory. § 62. According ...", "(see § 34)"), the labels of his remarks and additions ("Addition. —") and footnote marks
+    ("Mind(134)"): a live essay has no sections to refer to."""
+    t = FOOT_MARK.sub("", MID_LABEL.sub(" ", CROSS_REF.sub("", MID_SECTION.sub(" ", opening_cleaned(text)))))
+    return re.sub(r"[ \t]{2,}", " ", t)
 
 
 def opening_cleaned(text):
@@ -257,21 +273,25 @@ def opening_cleaned(text):
 def real_extra(kind, v, text, dic):
     """Whether a particular the brief lacks is one to add to the notes: it stands in his piece (text); a "name" that is an ordinary
     word (Meanwhile, Employing: capitalised at a sentence's head) or stands only inside a quotation (a German line) is not; a "title"
-    that is his own text (an unclosed quote mark taken for an opening one) is not; nor is anything over 25 words."""
+    that is his own text (an unclosed quote mark taken for an opening one) or a word or two of English in quotes is not; nor is
+    anything over 25 words. A dictionary word is ordinary only where every use of it opens a sentence."""
     low = text.lower()
     if v.lower() not in low or len(v.split()) > 25:
         return False
     if kind == "names":
-        if v.lower() in dic:
-            return False
-        spans = [m.span() for m in QUOTED.finditer(text)]
+        import needle_passages
         at = [m.start() for m in re.finditer(re.escape(v), text)]
+        if v.lower() in dic and at and all(needle_passages.sentence_start(text, i) for i in at):
+            return False              # "Meanwhile" heads a sentence; Kant, Spinoza, Rome stand in the dictionary too but not only there
+        spans = [m.span() for m in QUOTED.finditer(text) if len(m.group().split()) <= 25]
         if at and all(any(a <= i < b for a, b in spans) for i in at):
             return False
     if kind == "numbers" and not re.search(rf"(?<![\d§])(?<!§ )\b{re.escape(v)}\b", text):
         return False
     if kind == "titles" and shares_run(v, text):
         return False
+    if kind == "titles" and len(word_list(v)) < 3 and all(w in dic for w in word_list(v)):
+        return False                  # his own word in quotes ('Ego,', "Now"), not a title
     return True
 
 
@@ -279,7 +299,12 @@ def notes_of(b, text, dic=frozenset()):
     """The notes before him: the brief, and what the passage (as text, his piece) names that the brief does not (real_extra), so that
     the passage states nothing the material does not give (the symmetry rule)."""
     extra = [v for kind, v in (x.split(":", 1) for x in b["missing"]) if real_extra(kind, v, text, dic)]
-    return b["brief"] + (" Also in the material: " + "; ".join(extra) + "." if extra else "")
+    if not extra:
+        return b["brief"]
+    also = "Also in the material: " + "; ".join(extra)
+    also += "" if re.search(r"[.!?][\"”’']*$", also) else "."
+    head, sep, question = b["brief"].rpartition("The question: ")
+    return f"{head}{also} {sep}{question}" if sep else f"{b['brief']} {also}"
 
 
 def target_of(title, continues, text):
@@ -367,6 +392,8 @@ def thought_of(b, kind, pid):
         if b["question_leads"] or b["question"] == b["open_question"]:
             return NOTES_Q[h % len(NOTES_Q)]
         return ASKING[h % len(ASKING)] + b["question"]
+    if LEADING.match(b["open_question"]):
+        return EMPTY[h % len(EMPTY)] if b["question_leads"] else ASKING[h % len(ASKING)] + b["question"]
     return ASKING[h % len(ASKING)] + b["open_question"]
 
 
@@ -410,6 +437,10 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
             drop("passage not usable")
         elif p["words"] > MAX_WORDS:
             drop("passage over the words")
+        elif not WHOLE_START.match(piece_text(p["text"])):
+            drop("passage starts torn")
+        elif EDITORIAL.search(piece_text(p["text"])):
+            drop("passage refers to a section")     # "as stated in § 3", "(p. 370)", "CHAPTER III": a live essay has none
         else:
             bs[b["id"]] = b
     ids = sorted(bs)
@@ -434,23 +465,15 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
             title = title_of(prev, bs[prev["id"]], known)
             manuscript = {"title": title, "text": piece_text(prev["text"])}
         text = piece_text(p["text"])
-        if not WHOLE_START.match(text):
-            drop("passage starts torn")
-            continue
-        if "§" in text:               # "as stated in § 3": a live essay has no sections to refer to
-            drop("passage refers to a section")
-            continue
         if kind == "notes":
             notes, cut = fitted_notes(p, b, text, dic)
             if notes is None:
                 drop("notes over the characters")
                 continue
-            report["notes_shortened"] = report.get("notes_shortened", 0) + (cut > 0)
             material = {"source": NOTES, "title": None, "text": notes}
-        elif kind == "question":
-            material = {"source": QUESTION_SOURCE, "title": None, "text": question_of(b)}
         else:
-            material = None
+            cut = 0
+            material = {"source": QUESTION_SOURCE, "title": None, "text": question_of(b)} if kind == "question" else None
         day = FIRST_DAY + timedelta(days=rng.randrange(DAYS))
         when = datetime(day.year, day.month, day.day, rng.randrange(7, 22), rng.choice((0, 10, 20, 30, 40, 50)))
         place = rng.choice(PLACE_SHORTS)
@@ -464,10 +487,14 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
             drop("over the sequence")
             continue
         row = {"id": f"t6a|{pid}", "prompt": prompt, "target": target, "kind": kind + ("+manuscript" if manuscript else ""),
-               "tokens": n, "passage": text, "messages": messages, "thought_replaced": why != b["why"]}
+               "tokens": n, "passage": text, "messages": messages, "thought_replaced": why != b["why"], "notes_cut": cut,
+               "scan_words": len(p.get("unknown") or [])}
         (heldout if pid in held_ids else train).append(row)
     report["thoughts_replaced"] = sum(r["thought_replaced"] for r in train + heldout)
-    report["questions_opened"] = sum(r["kind"] == "question" and bs[r["id"].split("|", 1)[1]]["question_leads"] for r in train + heldout)
+    report["questions_opened"] = sum(r["kind"] == "question" and bs[r["id"].split("|", 1)[1]]["question_leads"]
+                                     and not LEADING.match(question_of(bs[r["id"].split("|", 1)[1]])) for r in train + heldout)
+    report["notes_shortened"] = sum(r["notes_cut"] > 0 for r in train + heldout)
+    report["rows_with_scan_words"] = sum(r["scan_words"] > 0 for r in train + heldout)   # 1 or 2 words the dictionary lacks (UNKNOWN_MAX)
     report.update(train=len(train), heldout=len(heldout), kinds={k: sum(r["kind"] == k for r in train + heldout)
                                                                 for k in sorted({r["kind"] for r in train + heldout})},
                   tokens_max=max((r["tokens"] for r in train + heldout), default=0),

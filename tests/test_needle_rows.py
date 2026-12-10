@@ -89,9 +89,24 @@ class BriefTest(unittest.TestCase):
         self.assertIn("Kant held", notes)
         self.assertIn("The question: How can a thing be one and many at once?", notes)
         self.assertNotIn("A book of 1807", notes)
-        self.assertTrue(notes.endswith("Also in the material: 1807."))  # a figure the cut fact held comes back from the passage
+        self.assertTrue(notes.endswith("Also in the material: 1807. The question: How can a thing be one and many at once?"))
         rec, _ = nr.check_reply(p, reply(others=["x " * 500], facts=[]))
         self.assertEqual(nr.fitted_notes(p, rec, p["text"], frozenset()), (None, 0))
+
+    def test_a_name_the_dictionary_holds_joins_unless_it_only_opens_sentences(self):
+        text = "Meanwhile it rains. As Kant says, the thing is one. Rome fell; in Rome it fell. And then it ended here."
+        b = {"brief": "B. The question: Q?", "missing": ["names:Meanwhile", "names:Kant", "names:Rome", "titles:'Ego,'", "titles:\"Gott ist tot\""]}
+        notes = nr.notes_of(b, text + " The 'Ego,' and the \"Gott ist tot\" line.", frozenset({"meanwhile", "kant", "rome", "ego"}))
+        self.assertEqual(notes, "B. Also in the material: Kant; Rome; \"Gott ist tot\". The question: Q?")
+
+    def test_the_editors_labels_and_marks_leave_the_piece_and_book_references_drop_it(self):
+        t = nr.piece_text("It is so. Addition. — Since it is, the Mind(134) holds. Note. — Thus it ends.")
+        self.assertEqual(t, "It is so. Since it is, the Mind holds. Thus it ends.")
+        long = " It holds of the thing and of all its properties, as much as it holds of anything we know." * 2
+        self.assertEqual(nr.piece_text("(α) The Thing is the totality." + long), "The Thing is the totality." + long)
+        for bad in ("As we saw before (p. 370) it is.", "Sub-Section C. The Moral Life", "CHAPTER III. (Continued).", "as in § 3"):
+            self.assertTrue(nr.EDITORIAL.search(nr.piece_text("It is so. " + bad)), bad)
+        self.assertFalse(nr.EDITORIAL.search("Kant, in 1781, wrote: (a) the thing; the PRINCIPLE holds."))
 
     def test_only_real_particulars_join_the_notes(self):
         text = "Meanwhile Kant said so (see § 34) in 1807. § 35. The \"Gott ist tot\" line and Gott again. Here it ends with words."
