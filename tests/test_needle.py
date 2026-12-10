@@ -607,8 +607,14 @@ class NeonTest(unittest.TestCase):
         self.assertNotIn(self.TOKEN, log)
 
 
+COMPLETE_DEV = {"missing": {}, "briefs_read": {"DEV": 24}, "calibration_passed": True}
+
+
 class ScoreTest(unittest.TestCase):
     def setUp(self):
+        want = mock.patch.dict(needle.WANT_BRIEFS, {"DEV": 24, "SEALED": 12})        # the fixture's sets, not NEEDLE's 76 and 40
+        want.start()
+        self.addCleanup(want.stop)
         self.td = tempfile.TemporaryDirectory()
         self.dir = Path(self.td.name)
         self.arms = self.dir / "A"
@@ -738,7 +744,7 @@ class ScoreTest(unittest.TestCase):
     def test_the_bar_is_ten_or_the_largest_null_plus_five(self):
         def verdict(name, h):
             return put(self.dir / name, [{"comparison": {"candidate": "L2", "baseline": "L", "role": "null"}, "gate": "neon",
-                                          "families": {"neon": {"groups": {"DEV": {"hnw": h}}}}}])
+                                          "families": {"neon": {"groups": {"DEV": {"hnw": h}}, **COMPLETE_DEV}}}])
         self.assertEqual(needle.cmd_bar([verdict("v1.json", 4.2), verdict("v2.json", -12.5)], self.dir / "BAR.json")["B"], 17.5)
         self.assertEqual(needle.cmd_bar([verdict("v3.json", 2.0), verdict("v4.json", -1.0)], self.dir / "BAR2.json")["B"], 10)
         live = put(self.dir / "v5.json", [{"comparison": {"role": "live"}}])
@@ -747,7 +753,7 @@ class ScoreTest(unittest.TestCase):
 
     def bar(self, band=4.0):
         v = put(self.dir / "null.json", [{"comparison": {"candidate": "L2", "baseline": "L", "role": "null"}, "gate": "neon",
-                                          "families": {"neon": {"groups": {"DEV": {"hnw": band}}}}}])
+                                          "families": {"neon": {"groups": {"DEV": {"hnw": band}}, **COMPLETE_DEV}}}])
         needle.cmd_bar([v], self.dir / "BAR.json")
         return self.dir / "BAR.json"
 
@@ -854,13 +860,71 @@ class ScoreTest(unittest.TestCase):
         claude = ballots(sealed_out, sealed_keys, "claude", lambda b: "base")
         v = self.read(sealed_out, sealed_keys, lambda b: "cand", self.claims(False), role="live", bar=bar, families={"claude": claude},
                       pool=[dev_out / "VERDICT.json"])
-        self.assertEqual(v["conditions"]["second_family_sealed"]["families"]["claude"], {"sealed_hnw": -100.0, "at_least_0": False})
+        self.assertEqual(v["conditions"]["second_family_sealed"]["families"]["claude"], {"sealed_hnw": -100.0, "complete": True, "at_least_0": False})
         self.assertFalse(v["conditions"]["release"]["code_conditions_met"])
         twice_out, twice_keys = self.sheets("twice", sets="DEV")
         files = ballots(twice_out, twice_keys, "neon", lambda b: "cand")
         needle.cmd_seal(twice_out, files)
         with self.assertRaisesRegex(ValueError, "reads briefs this folder reads too"):
             needle.cmd_score(twice_out, twice_keys, {"neon": files}, "live", bar=bar, pool=[dev_out / "VERDICT.json"])
+
+    def test_a_reading_with_a_brief_missing_does_not_pass(self):
+        bar = self.bar()
+        win = lambda b: "cand"
+        whole_out, whole_keys = self.sheets("whole", sets="DEV")
+        v = self.read(whole_out, whole_keys, win, self.claims(False), role="live", bar=bar)
+        self.assertEqual((v["conditions"]["complete"]["passed"], v["conditions"]["1_live"]["passed"]), (True, True))
+        reread_out, reread_keys = self.sheets("reread", sets="DEV")                # a part whose calibration missed
+        v = self.read(reread_out, reread_keys, win, self.claims(False), role="live", bar=bar, wrong=("s1-01",))
+        c = v["conditions"]
+        self.assertTrue(c["1_live"]["at_least_B"] and c["1_live"]["novelty_above_0"])     # the briefs it kept still win
+        self.assertEqual(c["complete"]["missing"]["reread"], ["s1-01"])
+        self.assertFalse(c["complete"]["passed"] or c["1_live"]["passed"])
+        unread_out, unread_keys = self.sheets("unread", sets="DEV")                # a part never read
+        files = ballots(unread_out, unread_keys, "neon", win, self.claims(False))[1:]
+        needle.cmd_seal(unread_out, files)
+        c = needle.cmd_score(unread_out, unread_keys, {"neon": files}, "live", bar=bar)["conditions"]
+        self.assertEqual(len(c["complete"]["missing"]["unread"]), 1)
+        self.assertFalse(c["1_live"]["passed"])
+        folder = self.dir / "A-lacking"                                            # a brief the baseline never answered
+        make_arms(folder, dev=24, arms=(CAND, BASE))
+        put(folder / f"REPLIES-{BASE}.jsonl", [r for r in needle.rows(folder / f"REPLIES-{BASE}.jsonl") if r["id"] != f"{BASE}|d03"])
+        needle.cmd_sheets(folder, CAND, BASE, self.dir / "S-lacking", self.dir / "K-lacking", controls=self.dir / "CONTROLS.jsonl")
+        c = self.read(self.dir / "S-lacking", self.dir / "K-lacking", win, self.claims(False), role="live", bar=bar)["conditions"]
+        self.assertEqual((c["complete"]["missing"]["lacking"], c["complete"]["briefs_read"]), (["d03"], {"DEV": 23}))
+        self.assertFalse(c["1_live"]["passed"])
+        with mock.patch.dict(needle.WANT_BRIEFS, {"DEV": 25}):                     # a set short of its briefs
+            short_out, short_keys = self.sheets("short", sets="DEV")
+            c = self.read(short_out, short_keys, win, self.claims(False), role="live", bar=bar)["conditions"]
+            self.assertEqual((c["complete"]["missing"], c["complete"]["briefs_read"], c["1_live"]["passed"]), ({}, {"DEV": 24}, False))
+        bad = put(self.dir / "null-short.json", [{"comparison": {"candidate": "L2", "baseline": "L", "role": "null"}, "gate": "neon",
+                                                  "families": {"neon": {"groups": {"DEV": {"hnw": 1.0}}, **dict(COMPLETE_DEV, briefs_read={"DEV": 20})}}}])
+        with self.assertRaisesRegex(ValueError, "not a complete reading of DEV"):
+            needle.cmd_bar([bad], self.dir / "BAR-short.json")
+        old = put(self.dir / "null-old.json", [{"comparison": {"candidate": "L2", "baseline": "L", "role": "null"}, "gate": "neon",
+                                                "families": {"neon": {"groups": {"DEV": {"hnw": 1.0}}}}}])     # from before the rule
+        with self.assertRaisesRegex(ValueError, "not a complete reading of DEV"):
+            needle.cmd_bar([old], self.dir / "BAR-old.json")
+
+    def test_a_host_reading_is_x_against_its_own_form_without_the_adapter(self):
+        bar = self.bar()
+        win = lambda b: "cand"
+        out, keys = self.sheets("host", baseline=HOST, sets="DEV")
+        form = json.loads((out / "SHEETS.json").read_text(encoding="utf-8"))["arms_form"]
+        self.assertEqual(form, {"briefs": 24, "same_messages": True, "baseline_without_adapter": True, "candidate_with_adapter": True})
+        for tag, change in (("other-form", lambda r: dict(r, messages=r["messages"][:1] + [{"role": "user", "content": "Before you: an older form."}])),
+                            ("adapter-on", lambda r: dict(r, lora=[{"id": 0, "scale": 0.5}]))):
+            folder = self.dir / f"A-{tag}"
+            make_arms(folder, dev=24, arms=(CAND, HOST))
+            put(folder / f"REQUESTS-{HOST}.jsonl", [change(r) for r in needle.rows(folder / f"REQUESTS-{HOST}.jsonl")])
+            needle.cmd_sheets(folder, CAND, HOST, self.dir / f"S-{tag}", self.dir / f"K-{tag}", controls=self.dir / "CONTROLS.jsonl")
+            with self.assertRaisesRegex(ValueError, "a host reading is X against W"):
+                self.read(self.dir / f"S-{tag}", self.dir / f"K-{tag}", win, self.claims(False), role="host", bar=bar)
+        live_as_host_out, live_as_host_keys = self.sheets("live-as-host", sets="DEV")     # X against L, scored in the host role
+        self.read(live_as_host_out, live_as_host_keys, win, self.claims(False), role="host", bar=bar)
+        dev_out, dev_keys = self.sheets("dev", sets="DEV")
+        with self.assertRaisesRegex(ValueError, "reading against its host W"):
+            self.read(dev_out, dev_keys, win, self.claims(False), role="live", bar=bar, host=live_as_host_out / "VERDICT.json")
 
     def test_a_candidate_needs_the_bar_and_the_cli_scores(self):
         out, keys = self.sheets("dev", sets="DEV")

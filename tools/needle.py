@@ -55,8 +55,13 @@ max_tokens} and optionally reasoning_budget_tokens and template_kwargs, as tools
   The first family named gates; the others are second families, read on SEALED. VERDICT.json holds the bar test, B = max(+10, the
   largest |HNW| on DEV of the null comparisons + 5) from BAR.json, and the release rule's conditions as amended (the novelty-only net
   above 0, against L and against W*; X against W* also read on SEALED, at least 0 there, against the same bar; a second family's
-  SEALED HNW at least 0; code guards over DEV, SEALED and BARE; every part read with its calibration pairs). Conditions (4), the fork
-  night, and (5), Welt's ten pairs, are not read here, and no verdict releases anything: that is Welt's go.
+  SEALED HNW at least 0; code guards over DEV, SEALED and BARE; every part read with its calibration pairs). A reading is complete
+  when no part is unread or left to be re-read, no brief lacks a reply or was judged in one order only, and every set read holds its
+  briefs (WANT_BRIEFS: DEV 76, SEALED 40): conditions (1) and (2), the second family's SEALED reading, a null comparison for BAR.json
+  and the release summary all ask for a complete one, so that no brief can drop out unscored. A host reading must be X against W*:
+  `sheets` records whether both arms were asked in the same messages, the baseline with no adapter at work and the candidate with one,
+  and `score --role host` refuses sheets that were not. Conditions (4), the fork night, and (5), Welt's ten pairs, are not read here,
+  and no verdict releases anything: that is Welt's go.
 
 Roles: "null" for L against L2 or L3 (they make BAR.json), "host" for X against W* (condition 2), "live" for X against L (conditions 1
 and 3; with --host it also carries condition 2 into the release summary). DEV and SEALED are read on different days, so they are
@@ -95,6 +100,7 @@ HIS_PORT = 8082                         # his live server: experiments run on a 
 PART, CALIBRATION = 10, 2               # pairs a part, and calibration pairs salted into each
 RESAMPLES, SEED = 2000, 1831            # bootstrap draws, and their fixed seed
 BAR_FLOOR, BAR_MARGIN, HOST_BAR = 10, 5, 10
+WANT_BRIEFS = {"DEV": 76, "SEALED": 40}   # pc/NEEDLE.md: DEV-C 36 and DEV-P 40; SEALED 40. A reading counts only when every one is judged
 PARTICULARS_SLACK, SHARE_SLACK = 0.25, 0.05
 P95_LIMIT, MAX_LIMIT = 240, 290         # seconds a writing call may take, at p95 and at most
 TITLE_WORDS = 12                        # a quoted title has at most this many words
@@ -729,6 +735,22 @@ def spread(items, size):
     return [items[len(items) * i // n:len(items) * (i + 1) // n] for i in range(n)]
 
 
+def arms_form(calls, candidate, baseline, ids):
+    """Whether the baseline is the candidate's host (W*): every brief both arms were asked, asked in the same messages, the baseline
+    with no adapter at work (every lora scale 0) and the candidate with one (a scale above 0)."""
+    both = [b for b in ids if (candidate, b) in calls and (baseline, b) in calls]
+    req = lambda arm, b: calls[(arm, b)]["request"]
+    scales = lambda r: [float(x.get("scale", 0)) for x in r.get("lora") or []]
+    return {"briefs": len(both),
+            "same_messages": bool(both) and all(req(candidate, b)["messages"] == req(baseline, b)["messages"] for b in both),
+            "baseline_without_adapter": bool(both) and all(not any(x != 0 for x in scales(req(baseline, b))) for b in both),
+            "candidate_with_adapter": bool(both) and all(any(x > 0 for x in scales(req(candidate, b))) for b in both)}
+
+
+def is_host_form(form):
+    return bool(form) and all(form.get(k) is True for k in ("same_messages", "baseline_without_adapter", "candidate_with_adapter"))
+
+
 def cmd_sheets(folder, candidate, baseline, out, keys, controls=None, sets=None):
     """The sheets of one comparison: parts of inline text for the readers, SHEET.jsonl and SHEETS.json beside them, the key in `keys`."""
     folder, out, keys = Path(folder), Path(out), Path(keys)
@@ -826,7 +848,7 @@ def cmd_sheets(folder, candidate, baseline, out, keys, controls=None, sets=None)
            "briefs": {b: {"set": briefs.get(b, {}).get("set"), "morning": morning_of(briefs.get(b, {}), b)} for b in ids if b not in lacking},
            "forfeits": forfeits, "lacking": lacking, "key_sha256": hashlib.sha256(data).hexdigest(),
            "sheet_sha256": put(out / "SHEET.jsonl", sheet), "material_lines_removed": removed, "pieces_with_instruction_lines": flagged,
-           "sets": sorted(keep) if keep else None}
+           "sets": sorted(keep) if keep else None, "arms_form": arms_form(calls, candidate, baseline, ids)}
     write_json(out / "SHEETS.json", res)
     return {k: res[k] for k in ("comparison", "key_sha256", "sheet_sha256", "forfeits", "lacking")} | {
         "parts": len(parts), "pairs": len(key) - sum("control" in k for k in key.values()), "material_lines_removed": len(removed)}
@@ -1124,6 +1146,8 @@ def cmd_bar(nulls, out):
         d = json.loads(Path(v).read_text(encoding="utf-8"))
         if d["comparison"]["role"] != "null":
             raise ValueError(f"{v} is not a null comparison's verdict")
+        if not complete(d["families"][d["gate"]], ("DEV",))["passed"]:
+            raise ValueError(f"{v} is not a complete reading of DEV: the bar is made from complete null readings only")
         h = d["families"][d["gate"]]["groups"].get("DEV", {}).get("hnw")
         if h is None:
             raise ValueError(f"{v} has no HNW on DEV")
@@ -1154,6 +1178,9 @@ def cmd_score(folder, keys, families, role, bar=None, guards=None, host=None, po
     pieces = {r["pair"]: r for r in rows(folder / "SHEET.jsonl")}
     cand, base = sheets["comparison"]["candidate"], sheets["comparison"]["baseline"]
     comparison = {"candidate": cand, "baseline": base, "role": role}
+    if role == "host" and not is_host_form(sheets.get("arms_form")):
+        raise ValueError(f"a host reading is X against W*: the same messages, the baseline without an adapter and the candidate with "
+                         f"one; these sheets are not ({sheets.get('arms_form')})")
     earlier = []
     for v in pool:
         d = json.loads(Path(v).read_text(encoding="utf-8"))
@@ -1166,10 +1193,16 @@ def cmd_score(folder, keys, families, role, bar=None, guards=None, host=None, po
         mine = own_scores(sheets, seen)
         scores, total = dict(mine), {a: dict(t) for a, t in counts.items()}
         calibrated = all(p["calibration"] >= CALIBRATION for p in parts.values())     # every part read carried its calibration pairs
+        passed = all(p["passed"] for p in parts.values())                          # and answered them both right
+        missing = {"unread": list(unread), "reread": list(reread), "lacking": list(sheets["lacking"]),
+                   "not_judged_both_ways": sorted(b for b in sheets["briefs"] if b not in mine)}
         for v, d in earlier:
             f = d["families"].get(name)
             if not f:
                 continue
+            passed = passed and f.get("calibration_passed") is True              # a verdict from before this rule never passes
+            for k in missing:
+                missing[k] += (f.get("missing") or {}).get(k) or []
             twice = set(scores) & set(f["own"]["scores"])
             if twice:
                 raise ValueError(f"{v} reads briefs this folder reads too: {sorted(twice)[:3]}")
@@ -1180,10 +1213,13 @@ def cmd_score(folder, keys, families, role, bar=None, guards=None, host=None, po
                     total.setdefault(a, dict.fromkeys(COUNTS, 0))[k] += t[k]
         groups, arms = reading(scores, total)
         out[name] = {"parts": parts, "reread": reread, "unread": unread, "not_judged_both_ways": sorted(b for b in sheets["briefs"] if b not in mine),
-                     "calibrated": calibrated, "own": {"scores": mine, "counts": counts}, "groups": groups, "arms": arms}
+                     "calibrated": calibrated, "calibration_passed": passed, "missing": missing,
+                     "briefs_read": {g: sum(g in groups_of(v["set"]) for v in scores.values()) for g in WANT_BRIEFS},
+                     "own": {"scores": mine, "counts": counts}, "groups": groups, "arms": arms}
     gate_family = next(iter(families))
     res = {"comparison": comparison, "gate": gate_family, "families": out, "key_sha256": sheets["key_sha256"],
-           "seal_sha256": sha(folder / "SEAL.json"), "question_sha256": sheets["question_sha256"],
+           "seal_sha256": sha(folder / "SEAL.json"), "question_sha256": sheets["question_sha256"], "lacking": sheets["lacking"],
+           "arms_form": sheets.get("arms_form"),
            "pooled_with": [{"file": Path(v).name, "sha256": sha(v)} for v, _ in earlier]}
     if bar:
         b = json.loads(Path(bar).read_text(encoding="utf-8"))
@@ -1191,6 +1227,19 @@ def cmd_score(folder, keys, families, role, bar=None, guards=None, host=None, po
         res["conditions"] = conditions(res, b, guards, host)
     write_json(folder / "VERDICT.json", res)
     return res
+
+
+def complete(fam, sets):
+    """Whether a family's reading of `sets` is complete: every set read holds its WANT_BRIEFS, no part is unread or left to be re-read,
+    no brief lacks a reply or was judged in one order only, and every part read answered its calibration pairs right. A brief that
+    drops out of a reading could otherwise move its HNW unseen (a part a reader fails is the part it found hard)."""
+    missing = {k: v for k, v in (fam.get("missing") or {}).items() if v}
+    read = fam.get("briefs_read") or {}
+    out = {"sets": list(sets), "briefs_read": {s: read.get(s) for s in sets}, "want": {s: WANT_BRIEFS[s] for s in sets},
+           "missing": missing, "calibration_passed": fam.get("calibration_passed") is True}
+    out["passed"] = (bool(sets) and "missing" in fam and all(read.get(s) == WANT_BRIEFS[s] for s in sets) and not missing
+                     and out["calibration_passed"])
+    return out
 
 
 def conditions(res, bar, guards=None, host=None):
@@ -1206,14 +1255,15 @@ def conditions(res, bar, guards=None, host=None):
     sealed = get("SEALED") if "SEALED" in g else None
     read_on = "+".join(s for s in ("DEV", "SEALED") if s in g)
     over = "pooled" if role == "live" else "DEV"
-    out = {"bar": {"over": over, "hnw": get(over), "B": bar["B"], "passed": get(over) is not None and get(over) >= bar["B"]}}
+    out = {"bar": {"over": over, "hnw": get(over), "B": bar["B"], "passed": get(over) is not None and get(over) >= bar["B"]},
+           "complete": complete(fam, tuple(s for s in ("DEV", "SEALED") if s in g))}
     if role == "live":
         lo = (get("pooled", "interval_90") or [None])[0]
         c1 = {"read_on": read_on, "pooled_hnw": get("pooled"), "at_least_B": out["bar"]["passed"],
               "lower_90": lo, "lower_above_0": lo is not None and lo > 0,
               "sealed_hnw": sealed, "sealed_at_least_0": None if "SEALED" not in g else sealed >= 0,
-              "novelty_net": nov("pooled"), "novelty_above_0": (nov("pooled") or 0) > 0}
-        c1["passed"] = all(c1[k] for k in ("at_least_B", "lower_above_0", "novelty_above_0")) and c1["sealed_at_least_0"] is not False
+              "novelty_net": nov("pooled"), "novelty_above_0": (nov("pooled") or 0) > 0, "complete": out["complete"]["passed"]}
+        c1["passed"] = all(c1[k] for k in ("at_least_B", "lower_above_0", "novelty_above_0", "complete")) and c1["sealed_at_least_0"] is not False
         out["1_live"] = c1
         arm = lambda a, f: (fam["arms"].get(a) or {}).get(f"{f}_share")
         c3 = {"code": None, "made_up_share": arm(cand, "made_up"), "baseline_made_up_share": arm(base, "made_up"),
@@ -1229,29 +1279,35 @@ def conditions(res, bar, guards=None, host=None):
             c3["guards_sha256"] = sha(guards)
         c3["passed"] = bool(c3["code"] and c3["code"]["passed"] and c3["made_up_ok"] and c3["abandons_ok"])
         out["3_guards"] = c3
-        second = {n: {"sealed_hnw": (f["groups"].get("SEALED") or {}).get("hnw")} for n, f in res["families"].items() if n != res["gate"]}
+        second = {n: {"sealed_hnw": (f["groups"].get("SEALED") or {}).get("hnw"), "complete": complete(f, ("SEALED",))["passed"]}
+                  for n, f in res["families"].items() if n != res["gate"]}
         for v in second.values():
             v["at_least_0"] = v["sealed_hnw"] is not None and v["sealed_hnw"] >= 0
-        out["second_family_sealed"] = {"families": second, "passed": bool(second) and all(v["at_least_0"] for v in second.values())}
+        out["second_family_sealed"] = {"families": second,
+                                       "passed": bool(second) and all(v["at_least_0"] and v["complete"] for v in second.values())}
         c2 = None
         if host:
             h = json.loads(Path(host).read_text(encoding="utf-8"))
-            if h["comparison"]["role"] != "host" or h["comparison"]["candidate"] != cand or "2_host" not in (h.get("conditions") or {}):
-                raise ValueError(f"{host} is not this candidate's reading against its host, scored against the bar")
+            if (h["comparison"]["role"] != "host" or h["comparison"]["candidate"] != cand or h["comparison"]["baseline"] in (cand, base)
+                    or not is_host_form(h.get("arms_form")) or "2_host" not in (h.get("conditions") or {})):
+                raise ValueError(f"{host} is not this candidate's reading against its host W* (the same messages, without the adapter), "
+                                 f"scored against the bar")
             c2 = dict(h["conditions"]["2_host"], sha256=sha(host), same_bar=(h.get("bar") or {}).get("sha256") == res["bar"]["sha256"])
         out["2_host"] = c2
         covers = set((c3["code"] or {}).get("covers") or ())
-        out["release"] = {"code_conditions_met": bool(c1["passed"] and c1["read_on"] == "DEV+SEALED" and fam["calibrated"] and c3["passed"]
+        out["release"] = {"code_conditions_met": bool(c1["passed"] and c1["read_on"] == "DEV+SEALED" and out["complete"]["passed"]
+                                                      and fam["calibrated"] and c3["passed"]
                                                       and covers >= {"DEV", "SEALED", "BARE"} and out["second_family_sealed"]["passed"]
-                                                      and c2 and c2["passed"] and c2.get("sealed_at_least_0") is True and c2["same_bar"]),
+                                                      and c2 and c2["passed"] and c2.get("complete") is True
+                                                      and c2.get("sealed_at_least_0") is True and c2["same_bar"]),
                           "not_read_here": ["(4) the fork night", "(5) Welt's ten blind pairs", "Welt's go (decision 1(c))"]}
     elif role == "host":
         dev = get("DEV")
         c2 = {"read_on": read_on, "dev_hnw": dev, "at_least_10": dev is not None and dev >= HOST_BAR, "band": bar["band"],
               "above_band": dev is not None and dev > bar["band"], "sealed_hnw": sealed,
               "sealed_at_least_0": None if "SEALED" not in g else sealed >= 0, "novelty_net": nov("pooled"),
-              "novelty_above_0": (nov("pooled") or 0) > 0}
-        c2["passed"] = all(c2[k] for k in ("at_least_10", "above_band", "novelty_above_0")) and c2["sealed_at_least_0"] is not False
+              "novelty_above_0": (nov("pooled") or 0) > 0, "complete": out["complete"]["passed"]}
+        c2["passed"] = all(c2[k] for k in ("at_least_10", "above_band", "novelty_above_0", "complete")) and c2["sealed_at_least_0"] is not False
         out["2_host"] = c2
     return out
 
