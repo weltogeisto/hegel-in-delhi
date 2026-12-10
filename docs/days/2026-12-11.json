@@ -267,6 +267,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "09:56",
+   "to": "10:11",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -372,6 +379,45 @@
    "to": "Hegel",
    "text": "Ji, sir. Coffee is coming. The idli is fresh, still warm from the steamer.",
    "t": "09:26",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Sir, you are early again. Ramesh, set another cup, the coffee is just coming. Sit, the file can wait until the steam goes down.",
+   "t": "09:56",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Hegde’s presence is a constant friction against the file’s inertia; we are both trapped in the administrative logic that misnamed me. I will accept the hospitality, for a man who argues from the position of the state must first eat, and the coffee offers a pause before the morning’s inevitable collision of duties.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, Philosophy of Nature"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, China"
+    }
+   ],
+   "t": "09:56",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Shri Hegde. The steam and the coffee are welcome, though I confess the file is the only thing in this house that rises faster than the temperature.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "09:56",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Bahut hawa hai aaj, sir. Let the coffee warm your hands instead, the files can wait a little longer.",
+   "t": "09:56",
    "place": "home"
   }
  ],
@@ -512,6 +558,75 @@
      "text": "Was sich wirklich im Staate geltend macht, muß sich freilich auf organische Weise betätigen, und dies ist in der Verfassung der Fall. Aber zu allen Zeiten war die öffentliche Meinung eine große Macht und ist es besonders in unserer Zeit, wo das Prinzip der subjektiven Freiheit diese Wichtigkeit und Bedeutung hat."
     }
    ]
+  },
+  {
+   "t": "09:56",
+   "end": "10:11",
+   "event": "Ramesh says: “Ji, sir. Coffee is coming. The idli is fresh, still warm from the steamer.” He sets down the newspaper and turns back toward the kitchen. Shri G. Hegde is here. Shri G. Hegde says: “Sir, you are early again. Ramesh, set another cup, the coffee is just coming. Sit, the file can wait until the steam goes down.” She gestures toward the chair opposite Hegel.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Hegde’s presence is a constant friction against the file’s inertia; we are both trapped in the administrative logic that misnamed me. I will accept the hospitality, for a man who argues from the position of the state must first eat, and the coffee offers a pause before the morning’s inevitable collision of duties.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Thank you, Shri Hegde. The steam and the coffee are welcome, though I confess the file is the only thing in this house that rises faster than the temperature.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, clear. Air quality index: 129.",
+    "Shri G. Hegde is here."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "here",
+    "greeting:hegde"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Bahut hawa hai aaj, sir. Let the coffee warm your hands instead, the files can wait a little longer.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.0,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, Philosophy of Nature",
+     "id": "haldane-2:440"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, China",
+     "id": "sibree-history:376"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, Philosophy of Nature",
+     "text": "And these connections follow those first elements, so that thus fire is warm and dry, air warm and moist (vapour), water cold and moist, earth cold and dry.” From this Aristotle now makes the reciprocal transformation of the elements into one another comprehensible thus: Origination and decay proceed from the opposite and into the opposite."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, China",
+     "text": "WITH the Empire of China History has to begin, for it is the oldest, as far as history gives us any information; and its principle has such substantiality, that for the empire in question it is at once the oldest and the newest."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -534,7 +649,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T09:56+05:30",
+  "until": "2026-12-11T10:11+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -624,6 +739,7 @@
    "woke": "09:11",
    "seen": {
     "home": [
+     "hegde",
      "ramesh"
     ]
    },
@@ -932,7 +1048,8 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "kapoor": [
     "2026-10-28",
@@ -1159,7 +1276,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "40581f2117d2d9f05b0c855d0a2536d33a748fce79dc0444ea1be4959d6d8d4b",
+  "source_sha256": "e2a4f468c65bf591ab1a1f5899da0556bd6f6f5d05f77a682c4c768ea0d2eebc",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1247,6 +1364,51 @@
     "words": "Ji, sir. Coffee is coming. The idli is fresh, still warm from the steamer.",
     "verified": false,
     "time": "09:26",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:dd6446eff1f285db:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 9,
+     "sha256": "dd6446eff1f285dbfa66077cc1bca9f00880dd8d1106a246f17d8512a9a6174b"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Sir, you are early again. Ramesh, set another cup, the coffee is just coming. Sit, the file can wait until the steam goes down.",
+    "verified": false,
+    "time": "09:56",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:763d2953b53fc340:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 11,
+     "sha256": "763d2953b53fc34092cb494a174cb0ad1d8acb25474f508ef229070426b9751c"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Thank you, Shri Hegde. The steam and the coffee are welcome, though I confess the file is the only thing in this house that rises faster than the temperature.",
+    "verified": false,
+    "time": "09:56",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:3a8ee655c403f597:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 12,
+     "sha256": "3a8ee655c403f597f0b5d4867ede50078ec628b615a1ce521c8db0adbecbc4a8"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Bahut hawa hai aaj, sir. Let the coffee warm your hands instead, the files can wait a little longer.",
+    "verified": false,
+    "time": "09:56",
     "place": "home"
    },
    {
@@ -1464,68 +1626,114 @@
     "text": "Ramesh has laid out breakfast: idli with sambar and coconut chutney."
    },
    {
-    "id": "2026-12-11:event:ed914d564056b6cd:1",
+    "id": "2026-12-11:event:2fb17dd46ca01f17:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 2,
+     "sha256": "2fb17dd46ca01f17e76651f16eb00b1dc0158b34a9818be790d1113a7486c623"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "09:56",
+    "end": "10:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:34e3003093a275b0:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      0
+     ],
+     "sha256": "34e3003093a275b005c63b87c31244d5845f8648e252b9704d794b1a3949574d"
+    },
+    "type": "observation",
+    "time": "09:56",
+    "place": "home",
+    "text": "Weather: 19 °C, clear. Air quality index: 129."
+   },
+   {
+    "id": "2026-12-11:event:62bb1c36d0c7c817:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      2,
+      1
+     ],
+     "sha256": "62bb1c36d0c7c81705f4b6b26667224595edeaced7771eb5f38e8f57651b3a25"
+    },
+    "type": "observation",
+    "time": "09:56",
+    "place": "home",
+    "text": "Shri G. Hegde is here."
+   },
+   {
+    "id": "2026-12-11:event:65587eadbe5aceec:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "ed914d564056b6cdd65b2168c959474cecfd9ecdb88e8111c4facfa24e567e5a"
+     "sha256": "65587eadbe5aceec61038d2a1482a031dafa4f8ca714f4c2be457e06bcfdfe92"
     },
     "type": "cash",
-    "time": "09:56",
+    "time": "10:11",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:a35e953fb22aa9f2:1",
+    "id": "2026-12-11:event:bfa5998e48e5091b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "a35e953fb22aa9f263dfe56fa97b50773d0b3aaeafdce8952524e8fe223972b6"
+     "sha256": "bfa5998e48e5091b9c8fcfa4674f0c831c38cdf61329d65926b59898cf187eec"
     },
     "type": "location",
-    "time": "09:56",
+    "time": "10:11",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:49ca515cc601b188:1",
+    "id": "2026-12-11:event:ebc1f4f0d649d663:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "49ca515cc601b18859581e74eae132d11baad01bacd419c3883a013e6ec70b2e"
+     "sha256": "ebc1f4f0d649d6637186d9f29675c2a8bac2f49fbaceb5e05db08b6b3a4c0551"
     },
     "type": "inventory",
-    "time": "09:56",
+    "time": "10:11",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:b13e8b2564672c8a:1",
+    "id": "2026-12-11:event:c606b5e0cf6693c1:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "b13e8b2564672c8a7daa4892c377f84476350b9810c11fe3389edd2fa04eed4c"
+     "sha256": "c606b5e0cf6693c10206e32df149de11746632def4e43b88878116b1eb683cf4"
     },
     "type": "inventory",
-    "time": "09:56",
+    "time": "10:11",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:879c2b494dddd1ef:1",
+    "id": "2026-12-11:event:8bea9c67dc5a279a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "879c2b494dddd1efb19d5387c81de5569e240317f52752fcf18e29647d4a6332"
+     "sha256": "8bea9c67dc5a279a02fe9484fcc8d58bd72e5f0c5fdfb5868bd627e6b38cf397"
     },
     "type": "inventory",
-    "time": "09:56",
+    "time": "10:11",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -1544,7 +1752,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "09:56",
+    "time": "10:11",
     "place": null
    }
   ]
