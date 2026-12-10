@@ -386,6 +386,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Writing at home."
+  },
+  {
+   "from": "16:58",
+   "to": "17:00",
+   "mode": "inside",
+   "at": "home",
+   "now": "Writing at home."
   }
  ],
  "entries": [
@@ -964,6 +971,56 @@
    "words": 524,
    "mode": "chat",
    "t": "16:13",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Ramesh brings tea.",
+   "t": "16:58",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The heat is easing, but the mind is still sharp. Ramesh brings the tea and the samosas, a small peace before the lesson. I must finish the letter to Malhotra; the query hangs in the air like the dust outside, and I cannot let it settle until it is answered. The subjunctive mood of German grammar is a mirror of this very situation: the possibility that is not yet actuality, waiting for the stroke of the pen to become law.",
+   "shelf": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§531"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt"
+    }
+   ],
+   "t": "16:58",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. I shall have the letter to Shri Malhotra drafted within the hour. The tea is welcome; the samosas, I shall save for after.",
+   "to": "Ramesh",
+   "t": "16:58",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Take your time, sir. The samosas are sturdy enough to wait, unlike the letter to Shri Malhotra.",
+   "t": "16:58",
+   "place": "home"
+  },
+  {
+   "k": "writing",
+   "title": "Reply to Shri R. K. Malhotra",
+   "kind": "letter",
+   "to": "Shri R. K. Malhotra, IAS (retired)",
+   "sitting": 2,
+   "text": "11 December 2026, second sitting.\n\nI add a few lines to the letter already set down, because the matter has not finished speaking.\n\nShri Malhotra,\n\nThe hour is a quarter to five. Ramesh has brought tea and a few samosas from the market; the air outside is clear, and the dust is less a wall than a brown veil. I have not tasted the samosa yet; I keep it for after the German lesson, which begins at five. I do not mention this as a distraction. It is the shape of the day in which the file must be answered. A man who cannot order his tea and his hour cannot order a correction in the Directorate. The particular is not beneath the universal; it is the universal at the point where it becomes habit.\n\nI ask, therefore, not only for the name to be corrected, but for the correction to be entered as a fact in the file: that the occupant is not Shri G. Hegde, that the allotment stands under a mistaken transcription, and that the query requires an answer. I do not ask to be placed beyond the law, nor to be made an exception. I ask that the law recognise the man it has already placed in the house. If the Directorate cannot regularise the name, it should say so plainly; if it cannot answer the query, it should say that the query is closed. Silence is not a refusal, but it is a kind of power, and a power that does not examine itself becomes mere habit.\n\nI sign this addendum in a white kurta that has taken the colour of the afternoon, with a cup of tea cooling at my elbow and the file still thin. The state is not absent here; it is present in the gate, the cloth over the papers, the market samosa, the tea, and the waiting for an answer. I would rather meet it in that concrete form than let it remain a name on a form.\n\nYours faithfully,\nGeorg Wilhelm Friedrich Hegel",
+   "work": "reply-to-shri-r-k-malhotra",
+   "words": 344,
+   "mode": "chat",
+   "t": "16:58",
    "place": "home"
   }
  ],
@@ -2189,6 +2246,72 @@
      "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
     }
    ]
+  },
+  {
+   "t": "16:58",
+   "end": "17:00",
+   "event": "Ramesh brings tea: tea and a few samosas from the market.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The heat is easing, but the mind is still sharp. Ramesh brings the tea and the samosas, a small peace before the lesson. I must finish the letter to Malhotra; the query hangs in the air like the dust outside, and I cannot let it settle until it is answered. The subjunctive mood of German grammar is a mirror of this very situation: the possibility that is not yet actuality, waiting for the stroke of the pen to become law.",
+    "action": "write",
+    "place": "home",
+    "minutes": 30,
+    "says": "Thank you, Ramesh. I shall have the letter to Shri Malhotra drafted within the hour. The tea is welcome; the samosas, I shall save for after.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 23 °C, clear. Air quality index: 145.",
+    "Ramesh brings tea: tea and a few samosas from the market."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "tea"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Take your time, sir. The samosas are sturdy enough to wait, unlike the letter to Shri Malhotra.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 76.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§531",
+     "id": "wallace-mind:287"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "id": "welt-1:528"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§531",
+     "text": "But this actualisation rests at first on the particular subjectivity of the judge, since here as yet there is not found the necessary unity of it with right in the abstract. Conversely, the blind necessity of the system of wants is not lifted up into the consciousness of the universal, and worked from that period of view. c. Police and Corporation(166)."
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Die Neue Welt",
+     "text": "Nordamerika ist noch auf dem Standpunkte, das Land anzubauen. Erst weil wie in Europa die bloße Vermehrung der Ackerbauer gehemmt ist, werden sich die Bewohner, statt hinaus nach Äckern zu drängen, zu städtischen Gewerben und Verkehr in sich hineindrängen, ein kompaktes System bürgerlicher Gesellschaft bilden und zu dem Bedürfnis eines organischen Staates kommen."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2211,7 +2334,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T16:58+05:30",
+  "until": "2026-12-11T17:00+05:30",
   "asleep": false,
   "imprest": 3076,
   "wearing": "kurta",
@@ -2315,7 +2438,8 @@
    "sights": {
     "national_museum": 5
    },
-   "lunch": true
+   "lunch": true,
+   "tea": true
   },
   "account": {
    "advance": 15000,
@@ -2662,7 +2786,7 @@
    "sim": false
   },
   "last_meal": "2026-12-11T14:23+05:30",
-  "snacks": 0,
+  "snacks": 1,
   "works": [
    {
     "id": "on-the-ethical-substance-and-the-dream-o",
@@ -2758,10 +2882,10 @@
     "kind": "letter",
     "to": "Shri R. K. Malhotra, IAS (retired)",
     "started": "2026-12-11",
-    "words": 524,
-    "sittings": 1,
+    "words": 868,
+    "sittings": 2,
     "last": "2026-12-11",
-    "tail": "and Ramesh, who keeps the gate and the cloth over my papers, has just told me: “Five sharp, sir. I will keep the gate unlocked until then.” I have a little time before an appointment, and I use it to put this matter in writing. I do not ask for speed beyond what is proper, but I ask for a course: a date, an officer, a correction, or a refusal that can be answered. A query left unanswered becomes a habit, and a habit, if it is not examined, becomes the state.\n\nI shall be glad to meet you or to correspond further if that is the better way. I do not wish to make a spectacle of my name, but I do not wish to let the name be made into a silence. The file is thin, and it should not remain thin for want of a reply.\n\nYours faithfully,\nGeorg Wilhelm Friedrich Hegel\nBungalow, Tughlak Road\nDelhi"
+    "tail": "beyond the law, nor to be made an exception. I ask that the law recognise the man it has already placed in the house. If the Directorate cannot regularise the name, it should say so plainly; if it cannot answer the query, it should say that the query is closed. Silence is not a refusal, but it is a kind of power, and a power that does not examine itself becomes mere habit.\n\nI sign this addendum in a white kurta that has taken the colour of the afternoon, with a cup of tea cooling at my elbow and the file still thin. The state is not absent here; it is present in the gate, the cloth over the papers, the market samosa, the tea, and the waiting for an answer. I would rather meet it in that concrete form than let it remain a name on a form.\n\nYours faithfully,\nGeorg Wilhelm Friedrich Hegel"
    }
   ],
   "missed": [
@@ -2864,12 +2988,13 @@
     "of": null,
     "amount": 2000
    }
-  ]
+  ],
+  "fed_at": "2026-12-11T16:23+05:30"
  },
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "36b38cf39f653ec8ce955ebfbd452bd98472d8d578e45386fca19b38a80a9929",
+  "source_sha256": "d8316058ba6c83526211df8e04244bb2f05ebdf5771df4af13133762f25fcb0a",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3309,6 +3434,67 @@
     "status": "draft",
     "sitting": 1,
     "time": "16:13",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:2db404698a88177c:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 50,
+     "sha256": "2db404698a88177cdbdc7484167497923e6114c28cf9eccaccfb0dc516f3bc1f"
+    },
+    "type": "world",
+    "text": "Ramesh brings tea.",
+    "time": "16:58",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:e27ed97e1f78a8a0:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 52,
+     "sha256": "e27ed97e1f78a8a05f26c7cef30477821fb7c2adca8e04efa48d6092f45ec8cd"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. I shall have the letter to Shri Malhotra drafted within the hour. The tea is welcome; the samosas, I shall save for after.",
+    "verified": false,
+    "time": "16:58",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:9d7d0391fe394c63:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 53,
+     "sha256": "9d7d0391fe394c63f7bbb070c68444bec047566e02b376e64beeeb2bbb61bbf3"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Take your time, sir. The samosas are sturdy enough to wait, unlike the letter to Shri Malhotra.",
+    "verified": false,
+    "time": "16:58",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:work:6cc16c8ca158d311:1",
+    "kind": "work",
+    "source": {
+     "collection": "entries",
+     "index": 54,
+     "sha256": "6cc16c8ca158d31157a77f7b370d6a83a3ec4514e6252057ee2098f0ec635964"
+    },
+    "work_id": "reply-to-shri-r-k-malhotra",
+    "title": "Reply to Shri R. K. Malhotra",
+    "genre": "letter",
+    "recipient": "Shri R. K. Malhotra, IAS (retired)",
+    "text": "11 December 2026, second sitting.\n\nI add a few lines to the letter already set down, because the matter has not finished speaking.\n\nShri Malhotra,\n\nThe hour is a quarter to five. Ramesh has brought tea and a few samosas from the market; the air outside is clear, and the dust is less a wall than a brown veil. I have not tasted the samosa yet; I keep it for after the German lesson, which begins at five. I do not mention this as a distraction. It is the shape of the day in which the file must be answered. A man who cannot order his tea and his hour cannot order a correction in the Directorate. The particular is not beneath the universal; it is the universal at the point where it becomes habit.\n\nI ask, therefore, not only for the name to be corrected, but for the correction to be entered as a fact in the file: that the occupant is not Shri G. Hegde, that the allotment stands under a mistaken transcription, and that the query requires an answer. I do not ask to be placed beyond the law, nor to be made an exception. I ask that the law recognise the man it has already placed in the house. If the Directorate cannot regularise the name, it should say so plainly; if it cannot answer the query, it should say that the query is closed. Silence is not a refusal, but it is a kind of power, and a power that does not examine itself becomes mere habit.\n\nI sign this addendum in a white kurta that has taken the colour of the afternoon, with a cup of tea cooling at my elbow and the file still thin. The state is not absent here; it is present in the gate, the cloth over the papers, the market samosa, the tea, and the waiting for an answer. I would rather meet it in that concrete form than let it remain a name on a form.\n\nYours faithfully,\nGeorg Wilhelm Friedrich Hegel",
+    "status": "draft",
+    "sitting": 2,
+    "time": "16:58",
     "place": "home"
    },
    {
@@ -4168,68 +4354,114 @@
     "text": "Weather: 23 °C, clear. Air quality index: 145."
    },
    {
-    "id": "2026-12-11:event:6786b750698c050c:1",
+    "id": "2026-12-11:event:90b2ad06b45d320c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 19,
+     "sha256": "90b2ad06b45d320c84994aa9d465e688099aedb7c46110ca56759cfc5bd35aca"
+    },
+    "type": "action",
+    "action": "write",
+    "time": "16:58",
+    "end": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:f3cabe3085f506fa:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      19,
+      0
+     ],
+     "sha256": "f3cabe3085f506fa8129524bcd70d2073c9e58c1d6f07041f980a8447619d08a"
+    },
+    "type": "observation",
+    "time": "16:58",
+    "place": "home",
+    "text": "Weather: 23 °C, clear. Air quality index: 145."
+   },
+   {
+    "id": "2026-12-11:event:95c273d0590b0679:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      19,
+      1
+     ],
+     "sha256": "95c273d0590b06798832dcbe36aa56e108d70e7d0b4bfbf7bbc39c2ac4d4cd2d"
+    },
+    "type": "observation",
+    "time": "16:58",
+    "place": "home",
+    "text": "Ramesh brings tea: tea and a few samosas from the market."
+   },
+   {
+    "id": "2026-12-11:event:634c406a83e53575:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "6786b750698c050c48cb886af52b6ce7b0b4ead763a67c868daef722e2d419a6"
+     "sha256": "634c406a83e53575b38eb073779395d6a8f4fa8d391157675ad921311214667e"
     },
     "type": "cash",
-    "time": "16:58",
+    "time": "17:00",
     "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:a73976582ef113e4:1",
+    "id": "2026-12-11:event:8b467705c2af6e37:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "a73976582ef113e47ae515800c5508c4d696032c49968fced64762c0154083ea"
+     "sha256": "8b467705c2af6e37d5fa9fb5a12e889197a8e6c8e4ee3ecaf299991466a41e0b"
     },
     "type": "location",
-    "time": "16:58",
+    "time": "17:00",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:25ea28efc754a805:1",
+    "id": "2026-12-11:event:952b4a48362d2d58:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "25ea28efc754a8052f3536708db9379cdaf6c38761a618ed66e6dd9c74f0fcfa"
+     "sha256": "952b4a48362d2d58675326432c3659fd833414941f44e0fc85c6b7590bbcb7d7"
     },
     "type": "inventory",
-    "time": "16:58",
+    "time": "17:00",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:6d2f0a2023354c13:1",
+    "id": "2026-12-11:event:006e9524d2490167:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "6d2f0a2023354c13e097f52363edec90ea972496f5e40d6038b41948a17c94cf"
+     "sha256": "006e9524d249016786f240b3829d4318b127d34af5dde1234fc7a990efa3b7f3"
     },
     "type": "inventory",
-    "time": "16:58",
+    "time": "17:00",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:7fc5863c10682d87:1",
+    "id": "2026-12-11:event:0d6dcb3af2a93b55:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "7fc5863c10682d878dbc5a7fd0ff7c3b571e0a59f09319709cbdf8693d5ce6ea"
+     "sha256": "0d6dcb3af2a93b55840bcc0e9dff88d8856c11b9f550da25c3543915bfee691c"
     },
     "type": "inventory",
-    "time": "16:58",
+    "time": "17:00",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -4248,7 +4480,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "16:58",
+    "time": "17:00",
     "place": null
    }
   ]
