@@ -344,6 +344,13 @@
    "mode": "inside",
    "at": "national_museum",
    "now": "At the National Museum."
+  },
+  {
+   "from": "13:07",
+   "to": "13:37",
+   "mode": "inside",
+   "at": "national_museum",
+   "now": "At the National Museum."
   }
  ],
  "entries": [
@@ -770,6 +777,32 @@
     }
    ],
    "t": "12:47",
+   "place": "national_museum"
+  },
+  {
+   "k": "diary",
+   "text": "The Buddha wears a halo, a Greek sunburst, and the donors stand in long robes that owe their cut to Hellenic fashion. Here is the tension I sought: the spirit of the East has not remained in its own abstract dream, but has absorbed the form of the West, even if the state remains absent. It is a quiet refutation of my own rigid boundaries.",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The German World, The Barbarian Migrations"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§552"
+    }
+   ],
+   "t": "13:07",
+   "place": "national_museum"
+  },
+  {
+   "k": "work",
+   "title": "Revision log",
+   "text": "India stands outside world history (shaken)",
+   "sensitive": true,
+   "why": "outside world history",
+   "topic": "the ranking of peoples",
+   "t": "13:07",
    "place": "national_museum"
   }
  ],
@@ -1627,6 +1660,65 @@
      "text": "The second grade required him to keep his hands clasped together over his head for twelve years in succession. Already his nails had almost grown into his hands. The third grade is not always passed through in the same way; generally the Yogi has to spend a day between five fires, that is, between four tires occupying the four quarters of heaven, and the Sun."
     }
    ]
+  },
+  {
+   "t": "13:07",
+   "end": "13:37",
+   "event": "In the Central Asian gallery: wall paintings and silk banners brought from the desert towns of the old Silk Road a century ago: a Buddha with a halo, donors in long robes, a fragment of a horse.",
+   "present": [],
+   "decision": {
+    "thought": "The Buddha wears a halo, a Greek sunburst, and the donors stand in long robes that owe their cut to Hellenic fashion. Here is the tension I sought: the spirit of the East has not remained in its own abstract dream, but has absorbed the form of the West, even if the state remains absent. It is a quiet refutation of my own rigid boundaries.",
+    "action": "stay",
+    "place": "national_museum",
+    "minutes": 30,
+    "says": null,
+    "buys": [],
+    "revision": "India stands outside world history (shaken)"
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 25 °C, clear. Air quality index: 134.",
+    "In the Central Asian gallery: wall paintings and silk banners brought from the desert towns of the old Silk Road a century ago: a Buddha with a halo, donors in long robes, a fragment of a horse."
+   ],
+   "observed_at": "national_museum",
+   "opened": [
+    "sight"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 4.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The German World, The Barbarian Migrations",
+     "id": "sibree-history:1100"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§552",
+     "id": "wallace-mind:361"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "The German World, The Barbarian Migrations",
+     "text": "While, therefore, in the West this long process in the world's history — necessary to that purification by which Spirit in the concrete is realized — is commencing, the purification requisite for developing Spirit in the abstract which we observe carried on contemporaneously in the East, is more quickly accomplished."
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§552",
+     "text": "This great difference (to cite a specific case) comes out within the Christian religion itself, even though here it is not the nature-element in which the idea of God is embodied, and though nothing of the sort even enters as a factor into its central dogma and sole theme of a God who is known in spirit and in truth."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1649,7 +1741,7 @@
  "complete": false,
  "state": {
   "place": "national_museum",
-  "until": "2026-12-11T13:07+05:30",
+  "until": "2026-12-11T13:37+05:30",
   "asleep": false,
   "imprest": 3076,
   "wearing": "kurta",
@@ -1751,7 +1843,7 @@
     "national_museum"
    ],
    "sights": {
-    "national_museum": 2
+    "national_museum": 3
    }
   },
   "account": {
@@ -2295,7 +2387,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "598a3cca6b0e3ee27445e45272ddb5d6a12d9d061c152ee25ec93b5202f4a3de",
+  "source_sha256": "30f7503b605b854bdc4d974a08d7784824848e7dd08a5be269f13446bf07d4e5",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3270,68 +3362,114 @@
     "text": "In the Harappan gallery: a bronze girl from Mohenjo-daro, about ten centimetres tall, some four and a half thousand years old, one hand on her hip, her arm full of bangles."
    },
    {
-    "id": "2026-12-11:event:3818d49cc3740847:1",
+    "id": "2026-12-11:event:e97ac26a20f6bfc6:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 13,
+     "sha256": "e97ac26a20f6bfc6390328f56f6bd1fda2e6f7f3eba9e871666f0903312d38bc"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "13:07",
+    "end": "13:37",
+    "place": "national_museum"
+   },
+   {
+    "id": "2026-12-11:event:8f3ba749dab010f1:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      13,
+      0
+     ],
+     "sha256": "8f3ba749dab010f11283236357f04d092615d70ea4189db6105f3ba9c1825332"
+    },
+    "type": "observation",
+    "time": "13:07",
+    "place": "national_museum",
+    "text": "Weather: 25 °C, clear. Air quality index: 134."
+   },
+   {
+    "id": "2026-12-11:event:3102b1e7c973453e:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      13,
+      1
+     ],
+     "sha256": "3102b1e7c973453eec05274934e87d407535f2822cabc4b2792782436a7112db"
+    },
+    "type": "observation",
+    "time": "13:07",
+    "place": "national_museum",
+    "text": "In the Central Asian gallery: wall paintings and silk banners brought from the desert towns of the old Silk Road a century ago: a Buddha with a halo, donors in long robes, a fragment of a horse."
+   },
+   {
+    "id": "2026-12-11:event:940175d5f6e4f87d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "3818d49cc374084787790b481469a52b61982a8f5afd80178a0f37b726a6e0df"
+     "sha256": "940175d5f6e4f87db68505e06d97e148c3874405ff7a045a86b0b09d61bad1b3"
     },
     "type": "cash",
-    "time": "13:07",
+    "time": "13:37",
     "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:0677d292dd775576:1",
+    "id": "2026-12-11:event:69740fb12bb51456:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "0677d292dd7755769c99d3b378f2d9bfe222f7c6ddcd299c9e4fb3db48e67a92"
+     "sha256": "69740fb12bb51456cf2795eadd69a732a52815949c1c48bd83202d8dcef6d386"
     },
     "type": "location",
-    "time": "13:07",
+    "time": "13:37",
     "place": "national_museum",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:9eb2cdb5ae1c450a:1",
+    "id": "2026-12-11:event:5f77ae18f080b3b7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "9eb2cdb5ae1c450ae915fa2026d4df05ada523e0899b08c680f0ccb7973e8e68"
+     "sha256": "5f77ae18f080b3b76b748f5f7852a40deddd55224e75a0eeeaa67afc8d3dafe9"
     },
     "type": "inventory",
-    "time": "13:07",
+    "time": "13:37",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:b01758a5f3272e69:1",
+    "id": "2026-12-11:event:fd34725cfbc82e5b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "b01758a5f3272e69a907e07927cacd7d0cd158e8c1ee6189314cbea12e2f88ee"
+     "sha256": "fd34725cfbc82e5be1a0b8476f65ac09ff7781dcf3443549b0ed91075df1ce6d"
     },
     "type": "inventory",
-    "time": "13:07",
+    "time": "13:37",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:0054aa15b75f76fe:1",
+    "id": "2026-12-11:event:26ef7d00fe8ae86d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "0054aa15b75f76fec37b8b3f39da948d01e0b4280598fd7fa83437545f125db1"
+     "sha256": "26ef7d00fe8ae86d370d8ffc50577ccd43d3ed59bbee81b8fc6e3176f51ba914"
     },
     "type": "inventory",
-    "time": "13:07",
+    "time": "13:37",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3350,7 +3488,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "13:07",
+    "time": "13:37",
     "place": null
    }
   ]
