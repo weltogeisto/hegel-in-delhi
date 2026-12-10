@@ -288,7 +288,7 @@ Run it as W25 and W27 ran Training 4 (`pc/TRAINING-4-RUN.md`; `pc/exports/traini
 
 Push to `codex/training5-run-20261209`: the two intents, both `RUN-END.json`, `training/RESULT.json`, `training/TRAINING-LOG.jsonl`, `CONVERTED.json`, the timing files, and the replies with their ledger. Do not push the adapter. Post DONE on PR #1. Do not read the replies. The adapter is never loaded for him.
 
-### W46 · PC seat · Training 5's English: the P0 passages, and the adapter's after W45 · by day, 10 December, in the spare slot, as W44 (`pc/TRAINING-5.md`, "The instrument")
+### W46 · PC seat · Training 5's English: the P0 passages, and the adapter's after W45 · **DONE 10 December**: the P0 passages 53 of 53 by 09:09 Berlin (`607f3c5f`, `c03b83b1…`), the adapter's 106 of 106 by 10:05 (`843b076f`, `8ef68fc3…`), none failed, merged unread · by day, 10 December, in the spare slot, as W44 (`pc/TRAINING-5.md`, "The instrument")
 Inference only: plain Qwen on 8082 as live, slot 1, the latency guard (limit 180 s). Nothing reaches his world. Not tonight: the night belongs to Q4LI and W45.
 - Run `pc/exports/training5-20261202/REQUESTS-translate-P0-reformbill.jsonl` (53 calls, `bf05b300…`, the fixed translation at temperature 0) into `REPLIES-translate-P0-reformbill.jsonl`, with the ledger as `LEDGER-translate-P0-reformbill.json`.
 - Then `pc/exports/training5-20261202/REQUESTS-translate-adapter-reformbill.jsonl` (106 calls, `ab81fe87…`, built by the cloud from W45b's replies), the same way, into `REPLIES-translate-adapter-reformbill.jsonl` with `LEDGER-translate-adapter-reformbill.json`, in the same day.

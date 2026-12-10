@@ -126,3 +126,24 @@ His writing today is a single chat call that returns an English writing object (
   - **Facts:** P0 invents 0.906 particulars a passage (24 of 53 passages have one). His own passages invent 0.226 (11 of 53), which is the floor. The adapter's limit is therefore **1.156 a passage**.
   - **Copying:** neither scale's German shares a run of twelve words with any of the 697 training targets. That is 0 of 53 passages at 0.5 and 0 of 53 at 1. **The copying bar is met at both scales.**
 - **Next:** the adapter's English (W46, by day). Then the sheets for P0, T5@0.5 and T5@1, six fresh Claude readers, the seals on main and the score. Neon reads after.
+
+## The read, 10 December: the voice bar is not met, and the adapter stays off
+
+**No scale meets every bar. The adapter stays off, and the sealed work stays sealed.** The bars, as declared on 9 December, stand as they were.
+
+| | P0 | T5@0.5 | T5@1 |
+|---|---|---|---|
+| Claude readers right, of 106 | 106 (100%) | 106 (100%) | 94 (88.7%, Wilson 81.2–93.4) |
+| Difference from P0 (Newcombe 95%) | | 0.0 (−3.5 to 3.5) | **11.3 points (5.4 to 18.8)** |
+| Voice bar (15 points, interval clear of zero) | | not met | **not met** |
+| Particulars a passage (limit 1.156; his own 0.226) | 0.906 | 0.604 | 0.264 |
+| Facts bar | | met | met |
+| Copying bar (a run of 12 words) | | met, 0 of 53 | met, 0 of 53 |
+
+- **The readers.** Six fresh Claude readers each read one sheet of 53 pairs. From their tool calls, each stayed in its own folder and wrote its answers by hand (r4 typed its list twice before writing it). The ballots were sealed on main (#249) before the key was applied. Readers said "X" 48.7% of the time.
+- **T5@1, pair by pair.** 42 passages were told from his both ways round, 10 one way only, and 1 neither way. This is the first passage of his essays that the readers took for his both ways.
+- **The dose does the work.** At 0.5 the adapter is not told apart from P0 at all. At 1 it moves 11 points, against the 15 the bar asks for. Training 4's letters landed in the same place: 91.9% at 1 (checkpoint 100: 84.9%) and 100% at 0.5.
+- **What the adapter does well.** At 1 it invents almost no more than he does (0.264 a passage against his 0.226). It also copies nothing.
+- **Neon is not asked.** Every family that reads must agree, so no reading by Neon can carry an arm over a bar the Claude family has failed.
+- **Not opened:** the Görres review, the ladder arm TE, Welt's page and the world's side. The adapter is not loaded for him.
+- **The record:** `pc/exports/training5-read-20261210/`: `PACKET.json`, `SEALS.json`, `PAIRS-SCORE.json`, `PARTICULARS.json`, `COPIES.json` and `VERDICT.json`. The keys and salt are outside the repository, and their hashes are in `PACKET.json`.
