@@ -260,6 +260,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "09:26",
+   "to": "09:56",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -335,6 +342,37 @@
    "text": "Ji, sir. I’ll bring the coffee in a moment. The headline says the Andhra pollution board has ordered water testing for the Godavari a month ahead of Pushkarams.",
    "t": "09:11",
    "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh speaks of the Godavari, a river whose name is still new to my tongue, and of a festival I do not understand. The pollution board, a modern organ of the state, intervenes in the sacred with the cold precision of law. It is a small, sharp instance of the ethical idea asserting itself against the merely natural or traditional. I shall observe this tension, but for now, the body demands its sustenance. The idli and sambar are laid out, and the coffee is promised.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§316 Zusatz"
+    }
+   ],
+   "t": "09:26",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "A month ahead, Ramesh? The state anticipates the crowd. Good. Order must precede the chaos of the multitude. I will take my coffee and the idli. The morning is still cool.",
+   "to": "Ramesh",
+   "t": "09:26",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. Coffee is coming. The idli is fresh, still warm from the steamer.",
+   "t": "09:26",
+   "place": "home"
   }
  ],
  "steps": [
@@ -407,6 +445,73 @@
      "text": "Whenever the church takes up the point of doctrine, and deals in its teaching with objective thought and the principles of the ethical and rational, it passes over into the province of the state. It pronounces authoritatively upon the ethical and right, upon the law and institutions, and its utterance is believed."
     }
    ]
+  },
+  {
+   "t": "09:26",
+   "end": "09:56",
+   "event": "Ramesh says: “Ji, sir. I’ll bring the coffee in a moment. The headline says the Andhra pollution board has ordered water testing for the Godavari a month ahead of Pushkarams.” Ramesh picks up the newspaper from the verandah and scans the top page. Ramesh has laid out breakfast: idli with sambar and coconut chutney.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "Ramesh speaks of the Godavari, a river whose name is still new to my tongue, and of a festival I do not understand. The pollution board, a modern organ of the state, intervenes in the sacred with the cold precision of law. It is a small, sharp instance of the ethical idea asserting itself against the merely natural or traditional. I shall observe this tension, but for now, the body demands its sustenance. The idli and sambar are laid out, and the coffee is promised.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 30,
+    "says": "A month ahead, Ramesh? The state anticipates the crowd. Good. Order must precede the chaos of the multitude. I will take my coffee and the idli. The morning is still cool.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, clear. Air quality index: 129.",
+    "Ramesh has laid out breakfast: idli with sambar and coconut chutney."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "meal"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. Coffee is coming. The idli is fresh, still warm from the steamer.",
+    "does": "He sets down the newspaper and turns back toward the kitchen."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.5,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "id": "dyde-right:396"
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§316 Zusatz",
+     "id": "rechts:1044"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
+    },
+    {
+     "work": "Philosophie des Rechts",
+     "ref": "§316 Zusatz",
+     "text": "Was sich wirklich im Staate geltend macht, muß sich freilich auf organische Weise betätigen, und dies ist in der Verfassung der Fall. Aber zu allen Zeiten war die öffentliche Meinung eine große Macht und ist es besonders in unserer Zeit, wo das Prinzip der subjektiven Freiheit diese Wichtigkeit und Bedeutung hat."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -429,7 +534,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T09:26+05:30",
+  "until": "2026-12-11T09:56+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -521,7 +626,8 @@
     "home": [
      "ramesh"
     ]
-   }
+   },
+   "breakfast": true
   },
   "account": {
    "advance": 15000,
@@ -857,7 +963,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-10T20:15+05:30",
+  "last_meal": "2026-12-11T09:26+05:30",
   "snacks": 0,
   "works": [
    {
@@ -1053,7 +1159,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "a06102ca391d6f13da06795d0d3b5bc51a6b0152dcd980ffda535ed7c134fe40",
+  "source_sha256": "40581f2117d2d9f05b0c855d0a2536d33a748fce79dc0444ea1be4959d6d8d4b",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1111,6 +1217,36 @@
     "words": "Ji, sir. I’ll bring the coffee in a moment. The headline says the Andhra pollution board has ordered water testing for the Godavari a month ahead of Pushkarams.",
     "verified": false,
     "time": "09:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:a22fab00829222a3:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 7,
+     "sha256": "a22fab00829222a3973e55188452fb27dae212b810dcd8b513b463d39b16aa21"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "A month ahead, Ramesh? The state anticipates the crowd. Good. Order must precede the chaos of the multitude. I will take my coffee and the idli. The morning is still cool.",
+    "verified": false,
+    "time": "09:26",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:0f400d5e90b4c812:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 8,
+     "sha256": "0f400d5e90b4c81230c9a814278b5b0a5d3957f35e59e55ac6e66d666940f69d"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. Coffee is coming. The idli is fresh, still warm from the steamer.",
+    "verified": false,
+    "time": "09:26",
     "place": "home"
    },
    {
@@ -1282,68 +1418,114 @@
     "text": "Ramesh is here."
    },
    {
-    "id": "2026-12-11:event:347abb0135d21c7f:1",
+    "id": "2026-12-11:event:eb9114ddffffc26d:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 1,
+     "sha256": "eb9114ddffffc26da6c6d730a33a55dad23bf6a8ef61bcb2e4d06f28bb3253d3"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "09:26",
+    "end": "09:56",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:34e3003093a275b0:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      0
+     ],
+     "sha256": "34e3003093a275b005c63b87c31244d5845f8648e252b9704d794b1a3949574d"
+    },
+    "type": "observation",
+    "time": "09:26",
+    "place": "home",
+    "text": "Weather: 19 °C, clear. Air quality index: 129."
+   },
+   {
+    "id": "2026-12-11:event:6c91fe2a45d514fa:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      1,
+      1
+     ],
+     "sha256": "6c91fe2a45d514fa160d7a3aafba407f3d73915bd2376806461b31e50784141d"
+    },
+    "type": "observation",
+    "time": "09:26",
+    "place": "home",
+    "text": "Ramesh has laid out breakfast: idli with sambar and coconut chutney."
+   },
+   {
+    "id": "2026-12-11:event:ed914d564056b6cd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "347abb0135d21c7f9591826bc7990f49b81dcc564d2cad8900bade819ec39c66"
+     "sha256": "ed914d564056b6cdd65b2168c959474cecfd9ecdb88e8111c4facfa24e567e5a"
     },
     "type": "cash",
-    "time": "09:26",
+    "time": "09:56",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:7e85a38f414a39d0:1",
+    "id": "2026-12-11:event:a35e953fb22aa9f2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "7e85a38f414a39d07197bf76a371e403630b806ac5639bad1a9e577662e55008"
+     "sha256": "a35e953fb22aa9f263dfe56fa97b50773d0b3aaeafdce8952524e8fe223972b6"
     },
     "type": "location",
-    "time": "09:26",
+    "time": "09:56",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:d1cf5e8636878f03:1",
+    "id": "2026-12-11:event:49ca515cc601b188:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "d1cf5e8636878f03433f9acc4247215ca86accfab6521fbf65937afa0dd05a7a"
+     "sha256": "49ca515cc601b18859581e74eae132d11baad01bacd419c3883a013e6ec70b2e"
     },
     "type": "inventory",
-    "time": "09:26",
+    "time": "09:56",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:4058db57865b70be:1",
+    "id": "2026-12-11:event:b13e8b2564672c8a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "4058db57865b70be967282775f8087bfbf0a2bc640985580d44fb74c4dc257f9"
+     "sha256": "b13e8b2564672c8a7daa4892c377f84476350b9810c11fe3389edd2fa04eed4c"
     },
     "type": "inventory",
-    "time": "09:26",
+    "time": "09:56",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:cb2ba448e1e79246:1",
+    "id": "2026-12-11:event:879c2b494dddd1ef:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "cb2ba448e1e792461215b82307543ad918b8336f665ef7b5381ab8d665c8c651"
+     "sha256": "879c2b494dddd1efb19d5387c81de5569e240317f52752fcf18e29647d4a6332"
     },
     "type": "inventory",
-    "time": "09:26",
+    "time": "09:56",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -1362,7 +1544,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "09:26",
+    "time": "09:56",
     "place": null
    }
   ]
