@@ -118,7 +118,7 @@ His writing today is a single chat call that returns an English writing object (
 
 ## The night and the reading's tool (10 December)
 
-- **Trained:** the second run (W45b, decision 91) finished all 176 steps with no row left out. Held-out loss was lowest at step 160 (1.555), and that checkpoint was converted. The asking returned 106 of 106. The server came back at 01:06 with its pin checked. The adapter was never loaded for him.
+- **Trained:** the second run (W45b, decision 91) finished all 176 steps with no row left out. The PC worker later reported that the 262 W cap was not applied, because its session was not elevated, so the run trained at 350 W. Held-out loss was lowest at step 160 (1.555), and that checkpoint was converted. The asking returned 106 of 106. The server came back at 01:06 with its pin checked. The adapter was never loaded for him.
 - **The tool:** `tools/essay5_read.py` builds the sheets (each pair both ways round, with the form evened out on both sides, and the keys and salt kept outside the repository). It also builds the readers' packet, the seals and the score, plus the particulars, the copy check and the verdict.
   - Voice uses Newcombe's hybrid score interval (1998, method 10). The tool reproduces the paper's example: 56/70 against 48/80 gives 0.200 with an interval of 0.052 to 0.334.
   - A bar that has not been measured never counts as met.
@@ -135,7 +135,8 @@ His writing today is a single chat call that returns an English writing object (
 |---|---|---|---|
 | Claude readers right, of 106 | 106 (100%) | 106 (100%) | 94 (88.7%, Wilson 81.2–93.4) |
 | Difference from P0 (Newcombe 95%) | | 0.0 (−3.5 to 3.5) | **11.3 points (5.4 to 18.8)** |
-| Voice bar (15 points, interval clear of zero) | | not met | **not met** |
+| Neon readers right, of 106 | 106 (100%) | 106 (100%) | 106 (100%) |
+| Voice bar (15 points, interval clear of zero, both families) | | not met | **not met** |
 | Particulars a passage (limit 1.156; his own 0.226) | 0.906 | 0.604 | 0.264 |
 | Facts bar | | met | met |
 | Copying bar (a run of 12 words) | | met, 0 of 53 | met, 0 of 53 |
@@ -144,6 +145,8 @@ His writing today is a single chat call that returns an English writing object (
 - **T5@1, pair by pair.** 42 passages were told from his both ways round, 10 one way only, and 1 neither way. This is the first passage of his essays that the readers took for his both ways.
 - **The dose does the work.** At 0.5 the adapter is not told apart from P0 at all. At 1 it moves 11 points, against the 15 the bar asks for. Training 4's letters landed in the same place: 91.9% at 1 and 100% at 0.5. Its checkpoint 100 came closest, at 84.9%: that met the bar in the Claude family but failed it in the second family (77 of 86).
 - **What the adapter does well.** At 1 it invents almost no more than he does (0.264 a passage against his 0.226). It also copies nothing.
-- **Neon is not asked.** Every family that reads must agree, so no reading by Neon can carry an arm over a bar the Claude family has failed.
+- **Neon read after (PC seat, #252, on Welt's word in the PC session).** Six fresh Antigravity conversations (model "pro") read the same six sheets in folders outside the repository. Their ballots were sealed on main (#253) before the key was applied. **Neon told him apart every time: 106 of 106 on P0, on T5@0.5 and on T5@1.** On the four sheets where both families were right every time, their ballots are byte-identical, as they must be. So the voice bar fails in both families.
+- **The keys are now on main** (`keys/`, with the salt), committed after both families' ballots were sealed and scored, as Training 4's were. They match the hashes in `PACKET.json`. The keys of the writer's ladder reads of 6 and 9 December went in at the same time (`writer-ladder-read-20261206/keys`, `53f2ac2b…`; `writer-ladder-read-20261209/keys`, `9f3634e7…`). Both reads were scored, and those keys were held only in one cloud container. Any further family that reads those sheets must read in folders outside the repository.
 - **Not opened:** the Görres review, the ladder arm TE, Welt's page and the world's side. The adapter is not loaded for him.
 - **The record:** `pc/exports/training5-read-20261210/`: `PACKET.json`, `SEALS.json`, `PAIRS-SCORE.json`, `PARTICULARS.json`, `COPIES.json` and `VERDICT.json`. The keys and salt are outside the repository, and their hashes are in `PACKET.json`.
+- **After this read.** The work moved to one session on the PC with Neon, on Welt's word of 10 December (`pc/HANDOVER-CLOUD-20261210.md`). The cloud sends no more orders. A dose above 1 (1.5 or 2) is the one cheap lever these numbers leave, because the adapter moved readers only at 1. Neon's 106 of 106 at 1 makes it a long shot. Any such dose would be declared after this read and must say so, and Görres would stay sealed as the confirmation. It is the PC session's to take up or leave.
