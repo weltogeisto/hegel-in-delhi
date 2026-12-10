@@ -372,6 +372,13 @@
    "mode": "inside",
    "at": "home",
    "now": "Eating at home."
+  },
+  {
+   "from": "14:43",
+   "to": "16:13",
+   "mode": "inside",
+   "at": "home",
+   "now": "At home."
   }
  ],
  "entries": [
@@ -890,6 +897,37 @@
    "to": "Hegel",
    "text": "Don't mention it, sir. The chhole need a bit of resting anyway. Just take your time, the lemon juice is still fresh.",
    "t": "14:23",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The meal is finished; the rest is a natural pause, not a philosophical necessity. I have an hour and a half before the German lesson, and the file with Malhotra's letter waits on the desk. It is time to turn the idle afternoon into work and settle the matter of my identity once and for all.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction"
+    }
+   ],
+   "t": "14:43",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Thank you, Ramesh. I shall return for the lesson at five sharp.",
+   "to": "Ramesh",
+   "t": "14:43",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Five sharp, sir. I will keep the gate unlocked until then.",
+   "t": "14:43",
    "place": "home"
   }
  ],
@@ -1990,6 +2028,71 @@
      "text": "This great definition given by Aristotle of absolute Being as the circle of reason which returns into itself, is of the same tenor as modern definitions; the unmoved which causes movement is the Idea which remains self-identical, which, while it moves, remains in relation to itself. He explains this as follows: “Its motion is determined in the following manner."
     }
    ]
+  },
+  {
+   "t": "14:43",
+   "end": "16:13",
+   "event": "Ramesh says: “Don't mention it, sir. The chhole need a bit of resting anyway. Just take your time, the lemon juice is still fresh.” He wipes a small smudge from the table with a cloth tucked in his belt.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The meal is finished; the rest is a natural pause, not a philosophical necessity. I have an hour and a half before the German lesson, and the file with Malhotra's letter waits on the desk. It is time to turn the idle afternoon into work and settle the matter of my identity once and for all.",
+    "action": "stay",
+    "place": "home",
+    "minutes": 90,
+    "says": "Thank you, Ramesh. I shall return for the lesson at five sharp.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 25 °C, clear. Air quality index: 137."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Five sharp, sir. I will keep the gate unlocked until then.",
+    "does": "He nods and tucks the cloth back into his belt."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "id": "haldane-1:1189"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "id": "haldane-1:19"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Socratics, The Cynic School",
+     "text": "For “when Antisthenes turned outside a hole in his cloak, Socrates said to him, I see thy vanity through the hole in thy cloak.” Clothing is not a thing of rational import, but is regulated through needs that arise of themselves. In the North the clothing must be different from that in Central Africa; and in winter we do not wear cotton garments."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Introduction",
+     "text": "This possession must be regarded as previously present, as an inheritance, and as the result of labour—the labour of all past generations of men."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2012,7 +2115,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T14:43+05:30",
+  "until": "2026-12-11T16:13+05:30",
   "asleep": false,
   "imprest": 3076,
   "wearing": "kurta",
@@ -2659,7 +2762,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "3306f9bfbb0b9f0518fda94a164002b82c1ee88be2d67c422f8dabe740d3e801",
+  "source_sha256": "8cf71256189471735ad49b2498d3646a9473bffac318c4b10b13bb52989070ab",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3051,6 +3154,36 @@
     "words": "Don't mention it, sir. The chhole need a bit of resting anyway. Just take your time, the lemon juice is still fresh.",
     "verified": false,
     "time": "14:23",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:bfb55198f6b32991:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 46,
+     "sha256": "bfb55198f6b329913562365b5356ef3b0fcc80a12816817f71ac0bb362ce156b"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Thank you, Ramesh. I shall return for the lesson at five sharp.",
+    "verified": false,
+    "time": "14:43",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:4794ebd1d7d05bf5:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 47,
+     "sha256": "4794ebd1d7d05bf55ec8945db620e68e3871a98225956b5c231f8bde474293a3"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Five sharp, sir. I will keep the gate unlocked until then.",
+    "verified": false,
+    "time": "14:43",
     "place": "home"
    },
    {
@@ -3850,68 +3983,98 @@
     "text": "Ramesh has laid out lunch: chhole, rotis and onions in lemon."
    },
    {
-    "id": "2026-12-11:event:b684272ac1d74149:1",
+    "id": "2026-12-11:event:c0fe0b3ed54e2d29:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 17,
+     "sha256": "c0fe0b3ed54e2d29c49c4e6466a8a7025c3f5a9468c4f2972e8ee52c42ec228a"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "14:43",
+    "end": "16:13",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:7f222c9dd93370b7:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      17,
+      0
+     ],
+     "sha256": "7f222c9dd93370b7b3ea0ae7525af53c2fc5df8c04e501f3d991ea3616e97ab9"
+    },
+    "type": "observation",
+    "time": "14:43",
+    "place": "home",
+    "text": "Weather: 25 °C, clear. Air quality index: 137."
+   },
+   {
+    "id": "2026-12-11:event:e2ae4feaaef7eb9c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "b684272ac1d74149609c66a1d9563c37734a24bcfdc490ed0331ca7482323941"
+     "sha256": "e2ae4feaaef7eb9c8cbc29c4caa1235a73b9fef3467a0699f88766fd3724a8d2"
     },
     "type": "cash",
-    "time": "14:43",
+    "time": "16:13",
     "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:2b32931880885dd8:1",
+    "id": "2026-12-11:event:30eb1831797d8659:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "2b32931880885dd88695cb991c6e08646d3a799ee24336badc30806f3dfa05ea"
+     "sha256": "30eb1831797d8659b6dd00fe4f60694c5d887e54bf4eed2fff814ae12fc2c712"
     },
     "type": "location",
-    "time": "14:43",
+    "time": "16:13",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:bb92e8b33ce55a97:1",
+    "id": "2026-12-11:event:a57fa907dcb7a021:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "bb92e8b33ce55a97b20400a100166eadbb2f22372f251cdec49cf8d444ac86d8"
+     "sha256": "a57fa907dcb7a0215a370ddf2a2208c861cfe7f79911207bb80efeeb5bad5e59"
     },
     "type": "inventory",
-    "time": "14:43",
+    "time": "16:13",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:ad13d022c84a1517:1",
+    "id": "2026-12-11:event:2499dc29a1840f31:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "ad13d022c84a1517f89ad224fec19bf7b6735d0a1a28f3fb6148ba95554582e3"
+     "sha256": "2499dc29a1840f312d5f2d2eddf378c67ee5a72eab9c71865b4dfa450a3d8bed"
     },
     "type": "inventory",
-    "time": "14:43",
+    "time": "16:13",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:927565c3cb38a259:1",
+    "id": "2026-12-11:event:386106fb618fc121:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "927565c3cb38a25929ecd86834b5c22da6f9c9608a4a7cac4ab65ab47fd48af0"
+     "sha256": "386106fb618fc1214b6c5dbf0ca145249cc0744bb081877354d627911b3fe11f"
     },
     "type": "inventory",
-    "time": "14:43",
+    "time": "16:13",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3930,7 +4093,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "14:43",
+    "time": "16:13",
     "place": null
    }
   ]
