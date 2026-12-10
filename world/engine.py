@@ -327,6 +327,8 @@ class Engine:
                 letter = post.last_letter(st, self.post_card()) if st.get("post") else None
                 if letter:
                     ctx["manuscripts"] = ((ctx["manuscripts"] or "") + "\n\n" + letter).strip()
+                if getattr(self.cfg, "write_material", False):
+                    ctx["sitting"] = self.sitting(day, ctx, st, ans, plan)          # HEGEL_WRITE_MATERIAL: the writing call's user message, in the compact form
                 ctx["writing"] = self.write(self.for_writing(self.plain(messages)), self.unwish(raw), ctx, st)
             if ans.get("looks_up"):
                 ctx["read"] = self.look(ans["looks_up"], st, ctx["present"])
@@ -714,21 +716,49 @@ class Engine:
             log.info("writing: the completion has names he has not met: %s", "; ".join(wrong))
         return None
 
+    def sitting(self, day, ctx, st, ans, plan):
+        """HEGEL_WRITE_MATERIAL: the user message of the writing call in the compact form (contract.render_sitting), for the moment he sits down
+        where the decision takes him: his decision's thought, the piece he read most recently today and the end of his latest manuscript."""
+        dest = plan.get("dest") or ans["place"]
+        place = (self.world.places.get(dest) or {}).get("short") or dest
+        return contract.render_sitting(plan.get("arrival") or ctx["t"], place, ans.get("thought"), self.material(ctx, st), self.latest_manuscript(day, st),
+                                       words=getattr(self.cfg, "write_words", 300), chars=getattr(self.cfg, "write_material_chars", 800))
+
+    def material(self, ctx, st):
+        """HEGEL_WRITE_MATERIAL: the piece of the papers he read most recently today, {title, source, text}, or None (the papers off, or nothing
+        read today). That is the piece before him at this moment when the step opened with one (its reading is kept only after the step), else
+        the latest of today's readings; its text comes from the state folder, as the situation shows it: the body, else the summary."""
+        if not getattr(self.world, "papers", False):
+            return None
+        today = ctx["t"].date().isoformat()
+        seen = ctx.get("paper") or next((r for r in reversed(st.get("readings") or []) if r.get("date") == today and r.get("piece")), None)
+        if not seen:
+            return None
+        piece = self.world.feeds.piece(date.fromisoformat(seen["piece"][0]), seen["piece"][1]) if self.world.feeds and seen.get("piece") else None
+        return {"title": seen["title"], "source": seen["source"], "text": (piece.get("body") or piece.get("summary") or "") if piece else ""}
+
+    def latest_manuscript(self, day, st):
+        """HEGEL_WRITE_MATERIAL: the manuscript he wrote in last, {title, text} with the text of its latest sitting (its `tail`), or None if he
+        has none. Which one is the last is read from the writing entries: today's, or else those of the latest day any of his works was written."""
+        shelf = st.get("works") or []
+        if not shelf:
+            return None
+        entries = day.get("entries") or []
+        last = max(w.get("last") or "" for w in shelf)
+        if not any(e.get("k") == "writing" for e in entries) and last and last < day["date"]:
+            entries = (self.days.load(last) or {}).get("entries") or []
+        w = works.latest(shelf, entries)
+        return {"title": w["title"], "text": w["tail"]} if w and w.get("tail") else None
+
     def write_chat(self, messages, raw, ctx, st):
         """One chat call for what he wrote. Names from after 1831 that he has not met: he is asked once to write it again without them,
-        then the writing is dropped (the decision stands). None if dropped."""
-        request = works.ask(st, ctx["t"].date(), letter_register=getattr(getattr(self, "cfg", None), "letter_register", False) is True)
-        if ctx.get("manuscripts"):
-            manuscript=ctx['manuscripts'][:6000] if ctx.get('records') else ctx['manuscripts']
-            request += '\n\n'+manuscript
-        compact_view = bool(ctx.get('records')) and getattr(self.cfg, 'evidence_view', 'full') == 'compact'
-        def build(room):
-            ask = request
-            if ctx.get('records'):
-                ask += '\n\n' + records.relevant(ctx['records'], limit=room, view=getattr(self.cfg, 'evidence_view', 'full'))
-            return for_task(messages + [dict(role='assistant', content=raw), dict(role='user', content=ask)], 'writing')
-        msgs = prompt_budget.fit(self.mind, build, 3000,
-            thinking=bool(getattr(self.cfg, 'writing_reasoning_tokens', 0))) if compact_view else build(3000)
+        then the writing is dropped (the decision stands). None if dropped.
+        HEGEL_WRITE_MATERIAL (ctx["sitting"]): the call is the writing call's instructions and the compact sitting alone, without the
+        decision's conversation, the index of his manuscripts or the records."""
+        if ctx.get("sitting"):
+            msgs, compact_view = for_task([messages[0], dict(role="user", content=ctx["sitting"])], "writing"), False
+        else:
+            msgs, compact_view = self.write_request(messages, raw, ctx, st)
         for attempt in range(2):
             try:
                 if compact_view and callable(getattr(self.mind, 'prompt_tokens', None)):
@@ -764,6 +794,23 @@ class Engine:
                      "Answer with the JSON object only."}]
         log.info("writing dropped: %s", "; ".join(wrong))
         return None
+
+    def write_request(self, messages, raw, ctx, st):
+        """The writing call as it is without HEGEL_WRITE_MATERIAL: the decision's conversation, his reply, and the request with his
+        manuscripts (and the records, when they are kept). (the messages, whether the records are in the compact view)."""
+        request = works.ask(st, ctx["t"].date(), letter_register=getattr(getattr(self, "cfg", None), "letter_register", False) is True)
+        if ctx.get("manuscripts"):
+            manuscript=ctx['manuscripts'][:6000] if ctx.get('records') else ctx['manuscripts']
+            request += '\n\n'+manuscript
+        compact_view = bool(ctx.get('records')) and getattr(self.cfg, 'evidence_view', 'full') == 'compact'
+        def build(room):
+            ask = request
+            if ctx.get('records'):
+                ask += '\n\n' + records.relevant(ctx['records'], limit=room, view=getattr(self.cfg, 'evidence_view', 'full'))
+            return for_task(messages + [dict(role='assistant', content=raw), dict(role='user', content=ask)], 'writing')
+        msgs = prompt_budget.fit(self.mind, build, 3000,
+            thinking=bool(getattr(self.cfg, 'writing_reasoning_tokens', 0))) if compact_view else build(3000)
+        return msgs, compact_view
 
     def look(self, query, st, present=()):
         """He looks something up on his phone: the page he reads, {title, text, source, url}, or {note} for what went wrong.

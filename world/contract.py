@@ -7,6 +7,8 @@ import copy
 import json
 import re
 
+from .clock import long_date
+
 PLACES = ["home", "lodhi", "safdarjung", "khan", "gandhi", "gym", "iic", "estates"]
 ACTIONS = ["stay", "walk", "read", "write", "talk", "buy", "eat", "rest", "sleep"]
 NULLABLE_STR = {"anyOf": [{"type": "string"}, {"type": "null"}]}
@@ -104,6 +106,86 @@ SITTING_SCHEMA = {
     },
     "required": ["title", "kind", "to", "continues", "about"],
 }
+
+# HEGEL_WRITE_MATERIAL (pc/NEEDLE.md): a writing sitting in the compact form, with what is before him. render_sitting is the one place it is made,
+# so that the engine, the training rows and the harness make it byte for byte alike.
+MATERIAL_CHARS = (800, 1400)        # HEGEL_WRITE_MATERIAL_CHARS: characters of the piece before him, the two caps the memory probe chooses between
+SITTING_WORDS = (300, 400)          # HEGEL_WRITE_WORDS: the words a sitting asks for, to match the rows
+TAIL_CHARS = 600                    # characters of the end of his latest manuscript
+NOTHING_BEFORE = "nothing but your own drafts"
+SITTING_REQUEST = ("You sat down to write. What did you write? Up to about {words} words, in English: a title, the kind "
+                   f"({', '.join(WRITING_KINDS[:-1])} or other), whom it is to if it is a letter, and the text. "
+                   "Rest only on what is before you, on what you were thinking and on your own drafts: give no name, number, date, event or "
+                   "saying that they do not give you, and mark what you suppose as supposed. ")
+SITTING_GOES_ON = "If it carries on that manuscript, set continues to true and give its title exactly; otherwise continues is false. "
+SITTING_NEW = "It begins something new: continues is false. "
+INSTRUCTION = re.compile(r"^\W*(?:ignore\b|disregard\b|system\s*:|assistant\s*:|user\s*:|you are\b|###|answer with\b|respond (?:only|with)\b|"
+                         r"(?:new )?instructions?\s*:)", re.I)      # a line or sentence of quoted text that is shaped like an instruction to him
+TEMPLATE = re.compile(r"<\|[^|>]*\|>|</?think>|\[/?INST\]|<<SYS>>", re.I)          # a chat template's marks inside quoted text
+QUOTED_END = re.compile(r"[.!?][\"'”’)\]]*(?=\s|$)")
+SENTENCE_GAP = re.compile(r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)\]]))\s+")      # the space after a sentence, a closing quote or bracket included
+
+
+def quoted(text):
+    """Text from the world (a piece of the papers) quoted as data: each line, and each sentence of a line, that is shaped like an instruction
+    (it opens with "ignore", "system:", "assistant:", "you are", "###" and the like) or carries a chat template's marks is dropped."""
+    lines = []
+    for line in (text or "").splitlines():
+        kept = [s for s in SENTENCE_GAP.split(" ".join(line.split())) if s and not INSTRUCTION.match(s) and not TEMPLATE.search(s)]
+        if kept:
+            lines.append(" ".join(kept))
+    return "\n".join(lines)
+
+
+def cut_material(text, n):
+    """text in at most n characters, cut at the last sentence end that fits; at a word, with "…", only when no sentence ends in time."""
+    if len(text) <= n:
+        return text
+    ends = [m.end() for m in QUOTED_END.finditer(text) if m.end() <= n]
+    if ends:
+        return text[:ends[-1]]
+    return text[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:-—") + "…"
+
+
+def manuscript_end(text, n=TAIL_CHARS):
+    """The end of a manuscript in at most n characters: from the start of a sentence if that keeps at least half of them, else from the start
+    of a word, after "…"."""
+    text = (text or "").strip()
+    if len(text) <= n:
+        return text
+    window = text[-n:]
+    starts = [m.end() for m in QUOTED_END.finditer(window) if m.end() < len(window)]
+    if starts and len(window) - starts[0] >= n // 2:
+        return window[starts[0]:].strip()
+    rest = window[1:]
+    if not window[0].isspace():
+        rest = re.sub(r"^\S*\s*", "", rest)
+    return "…" + rest.strip()
+
+
+def render_sitting(when, place, thought, material=None, manuscript=None, words=SITTING_WORDS[0], chars=MATERIAL_CHARS[0]):
+    """The user message of a writing sitting in the compact form (HEGEL_WRITE_MATERIAL): the header (weekday, date, time, place); what he was
+    thinking as he sat down; what is before him; the end of his latest manuscript, when there is one; and the request, with WRITE_FORMAT.
+
+    when: a datetime; place: the place as he knows it (its short name); thought: his decision's thought; material: {title, source, text},
+    the piece he read most recently today, uncut (its text is quoted as data and cut at a sentence end to `chars`), or None; manuscript:
+    {title, text}, his latest manuscript with the text of its latest sitting (its end is shown, at most TAIL_CHARS), or None.
+    It reads nothing and changes nothing: the same arguments give the same message."""
+    parts = [f"{long_date(when)}, {when.strftime('%H:%M')} Delhi time. You are at: {place}."]
+    if thought and thought.strip():
+        parts.append("What you were thinking as you sat down: " + " ".join(thought.split()))
+    if material:
+        source, title = (" ".join((material.get(k) or "").split()) for k in ("source", "title"))
+        head = ", ".join(x for x in (source, f"“{title}”" if title else "") if x)
+        text = cut_material(quoted(material.get("text")), chars)
+        parts.append("Before you:" + (f" {head}." if head else "") + ("\n" + text if text else ""))
+    else:
+        parts.append(f"Before you: {NOTHING_BEFORE}.")
+    end = manuscript_end(manuscript.get("text")) if manuscript else ""
+    if end:
+        parts.append(f"The end of your manuscript “{' '.join(manuscript['title'].split())}”:\n{end}")
+    parts.append(SITTING_REQUEST.format(words=words) + (SITTING_GOES_ON if end else SITTING_NEW) + WRITE_FORMAT)
+    return "\n\n".join(parts)
 
 
 def render(s, ask=ASK):
