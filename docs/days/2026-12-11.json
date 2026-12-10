@@ -19,54 +19,54 @@
    },
    {
     "temp": 17,
-    "sky": "partly cloudy",
-    "rain": 0,
-    "aqi": 104
-   },
-   {
-    "temp": 16,
-    "sky": "partly cloudy",
-    "rain": 0,
-    "aqi": 107
-   },
-   {
-    "temp": 16,
-    "sky": "partly cloudy",
-    "rain": 0,
-    "aqi": 111
-   },
-   {
-    "temp": 16,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 115
-   },
-   {
-    "temp": 16,
-    "sky": "partly cloudy",
-    "rain": 0,
-    "aqi": 119
-   },
-   {
-    "temp": 16,
-    "sky": "mostly clear",
-    "rain": 0,
-    "aqi": 123
-   },
-   {
-    "temp": 16,
-    "sky": "partly cloudy",
-    "rain": 0,
-    "aqi": 125
+    "aqi": 104
    },
    {
     "temp": 17,
     "sky": "partly cloudy",
     "rain": 0,
+    "aqi": 107
+   },
+   {
+    "temp": 17,
+    "sky": "mostly clear",
+    "rain": 0,
+    "aqi": 111
+   },
+   {
+    "temp": 16,
+    "sky": "clear",
+    "rain": 0,
+    "aqi": 115
+   },
+   {
+    "temp": 16,
+    "sky": "clear",
+    "rain": 0,
+    "aqi": 119
+   },
+   {
+    "temp": 15,
+    "sky": "clear",
+    "rain": 0,
+    "aqi": 123
+   },
+   {
+    "temp": 16,
+    "sky": "clear",
+    "rain": 0,
+    "aqi": 125
+   },
+   {
+    "temp": 17,
+    "sky": "clear",
+    "rain": 0,
     "aqi": 127
    },
    {
-    "temp": 18,
+    "temp": 19,
     "sky": "clear",
     "rain": 0,
     "aqi": 129
@@ -78,7 +78,7 @@
     "aqi": 130
    },
    {
-    "temp": 22,
+    "temp": 23,
     "sky": "clear",
     "rain": 0,
     "aqi": 130
@@ -103,13 +103,13 @@
    },
    {
     "temp": 25,
-    "sky": "mostly clear",
+    "sky": "clear",
     "rain": 0,
     "aqi": 137
    },
    {
     "temp": 24,
-    "sky": "clear",
+    "sky": "mostly clear",
     "rain": 0,
     "aqi": 140
    },
@@ -121,19 +121,19 @@
    },
    {
     "temp": 22,
-    "sky": "clear, hazy",
+    "sky": "mostly clear, hazy",
     "rain": 0,
     "aqi": 160
    },
    {
     "temp": 21,
-    "sky": "mostly clear, hazy",
+    "sky": "clear, hazy",
     "rain": 0,
     "aqi": 176
    },
    {
     "temp": 20,
-    "sky": "clear, hazy",
+    "sky": "mostly clear, hazy",
     "rain": 0,
     "aqi": 184
    },
@@ -145,14 +145,14 @@
    },
    {
     "temp": 18,
-    "sky": "partly cloudy, hazy",
-    "rain": 0,
+    "sky": "drizzle",
+    "rain": 0.1,
     "aqi": 183
    },
    {
-    "temp": 17,
+    "temp": 18,
     "sky": "drizzle",
-    "rain": 0.3,
+    "rain": 0.1,
     "aqi": 181
    }
   ]
@@ -253,17 +253,184 @@
    "asleep": true,
    "owl": true,
    "now": "Asleep."
+  },
+  {
+   "from": "09:11",
+   "to": "09:26",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
- "entries": [],
- "steps": [],
- "funnel": {},
+ "entries": [
+  {
+   "k": "world",
+   "text": "Morning papers: “Andhra pollution board orders Godavari water testing a month ahead of Pushkarams” · “Entry to Atal Tunnel only till 4pm; Kullu DC bans vehicles towards Rohtang Pass” · “K. Babu opposes move to scrap dry days, says tourism argument lacks rationale”",
+   "t": "09:11",
+   "place": "home"
+  },
+  {
+   "k": "world",
+   "text": "Today's listings: 18:00 at the Habitat Centre: a talk with readings: Kalidasa's Shakuntala and its readers in Europe, free; 18:30 at Kamani Auditorium: a dhrupad recital, the oldest form of north Indian classical song, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30.",
+   "t": "09:11",
+   "place": "home"
+  },
+  {
+   "k": "plan",
+   "items": [
+    {
+     "time": "09:15",
+     "intention": "Speak to Ramesh on the verandah to review the morning papers and settle the household's immediate needs."
+    },
+    {
+     "time": "10:00",
+     "intention": "Walk to the National Museum to view the sculptures and consider the tension between nature and art in the Indian context"
+    },
+    {
+     "time": "13:00",
+     "intention": "Return home for a midday meal and a rest to recover from the heat before the afternoon's duties."
+    },
+    {
+     "time": "15:00",
+     "intention": "Draft a reply to Shri Malhotra's letter, addressing the query regarding my identity and the allotment error."
+    },
+    {
+     "time": "17:00",
+     "intention": "Conduct the German lesson for Ananya, focusing on the grammar of the subjunctive mood and philosophical vocabulary."
+    },
+    {
+     "time": "19:00",
+     "intention": "Walk to the Habitat Centre to attend the talk on Kalidasa's Shakuntala and its European reception."
+    }
+   ],
+   "t": "09:11"
+  },
+  {
+   "k": "diary",
+   "text": "The air is clear and the heat has not yet risen, a rare mercy in December. Ramesh stands by with the papers, waiting for my command, while the query from Shri Malhotra hangs over the household like a cloud that has not yet broken. I must settle the immediate needs of the body and the file before I can walk to the Museum to contemplate the tension between nature and art.",
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: the Geographical Basis of History"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§269"
+    }
+   ],
+   "t": "09:11",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, bring the coffee. And read me the headline regarding the Godavari water testing. Also, the letter from Shri Malhotra is still unanswered; I will attend to it after my walk, but I need you to prepare the stationery.",
+   "to": "Ramesh",
+   "t": "09:11",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Ji, sir. I’ll bring the coffee in a moment. The headline says the Andhra pollution board has ordered water testing for the Godavari a month ahead of Pushkarams.",
+   "t": "09:11",
+   "place": "home"
+  }
+ ],
+ "steps": [
+  {
+   "t": "09:11",
+   "end": "09:26",
+   "event": "You wake. Clear, 19 °C. Ramesh has left the papers on the verandah. Headlines: Andhra pollution board orders Godavari water testing a month ahead of Pushkarams; Entry to Atal Tunnel only till 4pm; Kullu DC bans vehicles towards Rohtang Pass; K. Babu opposes move to scrap dry days, says tourism argument lacks rationale. Today's listings: 18:00 at the Habitat Centre: a talk with readings: Kalidasa's Shakuntala and its readers in Europe, free; 18:30 at Kamani Auditorium: a dhrupad recital, the oldest form of north Indian classical song, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30. Ramesh is here.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The air is clear and the heat has not yet risen, a rare mercy in December. Ramesh stands by with the papers, waiting for my command, while the query from Shri Malhotra hangs over the household like a cloud that has not yet broken. I must settle the immediate needs of the body and the file before I can walk to the Museum to contemplate the tension between nature and art.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Ramesh, bring the coffee. And read me the headline regarding the Godavari water testing. Also, the letter from Shri Malhotra is still unanswered; I will attend to it after my walk, but I need you to prepare the stationery.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 19 °C, clear. Air quality index: 129.",
+    "You wake. Clear, 19 °C. Ramesh has left the papers on the verandah. Headlines: Andhra pollution board orders Godavari water testing a month ahead of Pushkarams; Entry to Atal Tunnel only till 4pm; Kullu DC bans vehicles towards Rohtang Pass; K. Babu opposes move to scrap dry days, says tourism argument lacks rationale.",
+    "Today's listings: 18:00 at the Habitat Centre: a talk with readings: Kalidasa's Shakuntala and its readers in Europe, free; 18:30 at Kamani Auditorium: a dhrupad recital, the oldest form of north Indian classical song, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30.",
+    "Ramesh is here."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "papers",
+    "listings",
+    "here"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Ji, sir. I’ll bring the coffee in a moment. The headline says the Andhra pollution board has ordered water testing for the Godavari a month ahead of Pushkarams.",
+    "does": "Ramesh picks up the newspaper from the verandah and scans the top page."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 18.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: the Geographical Basis of History",
+     "id": "sibree-history:288"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§269",
+     "id": "dyde-right:652"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of History",
+     "ref": "Introduction: the Geographical Basis of History",
+     "text": "Only when, as in Europe, the direct increase of agriculturists is checked, •will the inhabitants, instead of pressing outwards to occupy the fields, press inwards upon each other, — pursuing town occupations, and trading with their fellow citizens; and so form a compact system of civil society, and require an organized state."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§269",
+     "text": "Whenever the church takes up the point of doctrine, and deals in its teaching with objective thought and the principles of the ethical and rational, it passes over into the province of the state. It pronounces authoritatively upon the ethical and right, upon the law and institutions, and its utterance is believed."
+    }
+   ]
+  }
+ ],
+ "funnel": {
+  "bank_account": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  },
+  "session:tutoring_german": {
+   "live": 1,
+   "eligible": 0,
+   "shown": 0,
+   "yes": 0,
+   "no": 0
+  }
+ },
  "owl": null,
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T09:11+05:30",
-  "asleep": true,
+  "until": "2026-12-11T09:26+05:30",
+  "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
   "wardrobe": [
@@ -348,7 +515,14 @@
    }
   ],
   "depesche_n": 6,
-  "today": {},
+  "today": {
+   "woke": "09:11",
+   "seen": {
+    "home": [
+     "ramesh"
+    ]
+   }
+  },
   "account": {
    "advance": 15000,
    "vouchers": [],
@@ -406,7 +580,8 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "lodhi": [
     "2026-10-02",
@@ -562,7 +737,8 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-10"
+    "2026-12-10",
+    "2026-12-11"
    ],
    "malhotra": [
     "2026-10-02",
@@ -877,73 +1053,297 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "37a01500db5e40bcd1e78bd6b67636abf705d83c6326f6ed8fc7ead4d12e6c6f",
+  "source_sha256": "a06102ca391d6f13da06795d0d3b5bc51a6b0152dcd980ffda535ed7c134fe40",
   "complete": false,
   "steps_present": true,
   "records": [
    {
-    "id": "2026-12-11:event:78b5ae969cbc8a50:1",
+    "id": "2026-12-11:event:e655f4ab712f9baa:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 0,
+     "sha256": "e655f4ab712f9baafb0d8014921a040da1557df07ce7cf6b1d11efc9ca558a9e"
+    },
+    "type": "world",
+    "text": "Morning papers: “Andhra pollution board orders Godavari water testing a month ahead of Pushkarams” · “Entry to Atal Tunnel only till 4pm; Kullu DC bans vehicles towards Rohtang Pass” · “K. Babu opposes move to scrap dry days, says tourism argument lacks rationale”",
+    "time": "09:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:02a3d9b9d5bcb43e:1",
+    "kind": "event",
+    "source": {
+     "collection": "entries",
+     "index": 1,
+     "sha256": "02a3d9b9d5bcb43ea688d2cb5c893e2987af05b3248b7c4cdd75c86bdfe94d12"
+    },
+    "type": "world",
+    "text": "Today's listings: 18:00 at the Habitat Centre: a talk with readings: Kalidasa's Shakuntala and its readers in Europe, free; 18:30 at Kamani Auditorium: a dhrupad recital, the oldest form of north Indian classical song, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30.",
+    "time": "09:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:e9150c79422f8a94:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 4,
+     "sha256": "e9150c79422f8a94019ed7c556c5a29e7f7e54386b25d329f49a9c792dec5850"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, bring the coffee. And read me the headline regarding the Godavari water testing. Also, the letter from Shri Malhotra is still unanswered; I will attend to it after my walk, but I need you to prepare the stationery.",
+    "verified": false,
+    "time": "09:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:0fb77a0fbae9e974:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 5,
+     "sha256": "0fb77a0fbae9e974f5e365432d0a390a04f61200b31a6998c1bc924d953a90d0"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Ji, sir. I’ll bring the coffee in a moment. The headline says the Andhra pollution board has ordered water testing for the Godavari a month ahead of Pushkarams.",
+    "verified": false,
+    "time": "09:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:bd3ba34b03a63cbf:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 0,
+     "sha256": "bd3ba34b03a63cbf44803fff349835182d369a606573bc0415a39547baf9482c"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:11",
+    "intended_time": "09:15",
+    "place": null,
+    "text": "Speak to Ramesh on the verandah to review the morning papers and settle the household's immediate needs."
+   },
+   {
+    "id": "2026-12-11:event:a3513b35abad960b:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 1,
+     "sha256": "a3513b35abad960be263fa2d780143941174da8b19d6df74a988dc4b0d171074"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:11",
+    "intended_time": "10:00",
+    "place": null,
+    "text": "Walk to the National Museum to view the sculptures and consider the tension between nature and art in the Indian context"
+   },
+   {
+    "id": "2026-12-11:event:723e7e464337c758:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 2,
+     "sha256": "723e7e464337c758d0e972fd7a42a0be6aef501d41b81a5fc7b34747ae2cdc2f"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:11",
+    "intended_time": "13:00",
+    "place": null,
+    "text": "Return home for a midday meal and a rest to recover from the heat before the afternoon's duties."
+   },
+   {
+    "id": "2026-12-11:event:f1e2fd98610aa661:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 3,
+     "sha256": "f1e2fd98610aa66198519c8a58df50671bc9ef153ffdedc4fa0bbe9c8b49d06f"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:11",
+    "intended_time": "15:00",
+    "place": null,
+    "text": "Draft a reply to Shri Malhotra's letter, addressing the query regarding my identity and the allotment error."
+   },
+   {
+    "id": "2026-12-11:event:e16ea9732da231e5:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 4,
+     "sha256": "e16ea9732da231e5e8d47479b02f576851dc3c49dec4b2e31c1bf59279870caf"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:11",
+    "intended_time": "17:00",
+    "place": null,
+    "text": "Conduct the German lesson for Ananya, focusing on the grammar of the subjunctive mood and philosophical vocabulary."
+   },
+   {
+    "id": "2026-12-11:event:8e4f7b3e45cca9f5:1",
+    "kind": "event",
+    "source": {
+     "collection": "plan.items",
+     "index": 5,
+     "sha256": "8e4f7b3e45cca9f52f9629cbd966879816e33edd58f9f945ed58366ec9b7ae80"
+    },
+    "type": "intention",
+    "status": "planned",
+    "time": "09:11",
+    "intended_time": "19:00",
+    "place": null,
+    "text": "Walk to the Habitat Centre to attend the talk on Kalidasa's Shakuntala and its European reception."
+   },
+   {
+    "id": "2026-12-11:event:93d76b1c4c1886e0:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 0,
+     "sha256": "93d76b1c4c1886e0f14ddf29caf980ab15b7d551f7d3178c84813e7a85b352d0"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "09:11",
+    "end": "09:26",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:34e3003093a275b0:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      0
+     ],
+     "sha256": "34e3003093a275b005c63b87c31244d5845f8648e252b9704d794b1a3949574d"
+    },
+    "type": "observation",
+    "time": "09:11",
+    "place": "home",
+    "text": "Weather: 19 °C, clear. Air quality index: 129."
+   },
+   {
+    "id": "2026-12-11:event:8cb52fdf7603e752:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      1
+     ],
+     "sha256": "8cb52fdf7603e752e732f565caa7fa39305803db0050a195ed10b6d1c26bb612"
+    },
+    "type": "observation",
+    "time": "09:11",
+    "place": "home",
+    "text": "You wake. Clear, 19 °C. Ramesh has left the papers on the verandah. Headlines: Andhra pollution board orders Godavari water testing a month ahead of Pushkarams; Entry to Atal Tunnel only till 4pm; Kullu DC bans vehicles towards Rohtang Pass; K. Babu opposes move to scrap dry days, says tourism argument lacks rationale."
+   },
+   {
+    "id": "2026-12-11:event:f6d9bbd5dfb10034:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      2
+     ],
+     "sha256": "f6d9bbd5dfb1003473041f8cb923998df4c040e4ecee61862dc3ae9d7a93322c"
+    },
+    "type": "observation",
+    "time": "09:11",
+    "place": "home",
+    "text": "Today's listings: 18:00 at the Habitat Centre: a talk with readings: Kalidasa's Shakuntala and its readers in Europe, free; 18:30 at Kamani Auditorium: a dhrupad recital, the oldest form of north Indian classical song, ₹300. Open today: the National Museum 10:00 to 18:00; the National Gallery of Modern Art 11:00 to 18:30."
+   },
+   {
+    "id": "2026-12-11:event:7484978535b3016a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      0,
+      3
+     ],
+     "sha256": "7484978535b3016a1b3d5eed5ad84ca87ae93f3f2d90914df6d3ff88b95c2cbd"
+    },
+    "type": "observation",
+    "time": "09:11",
+    "place": "home",
+    "text": "Ramesh is here."
+   },
+   {
+    "id": "2026-12-11:event:347abb0135d21c7f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "78b5ae969cbc8a50a4a4826bf0e0d170146b8f79ec6833f61025a3209f695d6e"
+     "sha256": "347abb0135d21c7f9591826bc7990f49b81dcc564d2cad8900bade819ec39c66"
     },
     "type": "cash",
-    "time": "09:11",
+    "time": "09:26",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:f38bb82f4ab30094:1",
+    "id": "2026-12-11:event:7e85a38f414a39d0:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "f38bb82f4ab3009407fba6e06d2f3382165f50e462889527c72e7b0a32c637d0"
+     "sha256": "7e85a38f414a39d07197bf76a371e403630b806ac5639bad1a9e577662e55008"
     },
     "type": "location",
-    "time": "09:11",
+    "time": "09:26",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:aa8da72c5bb92b93:1",
+    "id": "2026-12-11:event:d1cf5e8636878f03:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "aa8da72c5bb92b936404c809f74368312e09228e5a09c09b24ebf9bb17429185"
+     "sha256": "d1cf5e8636878f03433f9acc4247215ca86accfab6521fbf65937afa0dd05a7a"
     },
     "type": "inventory",
-    "time": "09:11",
+    "time": "09:26",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:8b831c652fbed789:1",
+    "id": "2026-12-11:event:4058db57865b70be:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "8b831c652fbed789ab80c64b05fea23f661500183a3864eb50063c61fa70f6b9"
+     "sha256": "4058db57865b70be967282775f8087bfbf0a2bc640985580d44fb74c4dc257f9"
     },
     "type": "inventory",
-    "time": "09:11",
+    "time": "09:26",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:305829aeaaa86807:1",
+    "id": "2026-12-11:event:cb2ba448e1e79246:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "305829aeaaa868076d8edb0b81913d6edb99397d7116ce941faa1ff0c68bae26"
+     "sha256": "cb2ba448e1e792461215b82307543ad918b8336f665ef7b5381ab8d665c8c651"
     },
     "type": "inventory",
-    "time": "09:11",
+    "time": "09:26",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -962,8 +1362,37 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "09:11",
+    "time": "09:26",
     "place": null
+   }
+  ]
+ },
+ "plan": {
+  "written": "09:11",
+  "items": [
+   {
+    "time": "09:15",
+    "intention": "Speak to Ramesh on the verandah to review the morning papers and settle the household's immediate needs."
+   },
+   {
+    "time": "10:00",
+    "intention": "Walk to the National Museum to view the sculptures and consider the tension between nature and art in the Indian context"
+   },
+   {
+    "time": "13:00",
+    "intention": "Return home for a midday meal and a rest to recover from the heat before the afternoon's duties."
+   },
+   {
+    "time": "15:00",
+    "intention": "Draft a reply to Shri Malhotra's letter, addressing the query regarding my identity and the allotment error."
+   },
+   {
+    "time": "17:00",
+    "intention": "Conduct the German lesson for Ananya, focusing on the grammar of the subjunctive mood and philosophical vocabulary."
+   },
+   {
+    "time": "19:00",
+    "intention": "Walk to the Habitat Centre to attend the talk on Kalidasa's Shakuntala and its European reception."
    }
   ]
  }
