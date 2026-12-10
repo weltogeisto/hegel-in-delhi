@@ -400,6 +400,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh at home."
+  },
+  {
+   "from": "18:00",
+   "to": "18:15",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh at home."
   }
  ],
  "entries": [
@@ -1065,6 +1072,47 @@
    "to": "Hegel",
    "text": "Again with the mood? I literally just need to order coffee and ask for directions without sounding like a robot. Can we please stick to the practical stuff I actually have to use?",
    "t": "17:00",
+   "place": "home"
+  },
+  {
+   "k": "income",
+   "item": "German lesson",
+   "amount": 1000,
+   "from": "Ananya",
+   "charge_id": "charge:21",
+   "text": "Ananya pays you ₹1,000 in cash.",
+   "t": "18:00",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The lesson is ended, and the payment is made. I will take her practical request into account; the subjunctive mood is indeed a bridge between the abstract and the concrete, but I shall not force the bridge upon a student who only wants to cross the river. Ramesh, the evening is settling in, and I require a plate of khichdi with ghee before I go to my books.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§80"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition"
+    }
+   ],
+   "t": "18:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, please put a plate of khichdi with ghee. I shall be back in a moment.",
+   "to": "Ramesh",
+   "t": "18:00",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Yes sir, it will be ready. Please don't stand out there in the cold.",
+   "t": "18:00",
    "place": "home"
   }
  ],
@@ -2425,6 +2473,73 @@
     }
    ],
    "beat": "tutoring_german@2026-12-11"
+  },
+  {
+   "t": "18:00",
+   "end": "18:15",
+   "event": "Ananya says: “Again with the mood? I literally just need to order coffee and ask for directions without sounding like a robot. Can we please stick to the practical stuff I actually have to use?” Sits down stiffly and flips through her notebook to the last page. Ananya has gone. Ananya pays you ₹1,000 in cash.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The lesson is ended, and the payment is made. I will take her practical request into account; the subjunctive mood is indeed a bridge between the abstract and the concrete, but I shall not force the bridge upon a student who only wants to cross the river. Ramesh, the evening is settling in, and I require a plate of khichdi with ghee before I go to my books.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 15,
+    "says": "Ramesh, please put a plate of khichdi with ghee. I shall be back in a moment.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, mostly clear, hazy. Air quality index: 162.",
+    "Ananya pays you ₹1,000 in cash."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply",
+    "purse"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Yes sir, it will be ready. Please don't stand out there in the cold.",
+    "does": "He nods once and turns to open the kitchen door."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 9.8,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§80",
+     "id": "dyde-right:221"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "id": "dyde-right:763"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§80",
+     "text": "In contracts where I dispose of the use of a thing, as in rent, I am no longer in possession of it, hut am still the owner. In exchange, purchase, or gift, I may have become owner, without being as yet in actual possession. Indeed, in every contract, except such as are directly on a cash basis, this separation is to be found."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -2447,9 +2562,9 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T18:00+05:30",
+  "until": "2026-12-11T18:15+05:30",
   "asleep": false,
-  "imprest": 3076,
+  "imprest": 4076,
   "wearing": "kurta",
   "wardrobe": [
    {
@@ -2714,17 +2829,7 @@
     "since": "2026-11-24"
    }
   ],
-  "receipts": [
-   {
-    "from": "Ananya",
-    "amount": 1000,
-    "item": "German lesson",
-    "cheque": false,
-    "after": "2026-12-11T18:00+05:30",
-    "charge_id": "charge:21",
-    "at": "home"
-   }
-  ],
+  "receipts": [],
   "engagements": [
    {
     "id": "tutoring_german",
@@ -2737,7 +2842,7 @@
     "pay": 1000,
     "cancel_after": 2,
     "from": "2026-11-26",
-    "checked": "2026-12-10",
+    "checked": "2026-12-11",
     "missed": 0
    }
   ],
@@ -3119,7 +3224,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "60eabd86a67c611baa1faef1a1e70a836b1bc3b393faf85767c8d2483248cf4e",
+  "source_sha256": "3a496a499bcf6ecaae91aac2892cad51d2b923d4a5748aa9c987fff5f4d91f07",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3663,6 +3768,55 @@
     "words": "Again with the mood? I literally just need to order coffee and ask for directions without sounding like a robot. Can we please stick to the practical stuff I actually have to use?",
     "verified": false,
     "time": "17:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:payment:7a3a309a9e5699a8:1",
+    "kind": "payment",
+    "source": {
+     "collection": "entries",
+     "index": 59,
+     "sha256": "7a3a309a9e5699a8c4e91a425e90aaaa24800ca868ba8db899930fa400de68bd"
+    },
+    "canonical_id": "charge:21",
+    "item": "German lesson",
+    "amount": 1000,
+    "direction": "in",
+    "settled": true,
+    "medium": "cash",
+    "creditor": null,
+    "payer": "Ananya",
+    "time": "18:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:828e150cd255a4db:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 61,
+     "sha256": "828e150cd255a4db92172d27c442f60189ff9cc6e1f9b5c3723231f5c433eafb"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, please put a plate of khichdi with ghee. I shall be back in a moment.",
+    "verified": false,
+    "time": "18:00",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:cc69d48a460d0317:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 62,
+     "sha256": "cc69d48a460d03174060c38d4b670814eba4c49c754df14939fa8a552091bd05"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Yes sir, it will be ready. Please don't stand out there in the cold.",
+    "verified": false,
+    "time": "18:00",
     "place": "home"
    },
    {
@@ -4614,68 +4768,114 @@
     "text": "Ananya, Nidhi's cousin, arrives for the German lesson. It runs until 18:00."
    },
    {
-    "id": "2026-12-11:event:fb5519513f7a0e58:1",
+    "id": "2026-12-11:event:025947195fcd01be:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 21,
+     "sha256": "025947195fcd01be1bf59e33a1433ecd863cc45e555b6bd28a1a005f49b21e53"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "18:00",
+    "end": "18:15",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:a8a35debec4cf5a9:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      21,
+      0
+     ],
+     "sha256": "a8a35debec4cf5a9aa36d79f681ffd19dac4a3125238bf01bbc5a85055131f84"
+    },
+    "type": "observation",
+    "time": "18:00",
+    "place": "home",
+    "text": "Weather: 21 °C, mostly clear, hazy. Air quality index: 162."
+   },
+   {
+    "id": "2026-12-11:event:b4658a35f8430657:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      21,
+      1
+     ],
+     "sha256": "b4658a35f8430657782dc36cbe5b1d5b0fdc65cf947745e7ff2870e98dbba4fd"
+    },
+    "type": "observation",
+    "time": "18:00",
+    "place": "home",
+    "text": "Ananya pays you ₹1,000 in cash."
+   },
+   {
+    "id": "2026-12-11:event:8f3a91d92f31d858:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "fb5519513f7a0e58a3eb8c712e609aa4923ce7dc1dcdddd8e78f376ecd2fc587"
+     "sha256": "8f3a91d92f31d85841d526980e3a9089e1b89a3355f9bdbe0fcf51a132b77260"
     },
     "type": "cash",
-    "time": "18:00",
-    "amount": 3076,
+    "time": "18:15",
+    "amount": 4076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:1e41ab1546dbd488:1",
+    "id": "2026-12-11:event:ef57deaa30947a2b:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "1e41ab1546dbd4880d42ea209730de84b81217f9cdfff9a88b16204d291fdcc7"
+     "sha256": "ef57deaa30947a2bd86ae3de324719ccf554a28af461b2eb5cc95cfd9c23474d"
     },
     "type": "location",
-    "time": "18:00",
+    "time": "18:15",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:8da83f97e6652e99:1",
+    "id": "2026-12-11:event:f4bd29a1e6e03cdd:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "8da83f97e6652e99d8d383454398498bc3e0e40fedc889780ebbf2f0bebaf16d"
+     "sha256": "f4bd29a1e6e03cddded2cfe43b81acccaded38a86c87c1a589cf2f20dfd8d142"
     },
     "type": "inventory",
-    "time": "18:00",
+    "time": "18:15",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:afc73eda3d0e7881:1",
+    "id": "2026-12-11:event:c426e43875222750:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "afc73eda3d0e7881e46166e7f59697f00c5f84de471522eb48018de8c2f82c8a"
+     "sha256": "c426e43875222750abff61a9093f4f53021bef90bf6e33de314a8d46c2016309"
     },
     "type": "inventory",
-    "time": "18:00",
+    "time": "18:15",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:4f1ca7dea72bb4ee:1",
+    "id": "2026-12-11:event:1733d4aa8e38c3da:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "4f1ca7dea72bb4ee5689c9188d423d77c97f3905779f5df80b1ef57e3064b8bc"
+     "sha256": "1733d4aa8e38c3da20fcf1a24e5d0756a1ebca6b3b94e862ffbfec1d8ffcdf2d"
     },
     "type": "inventory",
-    "time": "18:00",
+    "time": "18:15",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -4694,7 +4894,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "18:00",
+    "time": "18:15",
     "place": null
    }
   ]
