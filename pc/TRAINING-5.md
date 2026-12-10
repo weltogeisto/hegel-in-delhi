@@ -142,7 +142,7 @@ His writing today is a single chat call that returns an English writing object (
 
 - **The readers.** Six fresh Claude readers each read one sheet of 53 pairs. From their tool calls, each stayed in its own folder and wrote its answers by hand (r4 typed its list twice before writing it). The ballots were sealed on main (#249) before the key was applied. Readers said "X" 48.7% of the time.
 - **T5@1, pair by pair.** 42 passages were told from his both ways round, 10 one way only, and 1 neither way. This is the first passage of his essays that the readers took for his both ways.
-- **The dose does the work.** At 0.5 the adapter is not told apart from P0 at all. At 1 it moves 11 points, against the 15 the bar asks for. Training 4's letters landed in the same place: 91.9% at 1 (checkpoint 100: 84.9%) and 100% at 0.5.
+- **The dose does the work.** At 0.5 the adapter is not told apart from P0 at all. At 1 it moves 11 points, against the 15 the bar asks for. Training 4's letters landed in the same place: 91.9% at 1 and 100% at 0.5. Its checkpoint 100 came closest, at 84.9%: that met the bar in the Claude family but failed it in the second family (77 of 86).
 - **What the adapter does well.** At 1 it invents almost no more than he does (0.264 a passage against his 0.226). It also copies nothing.
 - **Neon is not asked.** Every family that reads must agree, so no reading by Neon can carry an arm over a bar the Claude family has failed.
 - **Not opened:** the Görres review, the ladder arm TE, Welt's page and the world's side. The adapter is not loaded for him.
