@@ -228,6 +228,19 @@ class ExcludeTest(unittest.TestCase):
     def rows(self, *texts):
         return [{"id": f"a:{i}", "sha256": np.sha(t), "text": t, "excluded": []} for i, t in enumerate(texts)]
 
+    def test_a_passage_split_across_fields_is_found_whatever_lies_between(self):
+        w = [f"w{i}" for i in range(20)]
+        got = np.record_texts({"prompt": " ".join(w[:10]), "source": "Philosophy of Right", "reference": " ".join(w[10:])})
+        self.assertIn(" ".join(w), [" ".join(t.split()) for t in got])
+        got = np.record_texts({"opening": "w0 w1", "rest": " ".join(w[2:13])})
+        self.assertIn(" ".join(w[:13]), got)
+
+    def test_markdown_loses_its_inline_tags(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.md"
+            f.write_text("The <em>re</em>ality of the <b>Idea</b>.", encoding="utf-8")
+            self.assertIn("The reality of the Idea.", np.texts_of(f)[0])
+
     def test_the_manifest_records_its_files_and_refuses_a_change(self):
         with tempfile.TemporaryDirectory() as d:
             src = Path(d) / "held.txt"
