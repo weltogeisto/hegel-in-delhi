@@ -115,3 +115,14 @@ His writing today is a single chat call that returns an English writing object (
 - Loading the adapter for him.
 - The world's writing branch.
 - Opening the sealed work before the development work meets every bar.
+
+## The night and the reading's tool (10 December)
+
+- **Trained:** the second run (W45b, decision 91) finished all 176 steps with no row left out. Held-out loss was lowest at step 160 (1.555), and that checkpoint was converted. The asking returned 106 of 106. The server came back at 01:06 with its pin checked. The adapter was never loaded for him.
+- **The tool:** `tools/essay5_read.py` builds the sheets (each pair both ways round, with the form evened out on both sides, and the keys and salt kept outside the repository). It also builds the readers' packet, the seals and the score, plus the particulars, the copy check and the verdict.
+  - Voice uses Newcombe's hybrid score interval (1998, method 10). The tool reproduces the paper's example: 56/70 against 48/80 gives 0.200 with an interval of 0.052 to 0.334.
+  - A bar that has not been measured never counts as met.
+- **Counted before the adapter's English, by code, with no text read:**
+  - **Facts:** P0 invents 0.906 particulars a passage (24 of 53 passages have one). His own passages invent 0.226 (11 of 53), which is the floor. The adapter's limit is therefore **1.156 a passage**.
+  - **Copying:** neither scale's German shares a run of twelve words with any of the 697 training targets. That is 0 of 53 passages at 0.5 and 0 of 53 at 1. **The copying bar is met at both scales.**
+- **Next:** the adapter's English (W46, by day). Then the sheets for P0, T5@0.5 and T5@1, six fresh Claude readers, the seals on main and the score. Neon reads after.
