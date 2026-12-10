@@ -257,6 +257,11 @@ Inference only. Nothing is trained, nothing is loaded, nothing reaches his world
 
 ### W45b · PC seat · Training 5's second run and the asking · **GO tonight, 9 December** (Welt's yes, `DECISIONS.md` 91), ordered by message at about 22:30 Berlin
 **STARTED 22:41 Berlin** (PR #1): `t5-run2`, cap 262 W, `--restore-by 2026-12-10T07:15:00Z` VERIFIED, intent `14ad6316…`. It runs in the worker session the cloud started on the PC (`DECISIONS.md` 92).
+**DONE 10 December, 01:06 Berlin** (`codex/training5-run-20261209` `596ad0f2`, merged unread). The run ended LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING after 176 of 176 steps, 1 h 53 min.
+- The inputs are the frozen sets (`2414f51b…`, `7a9bd913…`), and no row was left out for length.
+- Held-out loss: 1.640 at step 20, 1.555 at step 160 (the best), 1.556 at step 176. Checkpoint 160 is converted, adapter `e5caa86e…`.
+- The asking: 106 of 106, 103 ended by the model and 3 cut at the 700-token limit (`REPLIES-adapter-reformbill.jsonl` `05731412…`).
+- His server came back at 01:06 with its pin checked. The adapter stays on the PC, never loaded for him.
 As W45 from step 3, with these differences:
 - the same checkout `c2da5793` and configuration; the rehearsal is not repeated;
 - a new job folder `t5-run2`, new `pi_receipts`, and a new power receipt against the renewed Guard;
@@ -286,7 +291,7 @@ Push to `codex/training5-run-20261209`: the two intents, both `RUN-END.json`, `t
 ### W46 · PC seat · Training 5's English: the P0 passages, and the adapter's after W45 · by day, 10 December, in the spare slot, as W44 (`pc/TRAINING-5.md`, "The instrument")
 Inference only: plain Qwen on 8082 as live, slot 1, the latency guard (limit 180 s). Nothing reaches his world. Not tonight: the night belongs to Q4LI and W45.
 - Run `pc/exports/training5-20261202/REQUESTS-translate-P0-reformbill.jsonl` (53 calls, `bf05b300…`, the fixed translation at temperature 0) into `REPLIES-translate-P0-reformbill.jsonl`, with the ledger as `LEDGER-translate-P0-reformbill.json`.
-- If W45's asking is DONE, the cloud builds the adapter passages' English (`REQUESTS-translate-adapter-reformbill.jsonl`, 106 calls) and adds it here. Run it the same way, in the same day.
+- Then `pc/exports/training5-20261202/REQUESTS-translate-adapter-reformbill.jsonl` (106 calls, `ab81fe87…`, built by the cloud from W45b's replies), the same way, into `REPLIES-translate-adapter-reformbill.jsonl` with `LEDGER-translate-adapter-reformbill.json`, in the same day.
 - Push to `codex/day-jobs-20261202`, post DONE on PR #1. Do not read the replies.
 
 ### W44 · PC seat · Training 5's instrument, P0 on the Reform Bill essay · **DONE 9 December, 18:43 to 19:02 Berlin**, 106 of 106, none failed (`codex/day-jobs-20261202` `0a1a948a`; replies `e89d0fb7…`, merged unread) · by day, in the spare slot, as W26 (`pc/TRAINING-5.md`, "The instrument")
