@@ -199,6 +199,7 @@ def cmd_check(passages, replies, out):
 
 # ── the rows ────────────────────────────────────────────────────────
 SEQ = 1536                    # the trainer's --seq: Training 5's, proven at 23.2 GiB reserved (pc/NEEDLE.md: "otherwise 1,536")
+PROVEN_TOKENS = 1416   # Training 5 (9 Dec) trained every row of its set on this card; its longest was 1,416 tokens (peak 22.4 GiB of 24)
 SEQ_MARGIN = 8                # the rows are counted by the server's tokenizer; the trainer counts again with the model's, and must drop none
 MAX_WORDS, TAIL_WORDS, NOTES_CHARS = 300, 220, 800   # pc/NEEDLE.md's budget at 1,536: passages, the manuscript tail, the material
 HELD = 100
@@ -485,6 +486,9 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
         n = server.tokens(prompt) + server.tokens(target) + 1
         if n > seq - SEQ_MARGIN:
             drop("over the sequence")
+            continue
+        if n > PROVEN_TOKENS:
+            drop("over the proven length")    # the card's memory is proven only up to the longest row it has trained on
             continue
         row = {"id": f"t6a|{pid}", "prompt": prompt, "target": target, "kind": kind + ("+manuscript" if manuscript else ""),
                "tokens": n, "passage": text, "messages": messages, "thought_replaced": why != b["why"], "notes_cut": cut,

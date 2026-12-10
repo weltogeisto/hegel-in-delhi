@@ -214,6 +214,13 @@ class RowsTest(unittest.TestCase):
         train, held, report = self.build()
         self.assertEqual(report["dropped"]["passage refers to a section"], 1)
 
+    def test_a_row_longer_than_the_proven_length_is_dropped(self):
+        n = max(r["tokens"] for r in sum(self.build()[:2], []))
+        with mock.patch.object(nr, "PROVEN_TOKENS", n - 1):
+            train, held, report = self.build()
+        self.assertGreaterEqual(report["dropped"]["over the proven length"], 1)
+        self.assertTrue(all(r["tokens"] <= n - 1 for r in train + held))
+
     def test_a_heading_that_does_not_read_gives_way_to_the_subject(self):
         p = passage("bk:1", heading="Ahsolvte Freedom")
         b = dict(nr.check_reply(p, reply())[0], problems=[])
