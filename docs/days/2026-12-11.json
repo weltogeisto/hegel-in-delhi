@@ -274,6 +274,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "10:11",
+   "to": "10:21",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -418,6 +425,37 @@
    "to": "Hegel",
    "text": "Bahut hawa hai aaj, sir. Let the coffee warm your hands instead, the files can wait a little longer.",
    "t": "09:56",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Hegde is trying to soften the administrative reality with a cup of coffee, but the file is the only thing that matters right now. I cannot afford to let the morning drift into leisure while the Directorate waits for a clarification on my identity. I will take the coffee but keep my attention fixed on the paperwork.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294"
+    }
+   ],
+   "t": "10:11",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "The wind is pleasant, Shri Hegde, but the file does not care for the weather. I need you to look at this query from Malhotra. It is the only way out of this confusion.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "10:11",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Sir, I am Shri Hegde, the one transferring here; you must be the Director. Please, do not confuse me with the file's author, and let us not discuss the Malhotra query until the coffee is actually in my hands.",
+   "t": "10:11",
    "place": "home"
   }
  ],
@@ -627,6 +665,72 @@
      "text": "WITH the Empire of China History has to begin, for it is the oldest, as far as history gives us any information; and its principle has such substantiality, that for the empire in question it is at once the oldest and the newest."
     }
    ]
+  },
+  {
+   "t": "10:11",
+   "end": "10:21",
+   "event": "Shri G. Hegde says: “Bahut hawa hai aaj, sir. Let the coffee warm your hands instead, the files can wait a little longer.”",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Hegde is trying to soften the administrative reality with a cup of coffee, but the file is the only thing that matters right now. I cannot afford to let the morning drift into leisure while the Directorate waits for a clarification on my identity. I will take the coffee but keep my attention fixed on the paperwork.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "The wind is pleasant, Shri Hegde, but the file does not care for the weather. I need you to look at this query from Malhotra. It is the only way out of this confusion.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, clear. Air quality index: 130."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Sir, I am Shri Hegde, the one transferring here; you must be the Director. Please, do not confuse me with the file's author, and let us not discuss the Malhotra query until the coffee is actually in my hands.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.2,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "id": "haldane-1:531"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "id": "dyde-right:747"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Pythagoras and the Pythagoreans",
+     "text": "The Pythagorean brotherhood had no relation with Greek public and religious life, and therefore could not endure for long: in Egypt and in Asia exclusiveness and priestly influence have their home, but Greece, in its freedom, could not let the Eastern separation of caste exist."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§294",
+     "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -649,7 +753,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T10:11+05:30",
+  "until": "2026-12-11T10:21+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -1276,7 +1380,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "e2a4f468c65bf591ab1a1f5899da0556bd6f6f5d05f77a682c4c768ea0d2eebc",
+  "source_sha256": "ee6fa02b5b74663234b9ec52f84c28082d74e57d51101b3e3ae237645cb37be5",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1409,6 +1513,36 @@
     "words": "Bahut hawa hai aaj, sir. Let the coffee warm your hands instead, the files can wait a little longer.",
     "verified": false,
     "time": "09:56",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:e2feed9778dabea9:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 14,
+     "sha256": "e2feed9778dabea9b97fd6c292ce7e2b0b43fc4ca2a5608bdaf6e123b7bc8518"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "The wind is pleasant, Shri Hegde, but the file does not care for the weather. I need you to look at this query from Malhotra. It is the only way out of this confusion.",
+    "verified": false,
+    "time": "10:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:4fb02052d28c1929:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 15,
+     "sha256": "4fb02052d28c1929f70ab112c8790509b6d09330a63aa78f4abc142b6335f6be"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Sir, I am Shri Hegde, the one transferring here; you must be the Director. Please, do not confuse me with the file's author, and let us not discuss the Malhotra query until the coffee is actually in my hands.",
+    "verified": false,
+    "time": "10:11",
     "place": "home"
    },
    {
@@ -1672,68 +1806,98 @@
     "text": "Shri G. Hegde is here."
    },
    {
-    "id": "2026-12-11:event:65587eadbe5aceec:1",
+    "id": "2026-12-11:event:7a30ca4c5ac1e8f6:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 3,
+     "sha256": "7a30ca4c5ac1e8f62d5f1f5ebd5ae652bf820ba5542d81982eab13dd85ffdb81"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "10:11",
+    "end": "10:21",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:e6789d01796cfbbe:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      3,
+      0
+     ],
+     "sha256": "e6789d01796cfbbe2063bb3c834ea642ac421a45d7774562812af7860db77f95"
+    },
+    "type": "observation",
+    "time": "10:11",
+    "place": "home",
+    "text": "Weather: 21 °C, clear. Air quality index: 130."
+   },
+   {
+    "id": "2026-12-11:event:a2d6c0ba72895325:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "65587eadbe5aceec61038d2a1482a031dafa4f8ca714f4c2be457e06bcfdfe92"
+     "sha256": "a2d6c0ba72895325b8ce32a0ff8d89113481c891b8b287d802e14097b9516b5d"
     },
     "type": "cash",
-    "time": "10:11",
+    "time": "10:21",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:bfa5998e48e5091b:1",
+    "id": "2026-12-11:event:12da06589a62240f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "bfa5998e48e5091b9c8fcfa4674f0c831c38cdf61329d65926b59898cf187eec"
+     "sha256": "12da06589a62240fbbbf3d4be2d9c38784932b55936a708c7b39e73e906a4fe9"
     },
     "type": "location",
-    "time": "10:11",
+    "time": "10:21",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:ebc1f4f0d649d663:1",
+    "id": "2026-12-11:event:df9ed279302c9a04:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "ebc1f4f0d649d6637186d9f29675c2a8bac2f49fbaceb5e05db08b6b3a4c0551"
+     "sha256": "df9ed279302c9a042b2c8c7969f1b17ea008ac703af1d1e3056c3242c7970f60"
     },
     "type": "inventory",
-    "time": "10:11",
+    "time": "10:21",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:c606b5e0cf6693c1:1",
+    "id": "2026-12-11:event:dc5900643ebf7753:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "c606b5e0cf6693c10206e32df149de11746632def4e43b88878116b1eb683cf4"
+     "sha256": "dc5900643ebf7753ebdfede28d632ef4eab14337e1ee0dce9a375ffbf4475405"
     },
     "type": "inventory",
-    "time": "10:11",
+    "time": "10:21",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:8bea9c67dc5a279a:1",
+    "id": "2026-12-11:event:4cea9d0fc2b9455a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "8bea9c67dc5a279a02fe9484fcc8d58bd72e5f0c5fdfb5868bd627e6b38cf397"
+     "sha256": "4cea9d0fc2b9455a555e81f05a957057184a20ba6399900d5930acf6ddf76843"
     },
     "type": "inventory",
-    "time": "10:11",
+    "time": "10:21",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -1752,7 +1916,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "10:11",
+    "time": "10:21",
     "place": null
    }
   ]
