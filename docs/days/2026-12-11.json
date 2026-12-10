@@ -365,6 +365,13 @@
    "mode": "walk",
    "a": "national_museum",
    "b": "home"
+  },
+  {
+   "from": "14:23",
+   "to": "14:43",
+   "mode": "inside",
+   "at": "home",
+   "now": "Eating at home."
   }
  ],
  "entries": [
@@ -853,6 +860,37 @@
    ],
    "t": "13:52",
    "place": "national_museum"
+  },
+  {
+   "k": "diary",
+   "text": "The meal is simple, but the heat has made me hungry enough to appreciate the rotis. I have a letter to write before the lesson, but the body must be satisfied before the mind can work. I will eat quickly, as is proper, and then return to the desk.",
+   "shelf": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§562"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, The Metaphysics"
+    }
+   ],
+   "t": "14:23",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Ramesh, this is good. The onions cut the heat well. Thank you.",
+   "to": "Ramesh",
+   "t": "14:23",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Don't mention it, sir. The chhole need a bit of resting anyway. Just take your time, the lemon juice is still fresh.",
+   "t": "14:23",
+   "place": "home"
   }
  ],
  "steps": [
@@ -1886,6 +1924,72 @@
      "text": "Rebellion on the part of generals, depositions of the Emperors by their means or through the intrigues of the courtiers, assassination or poisoning of the Emperors by their own wives and sons, women surrendering themselves to lusts and abominations of all kinds — such are the scenes which History here brings before us; till at last…"
     }
    ]
+  },
+  {
+   "t": "14:23",
+   "end": "14:43",
+   "event": "Ramesh has laid out lunch: chhole, rotis and onions in lemon.",
+   "present": [
+    "Ramesh, the caretaker"
+   ],
+   "decision": {
+    "thought": "The meal is simple, but the heat has made me hungry enough to appreciate the rotis. I have a letter to write before the lesson, but the body must be satisfied before the mind can work. I will eat quickly, as is proper, and then return to the desk.",
+    "action": "eat",
+    "place": "home",
+    "minutes": 20,
+    "says": "Ramesh, this is good. The onions cut the heat well. Thank you.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 25 °C, clear. Air quality index: 137.",
+    "Ramesh has laid out lunch: chhole, rotis and onions in lemon."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "meal"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Don't mention it, sir. The chhole need a bit of resting anyway. Just take your time, the lemon juice is still fresh.",
+    "does": "He wipes a small smudge from the table with a cloth tucked in his belt."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§562",
+     "id": "wallace-mind:402"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, The Metaphysics",
+     "id": "haldane-2:366"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§562",
+     "text": "In the sublime divinity to which the work of art succeeds in giving expression the artistic genius and the spectator find themselves at home, with their personal sense and feeling, satisfied and liberated: to them the vision and the consciousness of free spirit has been vouchsafed and attained."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Aristotle, The Metaphysics",
+     "text": "This great definition given by Aristotle of absolute Being as the circle of reason which returns into itself, is of the same tenor as modern definitions; the unmoved which causes movement is the Idea which remains self-identical, which, while it moves, remains in relation to itself. He explains this as follows: “Its motion is determined in the following manner."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1908,7 +2012,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T14:23+05:30",
+  "until": "2026-12-11T14:43+05:30",
   "asleep": false,
   "imprest": 3076,
   "wearing": "kurta",
@@ -2011,7 +2115,8 @@
    ],
    "sights": {
     "national_museum": 5
-   }
+   },
+   "lunch": true
   },
   "account": {
    "advance": 15000,
@@ -2357,7 +2462,7 @@
    "phone": false,
    "sim": false
   },
-  "last_meal": "2026-12-11T09:26+05:30",
+  "last_meal": "2026-12-11T14:23+05:30",
   "snacks": 0,
   "works": [
    {
@@ -2554,7 +2659,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "b16e9ac87c9bd39fde8a6a0a1f02aef5761dcc605cea6526c919e284cb0dde2e",
+  "source_sha256": "3306f9bfbb0b9f0518fda94a164002b82c1ee88be2d67c422f8dabe740d3e801",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2917,6 +3022,36 @@
     "payer": null,
     "time": "11:47",
     "place": "national_museum"
+   },
+   {
+    "id": "2026-12-11:statement:2a560dc1ed6ded08:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 43,
+     "sha256": "2a560dc1ed6ded088cd660022c3d20d76627c7353aee64df61b568ccf15db484"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh",
+    "words": "Ramesh, this is good. The onions cut the heat well. Thank you.",
+    "verified": false,
+    "time": "14:23",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:605861cfb42472cb:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 44,
+     "sha256": "605861cfb42472cb12efd3d05711cc7be93c7432f113fdaa3370114452e78a5f"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Don't mention it, sir. The chhole need a bit of resting anyway. Just take your time, the lemon juice is still fresh.",
+    "verified": false,
+    "time": "14:23",
+    "place": "home"
    },
    {
     "id": "2026-12-11:event:bd3ba34b03a63cbf:1",
@@ -3669,68 +3804,114 @@
     "text": "In the gallery of paintings: pages of the memoirs of Babur, the first Mughal emperor, painted in his grandson's workshop: a garden laid out in four parts, water channels, the emperor among his courtiers."
    },
    {
-    "id": "2026-12-11:event:8820eddd0c321658:1",
+    "id": "2026-12-11:event:bc4f607867551ef1:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 16,
+     "sha256": "bc4f607867551ef1fc2e0d4db738d6794f1e1616921d2f32770c676038bc7e36"
+    },
+    "type": "action",
+    "action": "eat",
+    "time": "14:23",
+    "end": "14:43",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:7f222c9dd93370b7:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      0
+     ],
+     "sha256": "7f222c9dd93370b7b3ea0ae7525af53c2fc5df8c04e501f3d991ea3616e97ab9"
+    },
+    "type": "observation",
+    "time": "14:23",
+    "place": "home",
+    "text": "Weather: 25 °C, clear. Air quality index: 137."
+   },
+   {
+    "id": "2026-12-11:event:b198d9aaf353665a:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      16,
+      1
+     ],
+     "sha256": "b198d9aaf353665ad8bbfed0e8dc924b8a982dc062ad20c30da596282dd3fae6"
+    },
+    "type": "observation",
+    "time": "14:23",
+    "place": "home",
+    "text": "Ramesh has laid out lunch: chhole, rotis and onions in lemon."
+   },
+   {
+    "id": "2026-12-11:event:b684272ac1d74149:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "8820eddd0c321658a91ed4535b447d58499f026b6015f6b7d4151d52579e6c0c"
+     "sha256": "b684272ac1d74149609c66a1d9563c37734a24bcfdc490ed0331ca7482323941"
     },
     "type": "cash",
-    "time": "14:23",
+    "time": "14:43",
     "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:ec4e4c2419f2f269:1",
+    "id": "2026-12-11:event:2b32931880885dd8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "ec4e4c2419f2f2694bc11bd752b122be256bf6b655b08f3ec5df460053401f2d"
+     "sha256": "2b32931880885dd88695cb991c6e08646d3a799ee24336badc30806f3dfa05ea"
     },
     "type": "location",
-    "time": "14:23",
+    "time": "14:43",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:7f955a3e30e95753:1",
+    "id": "2026-12-11:event:bb92e8b33ce55a97:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "7f955a3e30e95753b5d560c60a99e1d3700f5ece9d6aa028b579356d3b3b4710"
+     "sha256": "bb92e8b33ce55a97b20400a100166eadbb2f22372f251cdec49cf8d444ac86d8"
     },
     "type": "inventory",
-    "time": "14:23",
+    "time": "14:43",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:1e6109149b217738:1",
+    "id": "2026-12-11:event:ad13d022c84a1517:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "1e6109149b21773884df17a9a588a16d51d699c6bcf74523e302869e9c58baa1"
+     "sha256": "ad13d022c84a1517f89ad224fec19bf7b6735d0a1a28f3fb6148ba95554582e3"
     },
     "type": "inventory",
-    "time": "14:23",
+    "time": "14:43",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:a297438958fb89ae:1",
+    "id": "2026-12-11:event:927565c3cb38a259:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "a297438958fb89ae1cd2ff3e55e6bf49e274ac0e26002aed09d26c418578d3ce"
+     "sha256": "927565c3cb38a25929ecd86834b5c22da6f9c9608a4a7cac4ab65ab47fd48af0"
     },
     "type": "inventory",
-    "time": "14:23",
+    "time": "14:43",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3749,7 +3930,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "14:23",
+    "time": "14:43",
     "place": null
    }
   ]
