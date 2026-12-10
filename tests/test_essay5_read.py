@@ -203,7 +203,9 @@ class SheetsTest(unittest.TestCase):
         self.assertAlmostEqual(v["d"], 1.0)
         self.assertTrue(v["passes"] and v["interval"][0] > 0)
         self.assertTrue((out / "PAIRS-SCORE.json").exists())
-        paths[0].write_text(paths[0].read_text().replace('"X"', '"Y"', 1), encoding="utf-8")
+        rows0 = voice4.rows(paths[0])                                                               # change one answer, whatever it was
+        rows0[0]["real"] = "Y" if rows0[0]["real"] == "X" else "X"
+        put(paths[0], rows0)
         with self.assertRaises(ValueError):
             er.cmd_seal(out, paths)
         with self.assertRaises(ValueError):
