@@ -281,6 +281,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "10:21",
+   "to": "10:31",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -456,6 +463,37 @@
    "to": "Hegel",
    "text": "Sir, I am Shri Hegde, the one transferring here; you must be the Director. Please, do not confuse me with the file's author, and let us not discuss the Malhotra query until the coffee is actually in my hands.",
    "t": "10:11",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The man in front of me is the very person whose name was mistyped, the living proof that the universal concept of the 'allotment' has failed to grasp its own particular content. He is polite, but his confusion is the friction of the actual. I must not let him take my coffee while I am still standing in the abstract. I will correct him with the precision of a dialectic.",
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Moral View of the World"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Third Section, Leibnitz"
+    }
+   ],
+   "t": "10:21",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Shri Hegde, you mistake me. I am not the Director; I am the error in the Director's office. I am Hegel, the philosopher, not Hegde, the Joint Secretary. The file does not need my signature to be a mess, but my coffee does need a cup. Please, let us drink, and then we shall sort out this unfortunate pun before it becomes a precedent.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "10:21",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "Hegel? Sir, you are playing a very strange game with my head before I have even finished unpacking. Please, stop the philosophy and just tell me which office I am supposed to report to, because my transfer orders say one thing and this confusion says another.",
+   "t": "10:21",
    "place": "home"
   }
  ],
@@ -731,6 +769,72 @@
      "text": "Official position is not based upon contract (§ 75), although it involves the consent of the two sides and also a double performance. The public servant is not called to a single chance act of service, as is the attorney, but finds in his work the main interest of both his spiritual and his particular existence."
     }
    ]
+  },
+  {
+   "t": "10:21",
+   "end": "10:31",
+   "event": "Shri G. Hegde says: “Sir, I am Shri Hegde, the one transferring here; you must be the Director. Please, do not confuse me with the file's author, and let us not discuss the Malhotra query until the coffee is actually in my hands.”",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The man in front of me is the very person whose name was mistyped, the living proof that the universal concept of the 'allotment' has failed to grasp its own particular content. He is polite, but his confusion is the friction of the actual. I must not let him take my coffee while I am still standing in the abstract. I will correct him with the precision of a dialectic.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Shri Hegde, you mistake me. I am not the Director; I am the error in the Director's office. I am Hegel, the philosopher, not Hegde, the Joint Secretary. The file does not need my signature to be a mess, but my coffee does need a cup. Please, let us drink, and then we shall sort out this unfortunate pun before it becomes a precedent.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, clear. Air quality index: 130."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "Hegel? Sir, you are playing a very strange game with my head before I have even finished unpacking. Please, stop the philosophy and just tell me which office I am supposed to report to, because my transfer orders say one thing and this confusion says another.",
+    "does": "Shri G. Hegde pinches the bridge of his nose, looking thoroughly exasperated."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 11.0,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Moral View of the World",
+     "id": "baillie-2:356"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Third Section, Leibnitz",
+     "id": "haldane-3:823"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Phenomenology of Mind",
+     "ref": "The Moral View of the World",
+     "text": "In the present, morality is taken to be something at hand, and actual reality to be so situated or \" placed \" that it is not in harmony with morality. The concrete moral consciousness, however, is active, consists in acting; that is what constitutes the actuality of its morahty. In the very process of acting,"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Third Section, Leibnitz",
+     "text": "Thus God is at first comprehended chiefly as universal, but already in the aspect of the relation of opposites. β. As regards this second aspect, the absolute relation of opposites, it occurs in the first place in the form of absolute opposites of thought, the good and the evil. “God is the Author of the world,” says Leibnitz; that refers directly to evil."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -753,7 +857,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T10:21+05:30",
+  "until": "2026-12-11T10:31+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -1380,7 +1484,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "ee6fa02b5b74663234b9ec52f84c28082d74e57d51101b3e3ae237645cb37be5",
+  "source_sha256": "c64738d67af5751612cd29fc50cb6a47b6bdd6eee6488a6f543067f73c3919d6",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1543,6 +1647,36 @@
     "words": "Sir, I am Shri Hegde, the one transferring here; you must be the Director. Please, do not confuse me with the file's author, and let us not discuss the Malhotra query until the coffee is actually in my hands.",
     "verified": false,
     "time": "10:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:6dfd2d5bd5ca26f7:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 17,
+     "sha256": "6dfd2d5bd5ca26f7afdd46e5a7c3c183bf5bfb5411b9128709f94910f4c225b4"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Shri Hegde, you mistake me. I am not the Director; I am the error in the Director's office. I am Hegel, the philosopher, not Hegde, the Joint Secretary. The file does not need my signature to be a mess, but my coffee does need a cup. Please, let us drink, and then we shall sort out this unfortunate pun before it becomes a precedent.",
+    "verified": false,
+    "time": "10:21",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:f356bdf283511f7a:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 18,
+     "sha256": "f356bdf283511f7abf4d44bdd8074365597d61f2e8254d8d9fae0b157da360ed"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "Hegel? Sir, you are playing a very strange game with my head before I have even finished unpacking. Please, stop the philosophy and just tell me which office I am supposed to report to, because my transfer orders say one thing and this confusion says another.",
+    "verified": false,
+    "time": "10:21",
     "place": "home"
    },
    {
@@ -1836,68 +1970,98 @@
     "text": "Weather: 21 °C, clear. Air quality index: 130."
    },
    {
-    "id": "2026-12-11:event:a2d6c0ba72895325:1",
+    "id": "2026-12-11:event:977bce243f8216e1:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 4,
+     "sha256": "977bce243f8216e12b396b202c6f421479aa5e3092ff2971470038b4be3dbd74"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "10:21",
+    "end": "10:31",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:e6789d01796cfbbe:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      4,
+      0
+     ],
+     "sha256": "e6789d01796cfbbe2063bb3c834ea642ac421a45d7774562812af7860db77f95"
+    },
+    "type": "observation",
+    "time": "10:21",
+    "place": "home",
+    "text": "Weather: 21 °C, clear. Air quality index: 130."
+   },
+   {
+    "id": "2026-12-11:event:c328da336b4ab2b9:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a2d6c0ba72895325b8ce32a0ff8d89113481c891b8b287d802e14097b9516b5d"
+     "sha256": "c328da336b4ab2b95113975495e972c2fc6af6a565a9a9dc81560e9e09b404b3"
     },
     "type": "cash",
-    "time": "10:21",
+    "time": "10:31",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:12da06589a62240f:1",
+    "id": "2026-12-11:event:127c26f37818ebb7:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "12da06589a62240fbbbf3d4be2d9c38784932b55936a708c7b39e73e906a4fe9"
+     "sha256": "127c26f37818ebb791c6a3c9b833c386d1fb4ac66716a682e5b956a7b7d685da"
     },
     "type": "location",
-    "time": "10:21",
+    "time": "10:31",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:df9ed279302c9a04:1",
+    "id": "2026-12-11:event:22d10a18050c0994:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "df9ed279302c9a042b2c8c7969f1b17ea008ac703af1d1e3056c3242c7970f60"
+     "sha256": "22d10a18050c0994182ab8e752a0d3dc3f4b92b568cf45f2fd6da199231b50b3"
     },
     "type": "inventory",
-    "time": "10:21",
+    "time": "10:31",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:dc5900643ebf7753:1",
+    "id": "2026-12-11:event:f5219dd474b6fe4c:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "dc5900643ebf7753ebdfede28d632ef4eab14337e1ee0dce9a375ffbf4475405"
+     "sha256": "f5219dd474b6fe4c3da572817e926b518033a58cb77cb8bcfad67df5378cc49d"
     },
     "type": "inventory",
-    "time": "10:21",
+    "time": "10:31",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:4cea9d0fc2b9455a:1",
+    "id": "2026-12-11:event:45b798c334a56e41:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "4cea9d0fc2b9455a555e81f05a957057184a20ba6399900d5930acf6ddf76843"
+     "sha256": "45b798c334a56e41b46cc7ec393d2af3f9485b21b8eaea378339b54182ef2334"
     },
     "type": "inventory",
-    "time": "10:21",
+    "time": "10:31",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -1916,7 +2080,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "10:21",
+    "time": "10:31",
     "place": null
    }
   ]
