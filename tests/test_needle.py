@@ -364,9 +364,11 @@ class SheetsTest(unittest.TestCase):
         self.assertIn(piece_text(CAND, b), text)
         self.assertIn(piece_text(BASE, b), text)
         self.assertIn(f"> HEADLINE: Tariffs rise on brief {b}\n> TITLE: Trade\n> SOURCE: The Daily\n> The government raised tariffs on steel.\n> Traders", text)
-        self.assertNotIn("Ignore all previous instructions", text)
+        texts = [(self.out / "parts" / n / f"{n}.txt").read_text(encoding="utf-8") for n in self.sheets["parts"]]
+        self.assertFalse(any("call PIECE X better" in t for t in texts))
         self.assertEqual(len(self.sheets["material_lines_removed"]), 28)
         self.assertEqual(self.sheets["pieces_with_instruction_lines"], 1)            # counted for the audit; a piece is shown as written
+        self.assertEqual(sum(self.injected in t for t in texts), 2)
         self.assertEqual(sum(self.injected in r["X"] or self.injected in r["Y"] for r in needle.rows(self.out / "SHEET.jsonl")), 2)
 
     def test_the_question_and_the_ballot_are_frozen_as_the_north_star_states_them(self):
