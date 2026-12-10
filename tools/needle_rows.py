@@ -534,7 +534,7 @@ def cmd_rows(passages, briefs, requests, out, server_url, unknown_max=None):
     um = needle_passages.UNKNOWN_MAX if unknown_max is None else unknown_max
     train, heldout, report = build_rows(rows(passages), rows(briefs), Server(server_url), um, briefed_texts=briefed(requests))
     sys_text = served()
-    report.update(seq=SEQ, seed=SEED, unknown_max=um, template_server=server_url,
+    report.update(seq=SEQ, proven_tokens=PROVEN_TOKENS, seed=SEED, unknown_max=um, template_server=server_url,
                   system_sha256=hashlib.sha256(sys_text.encode("utf-8")).hexdigest(),
                   inputs={str(Path(x)): hashlib.sha256(Path(x).read_bytes()).hexdigest() for x in [passages, briefs, *requests]},
                   TRAIN=put(out / "TRAIN.jsonl", train), HELDOUT=put(out / "HELDOUT.jsonl", heldout))
