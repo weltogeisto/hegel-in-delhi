@@ -15,85 +15,79 @@
     "temp": 17,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 102
+    "aqi": 97
    },
    {
     "temp": 17,
     "sky": "overcast",
     "rain": 0,
-    "aqi": 104
+    "aqi": 97
    },
    {
     "temp": 17,
     "sky": "partly cloudy",
     "rain": 0,
-    "aqi": 107
+    "aqi": 98
    },
    {
     "temp": 17,
     "sky": "mostly clear",
     "rain": 0,
-    "aqi": 111
+    "aqi": 100
    },
    {
     "temp": 16,
     "sky": "clear",
     "rain": 0,
-    "aqi": 115
+    "aqi": 104
    },
    {
     "temp": 16,
     "sky": "clear",
     "rain": 0,
-    "aqi": 119
+    "aqi": 108
    },
    {
     "temp": 15,
     "sky": "clear",
     "rain": 0,
-    "aqi": 123
+    "aqi": 112
    },
    {
     "temp": 16,
     "sky": "clear",
     "rain": 0,
-    "aqi": 125
+    "aqi": 114
    },
    {
     "temp": 17,
     "sky": "clear",
     "rain": 0,
-    "aqi": 127
+    "aqi": 117
    },
    {
     "temp": 19,
     "sky": "clear",
     "rain": 0,
-    "aqi": 129
+    "aqi": 121
    },
    {
     "temp": 21,
     "sky": "clear",
     "rain": 0,
-    "aqi": 130
+    "aqi": 124
    },
    {
     "temp": 23,
     "sky": "clear",
     "rain": 0,
-    "aqi": 130
+    "aqi": 127
    },
    {
     "temp": 24,
     "sky": "clear",
     "rain": 0,
-    "aqi": 131
-   },
-   {
-    "temp": 25,
-    "sky": "clear",
-    "rain": 0,
-    "aqi": 132
+    "aqi": 130
    },
    {
     "temp": 25,
@@ -108,52 +102,58 @@
     "aqi": 137
    },
    {
+    "temp": 25,
+    "sky": "clear",
+    "rain": 0,
+    "aqi": 141
+   },
+   {
     "temp": 24,
     "sky": "mostly clear",
     "rain": 0,
-    "aqi": 140
-   },
-   {
-    "temp": 22,
-    "sky": "mostly clear",
-    "rain": 0,
-    "aqi": 148
+    "aqi": 145
    },
    {
     "temp": 22,
     "sky": "mostly clear, hazy",
     "rain": 0,
-    "aqi": 160
+    "aqi": 153
+   },
+   {
+    "temp": 22,
+    "sky": "mostly clear, hazy",
+    "rain": 0,
+    "aqi": 162
    },
    {
     "temp": 21,
     "sky": "clear, hazy",
     "rain": 0,
-    "aqi": 176
+    "aqi": 169
    },
    {
     "temp": 20,
     "sky": "mostly clear, hazy",
     "rain": 0,
-    "aqi": 184
+    "aqi": 174
    },
    {
     "temp": 19,
     "sky": "mostly clear, hazy",
     "rain": 0,
-    "aqi": 185
+    "aqi": 178
    },
    {
     "temp": 18,
     "sky": "drizzle",
     "rain": 0.1,
-    "aqi": 183
+    "aqi": 180
    },
    {
     "temp": 18,
     "sky": "drizzle",
     "rain": 0.1,
-    "aqi": 181
+    "aqi": 180
    }
   ]
  },
@@ -334,6 +334,13 @@
   {
    "from": "12:02",
    "to": "12:47",
+   "mode": "inside",
+   "at": "national_museum",
+   "now": "At the National Museum."
+  },
+  {
+   "from": "12:47",
+   "to": "13:07",
    "mode": "inside",
    "at": "national_museum",
    "now": "At the National Museum."
@@ -744,6 +751,25 @@
     }
    ],
    "t": "12:02",
+   "place": "national_museum"
+  },
+  {
+   "k": "diary",
+   "text": "A bronze girl, four thousand years old, standing with one hand on her hip and the other full of bangles. She is not dreaming; she is posing. She is a specific individual caught in the act of being, not a symbol of the eternal or a figure in a myth. There is a vitality here that defies the stillness I attribute to this civilization's spirit. The material is hard, the form is soft, and the expression is alive.",
+   "sensitive": true,
+   "why": "civilization",
+   "topic": "the ranking of peoples",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Successors of Proclus"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India"
+    }
+   ],
+   "t": "12:47",
    "place": "national_museum"
   }
  ],
@@ -1542,6 +1568,65 @@
      "text": "Daß Buddhisten damit gemeint sind, erhellt aus dem Namen: Samanä, mit dem Gautama bezeichnet wird. Buddha kommt zunächst als eine der Inkarnationen der Gottheit vor, ferner als einer der lunarischen Könige, denen die solarischen Könige gegenüberstehen, endlich als alter Lehrer. Seine letzten Schüler werden von den Buddhisten “= verehrt."
     }
    ]
+  },
+  {
+   "t": "12:47",
+   "end": "13:07",
+   "event": "In the Harappan gallery: a bronze girl from Mohenjo-daro, about ten centimetres tall, some four and a half thousand years old, one hand on her hip, her arm full of bangles.",
+   "present": [],
+   "decision": {
+    "thought": "A bronze girl, four thousand years old, standing with one hand on her hip and the other full of bangles. She is not dreaming; she is posing. She is a specific individual caught in the act of being, not a symbol of the eternal or a figure in a myth. There is a vitality here that defies the stillness I attribute to this civilization's spirit. The material is hard, the form is soft, and the expression is alive.",
+    "action": "stay",
+    "place": "national_museum",
+    "minutes": 20,
+    "says": null,
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 24 °C, clear. Air quality index: 130.",
+    "In the Harappan gallery: a bronze girl from Mohenjo-daro, about ten centimetres tall, some four and a half thousand years old, one hand on her hip, her arm full of bangles."
+   ],
+   "observed_at": "national_museum",
+   "opened": [
+    "sight"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 5.1,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Successors of Proclus",
+     "id": "haldane-2:1134"
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "id": "sibree-history:479"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "The Successors of Proclus",
+     "text": "Hundreds and thousands of years are required by the world-spirit to reach the point which we attain more quickly, because we have the advantage of having objects which are past and of dealing with abstraction."
+    },
+    {
+     "work": "Philosophy of History",
+     "ref": "The Oriental World, India",
+     "text": "The second grade required him to keep his hands clasped together over his head for twelve years in succession. Already his nails had almost grown into his hands. The third grade is not always passed through in the same way; generally the Yogi has to spend a day between five fires, that is, between four tires occupying the four quarters of heaven, and the Sun."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1564,7 +1649,7 @@
  "complete": false,
  "state": {
   "place": "national_museum",
-  "until": "2026-12-11T12:47+05:30",
+  "until": "2026-12-11T13:07+05:30",
   "asleep": false,
   "imprest": 3076,
   "wearing": "kurta",
@@ -1666,7 +1751,7 @@
     "national_museum"
    ],
    "sights": {
-    "national_museum": 1
+    "national_museum": 2
    }
   },
   "account": {
@@ -2210,7 +2295,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "d220cc8849e25b561a60bc3ac5064d3bccde19cb446bdd5067e0308ff8d37f16",
+  "source_sha256": "598a3cca6b0e3ee27445e45272ddb5d6a12d9d061c152ee25ec93b5202f4a3de",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -3139,68 +3224,114 @@
     "text": "In the Gandhara gallery: a standing Buddha in grey schist from the north-west, the robe falling in deep, regular folds like a Greek mantle, the face calm and the eyes half closed."
    },
    {
-    "id": "2026-12-11:event:bfa874ddf2c70ee8:1",
+    "id": "2026-12-11:event:78d41c359599ed86:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 12,
+     "sha256": "78d41c359599ed86c6cc79fd56f7612e7a08c4831e9f5e00c1e973e6f169f23a"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "12:47",
+    "end": "13:07",
+    "place": "national_museum"
+   },
+   {
+    "id": "2026-12-11:event:102ab07422e8ff6c:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      0
+     ],
+     "sha256": "102ab07422e8ff6c33a45c86b4b83fd4e842d91ee4ac34178080f2f90f73b134"
+    },
+    "type": "observation",
+    "time": "12:47",
+    "place": "national_museum",
+    "text": "Weather: 24 °C, clear. Air quality index: 130."
+   },
+   {
+    "id": "2026-12-11:event:53259158da65bb10:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      12,
+      1
+     ],
+     "sha256": "53259158da65bb10209114f91508da988b9c38ca60a6be8c94c1ea9066629fc5"
+    },
+    "type": "observation",
+    "time": "12:47",
+    "place": "national_museum",
+    "text": "In the Harappan gallery: a bronze girl from Mohenjo-daro, about ten centimetres tall, some four and a half thousand years old, one hand on her hip, her arm full of bangles."
+   },
+   {
+    "id": "2026-12-11:event:3818d49cc3740847:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "bfa874ddf2c70ee8cdfca08cf4ce1b465566747e543b419c6c0fdeb290b9d1d9"
+     "sha256": "3818d49cc374084787790b481469a52b61982a8f5afd80178a0f37b726a6e0df"
     },
     "type": "cash",
-    "time": "12:47",
+    "time": "13:07",
     "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:37b129d9cda1a9fe:1",
+    "id": "2026-12-11:event:0677d292dd775576:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "37b129d9cda1a9fe21489c59cc24970d81e129c0f4164168688a68c9765a3fff"
+     "sha256": "0677d292dd7755769c99d3b378f2d9bfe222f7c6ddcd299c9e4fb3db48e67a92"
     },
     "type": "location",
-    "time": "12:47",
+    "time": "13:07",
     "place": "national_museum",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:9d0ea95e6346ba31:1",
+    "id": "2026-12-11:event:9eb2cdb5ae1c450a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "9d0ea95e6346ba31d2cd10e4bd59b9f7d845fe3f2c29c00273fb0a0bd4300ae6"
+     "sha256": "9eb2cdb5ae1c450ae915fa2026d4df05ada523e0899b08c680f0ccb7973e8e68"
     },
     "type": "inventory",
-    "time": "12:47",
+    "time": "13:07",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:2fa552fbf55519fe:1",
+    "id": "2026-12-11:event:b01758a5f3272e69:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "2fa552fbf55519fe2591c229e65413f26534c119aa0d4726fa0f22daff811c93"
+     "sha256": "b01758a5f3272e69a907e07927cacd7d0cd158e8c1ee6189314cbea12e2f88ee"
     },
     "type": "inventory",
-    "time": "12:47",
+    "time": "13:07",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:7e9b4742de48d7b3:1",
+    "id": "2026-12-11:event:0054aa15b75f76fe:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "7e9b4742de48d7b3608a3edf741a45a168740008cfe011fa3534679d2e237624"
+     "sha256": "0054aa15b75f76fec37b8b3f39da948d01e0b4280598fd7fa83437545f125db1"
     },
     "type": "inventory",
-    "time": "12:47",
+    "time": "13:07",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -3219,7 +3350,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "12:47",
+    "time": "13:07",
     "place": null
    }
   ]
