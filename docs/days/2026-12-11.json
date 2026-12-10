@@ -316,6 +316,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "11:16",
+   "to": "11:47",
+   "mode": "walk",
+   "a": "home",
+   "b": "national_museum"
   }
  ],
  "entries": [
@@ -649,6 +656,37 @@
    "to": "Hegel",
    "text": "Hat is on the hook, sir. Right next to the umbrella. Go on, don't make me wait here in the sun.",
    "t": "11:11",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Ramesh is right; the sun is already beating down on the verandah and I have a museum to reach in ten minutes. The file with Malhotra's letter can wait for the afternoon, but the sculptures will not. I will take the hat, as ordered, and leave the bureaucratic heat for later.",
+   "shelf": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§541"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§541"
+    }
+   ],
+   "t": "11:16",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "You are right, Ramesh. The hat is on the hook. I shall not keep you in the sun.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "11:16",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Bhai, just go inside. I'm not going anywhere, and the chai is already hot.",
+   "t": "11:16",
    "place": "home"
   }
  ],
@@ -1254,6 +1292,73 @@
      "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
     }
    ]
+  },
+  {
+   "t": "11:16",
+   "end": "11:47",
+   "event": "Ramesh says: “Hat is on the hook, sir. Right next to the umbrella. Go on, don't make me wait here in the sun.”",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Ramesh is right; the sun is already beating down on the verandah and I have a museum to reach in ten minutes. The file with Malhotra's letter can wait for the afternoon, but the sculptures will not. I will take the hat, as ordered, and leave the bureaucratic heat for later.",
+    "action": "walk",
+    "place": "national_museum",
+    "minutes": 20,
+    "says": "You are right, Ramesh. The hat is on the hook. I shall not keep you in the sun.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": "national_museum",
+   "observations": [
+    "Weather: 23 °C, clear. Air quality index: 130."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Bhai, just go inside. I'm not going anywhere, and the chai is already hot.",
+    "does": null
+   },
+   "left": "home",
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 7.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§541",
+     "id": "wallace-mind:310"
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§541",
+     "id": "wallace-mind:312"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§541",
+     "text": "The division of these powers has been treated as the condition of political equilibrium, meaning by division their independence one of another in existence,—subject always however to the above-mentioned subsumption of the powers of the individual under the power of the general."
+    },
+    {
+     "work": "Philosophy of Mind",
+     "ref": "§541",
+     "text": "(A mistake still greater, if it goes with the fancy that the constitution and the fundamental laws were still one day to make,—in a state of society, which includes an already existing development of differences.) Individuality is the first and supreme principle which makes itself fall through the state’s organisation."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1275,8 +1380,8 @@
  "owl": null,
  "complete": false,
  "state": {
-  "place": "home",
-  "until": "2026-12-11T11:16+05:30",
+  "place": "national_museum",
+  "until": "2026-12-11T11:47+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -1370,7 +1475,9 @@
      "ramesh"
     ]
    },
-   "breakfast": true
+   "breakfast": true,
+   "walked": 2325,
+   "strain": 2325
   },
   "account": {
    "advance": 15000,
@@ -1903,7 +2010,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "76a9648d75d2df2e8bf3babd7ddd26644dcd338078b4ff7e2c4d4c50cbf23137",
+  "source_sha256": "02012761ef41c350026783f3568ad2bbe121ab6fc0215790312ab8836994f23d",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2216,6 +2323,36 @@
     "words": "Hat is on the hook, sir. Right next to the umbrella. Go on, don't make me wait here in the sun.",
     "verified": false,
     "time": "11:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:01defacc462e8e97:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 32,
+     "sha256": "01defacc462e8e9783fc595fd84c922d080aac1baa60433156b91195990db4ed"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "You are right, Ramesh. The hat is on the hook. I shall not keep you in the sun.",
+    "verified": false,
+    "time": "11:16",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:f9d8fd4f41a61922:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 33,
+     "sha256": "f9d8fd4f41a6192201b4d6e15b26943e252d67d68d6abca1756531ffcf421bba"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Bhai, just go inside. I'm not going anywhere, and the chai is already hot.",
+    "verified": false,
+    "time": "11:16",
     "place": "home"
    },
    {
@@ -2659,68 +2796,100 @@
     "text": "Weather: 23 °C, clear. Air quality index: 130."
    },
    {
-    "id": "2026-12-11:event:e9c81e4ada4c679a:1",
+    "id": "2026-12-11:event:2bc617e221d030fa:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 9,
+     "sha256": "2bc617e221d030fa78b7143d2b5fa4b44329c4b193172010d98e4d690fb94e4d"
+    },
+    "type": "action",
+    "action": "walk",
+    "time": "11:16",
+    "end": "11:47",
+    "place": null,
+    "origin": "home",
+    "destination": "national_museum"
+   },
+   {
+    "id": "2026-12-11:event:0cac72e97fcd5bfd:2",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      9,
+      0
+     ],
+     "sha256": "0cac72e97fcd5bfdc7deff45a21d0d15f2dc80b89ea21c2086a196a50bfd9bcd"
+    },
+    "type": "observation",
+    "time": "11:16",
+    "place": "home",
+    "text": "Weather: 23 °C, clear. Air quality index: 130."
+   },
+   {
+    "id": "2026-12-11:event:f93eaf95d7008c71:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "e9c81e4ada4c679a47940914c8285a806d816bab92425fc2a14f748ed1d528c5"
+     "sha256": "f93eaf95d7008c71075639286b019f05ffd3548527c5aa1ac6bf52f1d4a8d47e"
     },
     "type": "cash",
-    "time": "11:16",
+    "time": "11:47",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:4272ef9d30ccd5e2:1",
+    "id": "2026-12-11:event:dd3e2df221d67417:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "4272ef9d30ccd5e2b3caad2f66806444ac5397e12db488ec1ef87dec94bcaa45"
+     "sha256": "dd3e2df221d6741794245c08d0d1fb9ed629276210184154969457f2601f9a7c"
     },
     "type": "location",
-    "time": "11:16",
-    "place": "home",
+    "time": "11:47",
+    "place": "national_museum",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:825514c662bf1fa6:1",
+    "id": "2026-12-11:event:f763171d8c0f54ca:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "825514c662bf1fa60dac6daa91a78ca20617fcafbdeb60c04d8a1c0b1da60b19"
+     "sha256": "f763171d8c0f54cac8a163fd306c04a43055e708477b58ff451749988d5b2482"
     },
     "type": "inventory",
-    "time": "11:16",
+    "time": "11:47",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:430b06756cce291f:1",
+    "id": "2026-12-11:event:8653796e44f62653:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "430b06756cce291ffee63fa08e4f99412b04eb8a0b9dd95f9ef0f78d0bed47a7"
+     "sha256": "8653796e44f62653a7e52c512d8bb4a483aeae18b6dedc3fe36c7cfa440a5a73"
     },
     "type": "inventory",
-    "time": "11:16",
+    "time": "11:47",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:555f60dd62b79511:1",
+    "id": "2026-12-11:event:f2e056363c51d3ed:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "555f60dd62b7951139bf308a1e10710a5e1e67be848734a52fec326900018c2b"
+     "sha256": "f2e056363c51d3edcaabe970ca31e1a1b165e40787b5c55f3b2e377ecb57a76f"
     },
     "type": "inventory",
-    "time": "11:16",
+    "time": "11:47",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -2739,7 +2908,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:16",
+    "time": "11:47",
     "place": null
    }
   ]
