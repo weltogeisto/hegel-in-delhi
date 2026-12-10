@@ -464,7 +464,7 @@ def file_text(f):
     if f.suffix.lower() == ".gz":
         data = gzip.decompress(data)
     text = data.decode("utf-8", "replace")
-    if re.search(r"\.html?(\.gz)?$", f.name, re.I):
+    if re.search(r"\.(html?|md)(\.gz)?$", f.name, re.I):         # Markdown may hold HTML too: <em>re</em>ality is one word
         text = re.sub(r"<(script|style)\b.*?</\1>", " ", text, flags=re.S | re.I)
         tag = r"""<(/?)([a-zA-Z][\w-]*)(?:[^>"']|"[^"]*"|'[^']*')*>"""            # a tag, with ">" inside its quoted attributes too
         inline = {"em", "i", "b", "strong", "span", "u", "sub", "sup", "a", "small", "mark", "abbr", "cite", "q", "s", "font"}
@@ -509,16 +509,25 @@ def strings(value):
             yield from strings(v)
 
 
+JOIN_REACH = 3                       # strings this many apart in one object or list are joined too (a prompt, a source, a reference)
+
+
 def record_texts(value):
-    """The strings of parsed JSON, each alone, and for every object and list in it the strings of three words or more inside it joined,
-    so that a passage quoted across two fields or two items (a prompt and its reference, with an "id" between) is found too."""
+    """The strings of parsed JSON, each alone; for every object and list in it the strings of three words or more inside it joined
+    (a passage quoted across two fields or two items, with an "id" between); and every two of its strings at most JOIN_REACH apart
+    joined, whatever their length (a passage split into "w0 w1" and the rest, or with a title of three words or more between its
+    halves: Neon's third review of #259, Finding 4)."""
     out = list(strings(value))
 
     def walk(v):
         if isinstance(v, (dict, list)):
-            long = [s for s in strings(v) if len(s.split()) >= 3]
+            every = list(strings(v))
+            long = [s for s in every if len(s.split()) >= 3]
             if len(long) > 1:
                 out.append(" ".join(long))
+            for i in range(len(every)):
+                for j in range(i + 1, min(i + 1 + JOIN_REACH, len(every))):
+                    out.append(every[i] + " " + every[j])
             for x in (v.values() if isinstance(v, dict) else v):
                 walk(x)
 
