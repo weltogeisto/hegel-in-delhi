@@ -295,6 +295,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "10:46",
+   "to": "10:56",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -535,6 +542,37 @@
    "to": "Hegel",
    "text": "A letter on your own letterhead? Sir, that is the most bureaucratic thing I have ever heard, and I have spent twenty years in files. Fine, I will take the tea, but if this 'ghost' letter does not clear the registry by Monday, I am calling my lawyer in Bengaluru.",
    "t": "10:31",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "Hegde’s hand on the doorknob is a gesture of withdrawal, a refusal to be absorbed into the absurdity of the situation. I see in his suspicion a kernel of truth: the bureaucracy, that universal mechanism, has become a private torment for the individual. I must not let the conversation drift into legal threats; I need to ground the discussion in the immediate reality of the office. I will ask him to stay for a moment, not to argue, but to witness the absurdity together, for a moment of shared recognition before he flees.",
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Alexandrian Philosophy, Plotinus"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme"
+    }
+   ],
+   "t": "10:46",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "Shri Hegde, please, put down the doorknob. I do not wish to threaten you with a lawyer; I wish to understand the mechanism that has trapped us both. Sit, for one moment, and let us look at this file together, before it becomes a matter of litigation.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "10:46",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Shri G. Hegde",
+   "to": "Hegel",
+   "text": "I am not sitting for a 'mechanism', sir. I am sitting to finish this tea while you sort out your own registry. If you want to look at the file, bring the original, not your philosophical interpretations.",
+   "t": "10:46",
    "place": "home"
   }
  ],
@@ -942,6 +980,72 @@
      "text": "With the present day all difference has disappeared; philosophers are not monks, for we find them generally in connection with the world, participating with others in some common work or calling. They live, not independently, but in the relation of citizens, or they occupy public offices and take part in the life of the state."
     }
    ]
+  },
+  {
+   "t": "10:46",
+   "end": "10:56",
+   "event": "Shri G. Hegde says: “A letter on your own letterhead? Sir, that is the most bureaucratic thing I have ever heard, and I have spent twenty years in files. Fine, I will take the tea, but if this 'ghost' letter does not clear the registry by Monday, I am calling my lawyer in Bengaluru.” He takes the cup of tea but keeps one hand on the doorknob, looking at the man with wary suspicion.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "Hegde’s hand on the doorknob is a gesture of withdrawal, a refusal to be absorbed into the absurdity of the situation. I see in his suspicion a kernel of truth: the bureaucracy, that universal mechanism, has become a private torment for the individual. I must not let the conversation drift into legal threats; I need to ground the discussion in the immediate reality of the office. I will ask him to stay for a moment, not to argue, but to witness the absurdity together, for a moment of shared recognition before he flees.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 10,
+    "says": "Shri Hegde, please, put down the doorknob. I do not wish to threaten you with a lawyer; I wish to understand the mechanism that has trapped us both. Sit, for one moment, and let us look at this file together, before it becomes a matter of litigation.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 21 °C, clear. Air quality index: 130."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Shri G. Hegde",
+    "says": "I am not sitting for a 'mechanism', sir. I am sitting to finish this tea while you sort out your own registry. If you want to look at the file, bring the original, not your philosophical interpretations.",
+    "does": "He takes a small, cautious sip of the tea without releasing the doorknob."
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 10.7,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    }
+   },
+   "shelf": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Alexandrian Philosophy, Plotinus",
+     "id": "haldane-2:1018"
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "id": "haldane-3:478"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "History of Philosophy",
+     "ref": "Alexandrian Philosophy, Plotinus",
+     "text": "Porphyrius says in his Life of Plotinus (pp. 3-5, 9, 17-19) that they are unequal. He states that twenty-one of these books were already in written form before he came to Plotinus, which was when the latter was fifty-nine years of age; and in that year and the five following, which Porphyrius spent with Plotinus as his disciple, other four-and-twenty were added."
+    },
+    {
+     "work": "History of Philosophy",
+     "ref": "Jacob Boehme",
+     "text": "However rude and barbarous this may on the one hand be, and however impossible it is to read Boehme continuously, or to take a firm grasp of his thoughts (for all these qualities, spirits and angels make one’s head swim), we must on the other hand recognize that he speaks of everything as it is in its actuality, and that he does this from his heart."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -964,7 +1068,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T10:46+05:30",
+  "until": "2026-12-11T10:56+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -1591,7 +1695,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "f3a7c02b8d04680a8d6eb73d61149c7cd5cd29b307ce711e5821ebb40f3cd8e6",
+  "source_sha256": "bd57caa11103e78e888bf8f2a6ba46b7386803bf6745e9e8807a930573d11783",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -1814,6 +1918,36 @@
     "words": "A letter on your own letterhead? Sir, that is the most bureaucratic thing I have ever heard, and I have spent twenty years in files. Fine, I will take the tea, but if this 'ghost' letter does not clear the registry by Monday, I am calling my lawyer in Bengaluru.",
     "verified": false,
     "time": "10:31",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:7aab06b3da94cd44:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 23,
+     "sha256": "7aab06b3da94cd4426db0f8d4c0ef3e3a9621032f7a583b293c00164115a8763"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "Shri Hegde, please, put down the doorknob. I do not wish to threaten you with a lawyer; I wish to understand the mechanism that has trapped us both. Sit, for one moment, and let us look at this file together, before it becomes a matter of litigation.",
+    "verified": false,
+    "time": "10:46",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:f647c16a27a92362:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 24,
+     "sha256": "f647c16a27a9236245799dace927f639791a6e2a9427662f977276544104d54e"
+    },
+    "speaker": "Shri G. Hegde",
+    "recipient": "Hegel",
+    "words": "I am not sitting for a 'mechanism', sir. I am sitting to finish this tea while you sort out your own registry. If you want to look at the file, bring the original, not your philosophical interpretations.",
+    "verified": false,
+    "time": "10:46",
     "place": "home"
    },
    {
@@ -2167,68 +2301,98 @@
     "text": "Weather: 21 °C, clear. Air quality index: 130."
    },
    {
-    "id": "2026-12-11:event:691c6d70c2876636:1",
+    "id": "2026-12-11:event:7f2d401cecd47183:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 6,
+     "sha256": "7f2d401cecd47183439f95586602422162d810a9fcf4b6afabad974f47aa23d4"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "10:46",
+    "end": "10:56",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:e6789d01796cfbbe:4",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      6,
+      0
+     ],
+     "sha256": "e6789d01796cfbbe2063bb3c834ea642ac421a45d7774562812af7860db77f95"
+    },
+    "type": "observation",
+    "time": "10:46",
+    "place": "home",
+    "text": "Weather: 21 °C, clear. Air quality index: 130."
+   },
+   {
+    "id": "2026-12-11:event:0e9f5df5bbdefa17:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "691c6d70c2876636f93675ce21f83b2f6d694a39ed0cab9cb04232cbbdd140f9"
+     "sha256": "0e9f5df5bbdefa1786db5bd16eeeb7ed196001e05e0a2911e410e130e0396671"
     },
     "type": "cash",
-    "time": "10:46",
+    "time": "10:56",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:9d1c6586533e6ddf:1",
+    "id": "2026-12-11:event:0400814f752f15af:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "9d1c6586533e6ddffab4999829d03531a4e15382685cd93ba536c27b03a557f0"
+     "sha256": "0400814f752f15aff75d0b40d171892be67fb656eceb503c64d0f7273d46ec42"
     },
     "type": "location",
-    "time": "10:46",
+    "time": "10:56",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:b53b14478724a5d9:1",
+    "id": "2026-12-11:event:80178b1e5d4c33e8:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "b53b14478724a5d9a53a8089b8cf5af7c401e2b9abc8727936d9c382cebda2e7"
+     "sha256": "80178b1e5d4c33e8c557bb2e3e17f3dd2acc5fada7e488ddf16af5966c06237d"
     },
     "type": "inventory",
-    "time": "10:46",
+    "time": "10:56",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:d96b832299b7001b:1",
+    "id": "2026-12-11:event:ee3a5f5fb30490ed:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "d96b832299b7001b2285af50b7287f928d04d0b44f17c09611d3cc989b27e71d"
+     "sha256": "ee3a5f5fb30490ed94b30f73ef9322e19cf6679802b5f88efd2f15aed13de418"
     },
     "type": "inventory",
-    "time": "10:46",
+    "time": "10:56",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:ae416f50ef383b5e:1",
+    "id": "2026-12-11:event:3399dd7afaec670d:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "ae416f50ef383b5e0979ca02a0139bc116e4d88e36a2b6078c916ff6e8d2046a"
+     "sha256": "3399dd7afaec670d8d3ace8a3d46fcb416970a3b8a14e5b056fd3b3d5c75acb1"
     },
     "type": "inventory",
-    "time": "10:46",
+    "time": "10:56",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -2247,7 +2411,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "10:46",
+    "time": "10:56",
     "place": null
    }
   ]
