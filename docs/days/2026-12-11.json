@@ -309,6 +309,13 @@
    "mode": "stand",
    "at": "home",
    "now": "Talking with Ramesh and Shri G. Hegde at home."
+  },
+  {
+   "from": "11:11",
+   "to": "11:16",
+   "mode": "stand",
+   "at": "home",
+   "now": "Talking with Ramesh and Shri G. Hegde at home."
   }
  ],
  "entries": [
@@ -611,6 +618,37 @@
    "to": "Hegel",
    "text": "Good. Don't forget the ID card, sir. And hurry up, the museum opens at eleven and I have a date with the heat.",
    "t": "10:56",
+   "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The museum opens in eleven minutes, and the air quality is already a nuisance. I must not be late for my own appointment with the stones. Hegde’s impatience is justified; the bureaucracy of the body is as rigid as the file.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition"
+    }
+   ],
+   "t": "11:11",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "text": "I shall be ready in a moment. The heat, as you say, is an adversary that does not wait for the scholar. Ramesh, bring me my hat.",
+   "to": "Ramesh and Shri G. Hegde",
+   "t": "11:11",
+   "place": "home"
+  },
+  {
+   "k": "said",
+   "by": "Ramesh",
+   "to": "Hegel",
+   "text": "Hat is on the hook, sir. Right next to the umbrella. Go on, don't make me wait here in the sun.",
+   "t": "11:11",
    "place": "home"
   }
  ],
@@ -1150,6 +1188,72 @@
      "text": "Now this is the one side in which Socrates looks away from the contradiction and makes laws and justice, as they are accepted by each individually, to be the affirmative content."
     }
    ]
+  },
+  {
+   "t": "11:11",
+   "end": "11:16",
+   "event": "Shri G. Hegde says: “Good. Don't forget the ID card, sir. And hurry up, the museum opens at eleven and I have a date with the heat.” She leans back against the doorframe, checking the time on her phone.",
+   "present": [
+    "Ramesh, the caretaker",
+    "Shri G. Hegde"
+   ],
+   "decision": {
+    "thought": "The museum opens in eleven minutes, and the air quality is already a nuisance. I must not be late for my own appointment with the stones. Hegde’s impatience is justified; the bureaucracy of the body is as rigid as the file.",
+    "action": "talk",
+    "place": "home",
+    "minutes": 5,
+    "says": "I shall be ready in a moment. The heat, as you say, is an adversary that does not wait for the scholar. Ramesh, bring me my hat.",
+    "buys": [],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 23 °C, clear. Air quality index: 130."
+   ],
+   "observed_at": "home",
+   "opened": [
+    "reply"
+   ],
+   "voice": {
+    "by": "Ramesh",
+    "says": "Hat is on the hook, sir. Right next to the umbrella. Go on, don't make me wait here in the sun.",
+    "does": null
+   },
+   "mind": {
+    "source": "mind",
+    "attempts": 2,
+    "latency_s": 12.6,
+    "draws": {
+     "n": 2,
+     "refused": 0,
+     "echo": 1,
+     "picked": 1
+    }
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "id": "dyde-right:396"
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "id": "dyde-right:763"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§157",
+     "text": "Such an association is occasioned by needs, and is preserved by the law, which secures one's person and property, and by an external system for private and common interests. O. This external state goes back to, and finds its central principle in, the end and actuality of the substantive universal, and of the public life dedicated to the maintenance of the universal."
+    },
+    {
+     "work": "Philosophy of Right",
+     "ref": "§301 Addition",
+     "text": "It requires but little reflection to see that the services performed by the classes in behalf of the general well-being and public liberty cannot be traced to an insight special to these classes. The highest state of&cials have necessarily deeper and more comprehensive insight into the workings and needs of the state, and also greater skill and wider practical experience."
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1172,7 +1276,7 @@
  "complete": false,
  "state": {
   "place": "home",
-  "until": "2026-12-11T11:11+05:30",
+  "until": "2026-12-11T11:16+05:30",
   "asleep": false,
   "imprest": 3726,
   "wearing": "kurta",
@@ -1799,7 +1903,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "df3754d6483d0f483f66fe7f3a4da2930ff577f68d0d29a10e77c0181fd7cbf1",
+  "source_sha256": "76a9648d75d2df2e8bf3babd7ddd26644dcd338078b4ff7e2c4d4c50cbf23137",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2082,6 +2186,36 @@
     "words": "Good. Don't forget the ID card, sir. And hurry up, the museum opens at eleven and I have a date with the heat.",
     "verified": false,
     "time": "10:56",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:a5e6de596a486f61:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 29,
+     "sha256": "a5e6de596a486f6177bbc6678aed370647996d64cdb9217dc94f3c21c4fcc0d7"
+    },
+    "speaker": "Hegel",
+    "recipient": "Ramesh and Shri G. Hegde",
+    "words": "I shall be ready in a moment. The heat, as you say, is an adversary that does not wait for the scholar. Ramesh, bring me my hat.",
+    "verified": false,
+    "time": "11:11",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:statement:f96c366d2925e61a:1",
+    "kind": "statement",
+    "source": {
+     "collection": "entries",
+     "index": 30,
+     "sha256": "f96c366d2925e61ac1142befe604601f8d007e72622c8b77aedec058e4f15645"
+    },
+    "speaker": "Ramesh",
+    "recipient": "Hegel",
+    "words": "Hat is on the hook, sir. Right next to the umbrella. Go on, don't make me wait here in the sun.",
+    "verified": false,
+    "time": "11:11",
     "place": "home"
    },
    {
@@ -2495,68 +2629,98 @@
     "text": "Weather: 21 °C, clear. Air quality index: 130."
    },
    {
-    "id": "2026-12-11:event:a6e67080f3369ff0:1",
+    "id": "2026-12-11:event:d2e7aafd4b0e7549:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 8,
+     "sha256": "d2e7aafd4b0e7549d17baddcbda01ac18acead19ecfa419a1066b027a0627b40"
+    },
+    "type": "action",
+    "action": "talk",
+    "time": "11:11",
+    "end": "11:16",
+    "place": "home"
+   },
+   {
+    "id": "2026-12-11:event:0cac72e97fcd5bfd:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      8,
+      0
+     ],
+     "sha256": "0cac72e97fcd5bfdc7deff45a21d0d15f2dc80b89ea21c2086a196a50bfd9bcd"
+    },
+    "type": "observation",
+    "time": "11:11",
+    "place": "home",
+    "text": "Weather: 23 °C, clear. Air quality index: 130."
+   },
+   {
+    "id": "2026-12-11:event:e9c81e4ada4c679a:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "a6e67080f3369ff0a7e7742e6e5173e802de9bcdea1b935d2a350140718107e6"
+     "sha256": "e9c81e4ada4c679a47940914c8285a806d816bab92425fc2a14f748ed1d528c5"
     },
     "type": "cash",
-    "time": "11:11",
+    "time": "11:16",
     "amount": 3726,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:37e52be51e3eab42:1",
+    "id": "2026-12-11:event:4272ef9d30ccd5e2:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "37e52be51e3eab42532255e7b3d203317dafb8a615002e740ba32818f9edf839"
+     "sha256": "4272ef9d30ccd5e2b3caad2f66806444ac5397e12db488ec1ef87dec94bcaa45"
     },
     "type": "location",
-    "time": "11:11",
+    "time": "11:16",
     "place": "home",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:3e0c173b48304e9a:1",
+    "id": "2026-12-11:event:825514c662bf1fa6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "3e0c173b48304e9a5e10eb0b4ea6acc02709afae71028928688de607881cbbd8"
+     "sha256": "825514c662bf1fa60dac6daa91a78ca20617fcafbdeb60c04d8a1c0b1da60b19"
     },
     "type": "inventory",
-    "time": "11:11",
+    "time": "11:16",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:697faebf52c75152:1",
+    "id": "2026-12-11:event:430b06756cce291f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "697faebf52c75152170979187344962dcd2989344d87debe5e3225f57d25b288"
+     "sha256": "430b06756cce291ffee63fa08e4f99412b04eb8a0b9dd95f9ef0f78d0bed47a7"
     },
     "type": "inventory",
-    "time": "11:11",
+    "time": "11:16",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:b2b5b10955fd9d1e:1",
+    "id": "2026-12-11:event:555f60dd62b79511:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "b2b5b10955fd9d1e8df15bfec08c881aab761b01ece244a78e7adffe5e94b11a"
+     "sha256": "555f60dd62b7951139bf308a1e10710a5e1e67be848734a52fec326900018c2b"
     },
     "type": "inventory",
-    "time": "11:11",
+    "time": "11:16",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -2575,7 +2739,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:11",
+    "time": "11:16",
     "place": null
    }
   ]
