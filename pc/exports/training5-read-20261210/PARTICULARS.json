@@ -1,0 +1,34 @@
+{
+ "P0": {
+  "passages": 53,
+  "per_passage": 0.906,
+  "with_any": 24
+ },
+ "T5@0.5": {
+  "passages": 53,
+  "per_passage": 0.604,
+  "with_any": 18
+ },
+ "T5@1": {
+  "passages": 53,
+  "per_passage": 0.264,
+  "with_any": 11
+ },
+ "facts_bar": {
+  "T5@0.5": {
+   "limit": 1.156,
+   "passes": true,
+   "per_passage": 0.604
+  },
+  "T5@1": {
+   "limit": 1.156,
+   "passes": true,
+   "per_passage": 0.264
+  }
+ },
+ "real": {
+  "passages": 53,
+  "per_passage": 0.226,
+  "with_any": 11
+ }
+}
