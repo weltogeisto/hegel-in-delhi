@@ -323,6 +323,13 @@
    "mode": "walk",
    "a": "home",
    "b": "national_museum"
+  },
+  {
+   "from": "11:47",
+   "to": "12:02",
+   "mode": "inside",
+   "at": "national_museum",
+   "now": "At the National Museum."
   }
  ],
  "entries": [
@@ -688,6 +695,30 @@
    "text": "Bhai, just go inside. I'm not going anywhere, and the chai is already hot.",
    "t": "11:16",
    "place": "home"
+  },
+  {
+   "k": "diary",
+   "text": "The gates are open, and the heat is tempered by the shade of the trees. I shall enter and proceed to the Indian galleries, where the stone and bronze await my inspection. It is a fine day to examine the tension between the natural and the artistic in this subcontinent.",
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§352"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Der Peloponnesische Krieg und 'seine Folgen"
+    }
+   ],
+   "t": "11:47",
+   "place": "national_museum"
+  },
+  {
+   "k": "bag",
+   "item": "Entry ticket, foreign visitors",
+   "price": 650,
+   "charge_id": "charge:20",
+   "t": "11:47",
+   "place": "national_museum"
   }
  ],
  "steps": [
@@ -1359,6 +1390,73 @@
      "text": "(A mistake still greater, if it goes with the fancy that the constitution and the fundamental laws were still one day to make,—in a state of society, which includes an already existing development of differences.) Individuality is the first and supreme principle which makes itself fall through the state’s organisation."
     }
    ]
+  },
+  {
+   "t": "11:47",
+   "end": "12:02",
+   "event": "You arrive at the National Museum, Janpath. It closes at 18:00.",
+   "present": [],
+   "decision": {
+    "thought": "The gates are open, and the heat is tempered by the shade of the trees. I shall enter and proceed to the Indian galleries, where the stone and bronze await my inspection. It is a fine day to examine the tension between the natural and the artistic in this subcontinent.",
+    "action": "stay",
+    "place": "national_museum",
+    "minutes": 15,
+    "says": null,
+    "buys": [
+     {
+      "item": "Entry ticket, foreign visitors",
+      "price_inr": 650
+     }
+    ],
+    "revision": null
+   },
+   "arrived": null,
+   "observations": [
+    "Weather: 23 °C, clear. Air quality index: 130.",
+    "You arrive at the National Museum, Janpath. It closes at 18:00."
+   ],
+   "observed_at": "national_museum",
+   "opened": [
+    "arrive"
+   ],
+   "mind": {
+    "source": "mind",
+    "attempts": 1,
+    "latency_s": 4.9,
+    "draws": {
+     "n": 1,
+     "refused": 0,
+     "echo": 0,
+     "picked": 0
+    },
+    "warnings": [
+     "walks to where he already is; treated as stay"
+    ]
+   },
+   "shelf": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§352",
+     "id": "dyde-right:849"
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Der Peloponnesische Krieg und 'seine Folgen",
+     "id": "welt-3:289"
+    }
+   ],
+   "shelf_exposure": [
+    {
+     "work": "Philosophy of Right",
+     "ref": "§352",
+     "text": "The concrete ideas, which embody the national minds or - Spirits, h as its truth in the concrete idea i n its absolute, jiniversality. This is the spirit of the world, around whose throne stand the other spirits as perfecters of its actuality, and witnesses and ornaments of its splendour.\""
+    },
+    {
+     "work": "Philosophie der Geschichte",
+     "ref": "Der Peloponnesische Krieg und 'seine Folgen",
+     "text": "Diese abi Sittlichkeit, so. höchst schön, u liebenswürdig und interessant sie ist in ihrer Erscheinung, ist dennoch nicht der höchste Standpunkt des geistigen elbstbewußtseins; es fehlt ihr die unendliche Form, eben jene Reflexion des Denkens in sich, die Befreiung von dem natürlichen Momente, dem Sinnlichen…"
+    }
+   ]
   }
  ],
  "funnel": {
@@ -1381,9 +1479,9 @@
  "complete": false,
  "state": {
   "place": "national_museum",
-  "until": "2026-12-11T11:47+05:30",
+  "until": "2026-12-11T12:02+05:30",
   "asleep": false,
-  "imprest": 3726,
+  "imprest": 3076,
   "wearing": "kurta",
   "wardrobe": [
    {
@@ -1473,15 +1571,27 @@
     "home": [
      "hegde",
      "ramesh"
-    ]
+    ],
+    "national_museum": []
    },
    "breakfast": true,
    "walked": 2325,
-   "strain": 2325
+   "strain": 2325,
+   "tickets": [
+    "national_museum"
+   ]
   },
   "account": {
    "advance": 15000,
-   "vouchers": [],
+   "vouchers": [
+    {
+     "date": "2026-12-11",
+     "t": "11:47",
+     "item": "Entry ticket, foreign visitors",
+     "price": 650,
+     "office": false
+    }
+   ],
    "admitted": 820,
    "queried": 11844
   },
@@ -1606,7 +1716,8 @@
     "2026-12-10"
    ],
    "national_museum": [
-    "2026-11-28"
+    "2026-11-28",
+    "2026-12-11"
    ]
   },
   "owed": [
@@ -1973,9 +2084,10 @@
    "charge:17",
    "cost:groceries:2026-12-06",
    "cost:electricity:2026-12-10",
-   "charge:15"
+   "charge:15",
+   "charge:20"
   ],
-  "charge_seq": 19,
+  "charge_seq": 20,
   "street": {
    "home_vegetable_cart": "2026-11-20",
    "estates_bench": "2026-11-20",
@@ -2010,7 +2122,7 @@
  "records": {
   "version": 2,
   "date": "2026-12-11",
-  "source_sha256": "02012761ef41c350026783f3568ad2bbe121ab6fc0215790312ab8836994f23d",
+  "source_sha256": "8b45b9b40e9c4192a1886f5c718125e4f4e4c49c0004e8f9202eb15bfb5e843f",
   "complete": false,
   "steps_present": true,
   "records": [
@@ -2354,6 +2466,25 @@
     "verified": false,
     "time": "11:16",
     "place": "home"
+   },
+   {
+    "id": "2026-12-11:payment:41e9214ac4976187:1",
+    "kind": "payment",
+    "source": {
+     "collection": "entries",
+     "index": 35,
+     "sha256": "41e9214ac4976187d29bd18bfd0f0b913e7cecdde415e60d3eb89b9fb15a6911"
+    },
+    "canonical_id": "charge:20",
+    "item": "Entry ticket, foreign visitors",
+    "amount": 650,
+    "direction": "out",
+    "settled": true,
+    "medium": "cash",
+    "creditor": null,
+    "payer": null,
+    "time": "11:47",
+    "place": "national_museum"
    },
    {
     "id": "2026-12-11:event:bd3ba34b03a63cbf:1",
@@ -2828,68 +2959,114 @@
     "text": "Weather: 23 °C, clear. Air quality index: 130."
    },
    {
-    "id": "2026-12-11:event:f93eaf95d7008c71:1",
+    "id": "2026-12-11:event:d7f147450cb53b51:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps",
+     "index": 10,
+     "sha256": "d7f147450cb53b51c91d5f1dcceb80531a6e366d14f8576bc908a16542a786b4"
+    },
+    "type": "action",
+    "action": "stay",
+    "time": "11:47",
+    "end": "12:02",
+    "place": "national_museum"
+   },
+   {
+    "id": "2026-12-11:event:0cac72e97fcd5bfd:3",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      10,
+      0
+     ],
+     "sha256": "0cac72e97fcd5bfdc7deff45a21d0d15f2dc80b89ea21c2086a196a50bfd9bcd"
+    },
+    "type": "observation",
+    "time": "11:47",
+    "place": "national_museum",
+    "text": "Weather: 23 °C, clear. Air quality index: 130."
+   },
+   {
+    "id": "2026-12-11:event:bce40145a31f33c6:1",
+    "kind": "event",
+    "source": {
+     "collection": "steps.observations",
+     "index": [
+      10,
+      1
+     ],
+     "sha256": "bce40145a31f33c6ab796f4995c57274abfb8149d8904f56913bce5855aa66c1"
+    },
+    "type": "observation",
+    "time": "11:47",
+    "place": "national_museum",
+    "text": "You arrive at the National Museum, Janpath. It closes at 18:00."
+   },
+   {
+    "id": "2026-12-11:event:261a6ed68c5f33a4:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "imprest",
-     "sha256": "f93eaf95d7008c71075639286b019f05ffd3548527c5aa1ac6bf52f1d4a8d47e"
+     "sha256": "261a6ed68c5f33a4d96edc457cbdc5df3f0dca940f5e0aa085988641687ef474"
     },
     "type": "cash",
-    "time": "11:47",
-    "amount": 3726,
+    "time": "12:02",
+    "amount": 3076,
     "at_close": false,
     "place": null
    },
    {
-    "id": "2026-12-11:event:dd3e2df221d67417:1",
+    "id": "2026-12-11:event:cf3826871bca194f:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "place",
-     "sha256": "dd3e2df221d6741794245c08d0d1fb9ed629276210184154969457f2601f9a7c"
+     "sha256": "cf3826871bca194f936613de1c702dffb63151d271e531d3259c6f39d47b4236"
     },
     "type": "location",
-    "time": "11:47",
+    "time": "12:02",
     "place": "national_museum",
     "text": "Recorded location at this horizon only; not a past or planned location."
    },
    {
-    "id": "2026-12-11:event:f763171d8c0f54ca:1",
+    "id": "2026-12-11:event:b8af6954d84b6988:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wearing",
-     "sha256": "f763171d8c0f54cac8a163fd306c04a43055e708477b58ff451749988d5b2482"
+     "sha256": "b8af6954d84b69884539471052d35a86d0d4a0cc34f3805f6dbdae22d3b9f93a"
     },
     "type": "inventory",
-    "time": "11:47",
+    "time": "12:02",
     "place": null,
     "text": "Recorded wearing at this horizon only: \"kurta\""
    },
    {
-    "id": "2026-12-11:event:8653796e44f62653:1",
+    "id": "2026-12-11:event:82cac9200c9ddce3:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "wardrobe",
-     "sha256": "8653796e44f62653a7e52c512d8bb4a483aeae18b6dedc3fe36c7cfa440a5a73"
+     "sha256": "82cac9200c9ddce34a486fef098976f99c559da299da72ec74fbcac593735a13"
     },
     "type": "inventory",
-    "time": "11:47",
+    "time": "12:02",
     "place": null,
     "text": "Recorded wardrobe at this horizon only: [{\"id\": \"frock\", \"item\": \"Black frock coat, Berlin tailoring\", \"status\": \"Retired until winter.\"}, {\"id\": \"neckcloth\", \"item\": \"White neck-cloth\", \"status\": \"Retired with the frock coat.\"}, {\"id\": \"shirt\", \"item\": \"Shirtsleeves and waistcoat\", \"status\": \"Folded into a paper bag.\"}, {\"id\": \"kurta\", \"item\": \"White cotton kurta\", \"status\": \"Worn from 16:51.\"}, {\"id\": \"bandhgala\", \"item\": \"Bandhgala, charcoal\", \"status\": \"Taken off at 16:51.\"}]"
    },
    {
-    "id": "2026-12-11:event:f2e056363c51d3ed:1",
+    "id": "2026-12-11:event:c711a05bfac332e6:1",
     "kind": "event",
     "source": {
      "collection": "state",
      "index": "file",
-     "sha256": "f2e056363c51d3edcaabe970ca31e1a1b165e40787b5c55f3b2e377ecb57a76f"
+     "sha256": "c711a05bfac332e6ffdbfdf635171a019ea0ed9d6078e709880bbac7e23b5415"
     },
     "type": "inventory",
-    "time": "11:47",
+    "time": "12:02",
     "place": null,
     "text": "Recorded file at this horizon only: \"The query stands unanswered. A letter from Shri R. K. Malhotra, IAS (retired), is on the file.\""
    },
@@ -2908,7 +3085,7 @@
     "settled": false,
     "creditor": "the Directorate of Estates",
     "obligation": true,
-    "time": "11:47",
+    "time": "12:02",
     "place": null
    }
   ]
