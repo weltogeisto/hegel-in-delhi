@@ -389,6 +389,9 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
         if not WHOLE_START.match(text):
             drop("passage starts torn")
             continue
+        if "§" in text:               # "as stated in § 3": a live essay has no sections to refer to
+            drop("passage refers to a section")
+            continue
         if kind == "notes":
             notes = notes_of(b, text, dic)
             if len(notes) > NOTES_CHARS:

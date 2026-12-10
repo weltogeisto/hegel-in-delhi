@@ -168,6 +168,11 @@ class RowsTest(unittest.TestCase):
         train, held, report = self.build()
         self.assertEqual(report["dropped"]["passage starts torn"], 2)
 
+    def test_a_passage_that_refers_to_a_section_is_dropped(self):
+        self.ps[2]["text"] += " As was stated in § 3, it ends."
+        train, held, report = self.build()
+        self.assertEqual(report["dropped"]["passage refers to a section"], 1)
+
     def test_a_heading_that_does_not_read_gives_way_to_the_subject(self):
         p = passage("bk:1", heading="Ahsolvte Freedom")
         b = dict(nr.check_reply(p, reply())[0], problems=[])
