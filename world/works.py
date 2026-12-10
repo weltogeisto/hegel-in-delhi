@@ -84,6 +84,19 @@ def find(works, title):
     return next((w for w in reversed(works) if " ".join(w["title"].lower().split()) == key), None)
 
 
+def latest(works, entries=()):
+    """The work he wrote in last: the one the last writing entry in `entries` (a day's, in order) was filed on, else the last in the index of
+    those with the latest `last` date (the index alone cannot order two works written on one day). None if there are no works."""
+    ids = {w.get("id"): w for w in works if w.get("id")}
+    for e in reversed(list(entries)):
+        if e.get("k") == "writing" and e.get("work") in ids:
+            return ids[e["work"]]
+    if not works:
+        return None
+    last = max(w.get("last") or "" for w in works)
+    return next(w for w in reversed(works) if (w.get("last") or "") == last)
+
+
 def slug(works, title):
     base = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40] or "work"
     ids, n, out = {w["id"] for w in works}, 1, base

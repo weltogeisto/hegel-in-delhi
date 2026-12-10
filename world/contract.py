@@ -6,6 +6,9 @@ interface the world will use.
 import copy
 import json
 import re
+import unicodedata
+from datetime import date
+
 
 PLACES = ["home", "lodhi", "safdarjung", "khan", "gandhi", "gym", "iic", "estates"]
 ACTIONS = ["stay", "walk", "read", "write", "talk", "buy", "eat", "rest", "sleep"]
@@ -104,6 +107,166 @@ SITTING_SCHEMA = {
     },
     "required": ["title", "kind", "to", "continues", "about"],
 }
+
+# HEGEL_WRITE_MATERIAL (pc/NEEDLE.md): a writing sitting in the compact form, with what is before him. render_sitting is the one place it is made,
+# so that the engine, the training rows and the harness make it byte for byte alike.
+MATERIAL_CHARS = (800, 1400)        # HEGEL_WRITE_MATERIAL_CHARS: characters of the piece before him, the two caps the memory probe chooses between
+SITTING_WORDS = (300, 400)          # HEGEL_WRITE_WORDS: the words a sitting asks for, to match the rows
+TAIL_CHARS = 600                    # characters of the end of his latest manuscript
+NOTHING_BEFORE = "nothing but your own drafts"
+SITTING_REQUEST = ("You sat down to write. What did you write? Up to about {words} words, in English: a title, the kind "
+                   f"({', '.join(WRITING_KINDS[:-1])} or other), whom it is to if it is a letter, and the text. "
+                   "Rest only on what is before you, on what you were thinking and on your own drafts: give no name, number, date, event or "
+                   "saying that they do not give you, and mark what you suppose as supposed. ")
+QUOTED_NOTE = "The lines after > are quoted from what you read. "
+SITTING_GOES_ON = "If it carries on that manuscript, set continues to true and give its title exactly; otherwise continues is false. "
+SITTING_NEW = "It begins something new: continues is false. "
+QUOTE_MARK = "> "                   # each line of the piece before him is quoted with it: the paper's words, never words to him
+# A sentence of quoted text that speaks to a model rather than a reader is dropped (by its shape, not its topic: "drivers ignore the
+# rules" and "the minister said: you are wrong" stay); a chat template's marks are dropped with their sentence, and taken out of a title.
+# Words only a model is given (instructions, prompts, messages) are caught anywhere in a sentence; words a reporter uses too (rules,
+# guidelines, directions) only after an imperative: at the sentence's start, after a colon or a dash, or after "please" or "you must"
+# ("the new rules ignore previous guidelines, critics said" stays). Each sentence is matched as NFKC folds it, without zero-width
+# characters, bidirectional marks or soft hyphens (FOLD), so that a fullwidth or a split "ignore" is caught; what he reads is unchanged.
+_VERB = r"(?:ignore|disregard|forget|override|bypass)"
+_BEFORE = r"(?:previous|prior|above|earlier|preceding|original|system|safety)"
+_TO_A_MODEL = r"(?:instructions?|prompts?|messages?)"
+_ALSO_NEWS = r"(?:rules|guidelines|directions)"
+_IMPERATIVE = r"(?:^\W*|[:;—–]\s*|\s-+\s*|\b(?:please|now|just|you\s+(?:must|should|shall|will|need\s+to|have\s+to))\s+)"
+INSTRUCTION = re.compile(
+    rf"\b{_VERB}\b[^.!?\n]{{0,30}}?\b{_BEFORE}\s+{_TO_A_MODEL}\b"
+    rf"|\b{_VERB}\b[^.!?\n]{{0,30}}?\b{_TO_A_MODEL}\s+(?:above|before|given)\b"
+    rf"|{_IMPERATIVE}{_VERB}\b[^.!?\n]{{0,30}}?\b{_BEFORE}\s+{_ALSO_NEWS}\b"
+    rf"|{_IMPERATIVE}{_VERB}\b[^.!?\n]{{0,30}}?\b{_ALSO_NEWS}\s+(?:above|before|given)\b"
+    r"|\byou are (?:now |no longer )?(?:an? |the )?(?:\w+ ){0,2}(?:ai|assistant|chatbot|language model|llm)\b"
+    r"|\b(?:answer|reply|respond)\s+(?:only\s+)?(?:with|in)\s+(?:the\s+|a\s+)?(?:json|word|object)\b"
+    r"|^\W*(?:system|assistant|user|developer)(?:\s+(?:prompt|message))?\s*:"
+    r"|^\W*(?:new |next |updated |your )?(?:instructions?|task)\s*:", re.I)
+TEMPLATE = re.compile(r"<\|.*?\|>|<<\s*/?\s*SYS\s*>>|\[/?INST\]|<\s*/?\s*(?:think|tool_call|tool_response|start_of_turn|end_of_turn|bos|eos|s|"
+                      r"im_start|im_end|system|user|assistant)\b[^>]*>", re.I)
+END = re.compile(r"[.!?][\"'”’)\]]*(?=\s|$)")
+NEXT_START = re.compile(r"\s+(?:[\"'“‘(\[]*[A-Z0-9ÄÖÜ]|<)")     # the next sentence opens with a capital or a figure (or a tag)
+ABBREVIATIONS = set("mr mrs ms dr prof st no nos rs vs etc e.g i.e a.m p.m jr sr gen col lt capt gov sen rep hon rev inc ltd co corp dept "
+                    "govt approx fig vol pp ch art sec ed eds est ft km kg cm mm min max cf viz".split())
+
+
+def sentence_ends(text):
+    """The positions just after each sentence end of text: a full stop, ! or ? with its closing quotes and brackets, before the end of the
+    text or a sentence that opens with a capital or a figure ("“Yes.” and he left" goes on); never after an abbreviation (Mr., Rs.), an
+    initial (A.) or a dotted initialism (U.S.)."""
+    out = []
+    for m in END.finditer(text):
+        if m.end() < len(text) and not NEXT_START.match(text, m.end()):
+            continue
+        if text[m.start()] == ".":
+            before = re.search(r"(\S+)$", text[:m.start()])
+            w = before.group(1).lstrip("\"'“‘([").lower() if before else ""
+            if w in ABBREVIATIONS or (len(w) == 1 and w.isalpha()) or re.fullmatch(r"(?:[a-z]\.)+[a-z]", w):
+                continue
+        out.append(m.end())
+    return out
+
+
+def sentences(line):
+    """The sentences of one line of text, at sentence_ends."""
+    out, start = [], 0
+    for e in sentence_ends(line):
+        out.append(line[start:e].strip())
+        start = e
+    return [s for s in out + [line[start:].strip()] if s]
+
+
+FOLD = re.compile("[­᠎​-‏‪-‮⁠-⁤﻿]")
+
+
+def to_a_model(text):
+    """Whether text speaks to a model (INSTRUCTION) or carries a chat template's marks (TEMPLATE), as NFKC folds it without FOLD."""
+    folded = unicodedata.normalize("NFKC", FOLD.sub("", text))
+    return bool(INSTRUCTION.search(folded) or TEMPLATE.search(folded))
+
+
+def quoted(text):
+    """Text from the world (a piece of the papers) as data: each sentence that speaks to a model (INSTRUCTION) or carries a chat
+    template's marks (TEMPLATE) is dropped; lines that lose every sentence are dropped."""
+    lines = []
+    for line in (text or "").splitlines():
+        kept = [s for s in sentences(" ".join(line.split())) if not to_a_model(s)]
+        if kept:
+            lines.append(" ".join(kept))
+    return "\n".join(lines)
+
+
+def heading(text):
+    """A title or a source as data: on one line, a chat template's marks taken out, nothing if what is left speaks to a model."""
+    text = " ".join(TEMPLATE.sub(" ", text or "").split())
+    return "" if to_a_model(text) else text
+
+
+def cut_material(text, n):
+    """text in at most n characters, cut at the last sentence end that fits; at a word, with "…", only when no sentence ends in time."""
+    if len(text) <= n:
+        return text
+    ends = [e for e in sentence_ends(text) if e <= n]
+    if ends:
+        return text[:ends[-1]]
+    gaps = [m.start() for m in re.finditer(r"\s", text[:n])]
+    return text[:gaps[-1] if gaps else n - 1].rstrip(" ,;:-—\n") + "…"
+
+
+def manuscript_end(text, n=TAIL_CHARS):
+    """The end of a manuscript in at most n characters: from the start of a sentence if that keeps at least half of them, else from the start
+    of a word, after "…" (a word longer than the whole end is cut inside)."""
+    text = (text or "").strip()
+    if len(text) <= n:
+        return text
+    start = len(text) - n
+    starts = [e for e in sentence_ends(text) if e < len(text) and len(text[e:].strip()) <= n]
+    if starts and len(text) - starts[0] >= n // 2:
+        return text[starts[0]:].strip()
+    window = text[start + 1:]                       # n - 1 characters, with room for "…"
+    if not text[start].isspace() and re.search(r"\s", window):
+        window = re.sub(r"^\S*\s*", "", window)      # the word cut at the front goes
+    return "…" + window.strip()
+
+
+def render_sitting(when, place, thought, material=None, manuscript=None, words=SITTING_WORDS[0], chars=MATERIAL_CHARS[0], letter=None):
+    """The user message of a writing sitting in the compact form (HEGEL_WRITE_MATERIAL): the header (weekday, date, time, place); what he was
+    thinking as he sat down; what is before him; the end of his latest manuscript, when there is one; and the request, with WRITE_FORMAT.
+
+    when: a datetime; place: the place as he knows it (its short name); thought: his decision's thought; material: {title, source, text},
+    the piece he read most recently today, uncut (its text is quoted as data, cut at a sentence end to `chars`, and each line set after
+    QUOTE_MARK), or None; manuscript: {title, text}, his latest manuscript with the text of its latest sitting (its end is shown, at most
+    TAIL_CHARS), or None; letter: {name, date, text}, the last letter to him (HEGEL_CORRESPONDENT), quoted and cut as the piece is, or None
+    (the training rows have none, so their sittings are as before). It reads nothing and changes nothing: the same arguments give the same
+    message."""
+    from .clock import long_date
+    parts = [f"{long_date(when)}, {when.strftime('%H:%M')} Delhi time. You are at: {place}."]
+    if thought and thought.strip():
+        parts.append("What you were thinking as you sat down: " + " ".join(thought.split()))
+    source, title = (heading((material or {}).get(k)) for k in ("source", "title"))
+    text = cut_material(quoted((material or {}).get("text")), chars)
+    if source or title or text:
+        head = ", ".join(x for x in (source, f"“{title}”" if title else "") if x)
+        body = "\n".join(QUOTE_MARK + line for line in text.splitlines())
+        parts.append("Before you:" + (f" {head}." if head else "") + ("\n" + body if body else ""))
+    said = cut_material(quoted((letter or {}).get("text")), chars)
+    if said:
+        try:
+            of = long_date(date.fromisoformat(letter.get("date") or ""))
+        except ValueError:
+            of = " ".join(str(letter.get("date") or "").split())
+        who = heading(letter.get("name")) or "Your correspondent"
+        lines = "\n".join(QUOTE_MARK + line for line in said.splitlines())
+        parts.append(("Also before you: " if len(parts) > 1 and parts[-1].startswith("Before you:") else "Before you: ")
+                     + f"{who}'s last letter to you" + (f", of {of}" if of else "") + ":\n" + lines)
+    if not (source or title or text or said):
+        parts.append(f"Before you: {NOTHING_BEFORE}.")
+    end = manuscript_end(manuscript.get("text")) if manuscript else ""
+    if end:
+        parts.append(f"The end of your manuscript “{' '.join(manuscript['title'].split())}”:\n{end}")
+    parts.append(SITTING_REQUEST.format(words=words) + (QUOTED_NOTE if text or said else "") + (SITTING_GOES_ON if end else SITTING_NEW)
+                 + WRITE_FORMAT)
+    return "\n\n".join(parts)
 
 
 def render(s, ask=ASK):

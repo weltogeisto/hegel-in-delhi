@@ -38,6 +38,15 @@ class Config:
         self.soul_file = soul_file if soul_file.is_absolute() else self.repo / soul_file
         write_soul = v.get("HEGEL_WRITE_SOUL_FILE", "").strip()                    # his writing calls only: other instructions (e.g. mind/soul.md)
         self.write_soul_file = None if not write_soul else (Path(write_soul).expanduser() if Path(write_soul).expanduser().is_absolute() else self.repo / write_soul)
+        self.write_material = v.get("HEGEL_WRITE_MATERIAL", "0").strip().lower() in ("1", "yes", "true")   # a writing sitting is asked in the compact form, with the piece he read last today before him (pc/NEEDLE.md); off until switched on
+        material_chars = v.get("HEGEL_WRITE_MATERIAL_CHARS", "").strip() or "800"           # with it: characters of that piece (contract.MATERIAL_CHARS)
+        if material_chars not in ("800", "1400"):
+            raise ValueError("HEGEL_WRITE_MATERIAL_CHARS must be 800 or 1400")
+        self.write_material_chars = int(material_chars)
+        write_words = v.get("HEGEL_WRITE_WORDS", "").strip() or "300"                      # with it: the words a sitting asks for (contract.SITTING_WORDS)
+        if write_words not in ("300", "400"):
+            raise ValueError("HEGEL_WRITE_WORDS must be 300 or 400")
+        self.write_words = int(write_words)
         self.branch = v.get("HEGEL_BRANCH", "main")
         self.push = v.get("HEGEL_PUSH", "1") not in ("0", "no", "false", "")
         self.state = Path(v.get("HEGEL_STATE", Path.home() / ".local/state/hegel")).expanduser()
