@@ -330,6 +330,25 @@ def previous_of(pid, ps):
     return q if q and p.get("heading") and q.get("heading") == p["heading"] else None
 
 
+def fitted_notes(p, b, text, dic):
+    """(notes, lines left out): the notes (notes_of) whole within NOTES_CHARS, so that render_sitting never cuts them and their
+    question. Over it, the facts go from the last, then the others down to one; what the passage names and the shorter brief no
+    longer holds is added again (missing_particulars). (None, 0) if even that is too long."""
+    d = b["fields"]
+    others, facts = list(d["others"]), list(d["facts"])
+    while True:
+        brief = compose(dict(d, others=others, facts=facts))
+        notes = notes_of(dict(b, brief=brief, missing=missing_particulars(p, brief)), text, dic)
+        if len(notes) <= NOTES_CHARS:
+            return notes, len(d["others"]) + len(d["facts"]) - len(others) - len(facts)
+        if facts:
+            facts.pop()
+        elif len(others) > 1:
+            others.pop()
+        else:
+            return None, 0
+
+
 def question_of(b):
     """The reader's question a "question" row puts before him: the brief's open question when the reader's begins "Why"."""
     return b["open_question"] if b["question_leads"] else b["question"]
@@ -357,7 +376,7 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
     user message is world.contract.render_sitting(when, place, why, material, manuscript) with:
       when, place: a day of October or November 2026 between 07:00 and 21:50, one of his places, by the seed;
       thought: the brief's "why", or in its place, when it states his answer, a line by the row's kind (thought_of);
-      material: the notes (notes_of) as "Your notes"; for "question" rows the reader's question; for "nothing" rows none;
+      material: the notes (fitted_notes) as "Your notes"; for "question" rows the reader's question; for "nothing" rows none;
       manuscript: for about MANUSCRIPT_SHARE of the rows whose passage has at most TAIL_WORDS words and a previous passage in the same
         chapter that is not held out: that passage, under the chapter's title; the row then continues it, under the same title.
     The target is the writing call's JSON (WRITE_SCHEMA's order): the title (title_of), "essay", null, continues, and the passage.
@@ -422,10 +441,11 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
             drop("passage refers to a section")
             continue
         if kind == "notes":
-            notes = notes_of(b, text, dic)
-            if len(notes) > NOTES_CHARS:
+            notes, cut = fitted_notes(p, b, text, dic)
+            if notes is None:
                 drop("notes over the characters")
                 continue
+            report["notes_shortened"] = report.get("notes_shortened", 0) + (cut > 0)
             material = {"source": NOTES, "title": None, "text": notes}
         elif kind == "question":
             material = {"source": QUESTION_SOURCE, "title": None, "text": question_of(b)}

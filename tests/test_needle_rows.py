@@ -77,6 +77,22 @@ class BriefTest(unittest.TestCase):
         self.assertTrue(rec["brief"].endswith("The question: Is a thing more than its properties?"))
         self.assertIn(nr.thought_of(rec, "notes", "b:1"), nr.NOTES_Q)              # never the notes' own question twice
 
+    def test_long_notes_lose_facts_then_others_never_the_question(self):
+        p = passage("b:1", text="In 1807 the thing was one and many, and so it is. " * 6)
+        long_facts = [f"Fact number {w} about the thing and its many properties is set down here at some length." for w in
+                      ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")] + ["A book of 1807 holds it."]
+        rec, _ = nr.check_reply(p, reply(facts=long_facts, others=["Kant held that the thing in itself is unknown.", "Others said more."]))
+        self.assertGreater(len(nr.notes_of(rec, p["text"])), nr.NOTES_CHARS)
+        notes, cut = nr.fitted_notes(p, rec, p["text"], frozenset())
+        self.assertLessEqual(len(notes), nr.NOTES_CHARS)
+        self.assertGreater(cut, 0)
+        self.assertIn("Kant held", notes)
+        self.assertIn("The question: How can a thing be one and many at once?", notes)
+        self.assertNotIn("A book of 1807", notes)
+        self.assertTrue(notes.endswith("Also in the material: 1807."))  # a figure the cut fact held comes back from the passage
+        rec, _ = nr.check_reply(p, reply(others=["x " * 500], facts=[]))
+        self.assertEqual(nr.fitted_notes(p, rec, p["text"], frozenset()), (None, 0))
+
     def test_only_real_particulars_join_the_notes(self):
         text = "Meanwhile Kant said so (see § 34) in 1807. § 35. The \"Gott ist tot\" line and Gott again. Here it ends with words."
         b = {"brief": "B.", "missing": ["names:Meanwhile", "names:Kant", "numbers:1807", "numbers:34", "names:Schelling",
