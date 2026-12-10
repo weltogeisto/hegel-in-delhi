@@ -3,7 +3,7 @@
 the manifest of what earlier tests and held-out sets used, so that none of it is trained on. Nothing here trains, and nothing is
 written into the repository: outputs go to --out.
 
-    python3 tools/needle_passages.py passages [--out C:/Users/hendr/hegel-eval/needle/passages] [--exclude EXCLUDE.json]
+    python3 tools/needle_passages.py passages [--out C:/Users/hendr/hegel-eval/needle/passages] [--exclude EXCLUDE.json] [--dict WORDS]
     python3 tools/needle_passages.py exclude  --sources SOURCES.json --out EXCLUDE.json
 
 **passages** reads the English shelf (mind/shelf/<id>.txt.gz, cleaned by tools/corpus.py) except haldane-2 and haldane-3, which wait
@@ -21,8 +21,10 @@ names anything on world/data/after_1831.txt). Every passage carries:
 - scan_mends: in the five scanned books, the words the scan spoiled in a known way (reahty, aud, AVhat, de-- struction) and what
   they were mended to (see mend_slips: safe and risky slips, names and capitals left alone, KEEP);
 - scan_suspects: in the scanned books, the words that still look spoiled (ia, vrill, tliought: see scan_suspects);
+- unknown: in the scanned books, the words in small letters that are neither English (an English word list, --dict) nor in the
+  proofread books nor a foreign word the shelf uses often (see unknown); a passage with more than UNKNOWN_MAX stays out;
 - debris: the marks of the scan it still holds (■, •, {, ^, ª, a stray "/" ...); torn: it, or a paragraph inside it, does not begin
-  or end as a sentence does (the scan split a paragraph there). A passage with debris, torn, scan_suspects or excluded stays out of
+  or end as a sentence does (the scan split a paragraph there). A passage with debris, torn, scan_suspects, too many unknown words or excluded stays out of
   the rows ("usable" counts the rest);
 - excluded: the EXCLUDE.json entries it matches (by its sha256 or by a run of 12 words in common, of its text, of the text the judge
   gave, or of the shelf's text before mending), when --exclude is given.
@@ -109,6 +111,9 @@ SLIPS = SAFE_SLIPS + RISKY_SLIPS
 SLIP_MIN = 3               # a mend's word must stand at least this often in the proofread texts
 RISKY_LEN = 6              # a risky slip mends only words this long, or into one of the commonest words
 COMMONEST = 200
+DICT = Path("C:/Users/hendr/hegel-eval/dict/scowl-80-v3.txt")
+FOREIGN_MIN = 5            # a word no English list holds is a foreign word of the shelf (sich, priori) when used this often
+UNKNOWN_MAX = 2            # a scanned book's passage with more unknown words than this stays out (calibrated: see unknown)
 KEEP = {"hero", "heroes", "beat", "tolls", "toll", "laud", "alms", "riding", "rider", "cat", "car", "rod", "polo", "loads", "load",
         "loading", "wore", "boasts", "boast", "oven", "tie", "tier", "hut", "clay", "horn", "ease", "eases", "band", "bear", "hare", "rid",
         "lead", "hold", "mould", "hound", "hook", "clown", "clutch", "yon", "homo", "modo", "fiat", "weil", "teil", "ton", "bad", "had",
@@ -262,6 +267,34 @@ def vocabularies():
     return sum((count[s] for s in CLEAN), Counter()), sum(count.values(), Counter())
 
 
+def dictionary(path=DICT):
+    """The English words of a SCOWL word list (app.aspell.net, size 80, US, GB and CA spellings with their variants: shew, connexion),
+    lowercased: the words after the list's "---" line, one a line. Welt allowed its download on 10 December (no cost); it is data
+    outside the repository, so a missing list stops the run rather than passing silently without it."""
+    path = Path(path)
+    if not path.exists():
+        raise SystemExit(f"no dictionary at {path}: give --dict (a SCOWL word list)")
+    text = path.read_text(encoding="utf-8")
+    body = text.split("\n---\n", 1)[1] if "\n---\n" in text else text
+    return frozenset(w.strip().lower() for w in body.splitlines() if w.strip())
+
+
+WORD = re.compile(r"(?<![A-Za-z'’\-])[a-z]{3,}(?![A-Za-z\-])")      # a word in small letters, not a part of a hyphened word
+
+
+def unknown(text, clean, whole, dic):
+    """The words in small letters of a passage that are neither English (dic) nor in the proofread texts nor on KEEP, and are not a
+    foreign word the shelf uses often (at least FOREIGN_MIN times, and no safe slip away from an English word: sich, priori, causa)."""
+    out = []
+    for w in WORD.findall(text):
+        if w in dic or clean[w] or w in KEEP:
+            continue
+        if whole[w] >= FOREIGN_MIN and not any(v in dic for v, _, _ in slips(w, SAFE_SLIPS)):
+            continue
+        out.append(w)
+    return out
+
+
 def slips(word, kinds=SLIPS):
     """(variant, (from, to), position): the words one slip of the scan away (reahty: reality; aud: and; AVhat: what)."""
     for x, y in kinds:
@@ -277,7 +310,7 @@ def sentence_start(text, i):
     return not before or before[-1] in ".!?:—"
 
 
-def mend_slips(text, clean, cache, whole=None):
+def mend_slips(text, clean, cache, whole=None, dic=None):
     """(text, [[from, to]]) for a passage of a scanned book:
     - a word broken at a line's end ("de-- struction") is joined when the whole word stands on the shelf;
     - a word the proofread texts never use is mended to a word one slip of the scan away that they use at least SLIP_MIN times (or,
@@ -288,8 +321,17 @@ def mend_slips(text, clean, cache, whole=None):
       A mend that lands on a word only the scans use goes on while it can (imiversahty: universahty: universality).
     - a two-letter word in small letters is mended only from TWO_MENDS (ia: in, uo: no), each read in its places on the shelf;
     - a capitalised word inside a sentence may be a name: it is mended only where the scan read li as H or K at its start (Httle:
-      little, Kght: light), written lowercase then, or W as AV or VV (AVhat: What), which keeps its capital; capitals stay capitals."""
+      little, Kght: light), written lowercase then, or W as AV or VV (AVhat: What), which keeps its capital; capitals stay capitals.
+    With an English word list (dic, see dictionary): a word on it is not mended (tier, jar, homo, fiat; but see protected), and a mend may also land on a
+    word of the list that the shelf uses (once for a safe slip, SLIP_MIN times for a risky one): nobihty: nobility, sohtary: solitary."""
     whole = whole if whole is not None else clean
+    english = (lambda v, n: v in dic and whole[v] >= n) if dic is not None else (lambda v, n: False)
+
+    def protected(low):
+        """A word of the list is left alone, unless the proofread texts never use it and one slip makes one of the COMMONEST words,
+        used a hundred times as often (aud: and; the list holds "aud" as an abbreviation)."""
+        return (dic is not None and low in dic and
+                not (clean[low] == 0 and any(v in common and whole[v] >= 100 * max(whole[low], 1) for v, _, _ in slips(low))))
     common = cache.setdefault("\0common", {w for w, _ in clean.most_common(COMMONEST)})
     mends = []
 
@@ -302,7 +344,8 @@ def mend_slips(text, clean, cache, whole=None):
 
     def good(v, safe, low):
         return ((len(v) > 2 or v in TWO_ENGLISH) and
-                (clean[v] >= SLIP_MIN or (safe and whole[v] >= 10 and whole[v] >= 5 * max(whole[low], 1))))
+                (clean[v] >= SLIP_MIN or (safe and whole[v] >= 10 and whole[v] >= 5 * max(whole[low], 1) and (dic is None or v in dic))
+                 or english(v, 1 if safe else SLIP_MIN)))
 
     def target(low, inside_capital, lower=True):
         key = (low, inside_capital, lower)
@@ -311,7 +354,7 @@ def mend_slips(text, clean, cache, whole=None):
             found = []
             if len(low) == 2:
                 found = [TWO_MENDS[low]] if low in TWO_MENDS and lower else []
-            elif len(low) >= 3 and low not in clean and low not in KEEP:
+            elif len(low) >= 3 and low not in clean and low not in KEEP and not protected(low):
                 for v, kind, pos in slips(low):
                     safe = kind in SAFE_SLIPS
                     if inside_capital and not (pos == 0 and kind in CAPITAL_SLIPS):
@@ -322,9 +365,10 @@ def mend_slips(text, clean, cache, whole=None):
                         found.append(v)
                 if not found and len(low) >= 7 and not inside_capital:   # two slips in a long word (iudividuahty, wliicli)
                     found = [v2 for v, kind, _ in slips(low) for v2, kind2, _ in slips(v)
-                             if (kind in SAFE_SLIPS or kind2 in SAFE_SLIPS) and v2 not in KEEP and clean[v2] >= SLIP_MIN]
+                             if (kind in SAFE_SLIPS or kind2 in SAFE_SLIPS) and v2 not in KEEP
+                             and (clean[v2] >= SLIP_MIN or english(v2, SLIP_MIN))]
             best = max(found, key=lambda v: (clean[v], whole[v])) if found else None
-            if best and clean[best] < SLIP_MIN:          # a word only the scans use often may be spoilt itself: universahty
+            if best and clean[best] < SLIP_MIN and not (dic is not None and best in dic):   # a word only the scans use may be spoilt itself: universahty
                 best = target(best, inside_capital) or best
             cache[key] = best
         return cache[key]
@@ -346,11 +390,12 @@ def mend_slips(text, clean, cache, whole=None):
     return re.sub(r"\b[A-Za-z]+\b", fix, text), mends
 
 
-def scan_suspects(text, clean, whole, cache):
+def scan_suspects(text, clean, whole, cache, dic=None):
     """The words of a passage that still look spoiled by the scan: a two-letter word that is neither English nor Latin nor a mark of print
     (ia, iu, eo), or a word the proofread texts never use that one slip turns into a word the shelf uses ten and five times as often
     (vrill, tliought, assmned). Calibrated on the proofread books, each read against the shelf without it: 18 of their 775 passages
-    (2 in a hundred) are flagged there for a real word (sui, win, readers, wont). A passage with any stays out of the rows."""
+    (2 in a hundred) are flagged there for a real word (sui, win, readers, wont); with an English word list (dic) a word on it is never
+    a suspect. A passage with any stays out of the rows."""
     found = []
     for m in re.finditer(r"(?<![A-Za-z\-])[a-z]{2,}(?![A-Za-z\-])", text):
         w = m.group(0)
@@ -358,7 +403,7 @@ def scan_suspects(text, clean, whole, cache):
             bad = w not in TWO_LETTER and not text.startswith(".", m.end())
         else:
             if w not in cache:
-                cache[w] = (w not in clean and w not in KEEP and
+                cache[w] = (w not in clean and w not in KEEP and not (dic is not None and w in dic) and
                             any(whole[v] >= 10 and whole[v] >= 5 * max(whole[w], 1) for v, _, _ in slips(w)))
             bad = cache[w]
         if bad:
@@ -559,7 +604,7 @@ def apply_exclude(rows, entries, n=RUN):
 
 
 # ── the command ─────────────────────────────────────────────────────
-def make(exclude=None):
+def make(exclude=None, dic_path=DICT):
     """(passages, summary)."""
     import corpus
     from world.world import wordlist
@@ -572,20 +617,24 @@ def make(exclude=None):
     # the judge hands each passage's ref back untouched: the ref is the passage's index in its cut, so judged and cut pair exactly
     judged = {w["id"]: w for w in corpus.judge({sid: [(i, c[1]) for i, c in enumerate(cs)] for sid, cs in cut_works.items()}, later)}
     clean, whole = vocabularies()
+    dic = dictionary(dic_path)
     mend_cache, suspect_cache = {}, {}
     entries, ex_digest = load_exclude(exclude) if exclude else ([], None)
-    out, summary = [], {"sources": {}, "lo": LO, "hi": HI, "run_words": RUN, "exclude_sha256": ex_digest}
+    out, summary = [], {"sources": {}, "lo": LO, "hi": HI, "run_words": RUN, "exclude_sha256": ex_digest,
+                        "dictionary": {"path": str(dic_path), "sha256": hashlib.sha256(Path(dic_path).read_bytes()).hexdigest(),
+                                       "words": len(dic)}, "unknown_max": UNKNOWN_MAX}
     slip_pairs = Counter()
     for sid in SOURCES:
         cands = cut_works[sid]
         for n, (i, judged_text) in enumerate(judged[sid]["passages"]):
             head, before, occ, tear = cands[i]
-            text, mends = (judged_text, []) if sid in CLEAN else mend_slips(judged_text, clean, mend_cache, whole)
+            text, mends = (judged_text, []) if sid in CLEAN else mend_slips(judged_text, clean, mend_cache, whole, dic)
             slip_pairs.update(f"{a.lower()}>{b.lower()}" for a, b in mends)
             pen = "occasional" if sid in OCCASIONAL or (sid == "dyde-right" and occ >= 0.5) else "systematic"
             row = {"id": f"{sid}:{n}", "source": sid, "heading": head, "words": words(text), "sha256": sha(text), "pen": pen,
                    "debris": debris(text), "torn": tear or torn(text), "scan_mends": mends,
-                   "scan_suspects": [] if sid in CLEAN else scan_suspects(text, clean, whole, suspect_cache), "excluded": []}
+                   "scan_suspects": [] if sid in CLEAN else scan_suspects(text, clean, whole, suspect_cache, dic),
+                   "unknown": [] if sid in CLEAN else unknown(text, clean, whole, dic), "excluded": []}
             if sid == "dyde-right":
                 row["occasional_share"] = occ
             row["text"] = text
@@ -602,7 +651,8 @@ def make(exclude=None):
         del r["before"], r["judged"]
 
     def usable(r):
-        return not r["excluded"] and not r["debris"] and not r["torn"] and not r["scan_suspects"]
+        return (not r["excluded"] and not r["debris"] and not r["torn"] and not r["scan_suspects"]
+                and len(r["unknown"]) <= UNKNOWN_MAX)
 
     for sid in SOURCES:
         w, rows = judged[sid], [r for r in out if r["source"] == sid]
@@ -611,6 +661,7 @@ def make(exclude=None):
                                    "words": sum(r["words"] for r in rows), "bare": sum(r["bare"] for r in rows),
                                    "excluded": sum(bool(r["excluded"]) for r in rows), "debris": sum(bool(r["debris"]) for r in rows),
                                    "torn": sum(r["torn"] for r in rows), "scan_suspects": sum(bool(r["scan_suspects"]) for r in rows),
+                                   "unknown_over": sum(len(r["unknown"]) > UNKNOWN_MAX for r in rows),
                                    "usable": sum(usable(r) for r in rows),
                                    "pen": dict(Counter(r["pen"] for r in rows))}
     summary["scan_mends_most"] = dict(slip_pairs.most_common(60))
@@ -619,6 +670,7 @@ def make(exclude=None):
                         "excluded": sum(bool(r["excluded"]) for r in out),
                         "debris": sum(bool(r["debris"]) for r in out), "torn": sum(r["torn"] for r in out),
                         "scan_suspects": sum(bool(r["scan_suspects"]) for r in out),
+                        "unknown_over": sum(len(r["unknown"]) > UNKNOWN_MAX for r in out),
                         "scan_mends": sum(len(r["scan_mends"]) for r in out),
                         "usable": sum(usable(r) for r in out),
                         "usable_bare": sum(usable(r) and r["bare"] for r in out),
@@ -626,12 +678,12 @@ def make(exclude=None):
     return out, summary
 
 
-def cmd_passages(out_dir, exclude=None):
+def cmd_passages(out_dir, exclude=None, dic_path=DICT):
     out_dir = Path(out_dir)
     if out_dir.resolve().is_relative_to(REPO.resolve()):
         raise SystemExit("the passages go outside the repository")
     out_dir.mkdir(parents=True, exist_ok=True)
-    rows, summary = make(exclude)
+    rows, summary = make(exclude, dic_path)
     body = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     (out_dir / "PASSAGES.jsonl").write_text(body, encoding="utf-8")
     summary["passages_sha256"] = sha(body)
@@ -645,12 +697,13 @@ def main(argv=None):
     p = sub.add_parser("passages")
     p.add_argument("--out", default=str(OUT))
     p.add_argument("--exclude")
+    p.add_argument("--dict", default=str(DICT), help="a SCOWL English word list (see dictionary)")
     e = sub.add_parser("exclude")
     e.add_argument("--sources", required=True)
     e.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "passages":
-        s = cmd_passages(a.out, a.exclude)
+        s = cmd_passages(a.out, a.exclude, a.dict)
         print(json.dumps(s["total"]), s["passages_sha256"])
     else:
         print(build_exclude(json.loads(Path(a.sources).read_text(encoding="utf-8")), a.out))
