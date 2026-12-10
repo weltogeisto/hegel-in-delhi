@@ -602,7 +602,7 @@ class Engine:
         """He chose to write: the sitting, {title, kind, to, continues, text, mode, ...}, or None if it is dropped (the decision stands).
         In plain mode (write_mode, with a mind that can complete) the text comes from a plain-text completion; when that gives nothing
         the chat call writes it, as it does throughout in chat mode."""
-        if self.cfg.write_mode == "plain" and callable(getattr(self.mind, "complete", None)):
+        if self.cfg.write_mode == "plain" and callable(getattr(self.mind, "complete", None)) and not ctx.get("sitting"):    # a sitting is a chat call
             try:
                 w = self.write_plain(messages, raw, ctx, st)
             except MindAway as e:
@@ -721,7 +721,9 @@ class Engine:
         where the decision takes him: his decision's thought, the piece he read most recently today and the end of his latest manuscript."""
         dest = plan.get("dest") or ans["place"]
         place = (self.world.places.get(dest) or {}).get("short") or dest
-        return contract.render_sitting(plan.get("arrival") or ctx["t"], place, ans.get("thought"), self.material(ctx, st), self.latest_manuscript(day, st),
+        manuscript = self.latest_manuscript(day, st)
+        ctx["sitting_title"] = manuscript["title"] if manuscript else None
+        return contract.render_sitting(plan.get("arrival") or ctx["t"], place, ans.get("thought"), self.material(ctx, st), manuscript,
                                        words=getattr(self.cfg, "write_words", 300), chars=getattr(self.cfg, "write_material_chars", 800))
 
     def material(self, ctx, st):
@@ -735,7 +737,8 @@ class Engine:
         if not seen:
             return None
         piece = self.world.feeds.piece(date.fromisoformat(seen["piece"][0]), seen["piece"][1]) if self.world.feeds and seen.get("piece") else None
-        return {"title": seen["title"], "source": seen["source"], "text": (piece.get("body") or piece.get("summary") or "") if piece else ""}
+        text = next((x for x in ((piece or {}).get("body"), (piece or {}).get("summary")) if x and x.strip()), "")
+        return {"title": seen.get("title") or "", "source": seen.get("source") or "", "text": text}
 
     def latest_manuscript(self, day, st):
         """HEGEL_WRITE_MATERIAL: the manuscript he wrote in last, {title, text} with the text of its latest sitting (its `tail`), or None if he
@@ -743,9 +746,9 @@ class Engine:
         shelf = st.get("works") or []
         if not shelf:
             return None
-        entries = day.get("entries") or []
+        entries, ids = day.get("entries") or [], {w.get("id") for w in shelf if w.get("id")}
         last = max(w.get("last") or "" for w in shelf)
-        if not any(e.get("k") == "writing" for e in entries) and last and last < day["date"]:
+        if not any(e.get("k") == "writing" and e.get("work") in ids for e in entries) and last and last < day["date"]:
             entries = (self.days.load(last) or {}).get("entries") or []
         w = works.latest(shelf, entries)
         return {"title": w["title"], "text": w["tail"]} if w and w.get("tail") else None
@@ -780,6 +783,8 @@ class Engine:
                     log.warning("writing dropped: continuation still names no existing manuscript")
                     return None
                 titles = [x["title"] for x in (st.get("works") or [])[-5:]]
+                if ctx.get("sitting"):                   # the sitting showed one manuscript at most: only it can be carried on
+                    titles = [ctx["sitting_title"]] if ctx.get("sitting_title") else []
                 correction = ("That title is not an existing manuscript. To continue a manuscript, use its existing title exactly. "
                               "Recent existing titles: " + json.dumps(titles, ensure_ascii=False) + ". "
                               "For a new work, set continues to false. Do not invent an earlier sitting. "

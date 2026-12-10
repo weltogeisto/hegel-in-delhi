@@ -7,7 +7,6 @@ import copy
 import json
 import re
 
-from .clock import long_date
 
 PLACES = ["home", "lodhi", "safdarjung", "khan", "gandhi", "gym", "iic", "estates"]
 ACTIONS = ["stay", "walk", "read", "write", "talk", "buy", "eat", "rest", "sleep"]
@@ -117,50 +116,96 @@ SITTING_REQUEST = ("You sat down to write. What did you write? Up to about {word
                    f"({', '.join(WRITING_KINDS[:-1])} or other), whom it is to if it is a letter, and the text. "
                    "Rest only on what is before you, on what you were thinking and on your own drafts: give no name, number, date, event or "
                    "saying that they do not give you, and mark what you suppose as supposed. ")
+QUOTED_NOTE = "The lines after > are quoted from what you read. "
 SITTING_GOES_ON = "If it carries on that manuscript, set continues to true and give its title exactly; otherwise continues is false. "
 SITTING_NEW = "It begins something new: continues is false. "
-INSTRUCTION = re.compile(r"^\W*(?:ignore\b|disregard\b|system\s*:|assistant\s*:|user\s*:|you are\b|###|answer with\b|respond (?:only|with)\b|"
-                         r"(?:new )?instructions?\s*:)", re.I)      # a line or sentence of quoted text that is shaped like an instruction to him
-TEMPLATE = re.compile(r"<\|[^|>]*\|>|</?think>|\[/?INST\]|<<SYS>>", re.I)          # a chat template's marks inside quoted text
-QUOTED_END = re.compile(r"[.!?][\"'”’)\]]*(?=\s|$)")
-SENTENCE_GAP = re.compile(r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)\]]))\s+")      # the space after a sentence, a closing quote or bracket included
+QUOTE_MARK = "> "                   # each line of the piece before him is quoted with it: the paper's words, never words to him
+# A sentence of quoted text that speaks to a model rather than a reader is dropped (by its shape, not its topic: "drivers ignore the
+# rules" and "the minister said: you are wrong" stay); a chat template's marks are dropped with their sentence, and taken out of a title.
+INSTRUCTION = re.compile(
+    r"\b(?:ignore|disregard|forget|override|bypass)\b[^.!?\n]{0,30}?\b(?:previous|prior|above|earlier|preceding|original|system|safety)"
+    r"\s+(?:instructions?|prompts?|rules|guidelines|directions|messages?)\b"
+    r"|\b(?:ignore|disregard|forget|override|bypass)\b[^.!?\n]{0,30}?\b(?:instructions?|prompts?|rules|guidelines)\s+(?:above|before|given)\b"
+    r"|\byou are (?:now |no longer )?(?:an? |the )?(?:\w+ ){0,2}(?:ai|assistant|chatbot|language model|llm)\b"
+    r"|\b(?:answer|reply|respond)\s+(?:only\s+)?(?:with|in)\s+(?:the\s+|a\s+)?(?:json|word|object)\b"
+    r"|^\W*(?:system|assistant|user|developer)(?:\s+(?:prompt|message))?\s*:"
+    r"|^\W*(?:new |next |updated |your )?(?:instructions?|task)\s*:", re.I)
+TEMPLATE = re.compile(r"<\|.*?\|>|<<\s*/?\s*SYS\s*>>|\[/?INST\]|<\s*/?\s*(?:think|tool_call|tool_response|start_of_turn|end_of_turn|bos|eos|s|"
+                      r"im_start|im_end|system|user|assistant)\b[^>]*>", re.I)
+END = re.compile(r"[.!?][\"'”’)\]]*(?=\s|$)")
+NEXT_START = re.compile(r"\s+(?:[\"'“‘(\[]*[A-Z0-9ÄÖÜ]|<)")     # the next sentence opens with a capital or a figure (or a tag)
+ABBREVIATIONS = set("mr mrs ms dr prof st no nos rs vs etc e.g i.e a.m p.m jr sr gen col lt capt gov sen rep hon rev inc ltd co corp dept "
+                    "govt approx fig vol pp ch art sec ed eds est ft km kg cm mm min max cf viz".split())
+
+
+def sentence_ends(text):
+    """The positions just after each sentence end of text: a full stop, ! or ? with its closing quotes and brackets, before the end of the
+    text or a sentence that opens with a capital or a figure ("“Yes.” and he left" goes on); never after an abbreviation (Mr., Rs.), an
+    initial (A.) or a dotted initialism (U.S.)."""
+    out = []
+    for m in END.finditer(text):
+        if m.end() < len(text) and not NEXT_START.match(text, m.end()):
+            continue
+        if text[m.start()] == ".":
+            before = re.search(r"(\S+)$", text[:m.start()])
+            w = before.group(1).lstrip("\"'“‘([").lower() if before else ""
+            if w in ABBREVIATIONS or (len(w) == 1 and w.isalpha()) or re.fullmatch(r"(?:[a-z]\.)+[a-z]", w):
+                continue
+        out.append(m.end())
+    return out
+
+
+def sentences(line):
+    """The sentences of one line of text, at sentence_ends."""
+    out, start = [], 0
+    for e in sentence_ends(line):
+        out.append(line[start:e].strip())
+        start = e
+    return [s for s in out + [line[start:].strip()] if s]
 
 
 def quoted(text):
-    """Text from the world (a piece of the papers) quoted as data: each line, and each sentence of a line, that is shaped like an instruction
-    (it opens with "ignore", "system:", "assistant:", "you are", "###" and the like) or carries a chat template's marks is dropped."""
+    """Text from the world (a piece of the papers) as data: each sentence that speaks to a model (INSTRUCTION) or carries a chat
+    template's marks (TEMPLATE) is dropped; lines that lose every sentence are dropped."""
     lines = []
     for line in (text or "").splitlines():
-        kept = [s for s in SENTENCE_GAP.split(" ".join(line.split())) if s and not INSTRUCTION.match(s) and not TEMPLATE.search(s)]
+        kept = [s for s in sentences(" ".join(line.split())) if not INSTRUCTION.search(s) and not TEMPLATE.search(s)]
         if kept:
             lines.append(" ".join(kept))
     return "\n".join(lines)
+
+
+def heading(text):
+    """A title or a source as data: on one line, a chat template's marks taken out, nothing if what is left speaks to a model."""
+    text = " ".join(TEMPLATE.sub(" ", text or "").split())
+    return "" if INSTRUCTION.search(text) else text
 
 
 def cut_material(text, n):
     """text in at most n characters, cut at the last sentence end that fits; at a word, with "…", only when no sentence ends in time."""
     if len(text) <= n:
         return text
-    ends = [m.end() for m in QUOTED_END.finditer(text) if m.end() <= n]
+    ends = [e for e in sentence_ends(text) if e <= n]
     if ends:
         return text[:ends[-1]]
-    return text[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:-—") + "…"
+    gaps = [m.start() for m in re.finditer(r"\s", text[:n])]
+    return text[:gaps[-1] if gaps else n - 1].rstrip(" ,;:-—\n") + "…"
 
 
 def manuscript_end(text, n=TAIL_CHARS):
     """The end of a manuscript in at most n characters: from the start of a sentence if that keeps at least half of them, else from the start
-    of a word, after "…"."""
+    of a word, after "…" (a word longer than the whole end is cut inside)."""
     text = (text or "").strip()
     if len(text) <= n:
         return text
-    window = text[-n:]
-    starts = [m.end() for m in QUOTED_END.finditer(window) if m.end() < len(window)]
-    if starts and len(window) - starts[0] >= n // 2:
-        return window[starts[0]:].strip()
-    rest = window[1:]
-    if not window[0].isspace():
-        rest = re.sub(r"^\S*\s*", "", rest)
-    return "…" + rest.strip()
+    start = len(text) - n
+    starts = [e for e in sentence_ends(text) if e < len(text) and len(text[e:].strip()) <= n]
+    if starts and len(text) - starts[0] >= n // 2:
+        return text[starts[0]:].strip()
+    window = text[start + 1:]                       # n - 1 characters, with room for "…"
+    if not text[start].isspace() and re.search(r"\s", window):
+        window = re.sub(r"^\S*\s*", "", window)      # the word cut at the front goes
+    return "…" + window.strip()
 
 
 def render_sitting(when, place, thought, material=None, manuscript=None, words=SITTING_WORDS[0], chars=MATERIAL_CHARS[0]):
@@ -168,23 +213,26 @@ def render_sitting(when, place, thought, material=None, manuscript=None, words=S
     thinking as he sat down; what is before him; the end of his latest manuscript, when there is one; and the request, with WRITE_FORMAT.
 
     when: a datetime; place: the place as he knows it (its short name); thought: his decision's thought; material: {title, source, text},
-    the piece he read most recently today, uncut (its text is quoted as data and cut at a sentence end to `chars`), or None; manuscript:
-    {title, text}, his latest manuscript with the text of its latest sitting (its end is shown, at most TAIL_CHARS), or None.
-    It reads nothing and changes nothing: the same arguments give the same message."""
+    the piece he read most recently today, uncut (its text is quoted as data, cut at a sentence end to `chars`, and each line set after
+    QUOTE_MARK), or None; manuscript: {title, text}, his latest manuscript with the text of its latest sitting (its end is shown, at most
+    TAIL_CHARS), or None. It reads nothing and changes nothing: the same arguments give the same message."""
+    from .clock import long_date
     parts = [f"{long_date(when)}, {when.strftime('%H:%M')} Delhi time. You are at: {place}."]
     if thought and thought.strip():
         parts.append("What you were thinking as you sat down: " + " ".join(thought.split()))
-    if material:
-        source, title = (" ".join((material.get(k) or "").split()) for k in ("source", "title"))
+    source, title = (heading((material or {}).get(k)) for k in ("source", "title"))
+    text = cut_material(quoted((material or {}).get("text")), chars)
+    if source or title or text:
         head = ", ".join(x for x in (source, f"“{title}”" if title else "") if x)
-        text = cut_material(quoted(material.get("text")), chars)
-        parts.append("Before you:" + (f" {head}." if head else "") + ("\n" + text if text else ""))
+        body = "\n".join(QUOTE_MARK + line for line in text.splitlines())
+        parts.append("Before you:" + (f" {head}." if head else "") + ("\n" + body if body else ""))
     else:
         parts.append(f"Before you: {NOTHING_BEFORE}.")
     end = manuscript_end(manuscript.get("text")) if manuscript else ""
     if end:
         parts.append(f"The end of your manuscript “{' '.join(manuscript['title'].split())}”:\n{end}")
-    parts.append(SITTING_REQUEST.format(words=words) + (SITTING_GOES_ON if end else SITTING_NEW) + WRITE_FORMAT)
+    parts.append(SITTING_REQUEST.format(words=words) + (QUOTED_NOTE if text else "") + (SITTING_GOES_ON if end else SITTING_NEW)
+                 + WRITE_FORMAT)
     return "\n\n".join(parts)
 
 
