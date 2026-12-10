@@ -444,7 +444,8 @@ class ShelfTest(unittest.TestCase):
     def test_the_summary_adds_up(self):
         t = self.summary["total"]
         self.assertEqual(t["passages"], len(self.rows))
-        self.assertEqual(t["usable"], sum(not (r["debris"] or r["excluded"] or r["torn"] or r["scan_suspects"]) for r in self.rows))
+        self.assertEqual(t["usable"], sum(not (r["debris"] or r["excluded"] or r["torn"] or r["scan_suspects"] or len(r["unknown"]) > np.UNKNOWN_MAX)
+                                          for r in self.rows))
         self.assertEqual(t["excluded"], sum(bool(r["excluded"]) for r in self.rows))
         self.assertEqual(t["usable"], sum(s["usable"] for s in self.summary["sources"].values()))
 
