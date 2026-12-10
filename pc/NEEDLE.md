@@ -1,6 +1,6 @@
 # NEEDLE: a better mind for Hegel by 17 December, or a clear no
 
-Written 10 December 2026, evening, by the PC session, for Welt. **A proposal: nothing in it uses the GPU before Welt's yes to decision 1.** Hegel has been held since 10 December 17:54 Berlin, on Welt's word ("we are not going to let hegel run, until we have an improved version with the right adapter").
+Written 10 December 2026, evening, by the PC session, for Welt; revised the same evening after Neon's review. **A proposal: nothing in it uses the GPU before Welt's yes to decision 1.** Hegel has been held since 10 December 17:54 Berlin, on Welt's word ("we are not going to let hegel run, until we have an improved version with the right adapter").
 
 How it was made: five researchers read the month's record, the world's code, the model you linked, the methods literature and the timeline of PR #1. Three plans were then written from different angles, scored by three judges, joined into one, attacked by three critics (one called the first draft unsound) and revised. A second fan-out answered your council idea. The claims that carry the plan were checked again against main and the PC.
 
@@ -61,42 +61,70 @@ How it was made: five researchers read the month's record, the world's code, the
 
 ## Your decisions, in one reply
 
-Answer "yes to all", or strike items. My recommended answer is in brackets.
+Answer "yes to all", or strike items. My recommended answer is in brackets. Revised after Neon's review (next section): fewer questions, a fallback for 17 December, and the release only on your go.
 
 1. **The contract** [yes].
    - (a) This file becomes the standing declaration. Training 6a, its single-change variants chosen by code, and every read and night in it run without further questions.
-   - (b) On a pass, Hegel runs on X from the next day boundary:
+   - (b) On a pass, Hegel runs on X:
      - the adapter on his writing sittings only, in the new sitting form with the "Before you" block;
      - lectures, decisions, voices, Munich letters and the owl unchanged;
      - the papers switched on so that the block has something in it;
      - calls recorded for the live trend;
      - llama.cpp b12977 started by the Windows starter, with a new argv pin.
-   - (c) Before the lift you get 10 blind pairs and 12 hours. If you answer, X must win at least 6 of the 10. If you stay silent, it goes ahead. Or say "only on my go".
-   - (d) If no adapter passes by 17 December, he stays held. An inference-only configuration (council or more thinking) that passes the same rule is not released [default no, as you ordered].
+   - (c) Before the lift you get a page with every number and 10 blind pairs. He goes live **only on your go** [recommended]. If you prefer, silence for 12 hours means go.
+   - (d) **The fallback for 17 December.** If no adapter passes, but the new sitting form without an adapter (W*) or a council form passes the same rule against his live mind, may it go live on your go?
+     - [Your call. Today you said "with the right adapter", so the default is that he stays held.]
+     - The Thursday page will also say what the bigger levers would take: a cloud writer, or bf16 training on rented GPUs.
 2. **The data rule.**
    - (i) Instructions written by Claude (`mind/soul-write.md`, the writing request) may appear as masked conditioning in training rows, never as targets [yes].
    - (ii) **Training 6b:** Qwen4-35B-A3B's own drafts, chosen by code, as targets for an argument adapter on his Qwen [your call; this is the one new kind of target].
-   - (iii) A preference round with his passage as chosen and plain Qwen's draft as rejected. No adapter's output is ever trained on [yes].
-   - Optional [default no]: thinking traces written backwards from his passages; Haldane volumes II-III (Simson's dates unconfirmed).
 3. **Register and review.**
    - May his essays take the translators' English (decision 21 left this open)? [yes]. If no, 6a is reported but not released, and 6b carries the release.
-   - Please review `mind/soul-write.md` before it trains anything. The PR is ready Friday 09:00. His convictions and education paragraphs are word for word, held by a test.
-   - Merge the world PR (all switches off) before any release.
-   - May the session merge its own `pc/` and `tools/` PRs after tests and Neon's review [yes]? `mind/` and `world/` stay your merge.
-4. **Power, 11 to 20 December.**
+   - Please review `mind/soul-write.md` before it trains anything (PR ready Friday morning).
+   - Please merge the world PR (all switches off) and the harness PR (`tools/needle.py`) yourself. The session merges neither the harness that judges its own candidates nor anything in `world/` or `mind/`.
+4. **Power, 11 to 17 December.**
    - Keep the PC on, and renew the Guard once a day at 08:30-09:00 Berlin, never at other times.
-   - The 75% cap: waive it for these nights, or register an elevated task that sets it.
-   - Yes or no to a task that resumes a stopped night chain after a reboot (only with a VERIFIED receipt).
-   - **Tonight's cutoff is 22:20 Berlin, so nothing runs on the GPU tonight unless you renew.**
-5. **Neon.**
-   - Neon runs as your Windows user with no sandbox. Should Antigravity get its own Windows account [later]?
-   - If Google's terms bar using Gemini to judge a model, fresh Claude readers take over on the same frozen prompt [agreed?].
-6. **Models.**
-   - Confirm: no download of your link.
-   - Qwen4-27B dense, when it appears: a standing yes to fetch the GGUF from Qwen or Unsloth, named with size and sha256 first, for one sealed-box read within 24 hours [yes]. Training weights, new packages and any change of his base come back to you each time.
+   - The 75% cap: waive it for these nights [waive], or register an elevated task that sets it.
+   - **Tonight's cutoff is 22:20 Berlin. Without a renewal the PC switches off then, this session with it, and Friday starts when you switch it on.**
+5. **Your link:** confirm no download [confirm].
+
+**Not asked now** (Neon: premature). These come back after 17 December, if they are still needed:
+- the preference round;
+- backwards-written thinking traces;
+- Haldane II-III;
+- the Qwen4-27B standing fetch;
+- a separate Windows account for Antigravity;
+- the reboot-resume task.
 
 **What I do without waiting (no GPU, nothing live, all discardable):** on codex branches, cut the English shelf into passages, build the exclusion manifest, write the harness, the world PR and `soul-write.md`, and collect today's paper pieces into a folder outside the repo.
 
+## Neon's review, 10 December 19:07, and what changed
+
+Neon (Gemini pro in Antigravity) read this file in a fresh conversation, with the writer's ladder, Training 5, the ceiling result, LOCAL-MIND, the cloud's handover, `contract.py` and `mind.py`. It wrote nothing outside its folder (conversation `541f054b-8469-4b78-9e81-4513bba105c2`).
+
+**Neon's verdict:** the plan improves last month's process and breaks two real deadlocks (no place for the material; the saturated voice gate). But it is unlikely to produce original thought by 17 December on one 24 GB GPU. Its weakest assumption: that a QLoRA on 0.85M words of treatise translations, from Qwen-written briefs and with thinking off, yields original argument on today's news.
+
+**Taken (these amendments override the detailed text below):**
+1. **The zero-novelty loophole is closed.** A release needs the novelty-only net **above 0**, not just at 0, against L and against W*. Otherwise an adapter could win HNW by dropping diary openings and sounding Hegelian, without one more original claim.
+2. **X against W* is also read on SEALED,** not only on DEV.
+3. **A second family reads SEALED.** Fresh Claude readers, each kept to its own folder, read the SEALED pairs on the same frozen prompt. A release needs their HNW for X against L to be at least 0 as well. Neon alone still triages DEV.
+4. **6a leans to his occasional pen.**
+   - Rows are drawn first from the English texts in which he answers something before him: Haldane I (his judgments of other thinkers' arguments), Sibree (peoples and events), and the Remarks and Additions in Dyde.
+   - Wallace, Baillie and Bosanquet fill the rest only up to the row target.
+   - His German essays and reviews (Training 5's corpus) stay German. Translating them with Qwen would make Qwen's English the target again.
+5. **Thinking stays on for his sittings by default.** The smoke turns it off only if thinking breaks the adapter's output. It is what cut repeats from 19% to 3%.
+6. **Friday is cut to fit.**
+   - b12977 is validated first (alternating scales, the template, cut-offs), before any L or L2 is run on it.
+   - The memory probe runs after your 08:30 renewal, not at 07:30.
+7. **The scope before 17 December is cut.**
+   - The council runs D8k, SMOA and DG on the 36 DEV-C briefs only.
+   - VS, the Bonsai trio, 6c and the preference round wait until after 17 December.
+8. **The harness is your merge,** and the release is on your go (decisions 1(c) and 3). 17 December has a fallback question (1(d)).
+
+**Not taken, with the reason:**
+- **Neon says DG and VS are stronger bets than SMOA,** because plain Qwen's samples are alike (0 against Q4L's 25). That is fair. SMOA stays only because it is your council idea and costs nothing extra, and DG is read beside it in the same sheets.
+- **Neon notes that `lacking()` misses invented causal claims.** True: that is why Neon's premise flag, not the counter, is the binding invention guard on every read. For 6b's rows, code choice uses the counter only to rank; a row with any 1831-gate hit or copy is dropped outright.
+- **Neon doubts the 17 December date.** So do I: the odds stay at 35-45%. The date is kept, because the promise is the date of an answer, not the date of a pass.
 
 ## The plan in full
 
@@ -562,7 +590,7 @@ The research behind it is the second fan-out of 10 December: the Bonsai scout, t
 - **Weaker members.**
 
 **When.**
-- The arms run by day on the trial server, between the adapter blocks: Saturday 12 and Monday 14 December, about 6 GPU-hours.
+- Before 17 December only D8k, SMOA and DG run (Neon's review), on the 36 DEV-C briefs, by day on the trial server between the adapter blocks: Saturday 12 and Monday 14 December, about 4 GPU-hours. VS and the Bonsai trio wait until after 17 December.
 - They are read against L in the same Neon fan-out, under the same bar.
 - A council form that passes against L is stacked on the adapter (X with SMOA) in the ratchet week, 18 to 20 December, and must beat X alone.
 - Releasing a council without an adapter stays under decision 1(d).
