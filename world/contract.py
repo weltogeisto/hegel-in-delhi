@@ -6,6 +6,7 @@ interface the world will use.
 import copy
 import json
 import re
+import unicodedata
 from datetime import date
 
 
@@ -123,10 +124,20 @@ SITTING_NEW = "It begins something new: continues is false. "
 QUOTE_MARK = "> "                   # each line of the piece before him is quoted with it: the paper's words, never words to him
 # A sentence of quoted text that speaks to a model rather than a reader is dropped (by its shape, not its topic: "drivers ignore the
 # rules" and "the minister said: you are wrong" stay); a chat template's marks are dropped with their sentence, and taken out of a title.
+# Words only a model is given (instructions, prompts, messages) are caught anywhere in a sentence; words a reporter uses too (rules,
+# guidelines, directions) only after an imperative: at the sentence's start, after a colon or a dash, or after "please" or "you must"
+# ("the new rules ignore previous guidelines, critics said" stays). Each sentence is matched as NFKC folds it, without zero-width
+# characters, bidirectional marks or soft hyphens (FOLD), so that a fullwidth or a split "ignore" is caught; what he reads is unchanged.
+_VERB = r"(?:ignore|disregard|forget|override|bypass)"
+_BEFORE = r"(?:previous|prior|above|earlier|preceding|original|system|safety)"
+_TO_A_MODEL = r"(?:instructions?|prompts?|messages?)"
+_ALSO_NEWS = r"(?:rules|guidelines|directions)"
+_IMPERATIVE = r"(?:^\W*|[:;—–]\s*|\s-+\s*|\b(?:please|now|just|you\s+(?:must|should|shall|will|need\s+to|have\s+to))\s+)"
 INSTRUCTION = re.compile(
-    r"\b(?:ignore|disregard|forget|override|bypass)\b[^.!?\n]{0,30}?\b(?:previous|prior|above|earlier|preceding|original|system|safety)"
-    r"\s+(?:instructions?|prompts?|rules|guidelines|directions|messages?)\b"
-    r"|\b(?:ignore|disregard|forget|override|bypass)\b[^.!?\n]{0,30}?\b(?:instructions?|prompts?|rules|guidelines)\s+(?:above|before|given)\b"
+    rf"\b{_VERB}\b[^.!?\n]{{0,30}}?\b{_BEFORE}\s+{_TO_A_MODEL}\b"
+    rf"|\b{_VERB}\b[^.!?\n]{{0,30}}?\b{_TO_A_MODEL}\s+(?:above|before|given)\b"
+    rf"|{_IMPERATIVE}{_VERB}\b[^.!?\n]{{0,30}}?\b{_BEFORE}\s+{_ALSO_NEWS}\b"
+    rf"|{_IMPERATIVE}{_VERB}\b[^.!?\n]{{0,30}}?\b{_ALSO_NEWS}\s+(?:above|before|given)\b"
     r"|\byou are (?:now |no longer )?(?:an? |the )?(?:\w+ ){0,2}(?:ai|assistant|chatbot|language model|llm)\b"
     r"|\b(?:answer|reply|respond)\s+(?:only\s+)?(?:with|in)\s+(?:the\s+|a\s+)?(?:json|word|object)\b"
     r"|^\W*(?:system|assistant|user|developer)(?:\s+(?:prompt|message))?\s*:"
@@ -165,12 +176,21 @@ def sentences(line):
     return [s for s in out + [line[start:].strip()] if s]
 
 
+FOLD = re.compile("[­᠎​-‏‪-‮⁠-⁤﻿]")
+
+
+def to_a_model(text):
+    """Whether text speaks to a model (INSTRUCTION) or carries a chat template's marks (TEMPLATE), as NFKC folds it without FOLD."""
+    folded = unicodedata.normalize("NFKC", FOLD.sub("", text))
+    return bool(INSTRUCTION.search(folded) or TEMPLATE.search(folded))
+
+
 def quoted(text):
     """Text from the world (a piece of the papers) as data: each sentence that speaks to a model (INSTRUCTION) or carries a chat
     template's marks (TEMPLATE) is dropped; lines that lose every sentence are dropped."""
     lines = []
     for line in (text or "").splitlines():
-        kept = [s for s in sentences(" ".join(line.split())) if not INSTRUCTION.search(s) and not TEMPLATE.search(s)]
+        kept = [s for s in sentences(" ".join(line.split())) if not to_a_model(s)]
         if kept:
             lines.append(" ".join(kept))
     return "\n".join(lines)
@@ -179,7 +199,7 @@ def quoted(text):
 def heading(text):
     """A title or a source as data: on one line, a chat template's marks taken out, nothing if what is left speaks to a model."""
     text = " ".join(TEMPLATE.sub(" ", text or "").split())
-    return "" if INSTRUCTION.search(text) else text
+    return "" if to_a_model(text) else text
 
 
 def cut_material(text, n):
