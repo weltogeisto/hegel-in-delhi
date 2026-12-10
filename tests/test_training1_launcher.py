@@ -140,8 +140,18 @@ class IntentTests(unittest.TestCase):
         later=dict(state,deadlineUtc="2030-01-02T07:30:00Z",lastRequestId="renewed")
         with patch.object(r,"read",return_value=later):self.assertEqual(r.deadline(data),r.epoch("2030-01-01T07:30:00Z")-1800)
         for bad in (dict(later,reason="boot"),dict(later,deadlineUtc="2030-01-01T07:00:00Z"),dict(later,lastRequestId="approved"),
-                    dict(later,pendingUtc="2030-01-01T03:00:00Z"),dict(later,boot="2026-11-06T20:54:21.5Z"),dict(state,deadlineUtc="2030-01-02T07:30:00Z")):
+                    dict(later,pendingUtc="2030-01-01T03:00:00Z"),dict(later,boot="2026-11-06T20:54:21.5Z"),dict(state,deadlineUtc="2030-01-02T07:30:00Z"),
+                    dict(later,wakeId=2)):
             with patch.object(r,"read",return_value=bad),self.assertRaises(RuntimeError):r.deadline(data)
+
+    def test_a_read_in_the_guards_swap_is_tried_again(self):
+        root=scratch();data=fixture(root)
+        state=dict(boot="2026-11-05T20:54:21.5Z",deadlineUtc="2030-01-01T07:30:00Z",lastRequestId="approved",pendingUtc=None)
+        data["power"]=state.copy()
+        with patch.object(r,"read",side_effect=[FileNotFoundError("swap"),state]),patch.object(r.time,"sleep"):
+            self.assertEqual(r.deadline(data),r.epoch(data["restore_by"])-1800)
+        with patch.object(r,"read",side_effect=FileNotFoundError("gone")),patch.object(r.time,"sleep"),self.assertRaises(FileNotFoundError):
+            r.deadline(data)
 
     def test_real_run_requires_same_completed_passing_rehearsal(self):
         root=scratch();prior=fixture(root);prior["frozen_files"]={}

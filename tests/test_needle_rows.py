@@ -59,6 +59,29 @@ class BriefTest(unittest.TestCase):
         self.assertEqual(nr.check_reply(passage("b:1"), "not json")[1], ["not json"])
         self.assertEqual(nr.check_reply(passage("b:1"), json.dumps({"subject": "x"}))[1], ["fields"])
 
+    def test_a_thought_or_question_that_gives_the_answer_gives_way_to_the_open_question(self):
+        rec, _ = nr.check_reply(passage("b:1"), reply(why="I want to show that the thing is a mere bundle.", reader_question="Why is the thing only a bundle?"))
+        self.assertEqual(rec["why"], nr.THINK_THROUGH + "How can a thing be one and many at once?")
+        self.assertEqual(rec["question"], "How can a thing be one and many at once?")
+        self.assertTrue(rec["why_replaced"] and rec["question_replaced"])
+        rec, _ = nr.check_reply(passage("b:1"), reply())
+        self.assertFalse(rec["why_replaced"] or rec["question_replaced"])
+
+    def test_only_real_particulars_join_the_notes(self):
+        text = "Meanwhile Kant said so (see § 34) in 1807. § 35. The \"Gott ist tot\" line and Gott again. Here it ends with words."
+        b = {"brief": "B.", "missing": ["names:Meanwhile", "names:Kant", "numbers:1807", "numbers:34", "names:Schelling",
+                                        "titles:\"Gott ist tot\"", "number_words:sixteenth century", "number_words:two ways"]}
+        cleaned = nr.piece_text(text)
+        self.assertNotIn("§", cleaned)
+        notes = nr.notes_of(b, cleaned, frozenset({"meanwhile"}))
+        self.assertEqual(notes, "B. Also in the material: Kant; 1807; \"Gott ist tot\".")
+
+    def test_number_words_of_a_date_are_particulars_and_counting_is_not(self):
+        p = passage("b:1", particulars={"number_words": ["sixteenth century", "two ways"]})
+        rec, _ = nr.check_reply(p, reply(others=[], facts=[]))
+        self.assertIn("number_words:sixteenth century", rec["missing"])
+        self.assertNotIn("number_words:two ways", rec["missing"])
+
     def test_what_the_passage_names_and_the_brief_does_not_is_missing(self):
         rec, _ = nr.check_reply(passage("b:1"), reply(others=[], facts=[]))
         self.assertEqual(sorted(rec["missing"]), ["names:Kant", "numbers:1807"])
@@ -127,6 +150,23 @@ class RowsTest(unittest.TestCase):
         texts["bk:1"] = "another text"
         train, held, report = self.build(briefed_texts=texts)
         self.assertEqual(report["dropped"]["passage changed since its brief"], 1)
+
+    def test_a_manuscript_tail_comes_only_from_a_passage_that_is_a_row(self):
+        for p in self.ps:
+            if p["id"] in ("bk:4", "bk:7", "bk:10"):
+                p["excluded"] = ["hegeltest"]
+        train, held, _ = self.build()
+        for r in train + held:
+            if "manuscript" in r["kind"]:
+                src, n = r["id"].split("|", 1)[1].rsplit(":", 1)
+                self.assertNotIn(f"{src}:{int(n) - 1}", ("bk:4", "bk:7", "bk:10"))
+                self.assertNotIn(f"t6a|{src}:{int(n) - 1}", {h["id"] for h in held})
+
+    def test_a_passage_that_starts_torn_is_dropped(self):
+        self.ps[0]["text"] = "the rest of a sentence. " + self.ps[0]["text"]
+        self.ps[1]["text"] = "§ 54) treats this point. " + self.ps[1]["text"]
+        train, held, report = self.build()
+        self.assertEqual(report["dropped"]["passage starts torn"], 2)
 
     def test_a_heading_that_does_not_read_gives_way_to_the_subject(self):
         p = passage("bk:1", heading="Ahsolvte Freedom")

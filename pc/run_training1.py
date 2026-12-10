@@ -323,14 +323,27 @@ def renewed(state, power):
     renewal (reason "explicit renewal"), a new request id, and a cutoff no earlier than the authorised one. A renewal only moves the
     cutoff later, so it never shortens the night; on 9 December one ended Training 5's first run at step 52 (DECISIONS: Welt renews)."""
     return (state.get("reason") == "explicit renewal" and state.get("lastRequestId") != power.get("lastRequestId")
+            and state.get("wakeId") == power.get("wakeId")              # a sleep and wake re-arms with a new wakeId: never a renewal
             and epoch(state["deadlineUtc"]) >= epoch(power["deadlineUtc"]))
+
+
+def read_power(path, tries=3, pause=0.2):
+    """The power state, read again a moment later if it is missing or half-written: the Guard swaps the file in (File.Replace), and a
+    read in that instant must not stop the run. A third failure raises."""
+    for n in range(tries):
+        try:
+            return read(path)
+        except (OSError, ValueError):
+            if n == tries - 1:
+                raise
+            time.sleep(pause)
 
 
 def deadline(data):
     """The time compute must stop: RESTORE_RESERVE before the restore deadline or before the authorised power cutoff, whichever is
     earlier. Raises on a new boot, a pending shutdown, a changed WSL boot, or a power state that changed other than by a renewal (renewed);
     a renewal keeps the authorised cutoff, the earlier one."""
-    state = read(data["power_state"])
+    state = read_power(data["power_state"])
     if epoch(state["boot"]) != epoch(data["power"]["boot"]) or state.get("pendingUtc"):
         raise RuntimeError("new boot or pending shutdown")
     same = epoch(state["deadlineUtc"]) == epoch(data["power"]["deadlineUtc"]) and state["lastRequestId"] == data["power"]["lastRequestId"]

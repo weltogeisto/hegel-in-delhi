@@ -108,6 +108,7 @@ def shares_run(a, b, n=COPY_RUN):
 
 
 SMALL = 20        # a figure up to this is mostly a list's or a section's number, not a fact the brief must give
+COUNTING = re.compile(r"(?:one|two|three|four|five|first|second|third|fourth|fifth|once|twice)(?:\s+\w+)?")   # counting, not a date or span
 
 
 def missing_particulars(p, brief):
@@ -117,15 +118,23 @@ def missing_particulars(p, brief):
     have = " " + " ".join(word_list(brief)) + " "
     out = []
     for kind, items in (p.get("particulars") or {}).items():
-        if kind in ("roman", "number_words"):
+        if kind == "roman":
             continue
         for x in items:
             if kind == "numbers" and re.fullmatch(r"\d+", str(x)) and int(x) <= SMALL:
+                continue
+            if kind == "number_words" and COUNTING.fullmatch(str(x).lower()):
                 continue
             w = " ".join(word_list(str(x)))
             if w and f" {w} " not in have:
                 out.append(f"{kind}:{x}")
     return out
+
+
+WHY_STATES = re.compile(r"\b(?:explain|show|showing|demonstrate|argue|prove|establish|clarify|correct|expose|refute|reveal|illustrate|"
+                        r"examine|explore|understand|determine|investigate|consider|trace|distinguish|articulate)\b[^.?]*?\b(?:why|that|how)\b", re.I)
+LEADING = re.compile(r"\s*why\b", re.I)
+THINK_THROUGH = "I want to think a question through: "
 
 
 def check_reply(p, reply):
@@ -140,8 +149,14 @@ def check_reply(p, reply):
     dropped = [x for k in ("others", "facts") for x in d[k] if shares_run(x, p["text"])]   # a line that copies the passage goes
     d = dict(d, others=[x for x in d["others"] if x not in dropped], facts=[x for x in d["facts"] if x not in dropped])
     brief = compose(d)
-    rec = {"id": p["id"], "brief": brief, "dropped_lines": dropped, "why": " ".join(d["why"].split()), "question": " ".join(d["reader_question"].split()),
-           "fields": d, "brief_words": len(brief.split())}
+    why, question = " ".join(d["why"].split()), " ".join(d["reader_question"].split())
+    open_q = " ".join(d["question"].split())
+    rec = {"id": p["id"], "brief": brief, "dropped_lines": dropped, "why": why, "question": question, "fields": d,
+           "brief_words": len(brief.split()), "why_replaced": False, "question_replaced": False}
+    if WHY_STATES.search(why):        # the thought states his answer ("I want to show that ..."): the open question takes its place
+        rec["why"], rec["why_replaced"] = THINK_THROUGH + open_q, True
+    if LEADING.match(question):       # "Why is it that ...?" presupposes the answer; the brief's open question takes its place
+        rec["question"], rec["question_replaced"] = open_q, True
     problems = []                    # the length is judged where the rows are built: the notes must fit NOTES_CHARS whole
     for k in ("brief", "why", "question"):
         if shares_run(rec[k], p["text"]):
@@ -210,6 +225,17 @@ def title_of(p, brief, known):
 OPENING = re.compile(r"^(?:\s*(?:§+\s*\d+[a-z]?\.?|\(?\d{1,3}\.?\)|\d{1,3}\.(?=\s)|\(?[a-z]\)|[a-z]\.(?=\s)|[IVX]{1,5}\.(?=\s)"
                      r"|(?:Note|Addition|Remark)\.?[\s\-—–]*))+\s*")
 CAPS_WORD = re.compile(r"^([A-Z])([A-Z’']+)(?=\s+[a-z])")
+WHOLE_START = re.compile(r"^[\"“‘'(]?[A-Z]")              # his piece begins with a capital (a torn start: "the rest of it", ") treats")
+
+
+MID_SECTION = re.compile(r"\s§+\s*\d+[a-z]?\.\s+")
+CROSS_REF = re.compile(r"\s*\((?:see\s+)?(?:above,?\s+|below,?\s+)?§+\s*\d+[^()]{0,40}\)")
+
+
+def piece_text(text):
+    """The passage as his piece: opening_cleaned, and without the editor's section heads and cross-references inside it
+    ("... theory. § 62. According ...", "(see § 34)"): a live essay has no sections to refer to."""
+    return re.sub(r"[ \t]{2,}", " ", CROSS_REF.sub("", MID_SECTION.sub(" ", opening_cleaned(text))))
 
 
 def opening_cleaned(text):
@@ -220,10 +246,31 @@ def opening_cleaned(text):
     return t if len(t.split()) >= 20 else text
 
 
-def notes_of(b, text):
-    """The notes before him: the brief, and what the passage (as text, his piece) names that the brief does not, so that the passage
-    states nothing the material does not give (the symmetry rule)."""
-    extra = [v for v in (x.split(":", 1)[1] for x in b["missing"]) if v in text]
+def real_extra(kind, v, text, dic):
+    """Whether a particular the brief lacks is one to add to the notes: it stands in his piece (text); a "name" that is an ordinary
+    word (Meanwhile, Employing: capitalised at a sentence's head) or stands only inside a quotation (a German line) is not; a "title"
+    that is his own text (an unclosed quote mark taken for an opening one) is not; nor is anything over 25 words."""
+    low = text.lower()
+    if v.lower() not in low or len(v.split()) > 25:
+        return False
+    if kind == "names":
+        if v.lower() in dic:
+            return False
+        spans = [m.span() for m in QUOTED.finditer(text)]
+        at = [m.start() for m in re.finditer(re.escape(v), text)]
+        if at and all(any(a <= i < b for a, b in spans) for i in at):
+            return False
+    if kind == "numbers" and not re.search(rf"(?<![\d§])(?<!§ )\b{re.escape(v)}\b", text):
+        return False
+    if kind == "titles" and shares_run(v, text):
+        return False
+    return True
+
+
+def notes_of(b, text, dic=frozenset()):
+    """The notes before him: the brief, and what the passage (as text, his piece) names that the brief does not (real_extra), so that
+    the passage states nothing the material does not give (the symmetry rule)."""
+    extra = [v for kind, v in (x.split(":", 1) for x in b["missing"]) if real_extra(kind, v, text, dic)]
     return b["brief"] + (" Also in the material: " + "; ".join(extra) + "." if extra else "")
 
 
@@ -267,7 +314,8 @@ def plan_kinds(ids, bare, rng):
 
 
 def previous_of(pid, ps):
-    """The passage before this one in the same chapter (the same book and the same heading, not empty), or None."""
+    """The passage numbered before this one in the same chapter (the same book and the same heading, not empty), or None. The
+    numbers count the passages the shelf's judge kept, so a damaged passage it dropped may lie between the two."""
     src, n = pid.rsplit(":", 1)
     q = ps.get(f"{src}:{int(n) - 1}")
     p = ps[pid]
@@ -289,7 +337,8 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
     from world import contract
     rng = random.Random(seed)
     ps = {p["id"]: p for p in passages}
-    known = set(dictionary_words())
+    dic = frozenset(dictionary_words())
+    known = set(dic)
     counts = {}
     for p in passages:
         for w in re.findall(r"[a-z]{3,}", p["text"].lower()):
@@ -319,8 +368,10 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
     rng.shuffle(ids)
     held_ids = set(ids[:held])
     kinds = plan_kinds(ids, {i for i in ids if ps[i]["bare"]}, rng)
-    tail_ok = [i for i in ids if kinds[i] == "notes" and ps[i]["words"] <= TAIL_WORDS and previous_of(i, ps)
-               and previous_of(i, ps)["id"] not in held_ids]
+    def tail_from(i):                 # a tail only from a passage that is itself a row (usable, not excluded, briefed) and not held out
+        q = previous_of(i, ps)
+        return q is not None and q["id"] in bs and q["id"] not in held_ids
+    tail_ok = [i for i in ids if kinds[i] == "notes" and ps[i]["words"] <= TAIL_WORDS and tail_from(i)]
     rng.shuffle(tail_ok)
     with_tail = set(tail_ok[:round(MANUSCRIPT_SHARE * len(ids))])
     system = served_system if served_system is not None else served()
@@ -332,11 +383,14 @@ def build_rows(passages, briefs, server, unknown_max, seed=SEED, held=HELD, seq=
         manuscript = None
         if pid in with_tail:
             prev = previous_of(pid, ps)
-            title = title_of(prev, bs[prev["id"]], known) if prev["id"] in bs else title
-            manuscript = {"title": title, "text": prev["text"]}
-        text = opening_cleaned(p["text"])
+            title = title_of(prev, bs[prev["id"]], known)
+            manuscript = {"title": title, "text": piece_text(prev["text"])}
+        text = piece_text(p["text"])
+        if not WHOLE_START.match(text):
+            drop("passage starts torn")
+            continue
         if kind == "notes":
-            notes = notes_of(b, text)
+            notes = notes_of(b, text, dic)
             if len(notes) > NOTES_CHARS:
                 drop("notes over the characters")
                 continue
