@@ -182,6 +182,15 @@ class FullIntentTest(unittest.TestCase):
         self.assertEqual(data["estimate"]["step_seconds"], 20.0)
         self.assertLessEqual(data["steps"], 9)
 
+    def test_a_window_limited_real_run_leaves_the_launch_its_margin(self):
+        rehearsal = self.finish_rehearsal(self.make("rehearsal"), step_seconds=60.0)
+        with patch.object(run, "minimum_steps", return_value=1):
+            data = run.load(self.make("late", rehearsal=False, config=self.real_config(rehearsal), now="2026-11-25T06:40"))
+        self.assertLess(data["steps"], data["upper_steps"])                         # the window, not the rows, decides
+        start = berlin("2026-11-25T06:40") + 300                                    # a launch slower than any recorded one
+        projected = lifecycle.projection(60.0, 40.0, data["steps"], data["eval_steps"])
+        self.assertLessEqual(start + projected, lifecycle.epoch(data["restore_by"]) - lifecycle.RESTORE_RESERVE)   # Phase B's check passes
+
     def test_a_failed_or_unfinished_rehearsal_is_refused(self):
         for options in (dict(passed=False), dict(status="LETTERS_REHEARSAL_FAILED")):
             name = "job-" + "-".join(map(str, options.values()))

@@ -104,6 +104,9 @@ def minimum_steps(name, upper):
     return upper if SCHEDULES[name]["whole"] else min(MINIMUM_REAL_STEPS, upper)
 
 
+LAUNCH_MARGIN = 600   # seconds from the intent to Phase B's own check: eight launches took 188-233 s (hashing, verify, handover, admission)
+
+
 def fit_steps(estimate, upper, interval, available):
     """The most optimizer steps (at most `upper`) whose measured projection fits `available` seconds; 0 if none."""
     for steps in range(upper, 0, -1):
@@ -225,7 +228,8 @@ def create(config, root, restore_by, rehearsal, now=None):
         previous, verdict = validate_rehearsal(config)
         data["estimate"] = verdict["estimate"]
         data.update(eval_steps=schedule["eval_steps"], save_steps=schedule["save_steps"])
-        available = min(deadline - now - lifecycle.RESTORE_RESERVE, data["phase_b_cap_s"]) - data["estimate"]["phase_c_seconds"]
+        available = (min(deadline - now - lifecycle.RESTORE_RESERVE - LAUNCH_MARGIN, data["phase_b_cap_s"])
+                     - data["estimate"]["phase_c_seconds"])
         data["steps"] = fit_steps(data["estimate"], upper, schedule["eval_steps"], available)
         needed = minimum_steps(name, upper)
         if data["steps"] < needed:
