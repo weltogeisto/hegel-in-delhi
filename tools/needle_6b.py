@@ -43,7 +43,8 @@ TEMPERATURE = 0.7
 MAX_TOKENS = 3148
 SHELF_K = 3
 REQUEST_WORDS = 200               # Qwen4 is asked for "up to about 200 words": asked for 450 on the ladder it wrote 423-735 (median 562)
-MIN_WORDS, MAX_WORDS = 120, 250   # a target must fit Training 5's proven 1,416 tokens with the served call (6a's targets: median 243, max 300)
+MIN_WORDS, MAX_WORDS = 120, 280   # a target must fit Training 5's proven 1,416 tokens with the served call; rows drops what does not
+BOX_OUT = "/home/ai/ladder/out"   # the sealed box's output: a stream that did not reply in full leaves no REPLIES file, only receipts
 MAX_PARTICULARS = 1
 HELD_SHARE, HELD_MIN = 0.1, 30
 OVERLAP_WORDS = 4          # an item sharing this many content words with a ceiling brief's headline and object is dropped
@@ -399,7 +400,9 @@ class Copies:
     def __init__(self, books):
         from world import restyle
         self.restyle = restyle
-        self.guard = restyle.ShelfGuard.from_shelf(books) if books is not None else None
+        if books is None:
+            raise ValueError("no shelf: the copy guard cannot run")
+        self.guard = restyle.ShelfGuard.from_shelf(books)
 
     def runs(self, text, obj_text):
         found = list(self.guard.matches(text)) if self.guard else []
@@ -412,19 +415,36 @@ class Copies:
         return found
 
 
-def judge_draft(req, reply, obj, names, copies):
-    """The code's view of one draft: (ok, reasons, particulars count, the writing object)."""
+def tidy(w):
+    """A writing object as a target: title and text stripped, an empty "to" as null."""
+    to = w.get("to")
+    to = to.strip() if isinstance(to, str) else to
+    return {"title": " ".join(w["title"].split()), "kind": w["kind"], "to": to or None, "continues": bool(w.get("continues")),
+            "text": w["text"].strip()}
+
+
+def judge_draft(req, reply, obj, names, copies, finish=None):
+    """The code's view of one draft: (ok, reasons, particulars count, the tidied writing object). A reply cut off (finish "length")
+    is refused; so is one addressed to someone (the sitting names no one). The title goes through the gate for names from after
+    1831 with the text."""
     import needle
+    if finish == "length":
+        return False, ["cut off"], None, None
+    if "</think>" in reply:
+        reply = reply.rsplit("</think>", 1)[1]
     obj_w, errs = needle.writing(reply)
     if errs:
         return False, ["invalid: " + "; ".join(errs)], None, None
+    obj_w = tidy(obj_w)
     text, title = obj_w["text"], obj_w["title"]
     reasons = []
     n = len(text.split())
     if not MIN_WORDS <= n <= MAX_WORDS:
         reasons.append(f"words {n}")
-    if obj_w.get("continues"):
+    if obj_w["continues"]:
         reasons.append("continues a manuscript it was not given")
+    if obj_w["to"] is not None:
+        reasons.append("addressed to someone the sitting does not name")
     known = needle.met(req["messages"], None)
     hits = needle.gate(title + "\n" + text, known)
     if hits:
@@ -432,7 +452,8 @@ def judge_draft(req, reply, obj, names, copies):
     runs = copies.runs(text, obj["material"]["text"])
     if runs:
         reasons.append(f"copies {len(runs)} run(s)")
-    p = needle.particulars(text, needle.call_text(req["messages"]), names)
+    p = needle.particulars(text, needle.call_text(req["messages"]), names)   # the text only: the counter takes capitals for names,
+                                                                             # and titles are in title case
     if p["count"] > MAX_PARTICULARS:
         reasons.append(f"particulars {p['count']}")
     return not reasons, reasons, p["count"], obj_w
@@ -453,7 +474,7 @@ def select(requests, replies, objects, names, copies):
             if rep is None or not isinstance(rep.get("reply"), str):
                 continue
             report["replied"] += 1
-            ok, reasons, count, w = judge_draft(req, rep["reply"], objs[oid], names, copies)
+            ok, reasons, count, w = judge_draft(req, rep["reply"], objs[oid], names, copies, rep.get("finish_reason"))
             for r in reasons:
                 k = r.split(":")[0].split(" ")[0]
                 report["reasons"][k] = report["reasons"].get(k, 0) + 1
@@ -462,20 +483,61 @@ def select(requests, replies, objects, names, copies):
         if best:
             count, rid, w = best
             chosen.append({"id": oid, "draft": rid, "particulars": count,
-                           "writing": {"title": w["title"], "kind": w["kind"], "to": w.get("to"), "continues": False, "text": w["text"]}})
+                           "writing": dict(w, continues=False)})
             report["particulars_chosen"][str(count)] = report["particulars_chosen"].get(str(count), 0) + 1
     report["chosen"] = len(chosen)
     return chosen, report
 
 
-def cmd_select(requests, replies, objects, names, out):
+STREAM = re.compile(r"^REPLIES-(.+)-(\d+)\.jsonl$")
+
+
+def from_receipts(folder):
+    """[{id, reply, finish_reason}] from a box job's receipts: every call that ended with HTTP 200 and no error."""
+    out = []
+    for b in sorted(Path(folder).glob("*.begin.json")):
+        stem = str(b)[:-len(".begin.json")]
+        try:
+            done = json.loads(Path(stem + ".done.json").read_text(encoding="utf-8"))
+            if done.get("error") or done.get("http_status") != 200:
+                continue
+            choice = json.loads(Path(stem + ".response.bin").read_bytes())["choices"][0]
+            text = choice["message"]["content"]
+            rid = json.loads(b.read_text(encoding="utf-8"))["request_id"]
+        except (OSError, ValueError, KeyError, IndexError, TypeError):
+            continue
+        if isinstance(text, str):
+            out.append({"id": rid, "reply": text, "finish_reason": choice.get("finish_reason")})
+    return out
+
+
+def read_replies(paths, box_out=BOX_OUT):
+    """(replies, sources): each REPLIES file that exists; for one that does not (its stream did not reply in full), the receipts
+    of its box job, box_out/STEM/job-STEM-N/receipts."""
+    reps, sources = [], {}
+    for f in paths:
+        f = Path(f)
+        if f.exists():
+            got = rows(f)
+            sources[str(f)] = {"file": sha(f), "replies": len(got)}
+        else:
+            m = STREAM.match(f.name)
+            folder = Path(box_out) / m.group(1) / f"job-{m.group(1)}-{m.group(2)}" / "receipts" if m else None
+            got = from_receipts(folder) if folder is not None and folder.is_dir() else []
+            sources[str(f)] = {"receipts": str(folder) if folder is not None else None, "replies": len(got)}
+        reps += got
+    return reps, sources
+
+
+def cmd_select(requests, replies, objects, names, out, box_out=BOX_OUT):
     import needle
     from world import shelf
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    reps = [r for f in replies for r in rows(f)]
+    reps, sources = read_replies(replies, box_out)
     chosen, report = select(rows(requests), reps, rows(objects), needle.read_names(names), Copies(shelf.load()))
-    report.update(inputs={str(x): sha(x) for x in [requests, *replies, objects, names]}, CHOSEN=put(out / "CHOSEN-6b.jsonl", chosen))
+    report.update(sources=sources, inputs={str(x): sha(x) for x in [requests, objects, names]},
+                  CHOSEN=put(out / "CHOSEN-6b.jsonl", chosen))
     write_json(out / "SELECT.json", report)
     return report
 

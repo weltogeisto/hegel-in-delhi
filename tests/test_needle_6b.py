@@ -176,6 +176,40 @@ class Select(unittest.TestCase):
         self.assertEqual(chosen, [])
         self.assertEqual(report["reasons"], {"invalid": 1, "words": 1, "continues": 1})
 
+    def test_letters_cut_offs_and_titles_are_judged(self):
+        reps = [{"id": self.reqs[0]["id"], "reply": draft(kind="letter", to="Karl Marx")},
+                {"id": self.reqs[1]["id"], "reply": draft(), "finish_reason": "length"},
+                {"id": self.reqs[2]["id"], "reply": draft(title="On the Market Hall and the Verdict")}]
+        chosen, report = nb.select(self.reqs, reps, [obj()], [], NoCopies())
+        self.assertEqual([c["draft"] for c in chosen], [self.reqs[2]["id"]])     # a title in title case is no name
+        self.assertEqual(report["reasons"], {"addressed": 1, "cut": 1})
+
+    def test_target_is_tidied(self):
+        reps = [{"id": self.reqs[0]["id"], "reply": "<think>x</think>" + draft(title="  On the\nmarket hall ", to="", text="\n" + draft_text("") + "\n")}]
+        chosen, _ = nb.select(self.reqs, reps, [obj()], [], NoCopies())
+        w = chosen[0]["writing"]
+        self.assertEqual((w["title"], w["to"]), ("On the market hall", None))
+        self.assertEqual(w["text"], w["text"].strip())
+
+    def test_receipts_stand_in_for_a_missing_stream(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            rec = Path(d) / "needle-6b" / "job-needle-6b-2" / "receipts"
+            rec.mkdir(parents=True)
+            def receipt(stem, rid, content, status=200, error=None):
+                (rec / f"{stem}.begin.json").write_text(json.dumps({"request_id": rid}))
+                (rec / f"{stem}.done.json").write_text(json.dumps({"error": error, "http_status": status}))
+                (rec / f"{stem}.response.bin").write_bytes(json.dumps({"choices": [{"message": {"content": content}, "finish_reason": "stop"}]}).encode())
+            receipt("a", "6b|x|d1", "one")
+            receipt("b", "6b|y|d1", "two", status=500, error="boom")
+            (rec / "c.begin.json").write_text(json.dumps({"request_id": "6b|z|d1"}))          # begun, never done
+            whole = Path(d) / "REPLIES-needle-6b-1.jsonl"
+            whole.write_text(json.dumps({"id": "6b|x|d0", "reply": "zero"}) + "\n")
+            reps, sources = nb.read_replies([whole, Path(d) / "REPLIES-needle-6b-2.jsonl", Path(d) / "REPLIES-needle-6b-3.jsonl"], box_out=d)
+        self.assertEqual([r["id"] for r in reps], ["6b|x|d0", "6b|x|d1"])
+        self.assertEqual(reps[1]["finish_reason"], "stop")
+        self.assertEqual([v["replies"] for v in sources.values()], [1, 1, 0])
+
     def test_copies_refuse(self):
         class Copied:
             def runs(self, text, obj_text):
