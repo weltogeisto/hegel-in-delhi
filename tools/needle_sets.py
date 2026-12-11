@@ -4,7 +4,7 @@ arm's requests, all made through the world's own functions. Evaluation only: not
 ever training data.
 
     python3 tools/needle_sets.py briefs    --ceiling C --papers P --days D --out A          # A/BRIEFS.json, A/SETS.json
-    python3 tools/needle_sets.py decisions --folder A --days D --adapters 2                # A/REQUESTS-decide-1..3.jsonl
+    python3 tools/needle_sets.py decisions --folder A --days D --adapters 2                # A/decide/REQUESTS-decide-1..3.jsonl
     python3 tools/needle_sets.py arms      --folder A --days D --decisions R ... --sets SMOKE --arms L,W,X:0:1.0:t ... --stage S
 
 **Briefs.** SMOKE (8, drawn by SEED) and DEV-C (the other 36) are the ceiling's 44 briefs that have a text (pc/exports/ceiling-20261124):
@@ -272,11 +272,13 @@ def cmd_decisions(folder, days, n_adapters, scratch=None):
     finally:
         if own:
             shutil.rmtree(scratch, ignore_errors=True)
-    files = {f"REQUESTS-decide-{k}.jsonl": put(folder / f"REQUESTS-decide-{k}.jsonl", part)
+    out = folder / "decide"                    # apart from the arms: the harness reads every REPLIES file of the arms folder as pieces
+    out.mkdir(exist_ok=True)
+    files = {f"REQUESTS-decide-{k}.jsonl": put(out / f"REQUESTS-decide-{k}.jsonl", part)
              for k, part in enumerate(shard(reqs, lambda r: r["id"]), 1)}
     report = {"requests": len(reqs), "files": files, "BRIEFS_sha256": sha(folder / "BRIEFS.json"), "switches": LIVE10,
               "soul_sha256": hashlib.sha256(soul().encode("utf-8")).hexdigest(), "adapters": n_adapters, "training_eligible": False}
-    write_json(folder / "DECIDE.json", report)
+    write_json(out / "DECIDE.json", report)
     return report
 
 
