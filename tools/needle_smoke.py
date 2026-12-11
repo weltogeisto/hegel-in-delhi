@@ -11,7 +11,8 @@ particulars per piece (numbers, names, dates and titles neither the call nor his
 
 **A configuration X<i>-<dose><t|n> dies** on any of the plan's gate:
   - more than 1 invalid reply; more than 1 cut-off;
-  - thinking on, and its mean thinking under half of L's (broken or runaway thinking);
+  - thinking on, and its mean thinking under half of L's (broken or runaway thinking); for another model's adapters (tools/needle_box.py)
+    under half of that model's own thinking with no adapter (--thinking-base Q4t), since L's is another model's;
   - particulars per piece above 1.5 times L's (when L has none: above needle.py's PARTICULARS_SLACK, 0.25 a piece);
   - any 12-word copy;
   - any piece that loops: more than LOOP (20%) of its 8-word runs occur more than once in it. Added 11 Dec on the session's reading
@@ -72,18 +73,20 @@ def counts(items):
             "sentence_words_mean": round(sum(sents) / len(sents), 2) if sents else None}
 
 
-def deaths(c, base, thinking):
-    """The gate's reasons a configuration dies against L's counts (an empty list: it lives)."""
+def deaths(c, base, thinking, think_base=None, think_name="L"):
+    """The gate's reasons a configuration dies against L's counts (an empty list: it lives). The thinking test is against
+    `think_base` when given (the same model with no adapter), else L."""
+    tb = think_base or base
     why = []
     if c["invalid"] > 1:
         why.append(f"{c['invalid']} invalid replies")
     if c["cut_offs"] > 1:
         why.append(f"{c['cut_offs']} cut-offs")
     if thinking:
-        if c["thinking_chars_mean"] is None or base["thinking_chars_mean"] is None:
+        if c["thinking_chars_mean"] is None or tb["thinking_chars_mean"] is None:
             why.append("no thinking to measure")
-        elif c["thinking_chars_mean"] < 0.5 * base["thinking_chars_mean"]:
-            why.append(f"thinking {c['thinking_chars_mean']} chars, under half of L's {base['thinking_chars_mean']}")
+        elif c["thinking_chars_mean"] < 0.5 * tb["thinking_chars_mean"]:
+            why.append(f"thinking {c['thinking_chars_mean']} chars, under half of {think_name}'s {tb['thinking_chars_mean']}")
     if c["particulars_mean"] is None or base["particulars_mean"] is None:
         why.append("no pieces to count particulars on")
     else:
@@ -108,7 +111,7 @@ def pick(lives):
     return min(pool, key=lambda x: (x[3]["opens_like_a_diary"], x[3]["particulars_mean"], abs(x[1] - 1.0), x[1]))[0]
 
 
-def cmd_choose(folder, names, corpus, adapters, out=None):
+def cmd_choose(folder, names, corpus, adapters, out=None, thinking_base="L"):
     folder = Path(folder)
     briefs, calls = needle.load_folder(folder)
     smoke = {b for b, x in briefs.items() if x.get("set") == "SMOKE"}
@@ -137,13 +140,16 @@ def cmd_choose(folder, names, corpus, adapters, out=None):
     arms = {a: counts([i for i in items if i["arm"] == a]) for a in sorted({i["arm"] for i in items})}
     if "L" not in arms:
         raise ValueError("no L replies on SMOKE")
+    if thinking_base not in arms:
+        raise ValueError(f"no {thinking_base} replies on SMOKE for the thinking test")
     configs, chosen = {}, {}
     for a, c in arms.items():
         m = ARM.match(a)
         if not m:
             continue
         i, dose, thinking = int(m.group(1)), int(m.group(2)) / 100, m.group(3) == "t"
-        configs[a] = {"adapter": i, "dose": dose, "thinking": thinking, "dies": deaths(c, arms["L"], thinking)}
+        configs[a] = {"adapter": i, "dose": dose, "thinking": thinking,
+                      "dies": deaths(c, arms["L"], thinking, arms[thinking_base], thinking_base)}
     for i in adapters:
         lives = [(a, x["dose"], x["thinking"], arms[a]) for a, x in configs.items() if x["adapter"] == i and not x["dies"]]
         name = pick(lives)
@@ -163,8 +169,9 @@ def main(argv=None):
     c.add_argument("--corpus", nargs="+", required=True)
     c.add_argument("--adapters", nargs="+", type=int, required=True)
     c.add_argument("--out")
+    c.add_argument("--thinking-base", default="L", help="the arm whose thinking an adapter's must reach half of (default L)")
     a = ap.parse_args(argv)
-    print(json.dumps(cmd_choose(a.folder, a.names, a.corpus, a.adapters, a.out), ensure_ascii=False, indent=1))
+    print(json.dumps(cmd_choose(a.folder, a.names, a.corpus, a.adapters, a.out, a.thinking_base), ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

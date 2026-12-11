@@ -26,6 +26,14 @@ class Gate(unittest.TestCase):
         self.assertTrue(ns.deaths(c(copied=1), L, True))
         self.assertTrue(ns.deaths(c(copied=None), L, True))                    # a guard not run does not pass
 
+    def test_another_models_thinking_is_measured_against_that_model_without_adapter(self):
+        q4 = c(thinking_chars_mean=1200)                                           # the box model thinks less than L at all
+        self.assertTrue(ns.deaths(c(thinking_chars_mean=900), L, True))           # against L: dies
+        self.assertFalse(ns.deaths(c(thinking_chars_mean=900), L, True, q4, "Q4t"))
+        why = ns.deaths(c(thinking_chars_mean=500), L, True, q4, "Q4t")
+        self.assertTrue(why and "Q4t's 1200" in why[0])
+        self.assertTrue(ns.deaths(c(thinking_chars_mean=900, particulars_mean=0.8), L, True, q4, "Q4t"))   # particulars: still L's
+
     def test_a_loop_kills(self):
         self.assertTrue(ns.deaths(c(loops=1), L, True))
         self.assertFalse(ns.deaths(c(loops=0), L, True))
