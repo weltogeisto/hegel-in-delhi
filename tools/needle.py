@@ -39,6 +39,8 @@ max_tokens} and optionally reasoning_budget_tokens and template_kwargs, as tools
   Pair ids and the way round come from a salt kept with the key in --keys, outside the sheets folder; --keys also gets
   CALIBRATION.json, the calibration pairs' answers alone. A brief whose reply is no usable writing object is forfeited by its arm
   (it scores as a loss both ways round, and enters no sheet); a brief whose reply is missing is left out and listed. --out must be new.
+  A title or text over WRITE_SCHEMA's length is usable: the world cuts it (works.clean) and keeps it, so it is read as cut (11 Dec:
+  L's long pieces were forfeits, worth about +16 HNW to any candidate against L on DEV).
 - **neon** gives each part to Neon (Gemini "pro" in Antigravity), as /c/Users/hendr/hegel-eval/t5-neon/run-neon.sh does: a fresh
   conversation a part through `language_server.exe agentapi new-conversation --model=pro`, with ANTIGRAVITY_LS_ADDRESS and
   ANTIGRAVITY_CSRF_TOKEN read from the newest ~/.gemini/antigravity/daemon/*.json (the token goes to that process only and is never
@@ -415,15 +417,36 @@ def schema_errors(value, schema, at="answer"):
     return errs
 
 
+# A title or text over WRITE_SCHEMA's length is no fault the world drops a writing for: works.clean cuts the title to 100 characters
+# and the text to works.CAP (at a sentence end) and keeps it. Such a reply is valid here too, and is read as the world keeps it.
+CUT_BY_WORLD = ("answer.title is longer than", "answer.text is longer than")
+
+
 def writing(reply):
-    """(the writing object or None, its errors): parsed as the world parses it, then checked against WRITE_SCHEMA and works.clean."""
+    """(the writing object or None, its errors): parsed as the world parses it, then checked against WRITE_SCHEMA and works.clean.
+    Lengths over the schema's are not errors (CUT_BY_WORLD): over_cap() tells them."""
     obj = contract.extract_json(reply or "")
     if not isinstance(obj, dict):
         return None, ["not a JSON object"]
-    errs = schema_errors(obj, contract.WRITE_SCHEMA)
+    errs = [e for e in schema_errors(obj, contract.WRITE_SCHEMA) if not e.startswith(CUT_BY_WORLD)]
     if not errs and works.clean(obj) is None:
         errs.append("the world cannot use it: no title or too little text")
     return obj, errs
+
+
+def over_cap(obj):
+    """Whether the world would cut this writing object's title or text (a length over WRITE_SCHEMA's)."""
+    return isinstance(obj, dict) and any(e.startswith(CUT_BY_WORLD) for e in schema_errors(obj, contract.WRITE_SCHEMA))
+
+
+def kept(obj, errs):
+    """(title, text) as the world keeps a valid writing object (works.clean: cut to its lengths); a reply that is not valid as written."""
+    w = works.clean(obj) if not errs else None
+    if w:
+        return w["title"], w["text"]
+    title = obj.get("title") if isinstance(obj, dict) and isinstance(obj.get("title"), str) else ""
+    text = obj.get("text") if isinstance(obj, dict) and isinstance(obj.get("text"), str) else ""
+    return title, text
 
 
 def piece_of(reply):
@@ -557,12 +580,11 @@ def guard_reply(call, brief, names=(), shelf=None):
     """The code guards of one reply. Without a shelf (no corpus given) the copy guard is not run: its copies are None."""
     req, rep = call["request"], call["reply"]
     obj, errs = writing(rep["reply"])
-    title = obj.get("title") if isinstance(obj, dict) and isinstance(obj.get("title"), str) else ""
-    text = obj.get("text") if isinstance(obj, dict) and isinstance(obj.get("text"), str) else ""
+    title, text = kept(obj, errs)                       # as the world keeps it, so the guards count what the readers see
     known = call_text(req["messages"])
     secs = rep.get("seconds")
     return {"id": req["id"], "arm": arm_brief(req)[0], "brief": arm_brief(req)[1], "set": (brief or {}).get("set"),
-            "valid": not errs, "errors": errs, "cut_off": rep.get("finish_reason") == "length", "words": len(text.split()),
+            "valid": not errs, "errors": errs, "over_cap": over_cap(obj), "cut_off": rep.get("finish_reason") == "length", "words": len(text.split()),
             "particulars": particulars(text, known, names), "gate": gate(title + "\n" + text, met(req["messages"], brief)),
             "copies": None if shelf is None else shelf.matches(text) if text else [],
             "quotes": quotes(text, material_text((brief or {}).get("material"))) if (brief or {}).get("material") else None,
@@ -576,6 +598,7 @@ def summary(items):
     secs = [i["seconds"] for i in items if i["seconds"] is not None]
     total = sum(i["particulars"]["count"] for i in pieces)
     return {"replies": len(items), "pieces": len(pieces), "invalid": sum(not i["valid"] for i in items), "cut_offs": sum(i["cut_off"] for i in items),
+            "over_cap": sum(bool(i.get("over_cap")) for i in items),
             "particulars": total, "particulars_mean": round(total / len(pieces), 3) if pieces else None,
             "pieces_with_particulars": sum(bool(i["particulars"]["count"]) for i in pieces),
             "gate_hits": sum(len(i["gate"]) for i in items), "pieces_with_gate_hits": sum(bool(i["gate"]) for i in items),

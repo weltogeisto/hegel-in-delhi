@@ -15,7 +15,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 from tools import needle
-from world import contract
+from world import contract, works
 
 CAND, BASE, HOST = "X", "L", "W"
 CLAIM = "the tariff is a confession of the state"
@@ -233,7 +233,7 @@ class GuardsTest(unittest.TestCase):
         good = writing("A text that is long enough to stand as a sitting of his.")
         self.assertEqual(needle.writing(good)[1], [])
         cases = {"not JSON": "I wrote nothing.", "lacks to": json.dumps({"title": "T", "kind": "essay", "continues": False, "text": "x" * 40}),
-                 "unknown kind": writing("x" * 40, kind="diary"), "too long": writing("x" * 3001),
+                 "unknown kind": writing("x" * 40, kind="diary"),
                  "continues is no boolean": json.dumps({"title": "T", "kind": "essay", "to": None, "continues": "no", "text": "x" * 40}),
                  "too little text": writing("short")}
         for why, reply in cases.items():
@@ -241,6 +241,16 @@ class GuardsTest(unittest.TestCase):
                 self.assertTrue(needle.writing(reply)[1])
                 self.assertIsNone(needle.piece_of(reply))
         self.assertEqual(needle.piece_of(good), "On the matter\n\nA text that is long enough to stand as a sitting of his.")
+
+    def test_a_text_over_the_cap_is_valid_and_read_as_the_world_cuts_it(self):
+        long = writing("He argues the point. " * 200)                     # 4,200 characters: the world cuts it, never drops it
+        self.assertEqual(needle.writing(long)[1], [])
+        self.assertTrue(needle.over_cap(needle.writing(long)[0]))
+        self.assertFalse(needle.over_cap(needle.writing(writing("A text that is long enough to stand as a sitting."))[0]))
+        title, _, text = needle.piece_of(long).partition("\n\n")
+        self.assertLessEqual(len(text), works.CAP)
+        self.assertTrue(text.endswith("point."))
+        self.assertEqual(text, works.clean(json.loads(long))["text"])
 
     def test_unsupported_particulars_are_names_numbers_dates_and_titles_neither_the_call_nor_his_names_hold(self):
         call = "You read that Creuzer spoke on 3 December about the 12 tariffs. December is cold."
