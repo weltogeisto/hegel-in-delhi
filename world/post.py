@@ -179,10 +179,14 @@ def on_mind(state, c):
     return out
 
 
-def last_letter(state, c):
-    """Her last letter, for the writing request when he sits down to write, or None."""
+def last_letter_of(state, c):
+    """Her last letter to him, {name, date, text}, or None (HEGEL_WRITE_MATERIAL's sitting shows it before him)."""
     post = state.get("post") or {}
     last_in = next((x for x in reversed(post.get("letters", [])) if x["by"] != "Hegel"), None)
-    if not last_in:
-        return None
-    return f"{c['name']}'s last letter to you, of {last_in['date']}: “{last_in['text'][:PROMPT_CHARS]}”"
+    return {"name": c["name"], "date": last_in["date"], "text": last_in["text"]} if last_in else None
+
+
+def last_letter(state, c):
+    """Her last letter, for the writing request when he sits down to write, or None."""
+    x = last_letter_of(state, c)
+    return f"{x['name']}'s last letter to you, of {x['date']}: “{x['text'][:PROMPT_CHARS]}”" if x else None
