@@ -1,0 +1,53 @@
+{
+ "best_step": 3,
+ "best_heldout_loss": 1.9743694246559789,
+ "best_checkpoint": null,
+ "steps_run": 3,
+ "planned_steps": 3,
+ "stopped": "--max-steps reached",
+ "evaluations": [
+  {
+   "step": 2,
+   "heldout_loss": 1.9935143279468723
+  },
+  {
+   "step": 3,
+   "heldout_loss": 1.9743694246559789
+  }
+ ],
+ "final_adapter": "final",
+ "examples_used": {
+  "train": 315,
+  "heldout": 34
+ },
+ "examples_excluded": {
+  "train": [],
+  "heldout": []
+ },
+ "input_sha256": {
+  "train": "62b13603cdf7f263e70e09d582a24f6fde228b26113141f4095ef44f1258e703",
+  "heldout": "a50f052184e03e924c8cf489344384efebafb695ab630598b10ab89590af9715"
+ },
+ "hyperparameters": {
+  "base": "/home/ai/models/qwen-base",
+  "rank": 16,
+  "alpha": 32,
+  "lr": 0.0002,
+  "epochs": 1,
+  "batch": 1,
+  "accum": 8,
+  "seq": 1536,
+  "save_steps": 2,
+  "eval_steps": 2,
+  "patience": 3,
+  "goldfish": true,
+  "goldfish_k": 4,
+  "goldfish_context": 13,
+  "seed": 3407,
+  "max_steps": 3,
+  "text_only": true,
+  "loss_target_gib": 0.125
+ },
+ "wall_seconds": 321.2,
+ "selection": "lowest held-out loss, by the machine; no reading"
+}

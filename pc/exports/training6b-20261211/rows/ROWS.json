@@ -1,0 +1,25 @@
+{
+ "chosen": 354,
+ "dropped": {
+  "over the proven length": 5
+ },
+ "train": 315,
+ "heldout": 34,
+ "tokens_max": 1414,
+ "kinds": {
+  "essay": 345,
+  "notes": 4
+ },
+ "words": 72526,
+ "seq": 1536,
+ "proven_tokens": 1416,
+ "seed": 1832,
+ "template_server": "http://127.0.0.1:8082",
+ "system_sha256": "cdb2978b40c6fd5ffd108b8b745b0708766e56850510fc1eb944ff21a345216a",
+ "inputs": {
+  "/home/ai/t6b/sel/CHOSEN-6b.jsonl": "2315e4df5274b392fe6a1323235f5eab13e3ce3809a9e962de84471d781bb23e",
+  "/home/ai/t6b/req/OBJECTS.jsonl": "08d5dc305ab97a83211e84b74dda3babbc94d6d1a63a3df6124f61ee58241712"
+ },
+ "TRAIN": "62b13603cdf7f263e70e09d582a24f6fde228b26113141f4095ef44f1258e703",
+ "HELDOUT": "a50f052184e03e924c8cf489344384efebafb695ab630598b10ab89590af9715"
+}

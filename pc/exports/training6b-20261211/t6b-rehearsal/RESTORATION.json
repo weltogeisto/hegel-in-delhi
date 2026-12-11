@@ -1,0 +1,48 @@
+{
+  "before_deadline": true,
+  "pi_probe": {
+    "action": "verify",
+    "completion_tokens": 1,
+    "health": {
+      "status": "ok"
+    },
+    "response_sha256": "498c623a6327f71efef2fcb52982c467812edfb6b670ae2a92446f24f7f76970",
+    "status": "PI_HEALTH_AND_ONE_TOKEN_VERIFIED",
+    "utc": "2026-12-11T10:49:41.759903+00:00"
+  },
+  "server": {
+    "outcome": "GPU_READY",
+    "slots": [
+      {
+        "id": 0,
+        "n_ctx": 16384
+      },
+      {
+        "id": 1,
+        "n_ctx": 16384
+      },
+      {
+        "id": 2,
+        "n_ctx": 16384
+      }
+    ],
+    "via": "starter_argv"
+  },
+  "status": "ORIGINAL_QWEN_AND_TIMER_RESTORED",
+  "timer": {
+    "action": "restore",
+    "after": {
+      "ActiveState": "active",
+      "LoadState": "loaded",
+      "UnitFileState": "enabled"
+    },
+    "before": {
+      "ActiveState": "inactive",
+      "LoadState": "loaded",
+      "UnitFileState": "enabled"
+    },
+    "status": "RESTORED",
+    "utc": "2026-12-11T10:49:41.338901+00:00"
+  },
+  "utc": "2026-12-11T10:49:42.226792+00:00"
+}

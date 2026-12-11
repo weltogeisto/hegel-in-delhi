@@ -1,0 +1,19 @@
+{
+ "status": "VERIFIED",
+ "kind": "GUARD_STATE_AS_READ",
+ "faults": [],
+ "state": {
+  "version": 1,
+  "pendingUtc": null,
+  "lastRequestId": "47807495-a715-48ba-94aa-88796d214af1",
+  "boot": "2026-12-09T07:08:57.8756910Z",
+  "deadlineUtc": "2026-12-12T07:56:52.4827298+00:00",
+  "reason": "explicit renewal",
+  "wakeId": 5275,
+  "startedUtc": "2026-12-11T07:56:52.4827298+00:00"
+ },
+ "state_sha256": "f3c07741f57e3619d0ec04683c5c2625c24e77b94e73649ec1a08d3898c54dbf",
+ "restore_by": "2026-12-11T22:00:00Z",
+ "utc": "2026-12-11T10:49:42+00:00",
+ "note": "Read from the Guard's own state. Nothing was renewed or changed."
+}

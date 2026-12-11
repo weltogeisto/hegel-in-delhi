@@ -1,0 +1,36 @@
+{
+ "objects": 384,
+ "drafts": 1152,
+ "replied": 1152,
+ "reasons": {
+  "words": 17,
+  "particulars": 176,
+  "copies": 114,
+  "invalid": 1
+ },
+ "chosen": 354,
+ "particulars_chosen": {
+  "1": 57,
+  "0": 297
+ },
+ "sources": {
+  "/home/ai/t6b/replies/REPLIES-needle-6b-1.jsonl": {
+   "file": "2005ade0ab16dd59af0709774e89c6381713d7d8bb95035e17b7cf45e62217e2",
+   "replies": 384
+  },
+  "/home/ai/t6b/replies/REPLIES-needle-6b-2.jsonl": {
+   "file": "fcf486295dfd53127d5dba3ce4a5aa9639c57f8371f9ee869c2bc638af19d336",
+   "replies": 384
+  },
+  "/home/ai/t6b/replies/REPLIES-needle-6b-3.jsonl": {
+   "file": "babd14495148fd9f54f5d83996d0f60f66c19923632ffce2955df893e7aa24c8",
+   "replies": 384
+  }
+ },
+ "inputs": {
+  "/home/ai/t6b/req/REQUESTS-6b.jsonl": "01019b0347a2216579bf5c6080ddd62d90338508ac44dc90b3cecdc43cc01ed6",
+  "/home/ai/t6b/req/OBJECTS.jsonl": "08d5dc305ab97a83211e84b74dda3babbc94d6d1a63a3df6124f61ee58241712",
+  "/home/ai/t6b/src/pc/exports/needle-counter-20261211/NAMES.txt": "961bc39b14b529c713a9aa711c24ac93096d688455ebf03450fad1e449de3a73"
+ },
+ "CHOSEN": "2315e4df5274b392fe6a1323235f5eab13e3ce3809a9e962de84471d781bb23e"
+}
