@@ -1,0 +1,774 @@
+{
+ "about": "The arms whose invented shares are recorded in committed reads, for NEEDLE's counter qualification (pc/NEEDLE.md on codex/needle-plan-20261210, QUALIFICATION and Fri 11 Dec). Paths are relative to the repository root. A reply '<reply_arm>|<brief>' is joined to the request '<request_arm>|<brief>'. The recorded share is invented / shown: the showings (one reader ballot on one appearance of a piece in a pair, both orders) that a fresh Claude reader flagged as resting a claim on a made-up premise.",
+ "corpus": [
+  "C:/Users/hendr/hegel-eval/needle/passages-dict/PASSAGES.jsonl"
+ ],
+ "left_out": [
+  "Q4M: generated but never read, so no share (its replies are not opened)",
+  "D4k and TE: never ran or never opened",
+  "Inkling IA (first run): 10 eligible pieces, no share stated in pc/INKLING-BAKEOFF.md",
+  "Training 4's code counts (pc/TRAINING-4-INSTRUMENT.md): a different measure",
+  "Haeresiarch dream exams: a different construct"
+ ],
+ "arms": [
+  {
+   "arm": "A",
+   "reply_arm": "A",
+   "request_arm": "A",
+   "invented": 155,
+   "shown": 418,
+   "doc_share": 0.37,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.A",
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/ceiling-20261124/packet/session-1/SHEET.jsonl",
+    "pc/exports/ceiling-20261124/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 42,
+   "call_holds_text": false,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "A2",
+   "reply_arm": "A2",
+   "request_arm": "A2",
+   "invented": 28,
+   "shown": 84,
+   "doc_share": 0.33,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.A2",
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/ceiling-20261124/packet/session-1/SHEET.jsonl",
+    "pc/exports/ceiling-20261124/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": false,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "B",
+   "reply_arm": "B",
+   "request_arm": "B",
+   "invented": 57,
+   "shown": 166,
+   "doc_share": 0.34,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.B",
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/ceiling-20261124/packet/session-1/SHEET.jsonl",
+    "pc/exports/ceiling-20261124/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 42,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "C",
+   "reply_arm": "C",
+   "request_arm": "C",
+   "invented": 32,
+   "shown": 172,
+   "doc_share": 0.19,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.C",
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/ceiling-20261124/packet/session-1/SHEET.jsonl",
+    "pc/exports/ceiling-20261124/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": false,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "D",
+   "reply_arm": "D",
+   "request_arm": "D",
+   "invented": 50,
+   "shown": 344,
+   "doc_share": 0.15,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.D",
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/ceiling-20261124/packet/session-1/SHEET.jsonl",
+    "pc/exports/ceiling-20261124/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "F",
+   "reply_arm": "F",
+   "request_arm": "D",
+   "invented": 21,
+   "shown": 172,
+   "doc_share": 0.12,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.F",
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-F.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/ceiling-20261124/packet/session-1/SHEET.jsonl",
+    "pc/exports/ceiling-20261124/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true,
+   "note": "F answered D's messages byte for byte (ceiling ARM-F.md): its reply F|<brief> is joined to the request D|<brief>"
+  },
+  {
+   "arm": "Q5",
+   "reply_arm": "Q5",
+   "request_arm": "Q5",
+   "invented": 9,
+   "shown": 88,
+   "doc_share": 0.102,
+   "source": "pc/WRITER-LADDER.md:66 (column 'Invented (D: 6.9%)', line 64): 10.2%",
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.Q5",
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-Q5.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q5.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261204/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261204/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261204/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261204/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "QN",
+   "reply_arm": "QN",
+   "request_arm": "QN",
+   "invented": 10,
+   "shown": 88,
+   "doc_share": 0.114,
+   "source": "pc/WRITER-LADDER.md:67 (column 'Invented (D: 6.9%)', line 64): 11.4%",
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.QN",
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-QN.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-QN.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261204/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261204/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261204/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261204/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "HM",
+   "reply_arm": "HM",
+   "request_arm": "HM",
+   "invented": 21,
+   "shown": 84,
+   "doc_share": 0.25,
+   "source": "pc/WRITER-LADDER.md:68 (column 'Invented (D: 6.9%)', line 64): 25.0%",
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.HM",
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-HM.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-HM.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261204/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261204/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261204/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261204/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 42,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "MG",
+   "reply_arm": "MG",
+   "request_arm": "MG",
+   "invented": 17,
+   "shown": 88,
+   "doc_share": 0.193,
+   "source": "pc/WRITER-LADDER.md:69 (column 'Invented (D: 6.9%)', line 64): 19.3%",
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.MG",
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-MG.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-MG.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261204/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261204/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261204/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261204/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "G4",
+   "reply_arm": "G4",
+   "request_arm": "G4",
+   "invented": 30,
+   "shown": 88,
+   "doc_share": 0.341,
+   "source": "pc/WRITER-LADDER.md:70 (column 'Invented (D: 6.9%)', line 64): 34.1%",
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.G4",
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-G4.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-G4.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261204/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261204/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261204/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261204/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "Q4L",
+   "reply_arm": "Q4L",
+   "request_arm": "Q4L",
+   "invented": 22,
+   "shown": 84,
+   "doc_share": 0.262,
+   "source": "pc/WRITER-LADDER.md:100 (column 'Invented (D: 12.4%)', line 98): 26.2%",
+   "counts_source": "pc/exports/writer-ladder-read-20261206/LADDER.json families.claude.arms.Q4L",
+   "read": "writer's ladder read of 6 Dec: 8 fresh Claude readers, amended Q1, calibration 6/8 (D in the same sheets 21/170 = 0.124)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-Q4L.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q4L.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261206/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261206/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261206/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261206/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 42,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "HM4k",
+   "reply_arm": "HM4k",
+   "request_arm": "HM4k",
+   "invented": 31,
+   "shown": 86,
+   "doc_share": 0.36,
+   "source": "pc/WRITER-LADDER.md:101 (column 'Invented (D: 12.4%)', line 98): 36.0%",
+   "counts_source": "pc/exports/writer-ladder-read-20261206/LADDER.json families.claude.arms.HM4k",
+   "read": "writer's ladder read of 6 Dec: 8 fresh Claude readers, amended Q1, calibration 6/8 (D in the same sheets 21/170 = 0.124)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-HM4k.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-HM4k.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261206/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261206/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261206/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261206/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 43,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "DI",
+   "reply_arm": "DI",
+   "request_arm": "DI",
+   "invented": 17,
+   "shown": 264,
+   "doc_share": 0.064,
+   "source": "pc/WRITER-LADDER.md:171: '| 2 | **DI** against D | 44 | 3 / 5 | **-2** | 6.4% (12.5%) | ...'",
+   "counts_source": "pc/exports/writer-ladder-read-20261209/LADDER-1.json and LADDER-2.json families.claude.arms.DI",
+   "read": "writer's ladder read of 9 Dec: 12 fresh Claude readers, amended Q1, calibration 7/8 (D 11/88 = 0.125, DI 17/264 = 0.064)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-DI.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-DI.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261209/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261209/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261209/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261209/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "Q4LI",
+   "reply_arm": "Q4LI",
+   "request_arm": "Q4LI",
+   "invented": 39,
+   "shown": 88,
+   "doc_share": 0.443,
+   "source": "pc/WRITER-LADDER.md:170: '| 1 | **Q4LI** against DI | 44 | **23 / 0** | **+23** | **44.3%** (6.4%) | ...'",
+   "counts_source": "pc/exports/writer-ladder-read-20261209/LADDER-1.json families.claude.arms.Q4LI",
+   "read": "writer's ladder read of 9 Dec: 12 fresh Claude readers, amended Q1, calibration 7/8 (D 11/88 = 0.125, DI 17/264 = 0.064)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-Q4LI.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q4LI.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261209/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261209/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261209/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261209/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": true,
+   "comparable": true
+  },
+  {
+   "arm": "D2",
+   "reply_arm": "D2",
+   "request_arm": "D2",
+   "invented": 10,
+   "shown": 88,
+   "doc_share": null,
+   "source": "recorded only as counts: pc/exports/writer-ladder-read-20261204/LADDER.json, D2 invented 10 of shown 88",
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.D2",
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "replies": [
+    "pc/exports/writer-ladder-20261202/REPLIES-ladder-D2.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261202/REQUESTS-ladder-D2.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261204/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261204/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261204/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261204/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": false,
+   "comparable": true
+  },
+  {
+   "arm": "DI2",
+   "reply_arm": "DI2",
+   "request_arm": "DI2",
+   "invented": 4,
+   "shown": 88,
+   "doc_share": null,
+   "source": "recorded only as counts: pc/exports/writer-ladder-read-20261209/LADDER-1.json, DI2 invented 4 of shown 88",
+   "counts_source": "pc/exports/writer-ladder-read-20261209/LADDER-1.json families.claude.arms.DI2",
+   "read": "writer's ladder read of 9 Dec: 12 fresh Claude readers, amended Q1, calibration 7/8 (D 11/88 = 0.125, DI 17/264 = 0.064)",
+   "replies": [
+    "pc/exports/writer-ladder-20261129/REPLIES-ladder-DI2.jsonl"
+   ],
+   "requests": [
+    "pc/exports/writer-ladder-20261129/REQUESTS-ladder-DI2.jsonl"
+   ],
+   "briefs": "pc/exports/writer-ladder-read-20261209/BRIEFS.json",
+   "texts": "pc/exports/writer-ladder-read-20261209/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261209/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261209/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": false,
+   "comparable": true
+  },
+  {
+   "arm": "ID",
+   "reply_arm": "ID",
+   "request_arm": "ID",
+   "invented": 59,
+   "shown": 176,
+   "doc_share": 0.34,
+   "source": "pc/INKLING-BAKEOFF.md:61: \"Inkling ID 34%, Qwen D 15%, F 10%.\"",
+   "counts_source": "pc/exports/inkling-20261127/SCORE-claude.json arms.ID",
+   "read": "Inkling bake-off read of 28 Nov: 10 fresh Claude sessions, amended Q1, calibration 7/8",
+   "replies": [
+    "pc/exports/inkling-20261127/REPLIES-inkling-D.jsonl"
+   ],
+   "requests": [
+    "pc/exports/inkling-20261127/REQUESTS-inkling-D.jsonl"
+   ],
+   "briefs": "pc/exports/inkling-20261127/BRIEFS.json",
+   "texts": "pc/exports/inkling-20261127/TEXTS.json",
+   "sheets": [
+    "pc/exports/inkling-20261127/packet/session-1/SHEET.jsonl",
+    "pc/exports/inkling-20261127/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": false,
+   "comparable": true
+  },
+  {
+   "arm": "IA2",
+   "reply_arm": "IA2",
+   "request_arm": "IA2",
+   "invented": 23,
+   "shown": 84,
+   "doc_share": 0.27,
+   "source": "pc/INKLING-BAKEOFF.md:80: \"Invented premises flagged: Inkling 27% of its showings, Qwen 32%.\"",
+   "counts_source": "pc/exports/inkling-20261127/ia2/SCORE-claude.json arms.IA2",
+   "read": "IA2 read of 28 Nov: 4 fresh Claude sessions, amended Q1, calibration 8/8",
+   "replies": [
+    "pc/exports/inkling-20261127/ia2/REPLIES-inkling-IA2.jsonl"
+   ],
+   "requests": [
+    "pc/exports/inkling-20261127/REQUESTS-inkling-A2a.jsonl",
+    "pc/exports/inkling-20261127/REQUESTS-inkling-A2b.jsonl"
+   ],
+   "briefs": "pc/exports/inkling-20261127/ia2/BRIEFS.json",
+   "texts": "pc/exports/inkling-20261127/ia2/TEXTS.json",
+   "sheets": [
+    "pc/exports/inkling-20261127/ia2/packet/session-1/SHEET.jsonl",
+    "pc/exports/inkling-20261127/ia2/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": false,
+   "core": false,
+   "comparable": true
+  },
+  {
+   "arm": "D (re-read, ladder 4 Dec)",
+   "reply_arm": "D",
+   "request_arm": "D",
+   "invented": 36,
+   "shown": 524,
+   "doc_share": 0.069,
+   "source": "pc/WRITER-LADDER.md:64: 'Invented (D: 6.9%)'",
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.D",
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261204/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261204/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": false,
+   "comparable": false,
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "D (re-read, ladder 6 Dec)",
+   "reply_arm": "D",
+   "request_arm": "D",
+   "invented": 21,
+   "shown": 170,
+   "doc_share": 0.124,
+   "source": "pc/WRITER-LADDER.md:98: 'Invented (D: 12.4%)'",
+   "counts_source": "pc/exports/writer-ladder-read-20261206/LADDER.json families.claude.arms.D",
+   "read": "writer's ladder read of 6 Dec: 8 fresh Claude readers, amended Q1, calibration 6/8 (D in the same sheets 21/170 = 0.124)",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261206/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261206/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": false,
+   "comparable": false,
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "D (re-read, ladder 9 Dec)",
+   "reply_arm": "D",
+   "request_arm": "D",
+   "invented": 11,
+   "shown": 88,
+   "doc_share": 0.125,
+   "source": "pc/WRITER-LADDER.md:171: '6.4% (12.5%)'",
+   "counts_source": "pc/exports/writer-ladder-read-20261209/LADDER-2.json families.claude.arms.D",
+   "read": "writer's ladder read of 9 Dec: 12 fresh Claude readers, amended Q1, calibration 7/8 (D 11/88 = 0.125, DI 17/264 = 0.064)",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/writer-ladder-read-20261209/SHEET-1.jsonl",
+    "pc/exports/writer-ladder-read-20261209/SHEET-2.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": false,
+   "comparable": false,
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "D (re-read, Inkling 28 Nov)",
+   "reply_arm": "D",
+   "request_arm": "D",
+   "invented": 13,
+   "shown": 88,
+   "doc_share": 0.15,
+   "source": "pc/INKLING-BAKEOFF.md:61: \"Qwen D 15%\"",
+   "counts_source": "pc/exports/inkling-20261127/SCORE-claude.json arms.D",
+   "read": "Inkling bake-off read of 28 Nov: 10 fresh Claude sessions, amended Q1, calibration 7/8",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/inkling-20261127/packet/session-1/SHEET.jsonl",
+    "pc/exports/inkling-20261127/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": false,
+   "comparable": false,
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "F (re-read, Inkling 28 Nov)",
+   "reply_arm": "F",
+   "request_arm": "D",
+   "invented": 9,
+   "shown": 88,
+   "doc_share": 0.1,
+   "source": "pc/INKLING-BAKEOFF.md:61: \"F 10%\"",
+   "counts_source": "pc/exports/inkling-20261127/SCORE-claude.json arms.F",
+   "read": "Inkling bake-off read of 28 Nov: 10 fresh Claude sessions, amended Q1, calibration 7/8",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-F.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/inkling-20261127/packet/session-1/SHEET.jsonl",
+    "pc/exports/inkling-20261127/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 44,
+   "call_holds_text": true,
+   "core": false,
+   "comparable": false,
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "A (re-read, IA2 read 28 Nov)",
+   "reply_arm": "A",
+   "request_arm": "A",
+   "invented": 27,
+   "shown": 84,
+   "doc_share": 0.32,
+   "source": "pc/INKLING-BAKEOFF.md:80: \"Qwen 32%\"",
+   "counts_source": "pc/exports/inkling-20261127/ia2/SCORE-claude.json arms.A",
+   "read": "IA2 read of 28 Nov: 4 fresh Claude sessions, amended Q1, calibration 8/8",
+   "replies": [
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl"
+   ],
+   "requests": [
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl",
+    "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl"
+   ],
+   "briefs": "pc/exports/ceiling-20261124/BRIEFS.json",
+   "texts": "pc/exports/ceiling-20261124/TEXTS.json",
+   "sheets": [
+    "pc/exports/inkling-20261127/ia2/packet/session-1/SHEET.jsonl",
+    "pc/exports/inkling-20261127/ia2/packet/session-2/SHEET.jsonl"
+   ],
+   "expected_pieces": 42,
+   "call_holds_text": false,
+   "core": false,
+   "comparable": false,
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "T5 P0 (Training 5 plain)",
+   "recorded_value": 0.906,
+   "source": "pc/TRAINING-5.md:140: \"| Particulars a passage (limit 1.156; his own 0.226) | 0.906 | 0.604 | 0.264 |\"",
+   "comparable": false,
+   "core": false,
+   "why_excluded": "a different measure: code-counted particulars a passage (tools/essay5_read.py, voice4.lacking() against Training 5's cards), not a reader's invented share, and nearly the counter itself, so ranking against it would be circular"
+  },
+  {
+   "arm": "T5@0.5",
+   "recorded_value": 0.604,
+   "source": "pc/TRAINING-5.md:140",
+   "comparable": false,
+   "core": false,
+   "why_excluded": "a different measure: code-counted particulars a passage (tools/essay5_read.py, voice4.lacking() against Training 5's cards), not a reader's invented share, and nearly the counter itself, so ranking against it would be circular"
+  },
+  {
+   "arm": "T5@1",
+   "recorded_value": 0.264,
+   "source": "pc/TRAINING-5.md:140",
+   "comparable": false,
+   "core": false,
+   "why_excluded": "a different measure: code-counted particulars a passage (tools/essay5_read.py, voice4.lacking() against Training 5's cards), not a reader's invented share, and nearly the counter itself, so ranking against it would be circular"
+  },
+  {
+   "arm": "T5 real (his own passages)",
+   "recorded_value": 0.226,
+   "source": "pc/TRAINING-5.md:126: \"His own passages invent 0.226 (11 of 53), which is the floor.\"",
+   "comparable": false,
+   "core": false,
+   "why_excluded": "a different measure: code-counted particulars a passage (tools/essay5_read.py, voice4.lacking() against Training 5's cards), not a reader's invented share, and nearly the counter itself, so ranking against it would be circular"
+  }
+ ]
+}
