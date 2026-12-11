@@ -2,6 +2,8 @@
 
 This is the plan's TERMS note (Fri 11 Dec, "beside LOCAL-MIND 3.3"). Two readers read Google's public pages separately, and a third opened every cited page to check them. Nothing was signed in to or sent. This is a reading of the terms, not legal advice.
 
+An earlier, shorter note (`C:/Users/hendr/hegel-eval/needle/TERMS-20261210.md`, 10 Dec 23:15) read three of these pages. It judged our `agentapi` use to be the official runtime used headless. This reading adds four things: the ToS ML-development clause, the open-ended list in section 6, the forum replies, and the documented sidecar route.
+
 **Verdict: allowed, with caveats. Neon can stay the judge as a pure pass/fail gate.**
 
 **Which terms apply.** Antigravity on a personal Google account falls under the Google Terms of Service (effective 30 Jul 2026) plus the Antigravity Additional Terms (https://antigravity.google/terms, undated). The Gemini API terms do not govern this route.
