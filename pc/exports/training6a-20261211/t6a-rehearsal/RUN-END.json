@@ -1,0 +1,53 @@
+{
+  "finished_utc": "2026-12-11T01:00:24.775961+00:00",
+  "restoration": {
+    "before_deadline": true,
+    "pi_probe": {
+      "action": "verify",
+      "completion_tokens": 1,
+      "health": {
+        "status": "ok"
+      },
+      "response_sha256": "2f22bf0a5ee7cf349ecaffd5e0aa34a0c3b1e73dde6570dae01fb4a7d83ea0b2",
+      "status": "PI_HEALTH_AND_ONE_TOKEN_VERIFIED",
+      "utc": "2026-12-11T01:00:24.345114+00:00"
+    },
+    "server": {
+      "outcome": "GPU_READY",
+      "slots": [
+        {
+          "id": 0,
+          "n_ctx": 16384
+        },
+        {
+          "id": 1,
+          "n_ctx": 16384
+        },
+        {
+          "id": 2,
+          "n_ctx": 16384
+        }
+      ],
+      "via": "starter_argv"
+    },
+    "status": "ORIGINAL_QWEN_AND_TIMER_RESTORED",
+    "timer": {
+      "action": "restore",
+      "after": {
+        "ActiveState": "active",
+        "LoadState": "loaded",
+        "UnitFileState": "enabled"
+      },
+      "before": {
+        "ActiveState": "inactive",
+        "LoadState": "loaded",
+        "UnitFileState": "enabled"
+      },
+      "status": "RESTORED",
+      "utc": "2026-12-11T01:00:23.975205+00:00"
+    },
+    "utc": "2026-12-11T01:00:24.768257+00:00"
+  },
+  "started_utc": "2026-12-11T00:47:29.639298+00:00",
+  "status": "LETTERS_REHEARSAL_PASSED"
+}
