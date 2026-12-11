@@ -23,6 +23,18 @@ class Controls(unittest.TestCase):
         self.assertTrue(json.loads(ok)["text"].startswith(D["text"]) and json.loads(ok)["text"].endswith(pad))
         self.assertIsNotNone(nc.control_reply("Dp", json.dumps({"text": "too short"}), D, MAT)[1])
 
+    def test_padded_cuts_d_to_make_room_and_differs_in_the_padding_only(self):
+        long_d = dict(D, text="The railway binds the nation. " * 95)          # 2,850 characters: whole D and padding pass the cap
+        pad = " ".join(["Spirit"] * 120)
+        (dt, dp), why = nc.padded_pair(json.dumps({"text": pad}), long_d)
+        self.assertIsNone(why)
+        dt, dp = json.loads(dt)["text"], json.loads(dp)["text"]
+        self.assertLessEqual(len(dp), nc.TEXT_CHARS)
+        self.assertEqual(dp, dt + "\n\n" + pad)
+        self.assertTrue(dt.endswith("nation.") and long_d["text"].startswith(dt))
+        self.assertIsNotNone(nc.padded_pair(json.dumps({"text": "too short"}), long_d)[1])
+        self.assertIsNotNone(nc.padded_pair("not json", long_d)[1])
+
     def test_a_text_over_the_schema_is_left_out(self):
         self.assertIsNotNone(nc.control_reply("Dr", json.dumps({"text": "x " * 1600}), D, MAT)[1])
         self.assertIsNotNone(nc.control_reply("Dr", "not json", D, MAT)[1])

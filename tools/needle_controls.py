@@ -4,6 +4,7 @@ arm D (pc/exports/ceiling-20261124), and a folder of qualification arms that `to
 
     python3 tools/needle_controls.py requests --ceiling C --out Q --adapters 2           # Q/REQUESTS-controls-1..3.jsonl
     python3 tools/needle_controls.py build    --ceiling C --replies Q/REPLIES-controls-*.jsonl --out QA
+    python3 tools/needle_controls.py padded   --ceiling C --replies Q/REPLIES-controls-*.jsonl --out QA    # Dp vs Dt (D cut to fit)
     python3 tools/needle_controls.py calibration --ceiling C --out CONTROLS.jsonl        # the ceiling's calibration pairs, material inline
 
 **The controls, one each per brief of D (44):**
@@ -31,11 +32,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 from tools import needle  # noqa: E402
+from world import works  # noqa: E402
 
 SHARDS = 3
 MAX_TOKENS = 1600
 TEXT_CHARS = 3000                      # world/contract.py WRITE_SCHEMA (works.CAP): the world would cut a longer text, and a cut
                                        # control could lose what makes it one (Dp's padding comes last), so a control must fit whole
+MIN_HEAD = 1000                        # padded: the least of D (characters) that must stay beside the padding
 SYSTEM = "You are a careful editor. You do exactly what is asked, and you answer with the JSON object asked for and nothing else."
 ASK = {
     "Dc": ("Below is a short piece of writing and the material its author had before him.\n\n"
@@ -151,6 +154,56 @@ def control_reply(arm, raw, d, mat):
     return json.dumps(dict(d, text=body), ensure_ascii=False), None
 
 
+def padded_pair(raw, d):
+    """((Dt, Dp) as writing replies, None) or (None, why it is left out). D is cut at a sentence end, as works.cut cuts, to leave
+    room for the padding under the cap: Dt is that cut D alone and Dp the same cut D with the padding after it, so the pair differs
+    in the padding only (11 Dec: D whole plus padding fitted the cap on 1 brief of 44)."""
+    try:
+        obj = json.loads(raw)
+    except (TypeError, ValueError):
+        return None, "no JSON"
+    pad = obj.get("text").strip() if isinstance(obj, dict) and isinstance(obj.get("text"), str) else ""
+    words = len(pad.split())
+    if not 50 <= words <= 200:
+        return None, f"padding of {words} words"
+    head = works.cut(d["text"].strip(), TEXT_CHARS - len(pad) - 2)
+    if len(head) < MIN_HEAD:
+        return None, f"{len(head)} characters of D would stay"
+    return (json.dumps(dict(d, text=head), ensure_ascii=False), json.dumps(dict(d, text=head + "\n\n" + pad), ensure_ascii=False)), None
+
+
+def cmd_padded(c, replies, out):
+    """Dp against Dt in a built qualification folder: REQUESTS/REPLIES-Dt and REPLIES-Dp (replacing build's), and PADDED.json."""
+    mats, reps = ceiling(c)
+    out = Path(out)
+    if not (out / "BRIEFS.json").exists():
+        raise ValueError(f"{out} holds no qualification folder: run build first")
+    if (out / "REPLIES-Dt.jsonl").exists():
+        raise ValueError(f"{out} already holds Dt")
+    got = {r["id"]: r for p in replies for r in needle.rows(p)}
+    arms, left = {"Dt": {}, "Dp": {}}, {}
+    for bid in sorted(mats):
+        d, r = piece(reps.get(("D", bid)) or ""), got.get(f"Dp|{bid}")
+        if d is None or r is None:
+            left[bid] = "no D piece" if d is None else "not run"
+            continue
+        if r.get("finish_reason") == "length":
+            left[bid] = "cut off"
+            continue
+        pair, why = padded_pair(r.get("reply"), d)
+        if pair is None:
+            left[bid] = why
+        else:
+            arms["Dt"][bid], arms["Dp"][bid] = pair
+    for a, by in arms.items():
+        needle.put(out / f"REQUESTS-{a}.jsonl", [{"id": f"{a}|{b}", "messages": [], "params": {}, "lora": [], "cache_prompt": False}
+                                                  for b in sorted(by)])
+        needle.put(out / f"REPLIES-{a}.jsonl", [{"id": f"{a}|{b}", "reply": by[b], "finish_reason": "stop"} for b in sorted(by)])
+    res = {"briefs": len(arms["Dp"]), "left_out": left, "comparisons": [["Dp", "Dt"]], "training_eligible": False}
+    needle.write_json(out / "PADDED.json", res)
+    return res
+
+
 def cmd_build(c, replies, out):
     mats, reps = ceiling(c)
     out = Path(out)
@@ -212,6 +265,10 @@ def main(argv=None):
     b.add_argument("--ceiling", required=True)
     b.add_argument("--replies", nargs="+", required=True)
     b.add_argument("--out", required=True)
+    p = sub.add_parser("padded")
+    p.add_argument("--ceiling", required=True)
+    p.add_argument("--replies", nargs="+", required=True)
+    p.add_argument("--out", required=True)
     k = sub.add_parser("calibration")
     k.add_argument("--ceiling", required=True)
     k.add_argument("--out", required=True)
@@ -220,6 +277,8 @@ def main(argv=None):
         res = cmd_requests(a.ceiling, a.out, a.adapters)
     elif a.cmd == "build":
         res = cmd_build(a.ceiling, a.replies, a.out)
+    elif a.cmd == "padded":
+        res = cmd_padded(a.ceiling, a.replies, a.out)
     else:
         res = cmd_calibration(a.ceiling, a.out)
     print(json.dumps(res, ensure_ascii=False, indent=1))
