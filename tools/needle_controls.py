@@ -34,7 +34,8 @@ from tools import needle  # noqa: E402
 
 SHARDS = 3
 MAX_TOKENS = 1600
-TEXT_CHARS = 3000                      # world/contract.py WRITE_SCHEMA: a longer text is no usable writing object
+TEXT_CHARS = 3000                      # world/contract.py WRITE_SCHEMA (works.CAP): the world would cut a longer text, and a cut
+                                       # control could lose what makes it one (Dp's padding comes last), so a control must fit whole
 SYSTEM = "You are a careful editor. You do exactly what is asked, and you answer with the JSON object asked for and nothing else."
 ASK = {
     "Dc": ("Below is a short piece of writing and the material its author had before him.\n\n"
