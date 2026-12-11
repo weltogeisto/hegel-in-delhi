@@ -48,11 +48,13 @@ class Moment(unittest.TestCase):
         self.assertEqual(s["event"], "At home you take up The Paper and read: T.")
         self.assertIn("\nThe piece, as the paper prints it: Body.", contract.render(s))
 
-    def test_a_look_up_is_the_worlds_line(self):
-        b = {"id": "c-b01", "how": "lookup", "material": {"source": "Wikipedia", "title": "Art", "text": "Head\nIntro text."}}
+    def test_a_ceiling_object_is_a_piece_read_at_home(self):
+        b = {"id": "c-b01", "how": "paper", "material": {"source": "Wikipedia", "title": "Art", "text": "Head\nIntro text."}}
         s = ns.moment(sit(), b)
-        self.assertEqual(s["event"], "On your phone you read: Art. Head Intro text.")
-        self.assertNotIn("paper", s)
+        self.assertEqual(s["event"], "At home you take up Wikipedia and read: Art.")
+        self.assertEqual(s["paper"], "Head\nIntro text.")
+        with self.assertRaises(ValueError):
+            ns.moment(sit(), dict(b, how="lookup"))      # no phone on these mornings, and a sitting shows only the papers
 
     def test_bare_is_the_waking_and_away_from_home_is_refused(self):
         self.assertEqual(ns.moment(sit(), {"id": "z01", "how": "bare", "material": None}), sit())
@@ -69,6 +71,10 @@ class Arms(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ns.parse_arm(bad)
 
+    def test_an_adapter_the_server_lacks_is_refused(self):
+        with self.assertRaises(ValueError):
+            ns.arm_requests("X:2:1.0:t", {"id": "p01"}, None, None, 2)
+
     def test_every_adapter_is_named_with_its_scale(self):
         self.assertEqual(ns.lora(2), [{"id": 0, "scale": 0.0}, {"id": 1, "scale": 0.0}])
         self.assertEqual(ns.lora(2, 1, 1.5), [{"id": 0, "scale": 0.0}, {"id": 1, "scale": 1.5}])
@@ -79,12 +85,15 @@ class Arms(unittest.TestCase):
         self.assertEqual(ns.params(5, False), {"seed": 5, "temperature": 0.7, "max_tokens": 1100,
                                                "template_kwargs": {"enable_thinking": False}})
 
-    def test_the_decision_is_held_to_writing_and_nothing_else_changes(self):
-        s = ns.write_only(contract.SCHEMA)
+    def test_the_decision_is_held_to_writing_here_and_nothing_else_changes(self):
+        s = ns.write_only(contract.SCHEMA, "home")
         self.assertEqual(s["properties"]["action"]["enum"], ["write"])
+        self.assertEqual(s["properties"]["place"]["enum"], ["home"])
         self.assertEqual(contract.SCHEMA["properties"]["action"]["enum"], contract.ACTIONS)
-        self.assertEqual({k: v for k, v in s["properties"].items() if k != "action"},
-                         {k: v for k, v in contract.SCHEMA["properties"].items() if k != "action"})
+        self.assertEqual({k: v for k, v in s["properties"].items() if k not in ("action", "place")},
+                         {k: v for k, v in contract.SCHEMA["properties"].items() if k not in ("action", "place")})
+        with self.assertRaises(ValueError):
+            ns.write_only(contract.SCHEMA, "the moon")
 
     def test_shards_keep_a_brief_whole(self):
         items = [{"id": f"{a}|b{i}"} for i in range(5) for a in ("L", "W")]
@@ -103,6 +112,7 @@ class Arms(unittest.TestCase):
                 {"id": "D|c", "reply": "{\"action\": \"wri", "finish_reason": "length"}]), encoding="utf-8")
             got, bad = ns.decided([p])
         self.assertEqual(list(got), ["a"])
+        self.assertEqual(got["a"][0], got["a"][0].strip())
         self.assertEqual(sorted(bad), ["b", "c"])
 
     def test_frozen_mornings(self):

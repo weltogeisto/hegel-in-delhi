@@ -8,17 +8,20 @@ ever training data.
     python3 tools/needle_sets.py arms      --folder A --days D --decisions R ... --sets SMOKE --arms L,W,X:0:1.0:t ... --stage S
 
 **Briefs.** SMOKE (8, drawn by SEED) and DEV-C (the other 36) are the ceiling's 44 briefs that have a text (pc/exports/ceiling-20261124):
-the headline and the Wikipedia introduction, shown as a look-up result. DEV-P (40) sets the paper pieces collected on 10 and 11 December
-(tools/collect_papers.py --body: the body, else the summary) on ten wakings outside every frozen morning, as the papers path shows a piece
-he has just read. BARE (12) is twelve of those wakings with nothing read: a guard set only.
+the headline and the Wikipedia introduction, as a piece he has read (source "Wikipedia", the article's title, the headline over the
+introduction: the shape of Training 6b's objects). NEEDLE.md had them "shown as a look-up result", but the world cannot: he has no phone
+on those mornings, and a sitting shows only a piece of the papers (Engine.material). DEV-P (40) sets the paper pieces collected on 10 and
+11 December (tools/collect_papers.py --body: the body, else the summary) on ten wakings outside every frozen morning. BARE (12 asked; 10
+on 11 December, all the free wakings) is those wakings with nothing read: a guard set only.
 
-**A brief's moment** is the waking (tools/ceiling.py waking(), with the switches the Pi ran on 10 December), thirty minutes on: a look-up
-is the world's own line for it ("On your phone you read: ..."), a paper piece is "At home you take up ... and read: ..." with the piece in
-the situation (contract.render prints it). BARE is the waking itself.
+**A brief's moment** is the waking (tools/ceiling.py waking(), with the switches the Pi ran on 10 December), thirty minutes on, as the
+papers path shows a piece he has just read: "At home you take up <source> and read: <title>." with the piece in the situation
+(contract.render prints it; NEEDLE.md, "How a brief is built"). BARE is the waking itself. The waking's other lines stay as they were.
 
 **The decision.** One call a brief to plain Qwen (every adapter at 0, thinking off, temperature 0.7, a seed of the brief's), his live
-decision call on that moment, its schema holding the action to "write". Every arm of the brief shares it, so the baseline is a genuine
-live-shaped call with no line of the test in it.
+decision call on that moment, its schema holding the action to "write" and the place to where he is (so the sitting is where and when
+he decided, with no walk before it). Every arm of the brief shares it, so the baseline is a live-shaped call with no line of the test in
+it. The world's other checks of a decision (World.check) are not run: a decision is kept if it writes and has a thought.
 
 **Arms.** Each request names every adapter the trial server serves, with its scale, and asks with the prompt cache off.
   L, L2, L3   his live writing call as of 10 December: the decision's conversation, his decision, the request with his manuscripts
@@ -134,7 +137,7 @@ def cmd_briefs(ceiling, papers, days, out, seed=SEED):
     briefs = []
     for b in used:
         t = texts[b["id"]]
-        briefs.append({"id": f"c-{b['id']}", "set": "SMOKE" if b["id"] in smoke else "DEV-C", "morning": b["date"], "how": "lookup",
+        briefs.append({"id": f"c-{b['id']}", "set": "SMOKE" if b["id"] in smoke else "DEV-C", "morning": b["date"], "how": "paper",
                        "material": {"headline": b["headline"], "source": "Wikipedia", "title": t["title"],
                                     "text": b["headline"] + "\n" + t["text"]}})
     frozen = FROZEN | {b["date"] for b in used}          # the ceiling's four briefs without a text were never asked
@@ -202,9 +205,7 @@ def moment(sit, brief):
     s["time"] = f"{m // 60:02d}:{m % 60:02d}"
     s["id"] = s["id"].split("T")[0] + "T" + s["time"]
     mat = brief["material"]
-    if brief["how"] == "lookup":
-        s["event"] = f"On your phone you read: {mat['title']}. {' '.join(mat['text'].split())}"
-    elif brief["how"] == "paper":
+    if brief["how"] == "paper":
         if s["place"] != "home":
             raise ValueError(f"{brief['id']}: a paper piece is read at home, and this waking is at {s['place']}")
         s["event"] = f"At home you take up {mat['source']} and read: {mat['title']}."
@@ -214,9 +215,13 @@ def moment(sit, brief):
     return s
 
 
-def write_only(schema):
+def write_only(schema, place):
+    """The decision schema with the action held to "write" and the place to where he is."""
     s = copy.deepcopy(schema)
     s["properties"]["action"] = dict(s["properties"]["action"], enum=["write"])
+    if place not in s["properties"]["place"]["enum"]:
+        raise ValueError(f"{place!r} is not a place of the decision")
+    s["properties"]["place"] = dict(s["properties"]["place"], enum=[place])
     return s
 
 
@@ -224,9 +229,10 @@ def soul():
     return (REPO / LIVE10["HEGEL_SOUL_FILE"]).read_text(encoding="utf-8")
 
 
-def decision_messages(s):
+def decision_messages(s, plain=False):
+    """Engine.step's decision call; plain: as Engine.plain gives it to the writing call (without the sentence about `wants`)."""
     from world import contract
-    system = soul() + "\n\n" + contract.WANTS_LINE if s.get("wants") else soul()     # Engine.step's decision call
+    system = soul() + "\n\n" + contract.WANTS_LINE if s.get("wants") and not plain else soul()
     return [{"role": "system", "content": system}, {"role": "user", "content": contract.render(s)}]
 
 
@@ -265,7 +271,7 @@ def cmd_decisions(folder, days, n_adapters, scratch=None):
         wake = mornings_of(briefs, days, scratch)
         for b in briefs:
             s = moment(wake[b["morning"]][0], b)
-            reqs.append({"id": f"D|{b['id']}", "schema": write_only(contract.decision_schema(s)), "messages": decision_messages(s),
+            reqs.append({"id": f"D|{b['id']}", "schema": write_only(contract.decision_schema(s), s["place"]), "messages": decision_messages(s),
                          "params": {"seed": seed_of(b["id"]), "temperature": TEMPERATURE, "max_tokens": DECIDE_TOKENS,
                                     "template_kwargs": {"enable_thinking": False}},
                          "lora": lora(n_adapters), "cache_prompt": False})
@@ -311,7 +317,7 @@ def decided(replies):
                     or not str(ans.get("thought") or "").strip():
                 bad.append(brief)
                 continue
-            got[brief] = (r["reply"], ans)
+            got[brief] = (r["reply"].strip(), ans)              # HTTPMind.chat strips the content
     return got, bad
 
 
@@ -320,7 +326,7 @@ def sitting_of(engine, day, woke, s, ans, material):
     from world import contract, post
     dest = ans.get("place") or s["place"]
     place = (engine.world.places.get(dest) or {}).get("short") or dest
-    manuscript = engine.latest_manuscript(day, woke)
+    manuscript = engine.latest_manuscript(dict(day, entries=[]), woke)     # not the stand-in mind's step of waking()
     letter = post.last_letter_of(woke, engine.post_card()) if woke.get("post") else None
     d = date.fromisoformat(s["id"].split("T")[0])
     hh, mm = map(int, s["time"].split(":"))
@@ -340,18 +346,24 @@ def params(seed, thinking):
 def arm_requests(spec, b, wake, decision, n_adapters):
     """One arm's request for one brief."""
     from needle_rows import served
-    from world import contract, works
+    from world import contract, post, works
     from world.task_prompt import for_task
     name, kind, adapter, scale, thinking = parse_arm(spec)
+    if adapter is not None and adapter >= n_adapters:
+        raise ValueError(f"{spec}: the server serves {n_adapters} adapters")
     sit, woke, manuscripts, engine, day = wake
     s = moment(sit, b)
     raw, ans = decision
     seed = seed_of(b["id"]) + {"L2": 1, "L3": 2}.get(name, 0)
-    if kind == "L":
+    if kind == "L":                         # Engine.step for a write decision, then Engine.write_request (no records, no letter register)
+        letter = post.last_letter(woke, engine.post_card()) if woke.get("post") else None
+        if letter:
+            manuscripts = ((manuscripts or "") + "\n\n" + letter).strip()
         ask = works.ask(woke, date.fromisoformat(b["morning"]))
         if manuscripts:
             ask += "\n\n" + manuscripts
-        msgs = for_task(decision_messages(s) + [{"role": "assistant", "content": raw}, {"role": "user", "content": ask}], "writing")
+        msgs = for_task(decision_messages(s, plain=True) + [{"role": "assistant", "content": raw}, {"role": "user", "content": ask}],
+                        "writing")
     else:
         msgs = [{"role": "system", "content": served()}, {"role": "user", "content": sitting_of(engine, day, woke, s, ans, b["material"])}]
     return {"id": f"{name}|{b['id']}", "schema": contract.WRITE_SCHEMA, "messages": msgs, "params": params(seed, thinking),
