@@ -1,0 +1,41 @@
+{
+ "passages": 2827,
+ "briefs": 2058,
+ "dropped": {
+  "passage not usable": 80,
+  "brief problem": 102,
+  "passage refers to a section": 59,
+  "passage starts torn": 1,
+  "over the proven length": 139,
+  "over the sequence": 4
+ },
+ "thoughts_replaced": 1148,
+ "questions_opened": 69,
+ "notes_shortened": 280,
+ "rows_with_scan_words": 266,
+ "train": 1582,
+ "heldout": 91,
+ "kinds": {
+  "notes": 1109,
+  "notes+manuscript": 126,
+  "nothing": 175,
+  "question": 263
+ },
+ "tokens_max": 1416,
+ "words": 382166,
+ "seq": 1536,
+ "proven_tokens": 1416,
+ "seed": 1831,
+ "unknown_max": 2,
+ "template_server": "http://127.0.0.1:8082",
+ "system_sha256": "cdb2978b40c6fd5ffd108b8b745b0708766e56850510fc1eb944ff21a345216a",
+ "inputs": {
+  "C:\\Users\\hendr\\hegel-eval\\needle\\passages-dict\\PASSAGES.jsonl": "71d1149c9cbae96b36d349422fc85e1b04f8f70cc9edf72e960ef7264250131d",
+  "C:\\Users\\hendr\\hegel-eval\\needle\\t6a\\BRIEFS.jsonl": "ffdc1c1ed89b6fd347233a50cce54263bd927fa89f88f84d76870c3eb5661b04",
+  "C:\\Users\\hendr\\hegel-eval\\needle\\t6a\\REQUESTS-briefs-0.jsonl": "d8c597601eaed2dfdc9f9ca0fb1ce5645af850652d67e951b1eb6372196b553d",
+  "C:\\Users\\hendr\\hegel-eval\\needle\\t6a\\REQUESTS-briefs-1.jsonl": "444dc8ae744e898c1387f780d76efd14baeddba3a3ddfab900224cd86ab6c791",
+  "C:\\Users\\hendr\\hegel-eval\\needle\\t6a\\REQUESTS-briefs-2.jsonl": "97a998ba0ba388259f0ac811dc8cde8359148917a407eeec5b57af982a54800d"
+ },
+ "TRAIN": "39ca7425d5b94588baff48c84f4597d062e0f3faf9f8d6562b7257f5c64abde5",
+ "HELDOUT": "3c989ef9d1730dafec3edd29ee02b00f5d8548667a8c55d31018fb103cbceee5"
+}
