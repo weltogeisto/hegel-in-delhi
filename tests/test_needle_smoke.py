@@ -26,6 +26,13 @@ class Gate(unittest.TestCase):
         self.assertTrue(ns.deaths(c(copied=1), L, True))
         self.assertTrue(ns.deaths(c(copied=None), L, True))                    # a guard not run does not pass
 
+    def test_a_loop_kills(self):
+        self.assertTrue(ns.deaths(c(loops=1), L, True))
+        self.assertFalse(ns.deaths(c(loops=0), L, True))
+        para = "the universal will is at the same time a particular will in the state. "
+        self.assertGreater(ns.repeated_share(para * 3), ns.LOOP)
+        self.assertEqual(ns.repeated_share("one two three four five six seven eight nine ten"), 0.0)
+
     def test_when_L_has_no_particulars_the_slack_is_the_limit(self):
         base = c(particulars_mean=0.0)
         self.assertFalse(ns.deaths(c(particulars_mean=0.25), base, True))

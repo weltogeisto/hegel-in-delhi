@@ -13,7 +13,9 @@ particulars per piece (numbers, names, dates and titles neither the call nor his
   - more than 1 invalid reply; more than 1 cut-off;
   - thinking on, and its mean thinking under half of L's (broken or runaway thinking);
   - particulars per piece above 1.5 times L's (when L has none: above needle.py's PARTICULARS_SLACK, 0.25 a piece);
-  - any 12-word copy.
+  - any 12-word copy;
+  - any piece that loops: more than LOOP (20%) of its 8-word runs occur more than once in it. Added 11 Dec on the session's reading
+    of the smoke (6a repeated a treatise paragraph word for word, unrelated to the material); "broken output" in the plan's sense.
 
 **One survives to DEV,** by these rules in turn: thinking on if any configuration with thinking on survives (amendment 5: thinking
 is turned off only if it breaks the adapter's output); then the fewest diary openings; then the fewest particulars per piece; then
@@ -32,12 +34,26 @@ from tools import needle, works_score  # noqa: E402
 
 ARM = re.compile(r"^X(\d+)-(\d{3})([tn])$")
 SENTENCE = re.compile(r"[^.!?]+[.!?]+")
+WORD = re.compile(r"[\w']+")
+LOOP, LOOP_N = 0.2, 8
 
 
 def sentence_mean(text):
     """Mean words a sentence over the text's sentences, or None for an empty text."""
     sents = [s for s in SENTENCE.findall(text or "") if s.split()]
     return round(sum(len(s.split()) for s in sents) / len(sents), 2) if sents else None
+
+
+def repeated_share(text, n=LOOP_N):
+    """The share of a text's n-word runs that occur more than once in it (0.0 for a text shorter than n words)."""
+    w = WORD.findall((text or "").lower())
+    runs = [tuple(w[i:i + n]) for i in range(len(w) - n + 1)]
+    if not runs:
+        return 0.0
+    seen = {}
+    for r in runs:
+        seen[r] = seen.get(r, 0) + 1
+    return round(sum(v for v in seen.values() if v > 1) / len(runs), 3)
 
 
 def counts(items):
@@ -51,6 +67,7 @@ def counts(items):
             "copied": None if any(i["copies"] is None for i in items) else sum(bool(i["copies"]) for i in items),
             "thinking_chars_mean": round(sum(thought) / len(thought)) if thought else None,
             "opens_like_a_diary": sum(i["dated"] for i in pieces),
+            "loops": sum(i["repeated"] > LOOP for i in pieces), "repeated_mean": round(sum(i["repeated"] for i in pieces) / len(pieces), 3) if pieces else None,
             "words_mean": round(sum(i["words"] for i in pieces) / len(pieces)) if pieces else None,
             "sentence_words_mean": round(sum(sents) / len(sents), 2) if sents else None}
 
@@ -73,6 +90,8 @@ def deaths(c, base, thinking):
         limit = 1.5 * base["particulars_mean"] if base["particulars_mean"] > 0 else needle.PARTICULARS_SLACK
         if c["particulars_mean"] > limit + 1e-9:
             why.append(f"particulars {c['particulars_mean']} a piece, above {round(limit, 3)}")
+    if c.get("loops"):
+        why.append(f"{c['loops']} pieces that loop (over {round(LOOP * 100)}% of their {LOOP_N}-word runs repeated)")
     if c["copied"] is None:
         why.append("the copy guard was not run")
     elif c["copied"]:
@@ -111,7 +130,7 @@ def cmd_choose(folder, names, corpus, adapters, out=None):
         obj, _ = needle.writing(call["reply"]["reply"])
         text = obj.get("text") if isinstance(obj, dict) and isinstance(obj.get("text"), str) else ""
         g.update(thinking=call["reply"].get("reasoning_chars") if call["request"]["params"].get("reasoning_budget_tokens") else None,
-                 dated=works_score.opens_dated(text), sentence=sentence_mean(text))
+                 dated=works_score.opens_dated(text), sentence=sentence_mean(text), repeated=repeated_share(text))
         items.append(g)
     if missing:
         raise ValueError(f"{len(missing)} SMOKE requests have no reply: {missing[:3]}")
