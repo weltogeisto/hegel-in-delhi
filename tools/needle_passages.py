@@ -65,11 +65,22 @@ FRONT = re.compile(r"\b(?:translator'?s?|index|table of contents|appendix|errata
 NOTE = re.compile(r"^(?:Note|Hfote|Kote|Nole)\.")      # a Note (Hegel's Remark) opens: the scan lost or changed the dash after it at times
 ADDITION = re.compile(r"^Addition\.")
 _ENUM = r"[(\[]?(?:[IVXLC]{1,4}|[a-zA-Zα-ω]|\d{1,3})[.)\]]"   # an outline's mark: "(a)", "a.", "II.", "(γ)", "(1)"
-SECTION = re.compile(r"^[^\w§]*(?:" + _ENUM + r"\s+[^§\n]{0,100}?[.:—-]\s*)?(§)\s*(\d+)")   # "§ 132.", ". § 132.", "(a) Police. § 231."
-NUMBERED = re.compile(r"^[^\w]*(\d{1,3})\.\s")        # a section whose § the scan lost: "112. (c) Though I preserve ...", ". 132. It is"
+_HEADMARK = r"(?:" + _ENUM + r"|\([^)\s.]{1,3}\))"   # and the marks the scans spoilt or the books double: "(/3)" for (β), "(αα)", "(gg)"
+SECTION = re.compile(r"^[^\w§]*(?:" + _ENUM + r"\s+[^§\n]{0,100}?[.:—-]\s*)?(§)\s*(\d+)\s*\.")
+#   "§ 132.", ". § 132.", "(a) Police. § 231.": a section opens with its number and a stop; a cross-reference has none ("(§ 54) treats
+#   this", "1. Property-right: § 41 already proved": Neon's third review of #259, Finding 2)
+NUMBERED = re.compile(r"^([^\w]*)(\d{1,3})\.\s+(\([^)\s]{1,3}\)|[—–-])?")
+#   a section whose § the scan lost: "112. (c) Though I preserve ...", ". 132. It is", "■ 228. When", "268. — The state"; group 1 is what
+#   the lost § left before the number, group 3 an outline's mark or a dash after it
 LAST_SECTION = 360                                   # the Philosophy of Right has §§ 1-360
-SUBHEAD = re.compile(r"^" + _ENUM + r"\s+\S")         # "(b) Cognition in general.", "a. The Notion of Development.", "(γ) Sensibility."
+SMALL_SECTION = 20         # a number below this may be an item of a list inside a Note ("§ 2. ... Note. ... 3. Third point"): it is read
+#                            as a lost § only with a mark before it or an outline's mark or a dash after it ("7. (γ) The will is ...")
+SUBHEAD = re.compile(r"^" + _HEADMARK + r"\s+\S")         # "(b) Cognition in general.", "a. The Notion of Development.", "(γ) Sensibility."
 SUBHEAD_WORDS = 12
+INLINE_HEAD = re.compile(r"^(" + _HEADMARK + r")\s+([A-ZÄÖÜ][^.!?:;\"“”]{0,120}?)\.(?=\s+[A-ZÄÖÜ\"“‘'(\[§]|$)")
+#   an outline's subheading that runs on into its paragraph: "2. Natural Philosophy. In his system Heraclitus did not rest content ..."
+TITLE_SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "its", "of", "on", "or", "the", "to", "with", "his",
+               "their", "upon", "under", "between"}   # the small words a title leaves in small letters
 NUMBER = re.compile(r"\d[\d,.]*\d|\d")              # any figure, inside a word too (6th, a footnote's 6)
 YEAR = re.compile(r"\b1[0-9]{3}\b|\b[0-9]{1,4}\s*(?:B\.\s*C|A\.\s*D)\b")
 _UNITS = (r"(?:years?|days?|months?|weeks?|hours?|generations?|times|men|people|peoples|nations?|books?|volumes?|empires?|tribes?|"
@@ -88,7 +99,12 @@ TITLE = re.compile(r"[\"“]\s*[A-Z][^\"”]{0,400}[\"”]?|(?<![A-Za-z])['‘][
 CAPITAL = re.compile(r"\b[A-ZÄÖÜÆŒ][a-zäöüßéèæœ]+(?:['’-][a-zäöüßéèæœ]+)*")   # any capitalised word, a sentence's first included
 NOT_NAMES = {"God", "Lord"}
 TEXT_MARKS = set(".,;:!?'\"()[]-—–“”‘’&§*%=+")   # what a clean passage holds besides letters, figures and spaces ("/" only between figures)
-START = re.compile(r"^(?:" + _ENUM + r"\s+)?[\"“‘'(\[]*[A-ZÄÖÜÆŒ0-9§]")   # a sentence, or an outline's item ("a. By the above ...")
+WHOLE_START = re.compile(r"^(?:" + _ENUM + r"\s+)?[\"“‘'(\[]*[A-ZÄÖÜÆŒ0-9§]")   # a sentence, or an outline's item ("a. By the above ...")
+START = re.compile(r"^(?:(?:" + _HEADMARK + r"|\(\d{1,3}\.\))(?:\s*[—–-]+)?\s+){0,2}[\"“‘'(\[]*[A-ZÄÖÜÆŒ§]")
+#   and a figure only as an outline's mark ("(1) The first ...", "(1.) The abstract ...", "7. (γ) The will ...", "56. (/3) When ...",
+#   "268. — The state ..."): "42 the rest of the sentence", "264 The individuals" (a lost § without its stop) and "7^6 Phenomenology of
+#   Mind purity" (a page's head) are torn (Neon's third review of #259, Finding 3). A passage must pass both, so this only tears more
+#   than WHOLE_START did. A small letter's mark stays an item ("d. The Four (τετράς) is the triad"): on this shelf every one is.
 END = re.compile(r"[.!?][\"'”’)\]]*$")
 END_INSIDE = re.compile(r"(?:[.!?:;]|--|—|–)[\"'”’)\]]*$")   # inside a passage a paragraph may also lead on: "... three parts:"
 BROKEN = re.compile(r"\b([a-z]+)-{1,2}\s+([a-z]+)\b")   # a word the scan broke at a line's end: "de-- struction"
@@ -105,6 +121,8 @@ CLEAN = ("wallace-logic", "wallace-mind", "bosanquet-art")   # proofread texts (
 SAFE_SLIPS = (("h", "li"), ("li", "h"), ("vv", "w"), ("vp", "w"), ("av", "w"), ("vr", "w"), ("ii", "u"), ("ii", "n"), ("rn", "m"),
               ("xm", "un"), ("im", "un"), ("mn", "um"), ("fi", "ff"), ("lf", "ff"))      # the scans' own slips: they rarely make an English word
 CAPITAL_SLIPS = (("h", "li"), ("k", "li"), ("av", "w"), ("vv", "w"), ("vp", "w"))   # the slips of a capital: Hfe, Kght, AVhat, VVe
+E_MIN = 4                  # a capital R the scans read as E (Eeason, Eome) is mended only in a word this long: Eio, Eep, Eed stay
+NAME_MIN = 2               # a name the corpus spells with R stands at least this often in its capital (Raschid, Rechts)
 RISKY_SLIPS = (("h", "b"), ("b", "h"), ("m", "rn"), ("cl", "d"), ("o", "e"), ("a", "n"), ("i", "l"), ("l", "i"), ("id", "ul"), ("c", "e"),
                ("e", "c"), ("ti", "h"), ("u", "n"), ("n", "u"), ("j", "f"), ("k", "li"), ("ui", "in"), ("iu", "in"))
 SLIPS = SAFE_SLIPS + RISKY_SLIPS
@@ -145,15 +163,36 @@ def read(source):
 
 
 # ── cutting ─────────────────────────────────────────────────────────
+def inline_subheading(para):
+    """The length of an outline's subheading that opens a paragraph, standing alone or running on into its text ("2. Natural
+    Philosophy. In his system Heraclitus ...", "3. RESULTS OBTAINED WITH RESPECT TO THE NOTION OF THE HISTORY OF PHILOSOPHY."), or 0:
+    an outline's mark, then at most SUBHEAD_WORDS words ending on a stop, every one capitalised but the small words of TITLE_SMALL and
+    one at least five letters long ("2. Jo. Jac. Bruckeri Historia" is a book, not a heading). On this shelf such subheadings open
+    their paragraphs; inside a paragraph the same shape is the text's own list ("4. Of Husband and Wife. 5. Of Friend and Friend.") or
+    an abbreviation ("Comment. Eleat. P. I."), so only the opening is read (Neon's third review of #259, Finding 3)."""
+    m = INLINE_HEAD.match(para)
+    if not m:
+        return 0
+    ws = m.group(2).split()
+    content = [w for w in ws if w.lower() not in TITLE_SMALL]
+    if (len(ws) > SUBHEAD_WORDS or not content or not all(w[0].isupper() for w in content)
+            or not any(len(re.sub(r"\W", "", w)) >= 5 for w in content)):
+        return 0
+    return m.end()
+
+
 def segments(text, dyde=False):
     """[(heading, [(paragraph, occasional)])]: the paragraphs of a cleaned work under each heading. occasional is True for a paragraph
-    inside a Note or an Addition (dyde-right only), carried on until the next section opens."""
-    out, h1, h2, state, last = [], "", "", False, 0
+    inside a Note or an Addition (dyde-right only), carried on until the next section opens. A section opens with "§ n." where n
+    is beyond the last "§" that opened one (a cross-reference has no stop after its number, or points back), or with a number whose
+    § the scan lost where the next section is due (see NUMBERED, SMALL_SECTION). An outline's subheading breaks the passages and is
+    not kept, standing alone (SUBHEAD) or opening a paragraph (inline_subheading)."""
+    out, h1, h2, state, last, last_mark = [], "", "", False, 0, 0
     cur = None
     for para in (p.strip() for p in text.split("\n\n")):
         if not para:
             continue
-        s = m = n = None
+        took = False
         if re.search(r"(?m)^#{1,6} ", para) and not re.match(r"#{1,6} ", para):
             raise ValueError(f"a heading inside a paragraph: {para[:80]!r}")
         if re.match(r"#{1,6} ", para):
@@ -169,21 +208,34 @@ def segments(text, dyde=False):
             continue
         if dyde:
             s, m = SECTION.match(para), NUMBERED.match(para)
-            n = int(s.group(2)) if s else int(m.group(1)) if m else None
             if NOTE.match(para) or ADDITION.match(para):
                 state = True
-            elif (s and n <= LAST_SECTION) or (m and last < n <= min(last + 12, LAST_SECTION)):   # a lost § only where it is due
+            elif s:
+                n = int(s.group(2))
+                took = last_mark < n <= LAST_SECTION     # forward of the last "§" mark: a cross-reference points back
+            elif m:
+                n = int(m.group(2))
+                took = (last < n <= min(last + 12, LAST_SECTION)   # a lost § only where it is due,
+                        and (n >= SMALL_SECTION or bool(m.group(1)) or bool(m.group(3))))   # and a small number only with a mark
+            if took:
                 state, last = False, n
                 if s:
+                    last_mark = n
                     para = para[s.start(1):]             # "(a) Police. § 231. Law." keeps its section, not its outline heading
         flat = " ".join(para.split())
-        if SUBHEAD.match(flat) and words(flat) <= SUBHEAD_WORDS and not (dyde and n is not None and last == n):
+        if SUBHEAD.match(flat) and words(flat) <= SUBHEAD_WORDS and not took:
             cur = None                                   # a subheading inside a chapter: the passages break there, and it is not kept
             continue
+        k = 0 if took else inline_subheading(flat)
+        if k:
+            cur = None                                   # a subheading that opens its paragraph: the same, and its text goes on
+            flat = flat[k:].strip()
+            if not flat:
+                continue
         if cur is None:
             cur = (", ".join(x for x in (h1, h2) if x), [])
             out.append(cur)
-        cur[1].append((" ".join(para.split()), state))
+        cur[1].append((flat, state))
     return out
 
 
@@ -258,13 +310,28 @@ def torn(text, inside=False):
     """True when a passage does not begin as a sentence (or an outline's item) begins, or does not end on a sentence's end: the scan
     split a paragraph there, and such a passage stays out of the rows. inside: a paragraph within a passage, which may also end on a
     colon, a semicolon or a dash that leads on to the next ("... the words of the poet are true:")."""
-    return not START.match(text) or not (END_INSIDE if inside else END).search(text)
+    return not (WHOLE_START.match(text) and START.match(text)) or not (END_INSIDE if inside else END).search(text)
 
 
 def vocabularies():
     """({word: count} of the proofread texts, {word: count} of the whole English shelf), folded."""
     count = {sid: Counter(re.findall(r"[a-z]+", shelf.fold(read(sid)))) for sid in SOURCES + WAITING}
     return sum((count[s] for s in CLEAN), Counter()), sum(count.values(), Counter())
+
+
+def shelf_forms():
+    """{word: count} of the English shelf's words as they are written (Rome, rome and ROME apart), not folded: what the books spell
+    in a capital and never in small letters is a name."""
+    return sum((Counter(re.findall(r"[A-Za-z]+", read(sid))) for sid in SOURCES + WAITING), Counter())
+
+
+def german_words():
+    """{word: count} of his German books on the shelf (tools/corpus.py: the German works on his shelf), folded. A capitalised word
+    an English book quotes from the German (Eule, Eisen, Eile) is German when his German books use it at least as often as the word
+    an R would make of it; and they spell "Rechts" and "Restauration" with the R that the English scans read as E."""
+    import corpus
+    ids = [w["id"] for w in corpus.WORKS if w["lang"] == "de" and w["shelf"]]
+    return sum((Counter(re.findall(r"[a-z]+", shelf.fold(read(sid)))) for sid in ids), Counter())
 
 
 def dictionary(path=DICT):
@@ -310,7 +377,7 @@ def sentence_start(text, i):
     return not before or before[-1] in ".!?:—"
 
 
-def mend_slips(text, clean, cache, whole=None, dic=None):
+def mend_slips(text, clean, cache, whole=None, dic=None, forms=None, german=None):
     """(text, [[from, to]]) for a passage of a scanned book:
     - a word broken at a line's end ("de-- struction") is joined when the whole word stands on the shelf;
     - a word the proofread texts never use is mended to a word one slip of the scan away that they use at least SLIP_MIN times (or,
@@ -323,8 +390,12 @@ def mend_slips(text, clean, cache, whole=None, dic=None):
     - a capitalised word inside a sentence may be a name: it is mended only where the scan read li as H or K at its start (Httle:
       little, Kght: light), written lowercase then, or W as AV or VV (AVhat: What), which keeps its capital; capitals stay capitals.
     With an English word list (dic, see dictionary): a word on it is not mended (tier, jar, homo, fiat; but see protected), and a mend may also land on a
-    word of the list that the shelf uses (once for a safe slip, SLIP_MIN times for a risky one): nobihty: nobility, sohtary: solitary."""
+    word of the list that the shelf uses (once for a safe slip, SLIP_MIN times for a risky one): nobihty: nobility, sohtary: solitary.
+    With it too, a capital R the scans read as E is mended (see r_for_e: Eoman: Roman, Eeason: Reason, EOME: ROME); forms (shelf_forms)
+    and german (german_words) tell the names and the German words."""
     whole = whole if whole is not None else clean
+    forms = forms if forms is not None else Counter()
+    german = german if german is not None else Counter()
     english = (lambda v, n: v in dic and whole[v] >= n) if dic is not None else (lambda v, n: False)
 
     def protected(low):
@@ -373,16 +444,72 @@ def mend_slips(text, clean, cache, whole=None, dic=None):
             cache[key] = best
         return cache[key]
 
+    def german_word(e_low, r_low):
+        """True when his German books use the E's word at least as often as the R's (Eule, Eisen, Eile: not Eeligion, Eechts)."""
+        return german[e_low] > 0 and german[e_low] >= german[r_low]
+
+    def f_word(f_low, f_title):
+        """True when an F read as E makes a word too, one the shelf uses (Eather: Father or Rather; Eace: Face or Race)."""
+        return (dic is not None and f_low in dic and whole[f_low] >= 1) or forms[f_title] >= 1
+
+    def r_word(e_low, e_title, r_low, r_title):
+        """True when the R's word is a word his corpus spells with R more often than the E's: English (dic) and used on the shelf
+        more often than the E's word; or a name (in its capital at least NAME_MIN times on the English shelf, never in small
+        letters: Raschid); or a word of his German books (Rechts, Restauration)."""
+        if r_low in dic:
+            return whole[r_low] + german[r_low] > whole[e_low]
+        if forms[r_title] >= NAME_MIN and forms[r_low] == 0 and forms[r_title] > forms[e_title]:
+            return True
+        return german[r_low] >= NAME_MIN and german[r_low] > german[e_low]
+
+    def r_for_e(w):
+        """The word a capital R the scans read as E spoilt, or None (Neon's third review of #259; Eoman, Eeason, Eevolution stood in
+        Training 6a's targets). Only with dic, in words of E_MIN letters or more, and never a word that is English, on KEEP, in the
+        proofread texts or German (german_word), nor where an F read as E makes a word too (f_word):
+        - a capitalised word: E at its head read for R, when the R's word passes r_word (Eome: Rome, Eousseau: Rousseau, Easchid:
+          Raschid, Eechts: Rechts), or when the R's word is itself a slip that target mends into an English word beginning with r
+          (Eeahty: Reahty: Reality; Eehgion: Religion);
+        - a word in capitals: an E read for R at one place only, where the R makes an English word the shelf uses more often
+          (THIED: THIRD, WOELD: WORLD, OEIENTAL: ORIENTAL); two such places leave it alone."""
+        if dic is None or len(w) < E_MIN or "E" not in w:
+            return None
+        key = ("\0E", w)
+        if key not in cache:
+            low, to = w.lower(), None
+            if low not in dic and low not in KEEP and not clean[low]:
+                if w[0] == "E" and w[1:].islower():
+                    r_low, r_title = "r" + low[1:], "R" + w[1:]
+                    if german_word(low, r_low) or f_word("f" + low[1:], "F" + w[1:]):
+                        pass
+                    elif r_word(low, w, r_low, r_title):
+                        to = r_title
+                    else:
+                        v = target(r_low, False)         # the R's word spoilt again
+                        if v and v[0] == "r" and v in dic and whole[v] > whole[low] and not f_word("f" + v[1:], "F" + v[1:]):
+                            to = v.capitalize()
+                elif w.isupper():
+                    places = [i for i, c in enumerate(w) if c == "E" and (low[:i] + "r" + low[i + 1:]) in dic]
+                    if len(places) == 1:
+                        i = places[0]
+                        r_low, f_low = low[:i] + "r" + low[i + 1:], low[:i] + "f" + low[i + 1:]
+                        if (whole[r_low] > whole[low] and not german_word(low, r_low)
+                                and not f_word(f_low, f_low.capitalize()) and not forms[f_low.upper()]):
+                            to = w[:i] + "R" + w[i + 1:]
+            cache[key] = to
+        return cache[key]
+
     def fix(m):
         w = m.group(0)
-        inside_capital = w[0].isupper() and not w.isupper() and not sentence_start(m.string, m.start())
-        to = target(w.lower(), inside_capital, w.islower())
+        to = r_for_e(w)
         if to is None:
-            return w
-        if w.isupper() and len(w) > 1:
-            to = to.upper()
-        elif w[0].isupper() and not (inside_capital and to[0] == "l"):   # Httle: little; AVhat: What
-            to = to.capitalize()
+            inside_capital = w[0].isupper() and not w.isupper() and not sentence_start(m.string, m.start())
+            to = target(w.lower(), inside_capital, w.islower())
+            if to is None:
+                return w
+            if w.isupper() and len(w) > 1:
+                to = to.upper()
+            elif w[0].isupper() and not (inside_capital and to[0] == "l"):   # Httle: little; AVhat: What
+                to = to.capitalize()
         mends.append([w, to])
         return to
 
@@ -491,9 +618,9 @@ def build_exclude(sources, out):
         entries.append({"what": s["what"], "path": s["path"], "rule": s["rule"], "include": include, "skip": skip,
                         "note": s.get("note", ""), "files": files})
     body = json.dumps({"format": 1, "run_words": RUN, "entries": entries}, indent=1, ensure_ascii=False) + "\n"
-    Path(out).write_text(body, encoding="utf-8")
+    Path(out).write_text(body, encoding="utf-8", newline="\n")
     digest = sha(body)
-    Path(str(out) + ".sha256").write_text(digest + "\n", encoding="utf-8")
+    Path(str(out) + ".sha256").write_text(digest + "\n", encoding="utf-8", newline="\n")
     return digest
 
 
@@ -613,6 +740,12 @@ def apply_exclude(rows, entries, n=RUN):
 
 
 # ── the command ─────────────────────────────────────────────────────
+def r_for_e_mend(a, b):
+    """True when a mend [a, b] read an E of the scan as R (Eoman: Roman, Eeahty: Reality, THIED: THIRD)."""
+    return (a[:1] == "E" and b[:1] == "R") or (a.isupper() and len(a) == len(b) and
+                                              [(x, y) for x, y in zip(a, b) if x != y] == [("E", "R")])
+
+
 def make(exclude=None, dic_path=DICT):
     """(passages, summary)."""
     import corpus
@@ -627,6 +760,7 @@ def make(exclude=None, dic_path=DICT):
     judged = {w["id"]: w for w in corpus.judge({sid: [(i, c[1]) for i, c in enumerate(cs)] for sid, cs in cut_works.items()}, later)}
     clean, whole = vocabularies()
     dic = dictionary(dic_path)
+    forms, german = shelf_forms(), german_words()
     mend_cache, suspect_cache = {}, {}
     entries, ex_digest = load_exclude(exclude) if exclude else ([], None)
     out, summary = [], {"sources": {}, "lo": LO, "hi": HI, "run_words": RUN, "exclude_sha256": ex_digest,
@@ -637,7 +771,8 @@ def make(exclude=None, dic_path=DICT):
         cands = cut_works[sid]
         for n, (i, judged_text) in enumerate(judged[sid]["passages"]):
             head, before, occ, tear = cands[i]
-            text, mends = (judged_text, []) if sid in CLEAN else mend_slips(judged_text, clean, mend_cache, whole, dic)
+            text, mends = ((judged_text, []) if sid in CLEAN
+                           else mend_slips(judged_text, clean, mend_cache, whole, dic, forms, german))
             slip_pairs.update(f"{a.lower()}>{b.lower()}" for a, b in mends)
             pen = "occasional" if sid in OCCASIONAL or (sid == "dyde-right" and occ >= 0.5) else "systematic"
             row = {"id": f"{sid}:{n}", "source": sid, "heading": head, "words": words(text), "sha256": sha(text), "pen": pen,
@@ -667,6 +802,7 @@ def make(exclude=None, dic_path=DICT):
         w, rows = judged[sid], [r for r in out if r["source"] == sid]
         summary["sources"][sid] = {"cut": len(cut_works[sid]), "kept": len(rows), "dropped": w["dropped"], "mended_words": w["mended"],
                                    "scan_mends": sum(len(r["scan_mends"]) for r in rows),
+                                   "r_for_e": sum(r_for_e_mend(a, b) for r in rows for a, b in r["scan_mends"]),
                                    "words": sum(r["words"] for r in rows), "bare": sum(r["bare"] for r in rows),
                                    "excluded": sum(bool(r["excluded"]) for r in rows), "debris": sum(bool(r["debris"]) for r in rows),
                                    "torn": sum(r["torn"] for r in rows), "scan_suspects": sum(bool(r["scan_suspects"]) for r in rows),
@@ -681,6 +817,7 @@ def make(exclude=None, dic_path=DICT):
                         "scan_suspects": sum(bool(r["scan_suspects"]) for r in out),
                         "unknown_over": sum(len(r["unknown"]) > UNKNOWN_MAX for r in out),
                         "scan_mends": sum(len(r["scan_mends"]) for r in out),
+                        "r_for_e": sum(r_for_e_mend(a, b) for r in out for a, b in r["scan_mends"]),
                         "usable": sum(usable(r) for r in out),
                         "usable_bare": sum(usable(r) and r["bare"] for r in out),
                         "usable_by_pen": dict(Counter(r["pen"] for r in out if usable(r)))}
@@ -694,9 +831,9 @@ def cmd_passages(out_dir, exclude=None, dic_path=DICT):
     out_dir.mkdir(parents=True, exist_ok=True)
     rows, summary = make(exclude, dic_path)
     body = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-    (out_dir / "PASSAGES.jsonl").write_text(body, encoding="utf-8")
+    (out_dir / "PASSAGES.jsonl").write_text(body, encoding="utf-8", newline="\n")
     summary["passages_sha256"] = sha(body)
-    (out_dir / "SUMMARY.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    (out_dir / "SUMMARY.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
     return summary
 
 

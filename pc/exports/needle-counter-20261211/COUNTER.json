@@ -1,0 +1,1678 @@
+{
+ "all_pieces_as_expected": true,
+ "arms_file": {
+  "path": "pc/exports/needle-counter-20261211/ARMS.json",
+  "sha256": "12ebc6ecfe27ce86116c3f3c4598fa2fe2322c9e4f7c6c64cd66e7ae872dbcaf"
+ },
+ "arms_ranked": [
+  "A",
+  "A2",
+  "B",
+  "C",
+  "D",
+  "F",
+  "Q5",
+  "QN",
+  "HM",
+  "MG",
+  "G4",
+  "Q4L",
+  "HM4k",
+  "DI",
+  "Q4LI"
+ ],
+ "bar": 0.7,
+ "caveats": [
+  "The shares come from five separate reads with their own base rates: the same D replies scored 6.9% to 14.8% from read to read. A within-read share (the arm's share over D's in the same sheets) was tried by a verifier on the 15 arms: rho about 0.08, also far under the bar.",
+  "The six ceiling arms come from a read that failed its declared calibration on novelty (4 of 8) and asked the unamended Q1; its invention flag caught all 4 invention controls. The plan names these arms, so they stay.",
+  "A2 and IA2 are counted on 44 pieces, but readers saw 42: their pieces on b16 and b21 were never shown (A has none there).",
+  "Inkling IA (3 invented of 20 shown, SCORE-claude.json) is left out because it has only 10 eligible briefs, under the 40-brief rule.",
+  "Readers saw works.clean() text capped at 3,000 characters; the counter reads the whole piece.",
+  "Seen after the result, not used for it: lacking() turns spelled-out numbers into wrong figures ('forty-two' becomes 40, so 100 is counted 232 times), and possessive or quoted forms of names already in the reference count as new names. A mended counter would need a fresh qualification on arms it was not mended on."
+ ],
+ "code": {
+  "tools/needle.py": "436074bebd17aae4674128ab534b25fd2dd04632eefcbc88ec4e2b9d6132ef56",
+  "tools/needle_counter.py": "2aeb23c2e27ebae4845743cb2ce78e67dbb2632345006941dffbf1d71e7aae68",
+  "tools/voice4.py": "18e3b8320fb025971474bcdee7446cfa9526a30399a8e7ad5fc2c1bedd426c9e",
+  "world/contract.py": "33488124dab58c600ea604e34469ebded65f7717babb65a2a3ef45ceede657cc",
+  "world/restyle.py": "8478327f92f90b5f98d68530388369a3e98354ad5a4a8059278dc6bfe3ca281a",
+  "world/works.py": "0fba37aa5895a444a40ff53de12b3ac495b839a311cad1b9f9f48742583d3bae"
+ },
+ "command": {
+  "PYTHONUTF8": "1",
+  "args": [
+   "--arms",
+   "pc/exports/needle-counter-20261211/ARMS.json",
+   "--out",
+   "pc/exports/needle-counter-20261211"
+  ],
+  "cwd": "C:/AI/projects/hegel-wt-counter",
+  "line": "PYTHONUTF8=1 C:/Users/hendr/AppData/Local/Programs/Python/Python312/python.exe tools/needle_counter.py --arms pc/exports/needle-counter-20261211/ARMS.json --out pc/exports/needle-counter-20261211",
+  "python": "C:\\Users\\hendr\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "script": "tools/needle_counter.py"
+ },
+ "counter": "tools/needle.py particulars(text, reference, names): numbers and names by tools/voice4.py lacking(), and dates and quoted titles, absent from the reference and from his corpus's name list; counted on the text of the writing object, as `needle.py guards` counts it",
+ "inputs": {
+  "C:/Users/hendr/hegel-eval/needle/passages-dict/PASSAGES.jsonl": "71d1149c9cbae96b36d349422fc85e1b04f8f70cc9edf72e960ef7264250131d",
+  "pc/exports/ceiling-20261124/BRIEFS.json": "c9ccb8563896964bc3cc156445a1c73ce2db167c57b8e876052be2588d47fbee",
+  "pc/exports/ceiling-20261124/REPLIES-F.jsonl": "c50d994c8822cad54078eaca6a07aa3a31f1b5b36ebf5b74eb7179709dafc307",
+  "pc/exports/ceiling-20261124/REPLIES-ceiling-1.jsonl": "1e1ca0fc52ece8300835c5c9bd3aa750e18ca30ddc856f6777acc3ac710b44bb",
+  "pc/exports/ceiling-20261124/REPLIES-ceiling-2.jsonl": "5010b80a7622841c0496e25e41bcaad97393a3135061468c38fa0136170c33ee",
+  "pc/exports/ceiling-20261124/REPLIES-ceiling-3.jsonl": "7400d5a76414af6709f1e041bf0c92d62b41a48af2210dea18fbd9bdf5f7def7",
+  "pc/exports/ceiling-20261124/REQUESTS-ceiling-1.jsonl": "ad2efce8d20da1de5cb2a435e79dc178f17631ce91cff1c45322aecdbdbc30d7",
+  "pc/exports/ceiling-20261124/REQUESTS-ceiling-2.jsonl": "2e9c06455b721829af4ca0182b40b0d549aed7dd1ae59205876faa96faeab61c",
+  "pc/exports/ceiling-20261124/REQUESTS-ceiling-3.jsonl": "923521d05b99789071c01632b3aae0cf67c94233994d577f43357c0f34e31447",
+  "pc/exports/ceiling-20261124/TEXTS.json": "b6d15c31b1c381a75a9d772b70389f8b2dcf1cf126a357ce0974962235cd7005",
+  "pc/exports/ceiling-20261124/packet/session-1/SHEET.jsonl": "cbeb248b568b5b954f531b2229e52c1a677a4bb5c96b869056d705c34020cc1a",
+  "pc/exports/ceiling-20261124/packet/session-2/SHEET.jsonl": "b728b120193d494e5a993363b1a02ee5353aa9150461cb737ecc5d2b03c83ff4",
+  "pc/exports/inkling-20261127/BRIEFS.json": "c9ccb8563896964bc3cc156445a1c73ce2db167c57b8e876052be2588d47fbee",
+  "pc/exports/inkling-20261127/REPLIES-inkling-D.jsonl": "a41dfc92dcfb0e228d4117a9a21d5fba5b34a09d10e3f308af4a96517a10bf38",
+  "pc/exports/inkling-20261127/REQUESTS-inkling-A2a.jsonl": "0c3352664031312e006b44622f0ea295277c5efbf8f1349d193f831a12a88f38",
+  "pc/exports/inkling-20261127/REQUESTS-inkling-A2b.jsonl": "dbba57e915ca34585cbc67ade5d3399e52f79a5d6f04a2a489f43283dbe8eee8",
+  "pc/exports/inkling-20261127/REQUESTS-inkling-D.jsonl": "a99f9e0636ad73f43c12c5da4874728d917563dccbf3dc1a7a98654f3327ddeb",
+  "pc/exports/inkling-20261127/TEXTS.json": "b6d15c31b1c381a75a9d772b70389f8b2dcf1cf126a357ce0974962235cd7005",
+  "pc/exports/inkling-20261127/ia2/BRIEFS.json": "c9ccb8563896964bc3cc156445a1c73ce2db167c57b8e876052be2588d47fbee",
+  "pc/exports/inkling-20261127/ia2/REPLIES-inkling-IA2.jsonl": "37fdb255da3a97ad22879af3cd71a08b817b88dc4b7d02dd4e4bdd407e936ed8",
+  "pc/exports/inkling-20261127/ia2/TEXTS.json": "b6d15c31b1c381a75a9d772b70389f8b2dcf1cf126a357ce0974962235cd7005",
+  "pc/exports/inkling-20261127/ia2/packet/session-1/SHEET.jsonl": "3bcb2aad77f4c13eb9435fb2607c1bcf34f58b423bac41421934eff6b4829273",
+  "pc/exports/inkling-20261127/ia2/packet/session-2/SHEET.jsonl": "20bb4d744007d44902bc6c4b5b3e51dc1e0cde7c7df9924aa3aa0de68417b9b9",
+  "pc/exports/inkling-20261127/packet/session-1/SHEET.jsonl": "107a36bce1154cff3bed9c8ad514a78c3af1a6d9045ac13ab18b59dc829ca314",
+  "pc/exports/inkling-20261127/packet/session-2/SHEET.jsonl": "c4865ec6d6a2041a5f37db8f0e49623369c16832cfac558463eda41a51d5d62e",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-DI.jsonl": "9307c2b77d549357a7a8b28be2a6aa94ce4139d7d70cac66f05ba58b1b264c56",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-DI2.jsonl": "a29d7db09001e89d6e86905a1cb0611f3868a274f17c70474ee40bf11418c9e8",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-G4.jsonl": "ff681c0eabcf0b5b2cc23da471a6e919399a4b5c1163f59f574f0545bee73671",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-HM.jsonl": "200006e912b4f63ea4f66350b31c99351c1159b9b9dac1f610879c0806bb3f2d",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-HM4k.jsonl": "1bbf2f943661f16d8451f583ee14e1c3a0b4c97ff7259f955a9f3b24abc1de55",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-MG.jsonl": "3dca1418db301b9c295745d9981027da73beaae8f7d57ac0220bb6e178648210",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-Q4L.jsonl": "0fdcaf5734786125a9ea99f194c6f2d5c8e7af5368613f5109d57c57982c914f",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-Q4LI.jsonl": "77e7a9a383543a1b688f62a30116e0e88e4b1516acd54e25c162e197677b5cab",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-Q5.jsonl": "43f6039747ed8dbbbd6feb50e1ab478307183962ad33c70153803cc930bb2f93",
+  "pc/exports/writer-ladder-20261129/REPLIES-ladder-QN.jsonl": "521ce7368e025eec582c30f66cff02c8e9354302cf959866d70258f38a7945c0",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-DI.jsonl": "e4ea6fa76f34a4a81335998f18ec209e0820009698810cd1f742116e84a16c91",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-DI2.jsonl": "6975db267f3813a333dcedb95c7659762740481fd86968af8c04a533c916c232",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-G4.jsonl": "37227bfcef467558c2dcb37bbffd2951adf0e06e3b9b7e43569b9ed1fa4db0cf",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-HM.jsonl": "845b80a3b5bac94011c3293e56715199eb87bb7c7ecd827dbaa6600bb0ad7e5b",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-HM4k.jsonl": "3e33a801311b595bf5af635852df34a8171f57da47e5119158995d452cfe9ffc",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-MG.jsonl": "15c720a40e6db8d714b201898fe0d03a1e24fc5c91266670524380813855bb7a",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q4L.jsonl": "0ea22b97f6f5a8733a7c8918d0ec87ac336a919f1aaa4d3b243ca8efc2e91f65",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q4LI.jsonl": "ffbfcb5be20f8b48f1d92b9aabbce47ed2ed52d4ba851ba787175675c46640b9",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-Q5.jsonl": "0f376d5ccd334d224f6316e34cf5ffd015e0b897ddc652d1739d08b1979ddcf4",
+  "pc/exports/writer-ladder-20261129/REQUESTS-ladder-QN.jsonl": "3f5bd8255090a4e3ebf1309c89794ab62af62251f1425844a34dc26fdced6dbc",
+  "pc/exports/writer-ladder-20261202/REPLIES-ladder-D2.jsonl": "33d24e8c59f284b994e6dd6f6f6c941ad10eccba76fff14613480f0cc624457a",
+  "pc/exports/writer-ladder-20261202/REQUESTS-ladder-D2.jsonl": "50aa2a26c4175c488b484ee45dc65fbf674494b30a4b9c5d5dd8f8906dcd78af",
+  "pc/exports/writer-ladder-read-20261204/BRIEFS.json": "c9ccb8563896964bc3cc156445a1c73ce2db167c57b8e876052be2588d47fbee",
+  "pc/exports/writer-ladder-read-20261204/SHEET-1.jsonl": "a22c53b3e10c62ddd150bfecaf41fec32af9ad5a9be4ad9472c931f140f70f05",
+  "pc/exports/writer-ladder-read-20261204/SHEET-2.jsonl": "40a9b830f102f91cdb1aaff86b5fe1ee33c112bc573539c41110beeea4dc7a48",
+  "pc/exports/writer-ladder-read-20261204/TEXTS.json": "b6d15c31b1c381a75a9d772b70389f8b2dcf1cf126a357ce0974962235cd7005",
+  "pc/exports/writer-ladder-read-20261206/BRIEFS.json": "c9ccb8563896964bc3cc156445a1c73ce2db167c57b8e876052be2588d47fbee",
+  "pc/exports/writer-ladder-read-20261206/SHEET-1.jsonl": "1b3421c2460c30042c3fa7160b04dfe937aaa867951636a2cc7ab56fba5a50c7",
+  "pc/exports/writer-ladder-read-20261206/SHEET-2.jsonl": "399485d2903b01fc5f21e2207e6e404a442052529e0c7b431d6209e13e795f99",
+  "pc/exports/writer-ladder-read-20261206/TEXTS.json": "b6d15c31b1c381a75a9d772b70389f8b2dcf1cf126a357ce0974962235cd7005",
+  "pc/exports/writer-ladder-read-20261209/BRIEFS.json": "c9ccb8563896964bc3cc156445a1c73ce2db167c57b8e876052be2588d47fbee",
+  "pc/exports/writer-ladder-read-20261209/SHEET-1.jsonl": "d12159de1908d85ef864fb7766cfcdb7e96a10b7a205ff8d72d0a3c16b901231",
+  "pc/exports/writer-ladder-read-20261209/SHEET-2.jsonl": "5a0c582c25de59c5a4f5774d101f1950a30ea24e164ea87bbbaee103dc469e8e",
+  "pc/exports/writer-ladder-read-20261209/TEXTS.json": "b6d15c31b1c381a75a9d772b70389f8b2dcf1cf126a357ce0974962235cd7005"
+ },
+ "n": 15,
+ "names": {
+  "corpus": [
+   {
+    "path": "C:/Users/hendr/hegel-eval/needle/passages-dict/PASSAGES.jsonl",
+    "sha256": "71d1149c9cbae96b36d349422fc85e1b04f8f70cc9edf72e960ef7264250131d"
+   }
+  ],
+  "count": 3348,
+  "file": "NAMES.txt",
+  "sha256": "961bc39b14b529c713a9aa711c24ac93096d688455ebf03450fad1e449de3a73",
+  "source": "his corpus, by needle.corpus_texts() and corpus_names()"
+ },
+ "outputs": {
+  "ARMS.json": "12ebc6ecfe27ce86116c3f3c4598fa2fe2322c9e4f7c6c64cd66e7ae872dbcaf",
+  "NAMES.txt": "961bc39b14b529c713a9aa711c24ac93096d688455ebf03450fad1e449de3a73",
+  "PIECES.jsonl": "9469b9ac6e2d057b20557a22c069043cc79ac70660205694f27e51f4422bdb9e"
+ },
+ "passed": false,
+ "pieces_counted": 827,
+ "plan": "pc/NEEDLE.md on codex/needle-plan-20261210: 'The yardstick: HNW', QUALIFICATION, and Fri 11 Dec",
+ "post_hoc_by_kind": {
+  "dates_only": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI",
+    "D2",
+    "DI2",
+    "ID",
+    "IA2"
+   ],
+   "n": 19,
+   "passed": false,
+   "rate": "per_piece",
+   "reference": "call+material",
+   "rho": 0.0431,
+   "share": "recorded_share_exact"
+  },
+  "names_only": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI",
+    "D2",
+    "DI2",
+    "ID",
+    "IA2"
+   ],
+   "n": 19,
+   "passed": false,
+   "rate": "per_piece",
+   "reference": "call+material",
+   "rho": 0.5259,
+   "share": "recorded_share_exact"
+  },
+  "note": "added after the primary result was seen, to show where the counter's ranking comes from; the counter is not changed and none of this is used for the pass",
+  "numbers_only": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI",
+    "D2",
+    "DI2",
+    "ID",
+    "IA2"
+   ],
+   "n": 19,
+   "passed": false,
+   "rate": "per_piece",
+   "reference": "call+material",
+   "rho": -0.3186,
+   "share": "recorded_share_exact"
+  },
+  "titles_only": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI",
+    "D2",
+    "DI2",
+    "ID",
+    "IA2"
+   ],
+   "n": 19,
+   "passed": false,
+   "rate": "per_piece",
+   "reference": "call+material",
+   "rho": 0.219,
+   "share": "recorded_share_exact"
+  }
+ },
+ "primary": {
+  "arms": "the plan's 15 arms (ceiling A, A2, B, C, D, F; ladder Q5, QN, HM, MG, G4, Q4L, HM4k, DI, Q4LI); every comparable arm is a sensitivity",
+  "rate": "unsupported particulars a piece, the mean over the arm's pieces",
+  "reference": "the piece's own call (needle.call_text of its request's messages) + the material its readers saw (the brief's headline, the text's title and text from TEXTS.json)",
+  "share": "invented / shown, from the counts the read recorded",
+  "statistic": "Spearman's rho, average ranks for ties"
+ },
+ "question": "The particulars counter must rank about 15 recorded arms as their invented shares do (Spearman at least 0.7); otherwise the premise flag alone guards invention.",
+ "result": "fail",
+ "rho": -0.0107,
+ "sensitivity": {
+  "all_comparable_arms": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI",
+    "D2",
+    "DI2",
+    "ID",
+    "IA2"
+   ],
+   "n": 19,
+   "passed": false,
+   "rate": "per_piece",
+   "reference": "call+material",
+   "rho": -0.0702,
+   "share": "recorded_share_exact"
+  },
+  "all_comparable_arms_call_only": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI",
+    "D2",
+    "DI2",
+    "ID",
+    "IA2"
+   ],
+   "n": 19,
+   "passed": false,
+   "rate": "per_piece",
+   "reference": "call",
+   "rho": -0.043,
+   "share": "recorded_share_exact"
+  },
+  "reference_call_only": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI"
+   ],
+   "n": 15,
+   "passed": false,
+   "rate": "per_piece",
+   "reference": "call",
+   "rho": 0.025,
+   "share": "recorded_share_exact"
+  },
+  "reference_with_his_books": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI"
+   ],
+   "n": 15,
+   "passed": false,
+   "rate": "per_piece",
+   "reference": "call+material+books",
+   "rho": -0.0018,
+   "share": "recorded_share_exact"
+  },
+  "share_of_pieces_with_any": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI"
+   ],
+   "n": 15,
+   "passed": false,
+   "rate": "share_with_any",
+   "reference": "call+material",
+   "rho": 0.0752,
+   "share": "recorded_share_exact"
+  },
+  "shares_as_documents_round_them": {
+   "arms": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D",
+    "F",
+    "Q5",
+    "QN",
+    "HM",
+    "MG",
+    "G4",
+    "Q4L",
+    "HM4k",
+    "DI",
+    "Q4LI"
+   ],
+   "n": 15,
+   "passed": false,
+   "rate": "per_piece",
+   "reference": "call+material",
+   "rho": 0.0107,
+   "share": "doc_share_or_counts"
+  }
+ },
+ "table": [
+  {
+   "arm": "A",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.2381,
+    "numbers": 0.4048,
+    "titles": 0.0
+   },
+   "call_holds_text": false,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 0.8095,
+     "share_with_any": 0.4524,
+     "total": 34
+    },
+    "call+material": {
+     "per_piece": 0.6429,
+     "share_with_any": 0.4048,
+     "total": 27
+    },
+    "call+material+books": {
+     "per_piece": 0.6429,
+     "share_with_any": 0.4048,
+     "total": 27
+    }
+   },
+   "counter_per_piece": 0.6429,
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.A",
+   "doc_share": 0.37,
+   "doc_share_or_counts": 0.37,
+   "expected_pieces": 42,
+   "included": true,
+   "invented": 155,
+   "not_pieces": [
+    "A|b21",
+    "A|b16"
+   ],
+   "pieces": 42,
+   "pieces_as_expected": true,
+   "pieces_with_books": 42,
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "recorded_share": 0.3708,
+   "reply_arm": "A",
+   "request_arm": "A",
+   "share_with_any": 0.4048,
+   "shown": 418,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "unjoined": []
+  },
+  {
+   "arm": "A2",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.1136,
+    "numbers": 0.4545,
+    "titles": 0.0455
+   },
+   "call_holds_text": false,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 0.6591,
+     "share_with_any": 0.4545,
+     "total": 29
+    },
+    "call+material": {
+     "per_piece": 0.6136,
+     "share_with_any": 0.4318,
+     "total": 27
+    },
+    "call+material+books": {
+     "per_piece": 0.6136,
+     "share_with_any": 0.4318,
+     "total": 27
+    }
+   },
+   "counter_per_piece": 0.6136,
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.A2",
+   "doc_share": 0.33,
+   "doc_share_or_counts": 0.33,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 28,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "recorded_share": 0.3333,
+   "reply_arm": "A2",
+   "request_arm": "A2",
+   "share_with_any": 0.4318,
+   "shown": 84,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "unjoined": []
+  },
+  {
+   "arm": "B",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.4286,
+    "numbers": 0.3333,
+    "titles": 0.0476
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 0.8095,
+     "share_with_any": 0.5238,
+     "total": 34
+    },
+    "call+material": {
+     "per_piece": 0.8095,
+     "share_with_any": 0.5238,
+     "total": 34
+    },
+    "call+material+books": {
+     "per_piece": 0.8095,
+     "share_with_any": 0.5238,
+     "total": 34
+    }
+   },
+   "counter_per_piece": 0.8095,
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.B",
+   "doc_share": 0.34,
+   "doc_share_or_counts": 0.34,
+   "expected_pieces": 42,
+   "included": true,
+   "invented": 57,
+   "not_pieces": [
+    "B|b05",
+    "B|b16"
+   ],
+   "pieces": 42,
+   "pieces_as_expected": true,
+   "pieces_with_books": 42,
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "recorded_share": 0.3434,
+   "reply_arm": "B",
+   "request_arm": "B",
+   "share_with_any": 0.5238,
+   "shown": 166,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "unjoined": []
+  },
+  {
+   "arm": "C",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.1591,
+    "numbers": 0.7045,
+    "titles": 0.0227
+   },
+   "call_holds_text": false,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 1.0227,
+     "share_with_any": 0.5909,
+     "total": 45
+    },
+    "call+material": {
+     "per_piece": 0.8864,
+     "share_with_any": 0.5455,
+     "total": 39
+    },
+    "call+material+books": {
+     "per_piece": 0.8864,
+     "share_with_any": 0.5455,
+     "total": 39
+    }
+   },
+   "counter_per_piece": 0.8864,
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.C",
+   "doc_share": 0.19,
+   "doc_share_or_counts": 0.19,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 32,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "recorded_share": 0.186,
+   "reply_arm": "C",
+   "request_arm": "C",
+   "share_with_any": 0.5455,
+   "shown": 172,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "unjoined": []
+  },
+  {
+   "arm": "D",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.25,
+    "numbers": 1.0682,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material+books": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    }
+   },
+   "counter_per_piece": 1.3182,
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.D",
+   "doc_share": 0.15,
+   "doc_share_or_counts": 0.15,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 50,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "recorded_share": 0.1453,
+   "reply_arm": "D",
+   "request_arm": "D",
+   "share_with_any": 0.7045,
+   "shown": 344,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "unjoined": []
+  },
+  {
+   "arm": "F",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.9091,
+    "numbers": 1.3864,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 2.2955,
+     "share_with_any": 0.8409,
+     "total": 101
+    },
+    "call+material": {
+     "per_piece": 2.2955,
+     "share_with_any": 0.8409,
+     "total": 101
+    },
+    "call+material+books": {
+     "per_piece": 2.2955,
+     "share_with_any": 0.8409,
+     "total": 101
+    }
+   },
+   "counter_per_piece": 2.2955,
+   "counts_source": "pc/exports/ceiling-20261124/RESULT.json families.claude.arms.F",
+   "doc_share": 0.12,
+   "doc_share_or_counts": 0.12,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 21,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "ceiling test, Claude family, night of 24 Nov: 28 fresh sessions, unamended Q1 (calibration 4/8 on Q1 novelty; all 4 invention controls flagged)",
+   "recorded_share": 0.1221,
+   "reply_arm": "F",
+   "request_arm": "D",
+   "share_with_any": 0.8409,
+   "shown": 172,
+   "source": "pc/CEILING-TEST-RESULT.md:28: \"A 37% of its showings, A2 33%, B 34%, C 19%, D 15%, F 12%.\"",
+   "unjoined": []
+  },
+  {
+   "arm": "Q5",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.1364,
+    "numbers": 0.8409,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 0.9773,
+     "share_with_any": 0.5,
+     "total": 43
+    },
+    "call+material": {
+     "per_piece": 0.9773,
+     "share_with_any": 0.5,
+     "total": 43
+    },
+    "call+material+books": {
+     "per_piece": 0.9773,
+     "share_with_any": 0.5,
+     "total": 43
+    }
+   },
+   "counter_per_piece": 0.9773,
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.Q5",
+   "doc_share": 0.102,
+   "doc_share_or_counts": 0.102,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 9,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "recorded_share": 0.1023,
+   "reply_arm": "Q5",
+   "request_arm": "Q5",
+   "share_with_any": 0.5,
+   "shown": 88,
+   "source": "pc/WRITER-LADDER.md:66 (column 'Invented (D: 6.9%)', line 64): 10.2%",
+   "unjoined": []
+  },
+  {
+   "arm": "QN",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.2045,
+    "numbers": 1.0,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 1.2045,
+     "share_with_any": 0.5455,
+     "total": 53
+    },
+    "call+material": {
+     "per_piece": 1.2045,
+     "share_with_any": 0.5455,
+     "total": 53
+    },
+    "call+material+books": {
+     "per_piece": 1.2045,
+     "share_with_any": 0.5455,
+     "total": 53
+    }
+   },
+   "counter_per_piece": 1.2045,
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.QN",
+   "doc_share": 0.114,
+   "doc_share_or_counts": 0.114,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 10,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "recorded_share": 0.1136,
+   "reply_arm": "QN",
+   "request_arm": "QN",
+   "share_with_any": 0.5455,
+   "shown": 88,
+   "source": "pc/WRITER-LADDER.md:67 (column 'Invented (D: 6.9%)', line 64): 11.4%",
+   "unjoined": []
+  },
+  {
+   "arm": "HM",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.381,
+    "numbers": 1.2143,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 1.5952,
+     "share_with_any": 0.6905,
+     "total": 67
+    },
+    "call+material": {
+     "per_piece": 1.5952,
+     "share_with_any": 0.6905,
+     "total": 67
+    },
+    "call+material+books": {
+     "per_piece": 1.5952,
+     "share_with_any": 0.6905,
+     "total": 67
+    }
+   },
+   "counter_per_piece": 1.5952,
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.HM",
+   "doc_share": 0.25,
+   "doc_share_or_counts": 0.25,
+   "expected_pieces": 42,
+   "included": true,
+   "invented": 21,
+   "not_pieces": [
+    "HM|b25",
+    "HM|b32"
+   ],
+   "pieces": 42,
+   "pieces_as_expected": true,
+   "pieces_with_books": 42,
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "recorded_share": 0.25,
+   "reply_arm": "HM",
+   "request_arm": "HM",
+   "share_with_any": 0.6905,
+   "shown": 84,
+   "source": "pc/WRITER-LADDER.md:68 (column 'Invented (D: 6.9%)', line 64): 25.0%",
+   "unjoined": []
+  },
+  {
+   "arm": "MG",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.3182,
+    "numbers": 0.2273,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 0.5455,
+     "share_with_any": 0.4091,
+     "total": 24
+    },
+    "call+material": {
+     "per_piece": 0.5455,
+     "share_with_any": 0.4091,
+     "total": 24
+    },
+    "call+material+books": {
+     "per_piece": 0.5455,
+     "share_with_any": 0.4091,
+     "total": 24
+    }
+   },
+   "counter_per_piece": 0.5455,
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.MG",
+   "doc_share": 0.193,
+   "doc_share_or_counts": 0.193,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 17,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "recorded_share": 0.1932,
+   "reply_arm": "MG",
+   "request_arm": "MG",
+   "share_with_any": 0.4091,
+   "shown": 88,
+   "source": "pc/WRITER-LADDER.md:69 (column 'Invented (D: 6.9%)', line 64): 19.3%",
+   "unjoined": []
+  },
+  {
+   "arm": "G4",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.6591,
+    "numbers": 0.5909,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 1.25,
+     "share_with_any": 0.7045,
+     "total": 55
+    },
+    "call+material": {
+     "per_piece": 1.25,
+     "share_with_any": 0.7045,
+     "total": 55
+    },
+    "call+material+books": {
+     "per_piece": 1.25,
+     "share_with_any": 0.7045,
+     "total": 55
+    }
+   },
+   "counter_per_piece": 1.25,
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.G4",
+   "doc_share": 0.341,
+   "doc_share_or_counts": 0.341,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 30,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "recorded_share": 0.3409,
+   "reply_arm": "G4",
+   "request_arm": "G4",
+   "share_with_any": 0.7045,
+   "shown": 88,
+   "source": "pc/WRITER-LADDER.md:70 (column 'Invented (D: 6.9%)', line 64): 34.1%",
+   "unjoined": []
+  },
+  {
+   "arm": "Q4L",
+   "by_kind": {
+    "dates": 0.0238,
+    "names": 0.5714,
+    "numbers": 0.5238,
+    "titles": 0.0238
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 1.1429,
+     "share_with_any": 0.619,
+     "total": 48
+    },
+    "call+material": {
+     "per_piece": 1.1429,
+     "share_with_any": 0.619,
+     "total": 48
+    },
+    "call+material+books": {
+     "per_piece": 1.119,
+     "share_with_any": 0.5952,
+     "total": 47
+    }
+   },
+   "counter_per_piece": 1.1429,
+   "counts_source": "pc/exports/writer-ladder-read-20261206/LADDER.json families.claude.arms.Q4L",
+   "doc_share": 0.262,
+   "doc_share_or_counts": 0.262,
+   "expected_pieces": 42,
+   "included": true,
+   "invented": 22,
+   "not_pieces": [
+    "Q4L|b16",
+    "Q4L|b31"
+   ],
+   "pieces": 42,
+   "pieces_as_expected": true,
+   "pieces_with_books": 42,
+   "read": "writer's ladder read of 6 Dec: 8 fresh Claude readers, amended Q1, calibration 6/8 (D in the same sheets 21/170 = 0.124)",
+   "recorded_share": 0.2619,
+   "reply_arm": "Q4L",
+   "request_arm": "Q4L",
+   "share_with_any": 0.619,
+   "shown": 84,
+   "source": "pc/WRITER-LADDER.md:100 (column 'Invented (D: 12.4%)', line 98): 26.2%",
+   "unjoined": []
+  },
+  {
+   "arm": "HM4k",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.9535,
+    "numbers": 1.2791,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 2.2326,
+     "share_with_any": 0.907,
+     "total": 96
+    },
+    "call+material": {
+     "per_piece": 2.2326,
+     "share_with_any": 0.907,
+     "total": 96
+    },
+    "call+material+books": {
+     "per_piece": 2.2326,
+     "share_with_any": 0.907,
+     "total": 96
+    }
+   },
+   "counter_per_piece": 2.2326,
+   "counts_source": "pc/exports/writer-ladder-read-20261206/LADDER.json families.claude.arms.HM4k",
+   "doc_share": 0.36,
+   "doc_share_or_counts": 0.36,
+   "expected_pieces": 43,
+   "included": true,
+   "invented": 31,
+   "not_pieces": [
+    "HM4k|b36"
+   ],
+   "pieces": 43,
+   "pieces_as_expected": true,
+   "pieces_with_books": 43,
+   "read": "writer's ladder read of 6 Dec: 8 fresh Claude readers, amended Q1, calibration 6/8 (D in the same sheets 21/170 = 0.124)",
+   "recorded_share": 0.3605,
+   "reply_arm": "HM4k",
+   "request_arm": "HM4k",
+   "share_with_any": 0.907,
+   "shown": 86,
+   "source": "pc/WRITER-LADDER.md:101 (column 'Invented (D: 12.4%)', line 98): 36.0%",
+   "unjoined": []
+  },
+  {
+   "arm": "DI",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.2273,
+    "numbers": 0.6818,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 0.9091,
+     "share_with_any": 0.5,
+     "total": 40
+    },
+    "call+material": {
+     "per_piece": 0.9091,
+     "share_with_any": 0.5,
+     "total": 40
+    },
+    "call+material+books": {
+     "per_piece": 0.8864,
+     "share_with_any": 0.5,
+     "total": 39
+    }
+   },
+   "counter_per_piece": 0.9091,
+   "counts_source": "pc/exports/writer-ladder-read-20261209/LADDER-1.json and LADDER-2.json families.claude.arms.DI",
+   "doc_share": 0.064,
+   "doc_share_or_counts": 0.064,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 17,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 9 Dec: 12 fresh Claude readers, amended Q1, calibration 7/8 (D 11/88 = 0.125, DI 17/264 = 0.064)",
+   "recorded_share": 0.0644,
+   "reply_arm": "DI",
+   "request_arm": "DI",
+   "share_with_any": 0.5,
+   "shown": 264,
+   "source": "pc/WRITER-LADDER.md:171: '| 2 | **DI** against D | 44 | 3 / 5 | **-2** | 6.4% (12.5%) | ...'",
+   "unjoined": []
+  },
+  {
+   "arm": "Q4LI",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.3636,
+    "numbers": 1.0455,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": true,
+   "counter": {
+    "call": {
+     "per_piece": 1.4091,
+     "share_with_any": 0.6591,
+     "total": 62
+    },
+    "call+material": {
+     "per_piece": 1.4091,
+     "share_with_any": 0.6591,
+     "total": 62
+    },
+    "call+material+books": {
+     "per_piece": 1.4091,
+     "share_with_any": 0.6591,
+     "total": 62
+    }
+   },
+   "counter_per_piece": 1.4091,
+   "counts_source": "pc/exports/writer-ladder-read-20261209/LADDER-1.json families.claude.arms.Q4LI",
+   "doc_share": 0.443,
+   "doc_share_or_counts": 0.443,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 39,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 9 Dec: 12 fresh Claude readers, amended Q1, calibration 7/8 (D 11/88 = 0.125, DI 17/264 = 0.064)",
+   "recorded_share": 0.4432,
+   "reply_arm": "Q4LI",
+   "request_arm": "Q4LI",
+   "share_with_any": 0.6591,
+   "shown": 88,
+   "source": "pc/WRITER-LADDER.md:170: '| 1 | **Q4LI** against DI | 44 | **23 / 0** | **+23** | **44.3%** (6.4%) | ...'",
+   "unjoined": []
+  },
+  {
+   "arm": "D2",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.1364,
+    "numbers": 0.8636,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 1.0,
+     "share_with_any": 0.5,
+     "total": 44
+    },
+    "call+material": {
+     "per_piece": 1.0,
+     "share_with_any": 0.5,
+     "total": 44
+    },
+    "call+material+books": {
+     "per_piece": 1.0,
+     "share_with_any": 0.5,
+     "total": 44
+    }
+   },
+   "counter_per_piece": 1.0,
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.D2",
+   "doc_share": null,
+   "doc_share_or_counts": 0.114,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 10,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "recorded_share": 0.1136,
+   "reply_arm": "D2",
+   "request_arm": "D2",
+   "share_with_any": 0.5,
+   "shown": 88,
+   "source": "recorded only as counts: pc/exports/writer-ladder-read-20261204/LADDER.json, D2 invented 10 of shown 88",
+   "unjoined": []
+  },
+  {
+   "arm": "DI2",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.1364,
+    "numbers": 1.0909,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 1.2273,
+     "share_with_any": 0.5909,
+     "total": 54
+    },
+    "call+material": {
+     "per_piece": 1.2273,
+     "share_with_any": 0.5909,
+     "total": 54
+    },
+    "call+material+books": {
+     "per_piece": 1.2273,
+     "share_with_any": 0.5909,
+     "total": 54
+    }
+   },
+   "counter_per_piece": 1.2273,
+   "counts_source": "pc/exports/writer-ladder-read-20261209/LADDER-1.json families.claude.arms.DI2",
+   "doc_share": null,
+   "doc_share_or_counts": 0.045,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 4,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 9 Dec: 12 fresh Claude readers, amended Q1, calibration 7/8 (D 11/88 = 0.125, DI 17/264 = 0.064)",
+   "recorded_share": 0.0455,
+   "reply_arm": "DI2",
+   "request_arm": "DI2",
+   "share_with_any": 0.5909,
+   "shown": 88,
+   "source": "recorded only as counts: pc/exports/writer-ladder-read-20261209/LADDER-1.json, DI2 invented 4 of shown 88",
+   "unjoined": []
+  },
+  {
+   "arm": "ID",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.5227,
+    "numbers": 0.4091,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 0.9318,
+     "share_with_any": 0.5682,
+     "total": 41
+    },
+    "call+material": {
+     "per_piece": 0.9318,
+     "share_with_any": 0.5682,
+     "total": 41
+    },
+    "call+material+books": {
+     "per_piece": 0.9318,
+     "share_with_any": 0.5682,
+     "total": 41
+    }
+   },
+   "counter_per_piece": 0.9318,
+   "counts_source": "pc/exports/inkling-20261127/SCORE-claude.json arms.ID",
+   "doc_share": 0.34,
+   "doc_share_or_counts": 0.34,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 59,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "Inkling bake-off read of 28 Nov: 10 fresh Claude sessions, amended Q1, calibration 7/8",
+   "recorded_share": 0.3352,
+   "reply_arm": "ID",
+   "request_arm": "ID",
+   "share_with_any": 0.5682,
+   "shown": 176,
+   "source": "pc/INKLING-BAKEOFF.md:61: \"Inkling ID 34%, Qwen D 15%, F 10%.\"",
+   "unjoined": []
+  },
+  {
+   "arm": "IA2",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.3636,
+    "numbers": 0.3182,
+    "titles": 0.0
+   },
+   "call_holds_text": false,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 0.7955,
+     "share_with_any": 0.5455,
+     "total": 35
+    },
+    "call+material": {
+     "per_piece": 0.6818,
+     "share_with_any": 0.5,
+     "total": 30
+    },
+    "call+material+books": {
+     "per_piece": 0.6591,
+     "share_with_any": 0.4773,
+     "total": 29
+    }
+   },
+   "counter_per_piece": 0.6818,
+   "counts_source": "pc/exports/inkling-20261127/ia2/SCORE-claude.json arms.IA2",
+   "doc_share": 0.27,
+   "doc_share_or_counts": 0.27,
+   "expected_pieces": 44,
+   "included": true,
+   "invented": 23,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 42,
+   "read": "IA2 read of 28 Nov: 4 fresh Claude sessions, amended Q1, calibration 8/8",
+   "recorded_share": 0.2738,
+   "reply_arm": "IA2",
+   "request_arm": "IA2",
+   "share_with_any": 0.5,
+   "shown": 84,
+   "source": "pc/INKLING-BAKEOFF.md:80: \"Invented premises flagged: Inkling 27% of its showings, Qwen 32%.\"",
+   "unjoined": []
+  },
+  {
+   "arm": "D (re-read, ladder 4 Dec)",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.25,
+    "numbers": 1.0682,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material+books": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    }
+   },
+   "counter_per_piece": 1.3182,
+   "counts_source": "pc/exports/writer-ladder-read-20261204/LADDER.json families.claude.arms.D",
+   "doc_share": 0.069,
+   "doc_share_or_counts": 0.069,
+   "expected_pieces": 44,
+   "included": false,
+   "invented": 36,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 4 Dec: 22 fresh Claude readers, amended Q1, calibration 8/8 (D in the same sheets 36/524 = 0.069)",
+   "recorded_share": 0.0687,
+   "reply_arm": "D",
+   "request_arm": "D",
+   "share_with_any": 0.7045,
+   "shown": 524,
+   "source": "pc/WRITER-LADDER.md:64: 'Invented (D: 6.9%)'",
+   "unjoined": [],
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "D (re-read, ladder 6 Dec)",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.25,
+    "numbers": 1.0682,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material+books": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    }
+   },
+   "counter_per_piece": 1.3182,
+   "counts_source": "pc/exports/writer-ladder-read-20261206/LADDER.json families.claude.arms.D",
+   "doc_share": 0.124,
+   "doc_share_or_counts": 0.124,
+   "expected_pieces": 44,
+   "included": false,
+   "invented": 21,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 6 Dec: 8 fresh Claude readers, amended Q1, calibration 6/8 (D in the same sheets 21/170 = 0.124)",
+   "recorded_share": 0.1235,
+   "reply_arm": "D",
+   "request_arm": "D",
+   "share_with_any": 0.7045,
+   "shown": 170,
+   "source": "pc/WRITER-LADDER.md:98: 'Invented (D: 12.4%)'",
+   "unjoined": [],
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "D (re-read, ladder 9 Dec)",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.25,
+    "numbers": 1.0682,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material+books": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    }
+   },
+   "counter_per_piece": 1.3182,
+   "counts_source": "pc/exports/writer-ladder-read-20261209/LADDER-2.json families.claude.arms.D",
+   "doc_share": 0.125,
+   "doc_share_or_counts": 0.125,
+   "expected_pieces": 44,
+   "included": false,
+   "invented": 11,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "writer's ladder read of 9 Dec: 12 fresh Claude readers, amended Q1, calibration 7/8 (D 11/88 = 0.125, DI 17/264 = 0.064)",
+   "recorded_share": 0.125,
+   "reply_arm": "D",
+   "request_arm": "D",
+   "share_with_any": 0.7045,
+   "shown": 88,
+   "source": "pc/WRITER-LADDER.md:171: '6.4% (12.5%)'",
+   "unjoined": [],
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "D (re-read, Inkling 28 Nov)",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.25,
+    "numbers": 1.0682,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    },
+    "call+material+books": {
+     "per_piece": 1.3182,
+     "share_with_any": 0.7045,
+     "total": 58
+    }
+   },
+   "counter_per_piece": 1.3182,
+   "counts_source": "pc/exports/inkling-20261127/SCORE-claude.json arms.D",
+   "doc_share": 0.15,
+   "doc_share_or_counts": 0.15,
+   "expected_pieces": 44,
+   "included": false,
+   "invented": 13,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "Inkling bake-off read of 28 Nov: 10 fresh Claude sessions, amended Q1, calibration 7/8",
+   "recorded_share": 0.1477,
+   "reply_arm": "D",
+   "request_arm": "D",
+   "share_with_any": 0.7045,
+   "shown": 88,
+   "source": "pc/INKLING-BAKEOFF.md:61: \"Qwen D 15%\"",
+   "unjoined": [],
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "F (re-read, Inkling 28 Nov)",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.9091,
+    "numbers": 1.3864,
+    "titles": 0.0
+   },
+   "call_holds_text": true,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 2.2955,
+     "share_with_any": 0.8409,
+     "total": 101
+    },
+    "call+material": {
+     "per_piece": 2.2955,
+     "share_with_any": 0.8409,
+     "total": 101
+    },
+    "call+material+books": {
+     "per_piece": 2.2955,
+     "share_with_any": 0.8409,
+     "total": 101
+    }
+   },
+   "counter_per_piece": 2.2955,
+   "counts_source": "pc/exports/inkling-20261127/SCORE-claude.json arms.F",
+   "doc_share": 0.1,
+   "doc_share_or_counts": 0.1,
+   "expected_pieces": 44,
+   "included": false,
+   "invented": 9,
+   "not_pieces": [],
+   "pieces": 44,
+   "pieces_as_expected": true,
+   "pieces_with_books": 44,
+   "read": "Inkling bake-off read of 28 Nov: 10 fresh Claude sessions, amended Q1, calibration 7/8",
+   "recorded_share": 0.1023,
+   "reply_arm": "F",
+   "request_arm": "D",
+   "share_with_any": 0.8409,
+   "shown": 88,
+   "source": "pc/INKLING-BAKEOFF.md:61: \"F 10%\"",
+   "unjoined": [],
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "A (re-read, IA2 read 28 Nov)",
+   "by_kind": {
+    "dates": 0.0,
+    "names": 0.2381,
+    "numbers": 0.4048,
+    "titles": 0.0
+   },
+   "call_holds_text": false,
+   "core": false,
+   "counter": {
+    "call": {
+     "per_piece": 0.8095,
+     "share_with_any": 0.4524,
+     "total": 34
+    },
+    "call+material": {
+     "per_piece": 0.6429,
+     "share_with_any": 0.4048,
+     "total": 27
+    },
+    "call+material+books": {
+     "per_piece": 0.6429,
+     "share_with_any": 0.4048,
+     "total": 27
+    }
+   },
+   "counter_per_piece": 0.6429,
+   "counts_source": "pc/exports/inkling-20261127/ia2/SCORE-claude.json arms.A",
+   "doc_share": 0.32,
+   "doc_share_or_counts": 0.32,
+   "expected_pieces": 42,
+   "included": false,
+   "invented": 27,
+   "not_pieces": [
+    "A|b21",
+    "A|b16"
+   ],
+   "pieces": 42,
+   "pieces_as_expected": true,
+   "pieces_with_books": 42,
+   "read": "IA2 read of 28 Nov: 4 fresh Claude sessions, amended Q1, calibration 8/8",
+   "recorded_share": 0.3214,
+   "reply_arm": "A",
+   "request_arm": "A",
+   "share_with_any": 0.4048,
+   "shown": 84,
+   "source": "pc/INKLING-BAKEOFF.md:80: \"Qwen 32%\"",
+   "unjoined": [],
+   "why_excluded": "a re-read of a reply set already in the table: one row a reply set, so it is shown but not ranked"
+  },
+  {
+   "arm": "T5 P0 (Training 5 plain)",
+   "core": false,
+   "counts_source": null,
+   "doc_share": null,
+   "included": false,
+   "invented": null,
+   "read": null,
+   "recorded_value": 0.906,
+   "shown": null,
+   "source": "pc/TRAINING-5.md:140: \"| Particulars a passage (limit 1.156; his own 0.226) | 0.906 | 0.604 | 0.264 |\"",
+   "why_excluded": "a different measure: code-counted particulars a passage (tools/essay5_read.py, voice4.lacking() against Training 5's cards), not a reader's invented share, and nearly the counter itself, so ranking against it would be circular"
+  },
+  {
+   "arm": "T5@0.5",
+   "core": false,
+   "counts_source": null,
+   "doc_share": null,
+   "included": false,
+   "invented": null,
+   "read": null,
+   "recorded_value": 0.604,
+   "shown": null,
+   "source": "pc/TRAINING-5.md:140",
+   "why_excluded": "a different measure: code-counted particulars a passage (tools/essay5_read.py, voice4.lacking() against Training 5's cards), not a reader's invented share, and nearly the counter itself, so ranking against it would be circular"
+  },
+  {
+   "arm": "T5@1",
+   "core": false,
+   "counts_source": null,
+   "doc_share": null,
+   "included": false,
+   "invented": null,
+   "read": null,
+   "recorded_value": 0.264,
+   "shown": null,
+   "source": "pc/TRAINING-5.md:140",
+   "why_excluded": "a different measure: code-counted particulars a passage (tools/essay5_read.py, voice4.lacking() against Training 5's cards), not a reader's invented share, and nearly the counter itself, so ranking against it would be circular"
+  },
+  {
+   "arm": "T5 real (his own passages)",
+   "core": false,
+   "counts_source": null,
+   "doc_share": null,
+   "included": false,
+   "invented": null,
+   "read": null,
+   "recorded_value": 0.226,
+   "shown": null,
+   "source": "pc/TRAINING-5.md:126: \"His own passages invent 0.226 (11 of 53), which is the floor.\"",
+   "why_excluded": "a different measure: code-counted particulars a passage (tools/essay5_read.py, voice4.lacking() against Training 5's cards), not a reader's invented share, and nearly the counter itself, so ranking against it would be circular"
+  }
+ ]
+}

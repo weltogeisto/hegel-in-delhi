@@ -118,6 +118,48 @@ class CutTest(unittest.TestCase):
         segs = np.segments("# Logic\n\na. By the above expression we at once exclude the beauty of nature, which goes on.")
         self.assertEqual(len(segs[0][1]), 1)            # an outline's item of more words is the text itself
 
+    def test_a_cross_reference_is_not_a_section(self):       # Neon's third review of #259, Finding 2
+        def segs(text):
+            return [(p, o) for _, ps in np.segments(text, dyde=True) for p, o in ps]
+
+        ref = "(§ 54) treats this point in full and has many words."
+        self.assertEqual(segs("§ 110. Main.\n\nNote. — Remark.\n\n" + ref)[-1], (ref, True))   # whole, and still the Note
+        item = "1. Property-right: § 41 already proved this point in full, and the Note goes on with it."
+        self.assertEqual(segs("§ 110. Main.\n\nNote. — Remark.\n\n" + item)[-1], (item, True))
+        back = "§ 54. As was shown, the right of the person goes on for more than twelve words here."
+        self.assertEqual(segs("§ 110. Main.\n\nNote. — Remark.\n\n" + back)[-1], (back, True))   # a mark that points back
+
+    def test_a_small_number_in_a_note_is_an_item_unless_marked(self):
+        def occ(text):
+            return [o for _, ps in np.segments(text, dyde=True) for _, o in ps]
+
+        more = " inside the note, which goes on for more than twelve words in all."
+        self.assertEqual(occ("§ 2. Main.\n\nNote. — Remark.\n\n3. Third point" + more), [False, True, True])
+        self.assertEqual(occ("§ 6. Main.\n\nNote. — Remark.\n\n7. (7) The will is the unity" + more), [False, True, False])
+        self.assertEqual(occ("§ 6. Main.\n\nNote. — Remark.\n\n■ 7. When the facts of the case" + more), [False, True, False])
+        self.assertEqual(occ("§ 16. Main.\n\nNote. — Remark.\n\n17. — The will is the unity" + more), [False, True, False])
+
+    def test_a_section_after_a_misread_number_still_opens(self):   # "268." was § 258; § 260 must open the text again
+        text = ("§ 257. A.\n\nNote. — B.\n\n268. — The state, which is the realized substantive will, goes on and on here.\n\n"
+                "Note. — C.\n\n§ 260. The state is the embodiment of concrete freedom.")
+        self.assertEqual([o for _, ps in np.segments(text, dyde=True) for _, o in ps], [False, True, False, True, False])
+
+    def test_an_inline_subheading_breaks_the_passage_and_is_not_kept(self):   # Finding 3: Haldane's "2. Natural Philosophy."
+        segs = np.segments("# Heraclitus\n\nFirst paragraph.\n\n2. Natural Philosophy. In his system Heraclitus did not rest content "
+                           "with thus expressing himself in Notions.\n\n3. RESULTS OBTAINED WITH RESPECT TO THE NOTION OF THE HISTORY OF PHILOSOPHY.\n\n(ß) Volition.\n\nLast.")
+        self.assertEqual([[p for p, _ in ps] for _, ps in segs],
+                         [["First paragraph."], ["In his system Heraclitus did not rest content with thus expressing himself in "
+                                                 "Notions."], ["Last."]])
+
+    def test_the_texts_own_lists_are_not_subheadings(self):
+        for p in ("1. The finite and the infinite. 2. The odd and the even. 3. The one and the many.",
+                  "2. Jo. Jac. Bruckeri Historia critica philosophiæ, Lipsiæ, 1742-1744, four volumes in all.",
+                  "(1.) The abstract characteristics of the nature of Spirit.",
+                  "(a) The abstract or formal right. The act, as directly realized, is to be mine.",
+                  "It has five. 1. The mutual one of the Emperor and people. 4. Of Husband and Wife. 5. Of Friend and Friend."):
+            self.assertEqual(np.inline_subheading(p), 0, p)
+            self.assertEqual([q for _, ps in np.segments("# A\n\n" + p) for q, _ in ps], [p])
+
     def test_front_matter_and_unknown_headings_are_refused(self):
         with self.assertRaises(ValueError):
             np.segments("# Translator's Preface\n\nSome words.")
@@ -191,6 +233,20 @@ class ParticularsTest(unittest.TestCase):
         self.assertFalse(np.torn("The words of the poet are true:", inside=True))
         self.assertTrue(np.torn("The words of the poet are", inside=True))
 
+    def test_a_figure_opens_a_passage_only_as_an_outlines_mark(self):   # Neon's third review of #259, Finding 3
+        for t in ("42 the rest of the sentence.", "264 The individuals of a multitude are spiritual beings.",
+                  "7^6 Phenomenology of Mind purity it thus attains.", "2-50. In its substantive family life it is so.",
+                  "86i TART IV. THE GERMAN WORLD."):
+            self.assertTrue(np.torn(t), t)
+            self.assertTrue(np.torn(t, inside=True), t)
+        for t in ("7. (7) The will is the unity.", "268. — The state is the will.", "29.- That a reality is a right.",
+                  "(1.) The abstract characteristics of Spirit.", "56. (/3) When something is formed, it is mine.", "§ 5. The will is.",
+                  "[40. Bight is at first the simple.",
+                  "d. The Four is the triad but more developed."):
+            self.assertFalse(np.torn(t), t)
+        for t in ("(/3) When something is formed, it is mine.", "(aa) The lowest mode is so.", "a. — The will is."):
+            self.assertTrue(np.torn(t), t)          # the rule only tears more than the one before it: these stay torn, as they were
+
     def test_scan_slips_are_mended_to_the_proofread_word(self):
         clean = Counter({"reality": 10, "and": 50, "what": 9, "little": 9, "individuality": 5, "which": 30, "in": 99, "the": 99})
         text, mends = np.mend_slips("The reahty aud it. AVhat is it? Aud so, just as Httle as AVhat, iudividuahty ia wliicli.", clean, {})
@@ -212,6 +268,39 @@ class ParticularsTest(unittest.TestCase):
     def test_what_is_still_spoilt_is_found(self):
         clean, whole = Counter({"will": 50, "the": 99}), Counter({"will": 50, "vrill": 1, "the": 99})
         self.assertEqual(np.scan_suspects("The vrill of it, eo ipso, per se, ia the.", clean, whole, {}), ["vrill", "ia"])
+
+    E_DIC = frozenset({"roman", "romans", "reason", "rome", "republic", "revolution", "reality", "rather", "father", "race", "face",
+                       "empire", "europe", "egypt", "eastern", "rule", "risen", "third", "world", "eight", "right", "red", "rio",
+                       "the", "of", "and", "law", "is", "it", "sea", "in"})
+    E_CLEAN = Counter({"reason": 50, "reality": 40, "the": 99, "law": 9, "of": 99, "and": 99, "is": 99, "it": 99, "in": 99, "sea": 5})
+    E_WHOLE = E_CLEAN + Counter({"roman": 30, "eoman": 5, "romans": 9, "eomans": 2, "rome": 9, "eome": 2, "republic": 9,
+                                 "revolution": 9, "reahty": 80, "eeahty": 2, "father": 20, "rather": 30, "eather": 3, "face": 4,
+                                 "race": 3, "eace": 1, "rule": 9, "risen": 3, "third": 20, "thied": 1, "world": 50, "woeld": 1,
+                                 "raschid": 3, "easchid": 1, "eight": 9, "red": 3, "rio": 1})
+    E_FORMS = Counter({"Raschid": 3, "Father": 20, "Roman": 30, "Rome": 9})
+    E_GERMAN = Counter({"eule": 2, "eisen": 11, "rechts": 205, "eechts": 3, "religion": 791})
+
+    def e_mend(self, text, dic=E_DIC):
+        return np.mend_slips(text, self.E_CLEAN, {}, self.E_WHOLE, dic, self.E_FORMS, self.E_GERMAN)
+
+    def test_a_capital_r_the_scan_read_as_e_is_mended(self):   # Neon's third review of #259: Eoman, Eeason stood in Training 6a's targets
+        text, mends = self.e_mend("The Eoman law and the Eomans' Eome, Graeco-Eoman. Eeason is the Eepublic of the Eevolution, "
+                                  "the Eeahty of Al-Easchid and the Eechts. THE THIED WOELD.")
+        self.assertEqual(text, "The Roman law and the Romans' Rome, Graeco-Roman. Reason is the Republic of the Revolution, "
+                               "the Reality of Al-Raschid and the Rechts. THE THIRD WORLD.")
+        self.assertEqual(mends, [["Eoman", "Roman"], ["Eomans", "Romans"], ["Eome", "Rome"], ["Eoman", "Roman"], ["Eeason", "Reason"],
+                                 ["Eepublic", "Republic"], ["Eevolution", "Revolution"], ["Eeahty", "Reality"], ["Easchid", "Raschid"],
+                                 ["Eechts", "Rechts"], ["THIED", "THIRD"], ["WOELD", "WORLD"]])
+        self.assertTrue(all(np.r_for_e_mend(a, b) for a, b in mends))
+        self.assertFalse(np.r_for_e_mend("reahty", "reality"))
+
+    def test_real_e_words_names_german_and_doubtful_ones_stay(self):
+        # English words and names; an F could be meant as well as an R (Father, Face, Fed); too short (Eio); German (Eule, Eisen); a
+        # word of its own (Eight, though the scan often meant Right); and without a dictionary nothing is mended
+        text = ("The Empire, Europe, Egypt and the Eastern Euclides, Euthydemus; Eather it is, the Eace, the Eio and the Eed Sea; "
+                "Die Eule, das Eisen; Eight; THE EACE.")
+        self.assertEqual(self.e_mend(text), (text, []))
+        self.assertEqual(self.e_mend("The Eoman law.", dic=None), ("The Eoman law.", []))
 
     def test_a_word_of_the_proofread_texts_or_of_english_is_never_mended(self):
         clean = Counter({"had": 40, "bad": 5, "hand": 40, "here": 90})
@@ -453,6 +542,23 @@ class ShelfTest(unittest.TestCase):
         mends = self.summary["scan_mends_most"]
         self.assertIn("reahty>reality", mends)
         self.assertFalse(any(r["scan_mends"] for r in self.rows if r["source"] in np.CLEAN))
+
+    def test_the_scans_r_read_as_e_is_mended_and_the_real_e_words_stay(self):
+        total = self.summary["total"]["r_for_e"]
+        self.assertGreater(total, 50)
+        self.assertEqual(total, sum(s["r_for_e"] for s in self.summary["sources"].values()))
+        slip = re.compile(r"(?<![A-Za-z])(?:Eoman|Eomans|Eeason|Eeligion|Eome|Eepublic|Eevolution|Eousseau)(?![A-Za-z])")
+        self.assertEqual([r["id"] for r in self.rows if slip.search(r["text"])], [])
+        text = " ".join(r["text"] for r in self.rows)
+        for w in ("Empire", "Europe", "Egypt", "Euclides", "Roman", "Reason"):
+            self.assertRegex(text, r"\b" + w + r"\b")
+        self.assertFalse([m for r in self.rows for m in r["scan_mends"] if m[0] in ("Eather", "Eace", "Eight", "Empire", "Europe")])
+
+    def test_haldanes_inline_subheadings_are_gone(self):
+        text = " ".join(r["text"] for r in self.rows if r["source"] == "haldane-1")
+        self.assertIn("In his system Heraclitus did not rest content", text)
+        self.assertNotIn("Natural Philosophy. In his system", text)
+        self.assertNotIn("The Socratic Method. In this conversation", text)
 
     def test_the_summary_adds_up(self):
         t = self.summary["total"]
