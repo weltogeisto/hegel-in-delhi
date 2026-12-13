@@ -473,6 +473,8 @@ class ShelfTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        if not np.DICT.exists():                        # the word list lives outside the repository (on the PC); without it,
+            raise unittest.SkipTest(f"no word list at {np.DICT}")   # dictionary() raises SystemExit, which would end the whole suite
         rows, _ = np.make()                             # first without an exclusion, to choose a passage to quote
         cls.quoted = next(r for r in rows if r["source"] == "wallace-logic" and not r["torn"] and not r["debris"])
         cls.tmp = tempfile.TemporaryDirectory()
