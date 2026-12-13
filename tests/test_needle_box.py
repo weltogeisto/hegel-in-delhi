@@ -101,6 +101,46 @@ class NeedleBoxTest(unittest.TestCase):
                 needle_box.from_l({"id": "L|s1", "messages": [{"role": "user", "content": "x"}], "schema": {},
                                    "params": {"seed": 1, "temperature": 0.7}}, "Q4Lc", 4, "add")
 
+    def test_from_l_seed_shift_moves_only_the_seed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a = folder(tmp)
+            needle_box.cmd_from_l(a, Path(tmp) / "O", {"SMOKE"}, "Q4Lc2", "q4lc2", 4, None, 1)
+            _, calls = needle.load_folder(Path(tmp) / "O")
+            r = calls[("Q4Lc2", "s1")]["request"]
+            self.assertEqual(r["params"]["seed"], 2)                               # L's seed 1, moved by 1
+            self.assertEqual(r["messages"], needle.load_folder(a)[1][("L", "s1")]["request"]["messages"])
+
+    def test_best_keeps_the_draft_with_fewest_unsupported_particulars(self):
+        piece = lambda text: json.dumps({"title": "On the matter", "kind": "essay", "to": None, "continues": False, "text": text})
+        plain = "The matter before us shows that freedom is the substance of spirit, and that this is known only in its working. " * 2
+        made = plain + "In 1794 Ferdinand Zollverein wrote 4,312 letters to Weimar."
+        with tempfile.TemporaryDirectory() as tmp:
+            a = Path(tmp) / "A"
+            a.mkdir()
+            needle.write_json(a / "BRIEFS.json", [{"id": b, "set": "DEV-C", "morning": "2026-12-01"} for b in ("b1", "b2", "b3", "b4")])
+            req = lambda arm, b, seed: {"id": f"{arm}|{b}", "schema": {}, "messages": [{"role": "system", "content": "s"},
+                                        {"role": "user", "content": "Read: the matter."}], "params": {"seed": seed}, "lora": [], "cache_prompt": False}
+            rep = lambda arm, b, text, fin="stop", secs=10.0: {"id": f"{arm}|{b}", "reply": piece(text), "finish_reason": fin, "seconds": secs}
+            needle.put(a / "REQUESTS-d.jsonl", [req("D1", b, 1) for b in ("b1", "b2", "b3", "b4")] + [req("D2", b, 2) for b in ("b1", "b2", "b3", "b4")])
+            needle.put(a / "REPLIES-d.jsonl", [rep("D1", "b1", made), rep("D2", "b1", plain, secs=20.0),      # b1: the second is cleaner
+                                               rep("D1", "b2", plain), rep("D2", "b2", plain),                # b2: a tie keeps the first
+                                               rep("D1", "b3", made), rep("D2", "b3", plain, fin="length"),   # b3: a cut draft is not kept
+                                               rep("D1", "b4", plain), rep("D2", "b4", made)])
+            names = Path(tmp) / "NAMES.txt"
+            names.write_text("Weimar\n", encoding="utf-8")
+            res = needle_box.cmd_best(a, ["D1", "D2"], "P", "pdev", names, Path(tmp) / "O")
+            self.assertEqual(res["kept_per_draft"], {"D1": 3, "D2": 1})
+            self.assertLess(res["particulars_kept"], res["particulars_first_draft"])
+            _, calls = needle.load_folder(Path(tmp) / "O")
+            self.assertEqual(calls[("P", "b1")]["reply"]["draft"], 2)
+            self.assertEqual(calls[("P", "b1")]["reply"]["seconds"], 30.0)                  # both drafts' seconds, summed
+            self.assertEqual(calls[("P", "b1")]["request"]["params"]["seed"], 2)           # the kept draft's own request
+            self.assertEqual([calls[("P", b)]["reply"]["draft"] for b in ("b2", "b3", "b4")], [1, 1, 1])
+            with self.assertRaises(ValueError):
+                needle_box.cmd_best(a, ["D1", "D2"], "P", "pdev", names, Path(tmp) / "O")   # a stage is written once
+            with self.assertRaises(ValueError):
+                needle_box.cmd_best(a, ["D1"], "P", "x", names, Path(tmp) / "Q")
+
 
 if __name__ == "__main__":
     unittest.main()
