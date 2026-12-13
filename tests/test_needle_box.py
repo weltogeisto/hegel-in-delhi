@@ -64,6 +64,43 @@ class NeedleBoxTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 needle_box.cmd_dev(a, Path(tmp) / "D", c, 2)
 
+    def test_from_l_is_the_box_model_on_ls_request_with_only_the_system_block_added(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a = folder(tmp)
+            add = Path(tmp) / "ADD.txt"
+            add.write_bytes("\n## Two rules\n\n- one\n".encode("utf-8"))
+            res = needle_box.cmd_from_l(a, Path(tmp) / "O", {"SMOKE", "DEV-C"}, "Q4Lc", "q4lcx", 4, add)
+            self.assertEqual(res["requests"], 3)
+            _, calls = needle.load_folder(Path(tmp) / "O")
+            self.assertEqual(sorted(calls), [("Q4Lc", "d1"), ("Q4Lc", "s1"), ("Q4Lc", "s2")])
+            _, src = needle.load_folder(a)
+            for b in ("s1", "s2", "d1"):
+                l, q = src[("L", b)]["request"], calls[("Q4Lc", b)]["request"]
+                self.assertEqual(q["messages"][0]["content"], l["messages"][0]["content"] + "\n## Two rules\n\n- one\n")
+                self.assertEqual(q["messages"][1:], l["messages"][1:])
+                self.assertEqual((q["schema"], q["params"]["seed"], q["params"]["temperature"]), (l["schema"], 1, 0.7))
+                self.assertEqual(q["params"]["template_kwargs"], {"enable_thinking": True, "reasoning_effort": "low"})
+                self.assertEqual(q["lora"], [{"id": i, "scale": 0.0} for i in range(4)])
+            for p in sorted((Path(tmp) / "O").glob("REQUESTS-q4lcx-*.jsonl")):
+                needle.load_requests(p, [0, 1, 2, 3])
+            with self.assertRaises(ValueError):                                    # a stage is written once
+                needle_box.cmd_from_l(a, Path(tmp) / "O", {"SMOKE"}, "Q4Lc", "q4lcx", 4, add)
+
+    def test_from_l_without_a_block_keeps_ls_messages_and_refuses_a_missing_l(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a = folder(tmp)
+            needle_box.cmd_from_l(a, Path(tmp) / "O", {"SMOKE"}, "Q4Lt", "q4lt", 4)
+            _, calls = needle.load_folder(Path(tmp) / "O")
+            _, src = needle.load_folder(a)
+            self.assertEqual(calls[("Q4Lt", "s1")]["request"]["messages"], src[("L", "s1")]["request"]["messages"])
+            with self.assertRaises(ValueError):                                    # L has no BARE request here
+                needle_box.cmd_from_l(a, Path(tmp) / "P", {"BARE"}, "Q4Lt", "q4lt", 4)
+            with self.assertRaises(ValueError):
+                needle_box.cmd_from_l(a, Path(tmp) / "Q", {"SMOKE"}, "L", "l", 4)
+            with self.assertRaises(ValueError):
+                needle_box.from_l({"id": "L|s1", "messages": [{"role": "user", "content": "x"}], "schema": {},
+                                   "params": {"seed": 1, "temperature": 0.7}}, "Q4Lc", 4, "add")
+
 
 if __name__ == "__main__":
     unittest.main()

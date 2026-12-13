@@ -6,13 +6,17 @@ ever training data.
     python3 tools/needle_sets.py briefs    --ceiling C --papers P --days D --out A          # A/BRIEFS.json, A/SETS.json
     python3 tools/needle_sets.py decisions --folder A --days D --adapters 2                # A/decide/REQUESTS-decide-1..3.jsonl
     python3 tools/needle_sets.py arms      --folder A --days D --decisions R ... --sets SMOKE --arms L,W,X:0:1.0:t ... --stage S
+    python3 tools/needle_sets.py sealed    --dev A --papers P --days D --seed-file F --out AS               # AS/BRIEFS.json, AS/SETS.json
 
 **Briefs.** SMOKE (8, drawn by SEED) and DEV-C (the other 36) are the ceiling's 44 briefs that have a text (pc/exports/ceiling-20261124):
 the headline and the Wikipedia introduction, as a piece he has read (source "Wikipedia", the article's title, the headline over the
 introduction: the shape of Training 6b's objects). NEEDLE.md had them "shown as a look-up result", but the world cannot: he has no phone
 on those mornings, and a sitting shows only a piece of the papers (Engine.material). DEV-P (40) sets the paper pieces collected on 10 and
 11 December (tools/collect_papers.py --body: the body, else the summary) on ten wakings outside every frozen morning. BARE (12 asked; 10
-on 11 December, all the free wakings) is those wakings with nothing read: a guard set only.
+on 11 December, all the free wakings) is those wakings with nothing read: a guard set only. SEALED (40, `sealed`) is built only for a
+candidate that has passed DEV, in a folder of its own (DEV and SEALED are sheeted apart): the pieces collected on 12-13 December, less any
+piece DEV already showed, on DEV-P's free wakings, paired in the order of a seed committed before the build (the seed record names the
+papers it was drawn from, and the build refuses papers that differ). `decisions` and `arms` then run on that folder as on DEV's.
 
 **A brief's moment** is the waking (tools/ceiling.py waking(), with the switches the Pi ran on 10 December), thirty minutes on, as the
 papers path shows a piece he has just read: "At home you take up <source> and read: <title>." with the piece in the situation
@@ -48,7 +52,8 @@ sys.path[:0] = [str(REPO), str(REPO / "tools")]
 SEED = 1211
 SMOKE_N = 8
 DEV_P_N, DEV_P_WAKINGS, BARE_N = 40, 10, 12
-PAPER_DAYS = ("2026-12-10", "2026-12-11")      # DEV-P's pieces; SEALED's are collected 12-13 December
+PAPER_DAYS = ("2026-12-10", "2026-12-11")      # DEV-P's pieces
+SEALED_N, SEALED_DAYS = 40, ("2026-12-12", "2026-12-13")    # SEALED's pieces (pc/NEEDLE.md); 12 December was never collected
 READ_MINUTES = 30                               # the moment of a brief: the waking, this much later
 SHARDS = 3
 TEMPERATURE = 0.7
@@ -159,6 +164,75 @@ def cmd_briefs(ceiling, papers, days, out, seed=SEED):
               "frozen": sorted(frozen), "seed": seed, "BRIEFS_sha256": sha(out / "BRIEFS.json"),
               "sources_sha256": {"ceiling BRIEFS.json": sha(Path(ceiling) / "BRIEFS.json"), "ceiling TEXTS.json": sha(Path(ceiling) / "TEXTS.json"),
                                  **{f"papers-{d}.json": sha(Path(papers) / "feeds" / f"papers-{d}.json") for d in PAPER_DAYS
+                                    if (Path(papers) / "feeds" / f"papers-{d}.json").exists()}},
+              "training_eligible": False}
+    write_json(out / "SETS.json", report)
+    return report
+
+
+# ── SEALED ──────────────────────────────────────────────────────────
+
+def seed_checked(record, papers):
+    """SEALED's committed seed, after checking that the record names exactly the papers files of SEALED_DAYS in `papers`, by hash."""
+    if record.get("set") != "SEALED" or not isinstance(record.get("seed"), int):
+        raise ValueError("not a SEALED seed record")
+    named = {k: v for k, v in record.items() if k.startswith("papers-") and k.endswith(".json")}
+    there = {f"papers-{d}.json": sha(Path(papers) / "feeds" / f"papers-{d}.json") for d in SEALED_DAYS
+             if (Path(papers) / "feeds" / f"papers-{d}.json").exists()}
+    if not there or named != there:
+        raise ValueError(f"the seed was drawn from other papers: the record names {sorted(named)}, the folder holds {sorted(there)}"
+                         if set(named) != set(there) else "a papers file changed since the seed was drawn")
+    return record["seed"]
+
+
+def seen_keys(papers, days):
+    """The links and titles (case and spacing ignored) of every piece kept on those days."""
+    keys = set()
+    for d in days:
+        p = Path(papers) / "feeds" / f"papers-{d}.json"
+        for x in json.loads(p.read_text(encoding="utf-8")) if p.exists() else []:
+            keys |= {k for k in (x.get("link") or "", " ".join((x.get("title") or "").split()).casefold()) if k}
+    return keys
+
+
+def sealed_briefs(free, pieces, seed, seen=frozenset()):
+    """(SEALED's briefs s01.., the wakings, the pieces kept, how many were left out as already shown): pieces whose title DEV showed
+    are left out; ten of the free wakings drawn by the seed; then pair() in the seed's order, as DEV-P."""
+    fresh = [p for p in pieces if " ".join(p["title"].split()).casefold() not in seen and (p.get("link") or "") not in seen]
+    if len(free) < DEV_P_WAKINGS:
+        raise ValueError(f"only {len(free)} free wakings")
+    wakings = sorted(random.Random(seed).sample(sorted(free), DEV_P_WAKINGS))
+    briefs = [{"id": f"s{k:02d}", "set": "SEALED", "morning": w, "how": "paper", "piece": [p["date"], p["i"]],
+               "material": {"source": p["source"], "title": p["title"], "text": p["text"]}}
+              for k, (w, p) in enumerate(pair(wakings, fresh, n=SEALED_N, seed=seed + 1), 1)]
+    return briefs, wakings, fresh, len(pieces) - len(fresh)
+
+
+def cmd_sealed(dev, papers, days, seed_file, out):
+    import ceiling as ce
+    dev, out = Path(dev), Path(out)
+    if (out / "BRIEFS.json").exists():
+        raise ValueError(f"{out} already holds briefs: SEALED is drawn once")
+    seed = seed_checked(json.loads(Path(seed_file).read_text(encoding="utf-8")), papers)
+    sets = json.loads((dev / "SETS.json").read_text(encoding="utf-8"))
+    free = [w for w in sets["wakings_free"] if w not in sets["frozen"] and ce.usable(days, w)]
+    if free != sets["wakings_free"]:
+        raise ValueError("DEV's free wakings are no longer all usable")
+    pieces = pieces_of(papers, SEALED_DAYS)
+    for p in pieces:
+        p["link"] = (json.loads((Path(papers) / "feeds" / f"papers-{p['date']}.json").read_text(encoding="utf-8"))[p["i"]].get("link")
+                     or "")
+    seen = seen_keys(papers, PAPER_DAYS) | {" ".join(b["material"]["title"].split()).casefold()
+                                            for b in json.loads((dev / "BRIEFS.json").read_text(encoding="utf-8")) if b.get("material")}
+    briefs, wakings, fresh, dropped = sealed_briefs(free, pieces, seed, seen)
+    out.mkdir(parents=True, exist_ok=True)
+    write_json(out / "BRIEFS.json", briefs)
+    report = {"briefs": len(briefs), "sets": {"SEALED": len(briefs)}, "seed": seed, "seed_file_sha256": sha(seed_file),
+              "wakings": wakings, "pieces": len(pieces), "pieces_kept": len(fresh), "left_out_as_shown_on_dev": dropped,
+              "days": [d for d in SEALED_DAYS if (Path(papers) / "feeds" / f"papers-{d}.json").exists()],
+              "BRIEFS_sha256": sha(out / "BRIEFS.json"),
+              "sources_sha256": {"DEV SETS.json": sha(dev / "SETS.json"), "DEV BRIEFS.json": sha(dev / "BRIEFS.json"),
+                                 **{f"papers-{d}.json": sha(Path(papers) / "feeds" / f"papers-{d}.json") for d in SEALED_DAYS + PAPER_DAYS
                                     if (Path(papers) / "feeds" / f"papers-{d}.json").exists()}},
               "training_eligible": False}
     write_json(out / "SETS.json", report)
@@ -417,17 +491,25 @@ def main(argv=None):
     a.add_argument("--folder", required=True)
     a.add_argument("--days", required=True)
     a.add_argument("--decisions", nargs="+", required=True)
-    a.add_argument("--sets", required=True, help="comma-separated: SMOKE, DEV-C, DEV-P, BARE")
+    a.add_argument("--sets", required=True, help="comma-separated: SMOKE, DEV-C, DEV-P, BARE, SEALED")
     a.add_argument("--arms", required=True, help="comma-separated: L, L2, L3, W, Wn, X:<adapter>:<scale>:<t|n>")
     a.add_argument("--stage", required=True)
     a.add_argument("--adapters", type=int, required=True)
+    z = sub.add_parser("sealed")
+    z.add_argument("--dev", required=True, help="DEV's folder: SETS.json (the free wakings) and BRIEFS.json")
+    z.add_argument("--papers", required=True)
+    z.add_argument("--days", required=True)
+    z.add_argument("--seed-file", required=True, help="the seed record committed before the build")
+    z.add_argument("--out", required=True)
     x = ap.parse_args(argv)
     if x.cmd == "briefs":
         res = cmd_briefs(x.ceiling, x.papers, x.days, x.out)
     elif x.cmd == "decisions":
         res = cmd_decisions(x.folder, x.days, x.adapters)
-    else:
+    elif x.cmd == "arms":
         res = cmd_arms(x.folder, x.days, x.decisions, set(x.sets.split(",")), x.arms.split(","), x.stage, x.adapters)
+    else:
+        res = cmd_sealed(x.dev, x.papers, x.days, x.seed_file, x.out)
     print(json.dumps(res, ensure_ascii=False, indent=1))
     return 0
 

@@ -115,6 +115,37 @@ class Arms(unittest.TestCase):
         self.assertEqual(got["a"][0], got["a"][0].strip())
         self.assertEqual(sorted(bad), ["b", "c"])
 
+    def test_sealed_seed_must_name_exactly_the_papers_it_was_drawn_from(self):
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "feeds").mkdir()
+            f = Path(t) / "feeds" / "papers-2026-12-13.json"
+            f.write_text(json.dumps([{"title": "A", "summary": "s"}]), encoding="utf-8")
+            rec = {"set": "SEALED", "seed": 7, "papers-2026-12-13.json": ns.sha(f)}
+            self.assertEqual(ns.seed_checked(rec, t), 7)
+            for bad in (dict(rec, set="DEV"), dict(rec, seed="7"), dict(rec, **{"papers-2026-12-12.json": "x"}),
+                        {"set": "SEALED", "seed": 7}):
+                with self.assertRaises(ValueError):
+                    ns.seed_checked(bad, t)
+            f.write_text(json.dumps([{"title": "B", "summary": "s"}]), encoding="utf-8")     # a piece changed after the draw
+            with self.assertRaises(ValueError):
+                ns.seed_checked(rec, t)
+
+    def test_sealed_leaves_out_what_dev_showed_and_pairs_as_dev_p(self):
+        free = [f"2026-11-{d:02d}" for d in range(1, 11)]
+        pieces = [{"date": "2026-12-13", "i": i, "source": "P", "title": f"Title {i}", "text": "t", "link": f"u{i}"} for i in range(13)]
+        seen = {"title  0".casefold(), "u1"}                    # a title (case and spacing ignored) and a link DEV already showed
+        briefs, wakings, fresh, dropped = ns.sealed_briefs(free, pieces, 1676554357, {" ".join(k.split()) for k in seen})
+        self.assertEqual(dropped, 2)
+        self.assertEqual([b["id"] for b in briefs], [f"s{k:02d}" for k in range(1, 41)])
+        self.assertTrue(all(b["set"] == "SEALED" and b["how"] == "paper" for b in briefs))
+        self.assertFalse({b["piece"][1] for b in briefs} & {0, 1})
+        self.assertEqual(sorted(wakings), sorted(free))
+        self.assertEqual(len({(b["morning"], b["piece"][1]) for b in briefs}), 40)          # no waking meets a piece twice
+        self.assertEqual(briefs, ns.sealed_briefs(free, pieces, 1676554357, {" ".join(k.split()) for k in seen})[0])
+        self.assertNotEqual(briefs, ns.sealed_briefs(free, pieces, 1, set())[0])
+        with self.assertRaises(ValueError):
+            ns.sealed_briefs(free[:9], pieces, 1)
+
     def test_frozen_mornings(self):
         self.assertEqual(ns.day_n(12), "2026-10-13")
         self.assertIn("2026-12-10", ns.FROZEN)

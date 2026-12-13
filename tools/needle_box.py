@@ -3,6 +3,7 @@
 
     python3 tools/needle_box.py smoke --folder A --out S --adapters 4 --doses 0:0.5,0.75,1.0 --doses 1:1.0 ...
     python3 tools/needle_box.py dev   --folder A --out D --chosen S/SMOKE.json --adapters 4
+    python3 tools/needle_box.py from-l --folder A --out O --sets SEALED --name Q4Lc --stage q4lcsealed --adapters 4 [--system-add F]
 
 The other model gets W's requests as they are: the same briefs, the same shared decision, the same system prompt and sitting, the
 same seed. Only the model, its thinking switch and its adapters change. Arms:
@@ -16,8 +17,12 @@ tools/needle.py run demands. Requests are spread over three files, one a slot, b
 **smoke** writes S with BRIEFS.json, L's SMOKE requests and replies from A (SMOKE may be read), and the SMOKE requests of Q4t, Q4n and
 every adapter dose in both thinking modes. tools/needle_smoke.py choose then picks one configuration an adapter by NEEDLE's code rules.
 **dev** writes D with BRIEFS.json and the DEV-C, DEV-P and BARE requests of Q4t and of each configuration S/SMOKE.json chose. No reply
-of DEV, BARE or SEALED is opened here: only requests are read from A."""
+of DEV, BARE or SEALED is opened here: only requests are read from A.
+**from-l** writes O with the requests of one arm that is the box's model on L's own requests (the live call's messages, schema and
+seed; thinking on as Q4t), named --name, for the briefs of --sets; with --system-add, that file's text appended to the end of L's system
+message, the arm's only other change (Q4Lt has none; Q4Lc adds two rules, sets/Q4Lc/DECLARED.md). It writes no BRIEFS.json."""
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -139,6 +144,42 @@ def cmd_dev(folder, out, chosen_file, n_adapters):
     return {"arms": arms, "requests": sum(map(len, by_brief.values())), "files": names}
 
 
+def from_l(l_req, name, n_adapters, system_add=None):
+    """One request of an arm on L's request: request()'s thinking-on switches and adapters at 0, the id <name>|<brief>, and the
+    system message with system_add appended (nothing else of the messages changes)."""
+    r = request(l_req, None, 0.0, "t", n_adapters)
+    _, brief = needle.arm_brief(l_req)
+    r["id"] = f"{name}|{brief}"
+    if system_add:
+        if not r["messages"] or r["messages"][0].get("role") != "system":
+            raise ValueError(f"{brief}: L's request opens with no system message")
+        r["messages"] = [dict(r["messages"][0], content=r["messages"][0]["content"] + system_add)] + r["messages"][1:]
+    return r
+
+
+def cmd_from_l(folder, out, sets, name, stage, n_adapters, system_add_file=None):
+    folder, out = Path(folder), Path(out)
+    if not name or "|" in name or name in ("L", "L2", "L3", "W", "Wn", "Q4t", "Q4n"):
+        raise ValueError(f"{name!r} cannot name a new arm")
+    briefs, calls = needle.load_folder(folder)
+    want = {b for b, x in briefs.items() if x.get("set") in sets}
+    ls = {b: c["request"] for (arm, b), c in calls.items() if arm == "L" and b in want}
+    missing = sorted(want - set(ls))
+    if missing:
+        raise ValueError(f"L has no request for {len(missing)} briefs: {missing[:3]}")
+    add = Path(system_add_file).read_bytes().decode("utf-8") if system_add_file else None
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.glob(f"REQUESTS-{stage}-*.jsonl")):
+        raise ValueError(f"{out} already holds the stage {stage}")
+    by_brief = {b: [from_l(r, name, n_adapters, add)] for b, r in ls.items()}
+    names = write_shards(out, stage, by_brief)
+    report = {"arms": [name], "from": "L", "sets": sorted(sets), "adapters": n_adapters, "offset": OFFSET, "files": names,
+              "requests": len(by_brief), "thinking": THINK["t"],
+              "system_add_sha256": hashlib.sha256(add.encode("utf-8")).hexdigest() if add else None, "training_eligible": False}
+    needle.write_json(out / f"ARMS-{stage}.json", report)
+    return {k: report[k] for k in ("arms", "requests", "files", "system_add_sha256")}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -152,11 +193,21 @@ def main(argv=None):
     d.add_argument("--out", required=True)
     d.add_argument("--chosen", required=True)
     d.add_argument("--adapters", type=int, required=True)
+    f = sub.add_parser("from-l")
+    f.add_argument("--folder", required=True)
+    f.add_argument("--out", required=True)
+    f.add_argument("--sets", required=True, help="comma-separated: DEV-C, DEV-P, BARE, SEALED")
+    f.add_argument("--name", required=True)
+    f.add_argument("--stage", required=True)
+    f.add_argument("--adapters", type=int, required=True)
+    f.add_argument("--system-add", help="a file whose text is appended to L's system message")
     a = ap.parse_args(argv)
     if a.cmd == "smoke":
         res = cmd_smoke(a.folder, a.out, a.adapters, parse_doses(a.doses))
-    else:
+    elif a.cmd == "dev":
         res = cmd_dev(a.folder, a.out, a.chosen, a.adapters)
+    else:
+        res = cmd_from_l(a.folder, a.out, set(a.sets.split(",")), a.name, a.stage, a.adapters, a.system_add)
     print(json.dumps(res))
 
 
