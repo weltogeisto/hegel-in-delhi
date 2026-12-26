@@ -1,0 +1,44 @@
+{
+  "finished_utc": "2026-12-11T05:10:16.656319+00:00",
+  "restoration": {
+    "before_deadline": true,
+    "pi_probe": null,
+    "server": {
+      "outcome": "GPU_READY",
+      "slots": [
+        {
+          "id": 0,
+          "n_ctx": 16384
+        },
+        {
+          "id": 1,
+          "n_ctx": 16384
+        },
+        {
+          "id": 2,
+          "n_ctx": 16384
+        }
+      ],
+      "via": "starter_argv"
+    },
+    "status": "ORIGINAL_QWEN_AND_TIMER_RESTORED",
+    "timer": {
+      "action": "restore",
+      "after": {
+        "ActiveState": "active",
+        "LoadState": "loaded",
+        "UnitFileState": "enabled"
+      },
+      "before": {
+        "ActiveState": "inactive",
+        "LoadState": "loaded",
+        "UnitFileState": "enabled"
+      },
+      "status": "RESTORED",
+      "utc": "2026-12-11T05:10:16.666158+00:00"
+    },
+    "utc": "2026-12-11T05:10:16.651834+00:00"
+  },
+  "started_utc": "2026-12-11T01:04:12.439680+00:00",
+  "status": "LETTERS_TRAINED_SMOKE_VERIFIED_EVALUATION_PENDING"
+}

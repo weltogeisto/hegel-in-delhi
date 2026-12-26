@@ -182,6 +182,15 @@ class FullIntentTest(unittest.TestCase):
         self.assertEqual(data["estimate"]["step_seconds"], 20.0)
         self.assertLessEqual(data["steps"], 9)
 
+    def test_a_window_limited_real_run_leaves_the_launch_its_margin(self):
+        rehearsal = self.finish_rehearsal(self.make("rehearsal"), step_seconds=60.0)
+        with patch.object(run, "minimum_steps", return_value=1):
+            data = run.load(self.make("late", rehearsal=False, config=self.real_config(rehearsal), now="2026-11-25T06:40"))
+        self.assertLess(data["steps"], data["upper_steps"])                         # the window, not the rows, decides
+        start = berlin("2026-11-25T06:40") + 300                                    # a launch slower than any recorded one
+        projected = lifecycle.projection(60.0, 40.0, data["steps"], data["eval_steps"])
+        self.assertLessEqual(start + projected, lifecycle.epoch(data["restore_by"]) - lifecycle.RESTORE_RESERVE)   # Phase B's check passes
+
     def test_a_failed_or_unfinished_rehearsal_is_refused(self):
         for options in (dict(passed=False), dict(status="LETTERS_REHEARSAL_FAILED")):
             name = "job-" + "-".join(map(str, options.values()))
@@ -306,7 +315,7 @@ class FullIntentTest(unittest.TestCase):
     def test_the_essays_schedule_may_be_cut_short_and_the_others_are_unchanged(self):
         self.assertEqual(run.SCHEDULES["essays"], dict(eval_steps=20, save_steps=20, whole=False))
         self.assertEqual((run.minimum_steps("essays", 193), run.minimum_steps("essays", 40)), (100, 40))
-        self.assertEqual(sorted(run.RECIPES), ["dream", "dream2", "essays", "letters"])
+        self.assertEqual(sorted(run.RECIPES), ["dream", "dream2", "essays", "letters", "training6"])
         self.assertEqual(run.RECIPES["letters"], run.RECIPE)
         self.assertEqual(run.RECIPE["epochs"], 3)
         self.assertEqual((run.DREAM_RECIPE["epochs"], run.DREAM2_RECIPE["epochs"]), (16, 6))
@@ -320,6 +329,15 @@ class FullIntentTest(unittest.TestCase):
         data = run.load(self.make("essays-real", rehearsal=False, config=self.essays(passed_rehearsal=str(rehearsal))))
         self.assertEqual((data["eval_steps"], data["save_steps"], data["steps"], data["upper_steps"]), (20, 20, 6, 6))
         self.assertEqual(data["recipe"], run.ESSAYS_RECIPE)
+
+    def test_the_training6_argv_is_the_letters_at_2e4_for_one_pass_every_50(self):
+        self.assertEqual(run.TRAINING6_RECIPE, dict(run.RECIPE, lr=2e-4, epochs=1))
+        self.assertEqual(run.TRAINING6_RECIPE["alpha"], 2 * run.TRAINING6_RECIPE["rank"])
+        self.assertEqual(run.SCHEDULES["training6"], dict(eval_steps=50, save_steps=50, whole=False))
+        argv = run.load(self.make("t6-argv", config=dict(self.config, recipe_name="training6")))["training_argv"]
+        self.assertEqual(argv[argv.index("--lr") + 1], "0.0002")
+        self.assertEqual(argv[argv.index("--epochs") + 1], "1")
+        self.assertIn("--goldfish", argv)
 
     def test_a_dream_window_too_short_for_the_whole_schedule_raises(self):
         rehearsal = self.finish_rehearsal(self.make("dream-r", config=self.dream()), step_seconds=1000.0)
